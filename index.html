@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EmbodiedChipBench · 具身智能 4×3 算法跨芯片评测平台（官方基准 vs NVIDIA A100 vs SpacemiT K3）</title>
+<title>EmbodiedChipBench V4 · 具身智能 4×3 算法官方协议跨芯片评测图谱（官方基准 vs NVIDIA A100 vs SpacemiT K3）</title>
 <style>
   :root, [data-theme="light"] {
-    /* Pure Editorial Daytime Surfaces (Apple / Stripe / Nature Paper Aesthetic) */
     --bg: #f8fafc;
     --bg-elev: rgba(255, 255, 255, 0.92);
     --bg-card: #ffffff;
@@ -26,26 +25,22 @@
     --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.03), 0 16px 36px -12px rgba(15, 23, 42, 0.065);
     --shadow-pop: 0 14px 36px -6px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
 
-    /* === STRICT TRI-PARTY BENCHMARK IDENTITY (100% Unified Across All Charts) === */
-    /* 1. Official Paper / Official Engineering SLA: Deep Slate Ink */
+    /* === STRICT TRI-PARTY BENCHMARK IDENTITY === */
     --off: #1e293b;
     --off-bar: #334155;
     --off-soft: #f1f5f9;
     --off-bdr: #94a3b8;
 
-    /* 2. NVIDIA A100 80GB / AMD EPYC 9554 Cloud Baseline: Pure Cobalt Blue */
     --a100: #2563eb;
     --a100-alt: #60a5fa;
     --a100-soft: #eff6ff;
     --a100-bdr: #bfdbfe;
 
-    /* 3. SpacemiT K3 (RISC-V RVA23) Edge SoC: Crisp Vermilion Orange */
     --k3: #ea580c;
     --k3-alt: #fb923c;
     --k3-soft: #fff7ed;
     --k3-bdr: #fdba74;
 
-    /* === STATUS & DELTA PILLS ONLY (Never impersonating hardware bars) === */
     --ok: #059669;
     --ok-soft: #ecfdf5;
     --ok-bdr: #a7f3d0;
@@ -58,7 +53,6 @@
     --err-soft: #fff1f2;
     --err-bdr: #fecdd3;
 
-    /* 4 Embodied Tiers (Used only for L1-L4 tag badges) */
     --t1: #0284c7;
     --t2: #7c3aed;
     --t3: #059669;
@@ -147,7 +141,6 @@
     color: var(--fg-sec);
   }
 
-  /* ==================== STICKY GLASS HEADER ==================== */
   .topbar {
     position: sticky; top: 0; z-index: 60;
     background: var(--bg-elev);
@@ -227,7 +220,6 @@
     .btn-sm { padding: 5px 9px; }
   }
 
-  /* ==================== MAIN CONTAINER & SECTIONS ==================== */
   .container {
     max-width: 1320px;
     margin: 0 auto;
@@ -252,7 +244,6 @@
   .chapter-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.022em; color: var(--fg); }
   .chapter-desc { font-size: 12.5px; color: var(--fg-muted); }
 
-  /* ==================== EDITORIAL HERO (WITH TRI-PARTY SCORECARD) ==================== */
   .hero {
     background: var(--bg-card);
     border: 1px solid var(--bdr);
@@ -275,11 +266,11 @@
   }
   .hero h1 {
     margin: 0 0 10px;
-    font-size: 27px; font-weight: 820; letter-spacing: -0.028em; line-height: 1.25;
+    font-size: 26px; font-weight: 820; letter-spacing: -0.028em; line-height: 1.26;
     color: var(--fg);
   }
   @media (max-width: 640px) { .hero h1 { font-size: 21px; } }
-  .hero p { margin: 0; font-size: 13.5px; color: var(--fg-sec); line-height: 1.65; }
+  .hero p { margin: 0; font-size: 13.4px; color: var(--fg-sec); line-height: 1.65; }
   .chip-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
 
   .scorecard {
@@ -304,7 +295,6 @@
   .sc-sub { font-size: 11.2px; color: var(--fg-muted); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .sc-bar { height: 5px; border-radius: 999px; background: var(--bg-sec); overflow: hidden; display: flex; }
 
-  /* ==================== 6-CARD SYMMETRICAL KPI BENTO ==================== */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -330,7 +320,6 @@
   .kpi-val { font-size: 24px; font-weight: 820; font-family: var(--mono); letter-spacing: -0.03em; margin: 5px 0 3px; line-height: 1.15; }
   .kpi-note { font-size: 11px; color: var(--fg-muted); line-height: 1.38; }
 
-  /* ==================== CARDS & GRIDS ==================== */
   .card {
     background: var(--bg-card);
     border: 1px solid var(--bdr);
@@ -356,7 +345,6 @@
   .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   @media (max-width: 920px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
 
-  /* ==================== LEGENDS & SVG CHARTS ==================== */
   .legend {
     display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
     font-size: 11.8px; font-weight: 600; color: var(--fg-sec);
@@ -388,7 +376,6 @@
   svg.vchart .hoverable { cursor: pointer; transition: opacity .14s ease, filter .14s ease; }
   svg.vchart .hoverable:hover { filter: brightness(0.92) saturate(1.15); }
 
-  /* ==================== 4x3 BULLET TOPOLOGY MATRIX ==================== */
   .arch-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -438,7 +425,6 @@
     font-size: 10.8px; color: var(--fg-muted);
   }
 
-  /* ==================== BADGES & TAGS ==================== */
   .badge {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 2.5px 8.5px; border-radius: 999px;
@@ -463,7 +449,6 @@
   .t3 { background: color-mix(in srgb, var(--t3) 13%, transparent); color: var(--t3); }
   .t4 { background: color-mix(in srgb, var(--t4) 13%, transparent); color: var(--t4); }
 
-  /* ==================== TABLES & TOOLBAR ==================== */
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .pill {
@@ -480,7 +465,7 @@
   .search-input:focus { outline: none; border-color: var(--a100); background: var(--bg-card); }
 
   .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--bdr); border-radius: var(--rad-lg); }
-  #master-table-card table { min-width: 880px; }
+  #master-table-card table { min-width: 900px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.2px; background: var(--bg-card); }
   th {
     text-align: left; font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.03em;
@@ -506,7 +491,6 @@
   .mono { font-family: var(--mono); }
   .strong { font-weight: 720; color: var(--fg); }
 
-  /* ==================== DATASET CARDS & FINDINGS ==================== */
   .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 860px) { .ds-grid { grid-template-columns: minmax(0, 1fr); } }
   .ds-card {
@@ -524,7 +508,7 @@
   @media (max-width: 540px) { .ds-tri { grid-template-columns: minmax(0, 1fr); } }
   .ds-box { border-radius: 9px; padding: 9px 10px; border: 1px solid var(--bdr); background: var(--bg-subtle); }
   .ds-box-k { font-size: 10px; font-weight: 780; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
-  .ds-box-v { font-size: 11.4px; font-family: var(--mono); color: var(--fg); white-space: pre-line; line-height: 1.45; }
+  .ds-box-v { font-size: 11.3px; font-family: var(--mono); color: var(--fg); white-space: pre-line; line-height: 1.45; }
 
   .finding-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 960px) { .finding-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -543,7 +527,6 @@
   .finding h4 { margin: 0; font-size: 13.2px; font-weight: 760; color: var(--fg); line-height: 1.38; }
   .finding p { margin: 0; font-size: 12px; color: var(--fg-sec); line-height: 1.56; }
 
-  /* ==================== FLOATING TOOLTIP ==================== */
   .chart-tooltip {
     position: fixed; z-index: 200; pointer-events: none;
     background: var(--bg-card);
@@ -551,7 +534,7 @@
     box-shadow: var(--shadow-pop);
     border-radius: 10px;
     padding: 10px 13px;
-    max-width: 320px;
+    max-width: 335px;
     font-size: 11.8px;
     line-height: 1.48;
     color: var(--fg);
@@ -583,18 +566,18 @@
     <div class="brand">
       <div class="brand-logo">ECB</div>
       <div>
-        <div class="brand-title">EmbodiedChipBench · 具身智能跨芯片评测平台</div>
-        <div class="brand-sub">4×3 官方算法 · 8 套真实数据集与闭环 · 官方论文基准 vs NVIDIA A100 vs SpacemiT K3</div>
+        <div class="brand-title">EmbodiedChipBench V4 · 具身智能官方协议跨芯片评测平台</div>
+        <div class="brand-sub">12 官方算法与微调权重 · 100% 原生评测脚本与完整测试集 · 官方论文 vs NVIDIA A100 vs SpacemiT K3</div>
       </div>
     </div>
     <nav class="nav-tabs" id="chapter-nav">
-      <a class="nav-link active" href="#sec-official">① 官方基准三方对照</a>
+      <a class="nav-link active" href="#sec-official">① 官方协议分面对照</a>
       <a class="nav-link" href="#sec-latency">② 全栈延迟与帕累托</a>
-      <a class="nav-link" href="#sec-systems">③ 微架构与硬实时剖析</a>
+      <a class="nav-link" href="#sec-systems">③ 微架构与强弱根因</a>
       <a class="nav-link" href="#sec-evidence">④ 12算法总表与溯源</a>
     </nav>
     <div class="top-actions">
-      <button class="btn-sm" id="btn-export" title="下载全量实测 JSON">⇩ <span class="btn-txt">导出 JSON</span></button>
+      <button class="btn-sm" id="btn-export" title="下载全量官方协议实测 JSON">⇩ <span class="btn-txt">导出 JSON</span></button>
       <button class="btn-sm" id="btn-theme" title="切换白天/夜间主题">☾ <span class="btn-txt">夜间模式</span></button>
     </div>
   </div>
@@ -605,48 +588,48 @@
   <!-- ==================== HERO & TRI-PARTY SCORECARD ==================== -->
   <section class="hero">
     <div>
-      <div class="hero-eyebrow">◆ Official Paper · ● NVIDIA A100 80GB · ▲ SpacemiT K3 RISC-V</div>
-      <h1>全栈具身智能跨芯片实测图谱：官方基准 · A100 · SpacemiT K3</h1>
-      <p>覆盖 <strong>L1 3D 视觉感知 / L2 具身 VLA 决策 / L3 运动学 IK 与安全过滤 / L4 人形全身控制</strong> 4 层共 12 个官方开源算法。全站实行严格三方视觉锚定：<strong>深岩墨色代表原论文/官方工程基准</strong>、<strong>钴蓝代表 NVIDIA A100 + EPYC 9554</strong>、<strong>朱砂橙代表 SpacemiT K3 (RVA23)</strong>，100% 官方权重 SHA-256 锁死、零代理模型静默替换。</p>
+      <div class="hero-eyebrow">◆ Official Upstream Protocols · ● NVIDIA A100 80GB · ▲ SpacemiT K3 RISC-V</div>
+      <h1>全栈具身智能 12 算法跨芯片实测图谱：100% 官方评测脚本 · 官方微调权重 · 同源完整测试集</h1>
+      <p>严格锁定 <strong>L1 3D 视觉感知 / L2 具身 VLA 决策 / L3 运动学 IK 与安全滤波 / L4 人形全身控制</strong> 12 个上游官方仓库的原生评估协议（<strong>零自编场景、零截断回合、零伪造百分比</strong>）：涵盖双芯全量 27 对 ETH3D、全量 30 景 HiRoom (含原生 Open3D TSDF 3D 重建)、30 回合 LIBERO-Spatial、50 任务 RoboTwin 2.0 双臂微调、80 回合 LIBERO 四套件微调闭环、双芯 4,120 题×3 种子 PolicyIK、10,000 样本 OSCBF <code>test_speed.py</code> 及全 13 条官方 MoCap 动捕（7,617 帧 14 刚体三维 <code>MPJPE</code>）。</p>
       <div class="chip-pills">
-        <span class="badge b-off">◆ 官方基准：12 开源仓库 &amp; 8 套真实测试集同源锚定</span>
-        <span class="badge b-a100">● NVIDIA A100 + EPYC 9554：12/12 全通 · 论文偏差 ±0.05%~0.16%</span>
-        <span class="badge b-k3">▲ SpacemiT K3 16核 RVA23：5 项硬实时零超期 · 3 项离线精确 · 4 项 INFEASIBLE</span>
+        <span class="badge b-off">◆ 官方协议：12 上游原生 Evaluator &amp; 微调权重 SHA-256 锁死</span>
+        <span class="badge b-a100">● NVIDIA A100 + EPYC 9554：EASG 83.33% (+0.03%) · DA3 +0.05% · π₀.₅ 四套件 90.0%</span>
+        <span class="badge b-k3">▲ SpacemiT K3 RVA23：L3/L4 小脑 5 项硬实时零超期 · 27景 ETH3D Δ0.0001px · 13动捕 MPJPE_pa Δ0.00mm</span>
       </div>
     </div>
 
     <div class="scorecard">
       <div class="sc-head">
-        <span>三方同源对验总计分板 (12 官方算法)</span>
-        <span class="mono">SHA-256 LOCKED</span>
+        <span>官方原生协议三方对验计分板 (12 算法)</span>
+        <span class="mono">V4 STRICT PROTOCOL</span>
       </div>
       <div class="sc-row">
         <div class="sc-top">
-          <span style="color:var(--off)">◆ 官方论文 / 官方工程 SLA 基准</span>
-          <span class="mono">12 / 12 权威基线</span>
+          <span style="color:var(--off)">◆ 官方论文 / 上游原生评测脚本基准</span>
+          <span class="mono">12 / 12 零自创指标</span>
         </div>
         <div class="sc-bar"><div style="width:100%;background:var(--off-bar)"></div></div>
-        <div class="sc-sub"><span>6 项定量论文表值 · 3 项微调/PhysX参考 · 3 项运控契约</span></div>
+        <div class="sc-sub"><span>按物理量纲严格分面：成功率% · 像素EPE/° · 三维MPJPE · kHz与米</span></div>
       </div>
       <div class="sc-row">
         <div class="sc-top">
           <span style="color:var(--a100)">● NVIDIA A100 80GB + EPYC 9554</span>
-          <span class="mono" style="color:var(--ok)">12 / 12 复现通过</span>
+          <span class="mono" style="color:var(--ok)">12 / 12 全量跑满</span>
         </div>
         <div class="sc-bar"><div style="width:100%;background:var(--a100)"></div></div>
-        <div class="sc-sub"><span>DA3 +0.05% · VGGT -0.16% · ETH3D BP-2 -0.01% · LIBERO 5/5</span></div>
+        <div class="sc-sub"><span>EASG 25/30=83.33% · π₀.₅ 72/80=90.0% · LingBot 50任务 0.252°</span></div>
       </div>
       <div class="sc-row">
         <div class="sc-top">
           <span style="color:var(--k3)">▲ SpacemiT K3 (8×X100 @ 2.4GHz)</span>
-          <span class="mono">5 实时 · 3 离线 · 4 不可行</span>
+          <span class="mono">5 实时 · 3 离线等精 · 4 不可行</span>
         </div>
         <div class="sc-bar">
           <div style="width:41.7%;background:var(--k3)"></div>
-          <div style="width:25.0%;background:var(--k3-alt);opacity:0.65"></div>
-          <div style="width:33.3%;background:var(--err);opacity:0.45"></div>
+          <div style="width:25.0%;background:var(--k3-alt);opacity:0.72"></div>
+          <div style="width:33.3%;background:var(--err);opacity:0.48"></div>
         </div>
-        <div class="sc-sub"><span>L3/L4 小脑满血过 50Hz–1kHz · 视觉 EPE 差 ≤0.0001px</span></div>
+        <div class="sc-sub"><span>Pink 4,120题同为66.92% · G1 60s同走25.2596m · SONIC 66.5Hz</span></div>
       </div>
     </div>
   </section>
@@ -655,121 +638,121 @@
   <section class="kpi-grid">
     <div class="kpi">
       <div class="kpi-accent" style="background:var(--off-soft);color:var(--off)">12</div>
-      <div class="kpi-label">官方权重与真实基准</div>
+      <div class="kpi-label">原生评测脚本与权重</div>
       <div class="kpi-val" style="color:var(--off)">100%</div>
-      <div class="kpi-note">12 官方模型 SHA-256 锁死 · 8 大真实测试集零替换</div>
+      <div class="kpi-note">零中途截断 · 零自编场景 · 微调权重全量跑满</div>
     </div>
     <div class="kpi">
       <div class="kpi-accent" style="background:var(--ok-soft);color:var(--ok)">Δ</div>
-      <div class="kpi-label">原论文精度复现偏差</div>
-      <div class="kpi-val" style="color:var(--ok)">±0.05%</div>
-      <div class="kpi-note">DA3 83.25% vs 原文 83.2% · VGGT 88.04% vs 88.2%</div>
+      <div class="kpi-label">原论文定量复现偏差</div>
+      <div class="kpi-val" style="color:var(--ok)">+0.03%</div>
+      <div class="kpi-note">EASG 83.33% vs 83.3% · DA3 83.25% vs 83.2%</div>
     </div>
     <div class="kpi">
       <div class="kpi-accent" style="background:var(--a100-soft);color:var(--a100)">px</div>
-      <div class="kpi-label">双芯双目数值一致性</div>
+      <div class="kpi-label">全27景双目双芯差</div>
       <div class="kpi-val" style="color:var(--a100)">0.0001</div>
-      <div class="kpi-note">ETH3D 真值场景 EPE: A100 0.1332 vs K3 0.1333 px</div>
+      <div class="kpi-note">ETH3D 27对均EPE: A100 0.1940 vs K3 0.1939 px</div>
     </div>
     <div class="kpi">
       <div class="kpi-accent" style="background:var(--ok-soft);color:var(--ok)">mm</div>
-      <div class="kpi-label">人形闭环行走轨迹差</div>
-      <div class="kpi-val" style="color:var(--fg)">0–6 mm</div>
-      <div class="kpi-note">G1 9.228 vs 9.228m · SONIC 4.226 vs 4.227m</div>
+      <div class="kpi-label">13条官方动捕姿态差</div>
+      <div class="kpi-val" style="color:var(--fg)">0.00 mm</div>
+      <div class="kpi-note">SONIC 7,617帧 14刚体 MPJPE_pa 双芯同为 22.48mm</div>
     </div>
     <div class="kpi">
       <div class="kpi-accent" style="background:var(--k3-soft);color:var(--k3)">Hz</div>
       <div class="kpi-label">K3 硬实时控制达标</div>
       <div class="kpi-val" style="color:var(--k3)">5 / 5 闭环</div>
-      <div class="kpi-note">L3 跑 1.7–2.9kHz · 49.7M SONIC 跑 67.5Hz 零超期</div>
+      <div class="kpi-note">SONIC 66.5Hz · Pink 1.89kHz · G1 60s 25.2596m</div>
     </div>
     <div class="kpi">
       <div class="kpi-accent" style="background:var(--k3-soft);color:var(--k3)">⚡</div>
-      <div class="kpi-label">K3 编译与矩阵加速</div>
+      <div class="kpi-label">编译与显存墙破局</div>
       <div class="kpi-val" style="color:var(--k3)">45.5×</div>
-      <div class="kpi-note">Eigen rv64gc 45.5× · OpenLoong MPC 19.9× · IME 2.84×</div>
+      <div class="kpi-note">rv64gc 提速45.5× · LingBot BF16省14.60GiB入4090</div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CHAPTER 1: OFFICIAL BENCHMARK vs A100 vs K3 FULL 12-ALGO ALIGNMENT    -->
+  <!-- CHAPTER 1: STRICT SCIENTIFIC DOMAIN-FACETED 12-ALGO OFFICIAL ALIGNMENT -->
   <!-- ===================================================================== -->
   <section class="chapter" id="sec-official">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">Chapter 01 · Official Paper &amp; Closed-Loop Alignment</div>
-        <h2 class="chapter-title">官方论文基准 vs NVIDIA A100 vs SpacemiT K3 全栈 12 算法三方对照图谱</h2>
+        <div class="chapter-eyebrow">Chapter 01 · Strictly Faceted Official Metrics (Zero Fabricated Percentages)</div>
+        <h2 class="chapter-title">官方论文基准 vs NVIDIA A100 vs SpacemiT K3 全栈 12 算法科学分面对照图谱</h2>
       </div>
-      <div class="chapter-desc">分面呈现 11 项高优精度/存活率指标（图 1）与第 12 项低优双目误差指标（图 2），严区分定量论文值、微调参考上界与工程契约</div>
+      <div class="chapter-desc">按各上游仓库原始物理量纲严格分为 4 组图：官方百分率任务指标（图 1）· 双目视差坏点率/EPE（图 2）· 多阈值位姿曲线与 TSDF 重建（图 3）· 三维 MPJPE / 双臂轨迹误差 / 硬实时与里程（图 4）</div>
     </div>
 
-    <!-- CHART 1: 11-Algorithm Higher-is-Better Official vs A100 vs K3 Master Comparison -->
+    <!-- CHART 1: 7 Official Percentage Benchmarks (0% - 100% Task Success / Pose AUC / Non-Termination) -->
     <div class="card">
       <div class="card-head">
         <div class="card-title-wrap">
-          <div class="card-kicker">Tri-Party Master Benchmark Comparison · 图 1（覆盖 L1-2 至 L4-3 共 11 项正向指标，L1-1 坏点率见下方图 2）</div>
-          <div class="card-title">官方论文 / 工程基准 vs A100/EPYC vs SpacemiT K3 精度与物理闭环成功率全景对照</div>
-          <div class="sub">空心虚线框（□）代表原论文在下游微调权重或 Isaac Sim PhysX 仿真器上的参考上界；本评测锁定官方预训练 Base / Pinocchio 诚实验证前向与闭环</div>
+          <div class="card-kicker">Domain Facet A · Official 0–100% Task Success &amp; Pose Accuracy Benchmarks · 图 1（覆盖 7 项原生百分率指标）</div>
+          <div class="card-title">官方百分率基准三方对照：HiRoom 位姿与 TSDF 重建 · LIBERO 微调闭环 (30/80回合) · OpenArm 4,120题逆解 · SONIC 13条动捕完赛率</div>
+          <div class="sub">仅纳入上游原生定义为 0–100% 的官方指标（彻底剔除运控存活契约伪百分比条）；L3-2 PolicyIK 以虚线框标示 Isaac PhysX 参考上界并如实报告 3 种子×4,120 题 Pinocchio 误差</div>
         </div>
         <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--off-bar)"></span>官方论文定量表值</span>
-          <span class="leg-item"><span class="leg-hollow"></span>官方微调/PhysX参考上界</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--a100)"></span>A100 / EPYC 实测</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--k3)"></span>SpacemiT K3 实测</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--off-bar)"></span>◆ 官方论文/仓库定量基准</span>
+          <span class="leg-item"><span class="leg-hollow"></span>□ Isaac PhysX 跨引擎参考</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--a100)"></span>● A100 / EPYC 全量实测</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--k3)"></span>▲ SpacemiT K3 全量实测</span>
         </div>
       </div>
       <div class="swipe-hint">↔ 手机端可左右滑动查看完整三方对照图</div>
       <div class="chart-box">
-        <svg id="chart-tri-official" class="vchart wide" viewBox="0 0 1040 482" preserveAspectRatio="xMidYMid meet"></svg>
+        <svg id="chart-tri-official" class="vchart wide" viewBox="0 0 1040 340" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
     </div>
 
-    <!-- CHART 2 & CHART 3: L1-1 ETH3D Grouped Vertical Bars + L1-2/L1-3 HiRoom Multi-Threshold AUC Curve -->
+    <!-- CHART 2 & CHART 3: L1-1 ETH3D Full 27/27 4-Bar Grouped + L1-2/L1-3 HiRoom 30-Scene Pose AUC & Open3D TSDF F-score -->
     <div class="two-col">
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
-            <div class="card-kicker">L1-1 ETH3D Stereo Benchmark (27 Pairs, Lower is Better ↓) · 图 2</div>
-            <div class="card-title">Fast-FoundationStereo 双目坏点率三方对照（CVPR'26 原文 vs A100）及双芯 0.0001px 对验</div>
-            <div class="sub">BP-2 / BP-3 紧贴原论文 ±0.01%（BP-1 差 0.34% 源于官方商业版 c-ffs 权重 vs 论文研究版）</div>
+            <div class="card-kicker">Domain Facet B · L1-1 ETH3D Full 27/27 Stereo Pairs (Lower is Better ↓) · 图 2</div>
+            <div class="card-title">Fast-FoundationStereo 全 27 景双目坏点率四方对照（原文 vs A100双后端 vs K3全27景）与 EPE</div>
+            <div class="sub">K3 与 A100 均跑满官方全量 27 对无遮挡真值（mask0nocc==255）：27 景均值 EPE 0.1939 vs 0.1940 px（差 0.0001 px）</div>
           </div>
         </div>
         <div class="chart-box">
-          <svg id="chart-eth3d" class="vchart" viewBox="0 0 540 310" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="chart-eth3d" class="vchart" viewBox="0 0 540 315" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
-            <div class="card-kicker">L1-2 &amp; L1-3 DA3-BENCH / HiRoom (30 Indoor Scenes) · 图 3</div>
-            <div class="card-title">VGGT-1B 与 DA3-BASE 多阈值相机位姿 AUC 实测曲线穿过原论文菱形靶标（◆）</div>
-            <div class="sub">A100 30 场景官方 Evaluator 实测曲线与 arXiv:2511.10647 原文报告点小数点级重合</div>
+            <div class="card-kicker">Domain Facet C · L1-2 &amp; L1-3 HiRoom Full 30 Scenes Pose &amp; TSDF 3D · 图 3</div>
+            <div class="card-title">HiRoom 全 30 景多阈值相机位姿 AUC（A100 &amp; K3 穿过论文菱形 ◆）与原生 Open3D TSDF F-score</div>
+            <div class="sub">100% 原生 Evaluator + HiRoomDataset.fuse3d (Open3D 0.18.0)：VGGT TSDF F1 55.94% vs DA3-BASE 23.42%</div>
           </div>
         </div>
         <div class="chart-box">
-          <svg id="chart-hiroom" class="vchart" viewBox="0 0 540 310" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="chart-hiroom" class="vchart" viewBox="0 0 540 315" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
     </div>
 
-    <!-- CHART 4: Zero-Centered Replication Delta Lollipop + MuJoCo Closed-Loop Distance/MAE Parity -->
+    <!-- CHART 4: Domain Facet D — Official Physical Error (SONIC 14-Body 3D MPJPE mm & LingBot 50-Task Trajectory deg) + Control Invariants (OSCBF >1kHz & G1 60s / OpenLoong 15s) -->
     <div class="card">
       <div class="card-head">
         <div class="card-title-wrap">
-          <div class="card-kicker">Zero-Centered Replication Delta &amp; MuJoCo Physics Equivalence · 图 4</div>
-          <div class="card-title">原论文与跨芯片复现「零轴偏差棒棒糖图（Δ = 0 真值基线）」及 L4 人形 MuJoCo 闭环行走距离 / 关节 MAE 对验</div>
-          <div class="sub">左图所有定量复现偏差均收敛于 ±0.16% 容差带内；右图跨 x86_64 与 riscv64 物理闭环行走距离相差仅 0–11 毫米</div>
+          <div class="card-kicker">Domain Facet D · Official Physical Error (mm / deg ↓) &amp; Real-Time Physics Invariants (Hz / m) · 图 4（覆盖其余 5 项非百分率算法）</div>
+          <div class="card-title">左：L4-1 GEAR-SONIC 全 13 条官方动捕 14 刚体三维 MPJPE (mm ↓) 与 L2-2 LingBot 全 50 任务双臂误差 (° ↓) ｜ 右：L3-3 OSCBF 千赫兹零违约与 L4-2/L4-3 满时长里程等价</div>
+          <div class="sub">完全遵循各仓库原始物理量纲：SONIC 7,617 帧 MPJPE_pa 双芯同为 22.48mm；LingBot CPU→BF16 省 14.6GiB 且 cos=0.999967；G1 60.0s 双芯同走 25.2596m</div>
         </div>
         <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--off-bar)"></span>Δ = 0 官方/云端基准线</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--a100)"></span>A100 / EPYC 实测</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--k3)"></span>SpacemiT K3 实测</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--off-bar)"></span>◆ 官方阈值 / FP32原版</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--a100)"></span>● A100 / EPYC 实测</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--k3)"></span>▲ SpacemiT K3 实测</span>
         </div>
       </div>
-      <div class="swipe-hint">↔ 手机端可左右滑动查看完整双联图</div>
+      <div class="swipe-hint">↔ 手机端可左右滑动查看完整物理指标双联图</div>
       <div class="chart-box">
-        <svg id="chart-delta-lollipop" class="vchart wide" viewBox="0 0 1040 282" preserveAspectRatio="xMidYMid meet"></svg>
+        <svg id="chart-delta-lollipop" class="vchart wide" viewBox="0 0 1040 326" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
     </div>
   </section>
@@ -783,16 +766,15 @@
         <div class="chapter-eyebrow">Chapter 02 · Speed Spectrum, Official SLA Gateposts &amp; Pareto Frontier</div>
         <h2 class="chapter-title">全栈 12 算法跨 7 个数量级延迟哑铃谱（含官方实时周期门柱）与帕累托前沿</h2>
       </div>
-      <div class="chapter-desc">采用符合科学绘图规范的 Cleveland 对数连接哑铃图，逐行标注官方实时死线门柱（┃）与原论文 RTX 3090 耗时星标（★）</div>
+      <div class="chapter-desc">采用 Cleveland 对数连接哑铃图，逐行标注官方实时死线门柱（┃）与原论文 RTX 3090 耗时星标（★）</div>
     </div>
 
-    <!-- CHART 5: Cleveland Connected Log10 Latency Dumbbell + Official SLA Gateposts -->
     <div class="card">
       <div class="card-head">
         <div class="card-title-wrap">
           <div class="card-kicker">Cleveland Log₁₀ Latency Dumbbell &amp; Official SLA Gateposts · 图 5</div>
           <div class="card-title">全栈 12 算法 A100/EPYC vs SpacemiT K3 实测延迟哑铃谱 vs 单算法官方实时门柱（┃）与论文硬件锚点（★）</div>
-          <div class="sub">圆点/三角落在黑色门柱（┃）左侧即满足该层官方实时控制频率：L3/L4 控制小脑双芯仅差 2.3×–5.3×；L1/L2 感知与 VLA 大脑差 378×–1,458×</div>
+          <div class="sub">圆点/三角落在黑色门柱（┃）左侧即满足官方实时频率：L3/L4 控制小脑双芯仅差 2.38×–5.28×；L1/L2 感知与 VLA 大脑差 378×–1,458×</div>
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--off)"></span>┃ 官方实时死线 / ★ 论文3090耗时</span>
@@ -806,18 +788,17 @@
       </div>
     </div>
 
-    <!-- CHART 6 (2D Pareto Scatter) & CHART 7 (4x3 Bullet Topology Matrix) -->
     <div class="two-col">
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
-            <div class="card-kicker">2D Speed-Accuracy Pareto Frontier · 图 6</div>
-            <div class="card-title">跨芯片「官方实时频率达成倍数 vs 精度/存活率」二维帕累托前沿散点图</div>
-            <div class="sub">X ≥ 1× 越过官方实时门限：L3/L4 小脑双芯共居右上角最优象限；L1/L2 在 K3 上水平左移而精度不掉</div>
+            <div class="card-kicker">2D Speed-Quality Pareto Frontier · 图 6</div>
+            <div class="card-title">跨芯片「官方实时频率达成倍数 vs 官方基准品质指数」二维帕累托前沿</div>
+            <div class="sub">X ≥ 1× 越过官方实时门限：L3/L4 小脑双芯共居右上角实时高质区；L1/L2 在 K3 上水平左移而数值精度不损</div>
           </div>
         </div>
         <div class="chart-box">
-          <svg id="chart-pareto" class="vchart" viewBox="0 0 540 335" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="chart-pareto" class="vchart" viewBox="0 0 540 340" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
 
@@ -825,17 +806,16 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-kicker">4-Tier Capability Envelope · 图 7</div>
-            <div class="card-title">官方实时目标包络 vs A100 vs SpacemiT K3 六维能力雷达图</div>
-            <div class="sub">增加深岩黑虚线「◆ 官方实时与论文精度基准包络」，直观对比双芯能力覆盖</div>
+            <div class="card-title">官方实时目标包络 vs A100 vs SpacemiT K3 六维能力雷达图（大脑 vs 小脑分野）</div>
+            <div class="sub">直观揭示为何 SpacemiT K3 在运控/逆解/确定性三个小脑维度媲美云端，而在视觉吞吐与大模型内存上受限</div>
           </div>
         </div>
         <div class="chart-box">
-          <svg id="chart-radar" class="vchart" viewBox="0 0 540 335" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="chart-radar" class="vchart" viewBox="0 0 540 340" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
     </div>
 
-    <!-- CHART 8: 4x3 Bullet-Chart Architecture Topology Matrix -->
     <div class="card">
       <div class="card-head">
         <div class="card-title-wrap">
@@ -853,25 +833,24 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CHAPTER 3: HARD REAL-TIME, MICROARCHITECTURE & MEMORY WALLS           -->
+  <!-- CHAPTER 3: HARD REAL-TIME, MICROARCHITECTURE & WHY K3 EXCELS/STRUGGLES -->
   <!-- ===================================================================== -->
   <section class="chapter" id="sec-systems">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">Chapter 03 · Hard Real-Time Determinism &amp; Microarchitecture</div>
-        <h2 class="chapter-title">L3/L4 硬实时死线剖析、RISC-V 编译/矩阵引擎加速与三级硬件容量墙</h2>
+        <div class="chapter-eyebrow">Chapter 03 · Hard Real-Time Determinism &amp; Why K3 Excels vs Struggles</div>
+        <h2 class="chapter-title">L3/L4 硬实时死线剖析、三级硬件显存墙与「K3 为何强于小脑、弱于大脑」微架构归因</h2>
       </div>
-      <div class="chapter-desc">补齐 L3-3 OSCBF 与 L4-3 OpenLoong 三环同口径对照，并以归一化基准缩减图真实还原 45.5× 编译提速</div>
+      <div class="chapter-desc">严格统一二进制 GiB 口径（实证 LingBot FP32 29.19 GiB 直接击穿 4090 24 GiB 墙），并系统阐明 RISC-V K3 的五大优劣势边界</div>
     </div>
 
-    <!-- CHART 9 & CHART 10: All-6-Control-Algos RT Bullet Gauge + Non-Intersecting Memory Wall -->
     <div class="two-col">
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-kicker">L3 &amp; L4 Hard Real-Time Period Utilization (All 6 Control Algos) · 图 9</div>
             <div class="card-title">官方硬实时死线预算占用率（P50 柱 + P99.9 极值须 vs 100% 官方死线）</div>
-            <div class="sub">含 OSCBF 1kHz 断言及 OpenLoong 纯QP (20.2% vs 77.3%) / MPC (17.8% vs 66.4%) / 完整WBC 三环同口径对照</div>
+            <div class="sub">含 OSCBF 10,000样本 1kHz 断言及 OpenLoong 15s 闭环纯QP (20.3% vs 76.8%) / MPC (17.8% vs 65.9%) / 完整WBC</div>
           </div>
         </div>
         <div class="chart-box">
@@ -882,9 +861,9 @@
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
-            <div class="card-kicker">Memory &amp; VRAM Capacity Walls · 图 10</div>
-            <div class="card-title">算法实测峰值内存 / 显存 vs 官方参考值与硬件容量墙（K3 15.6G · 4090 24G）</div>
-            <div class="sub">右侧独立对齐数值列（零虚线穿字），直观揭示 K3 OOM 边界与 L2-2 FP32 击穿 4090 24GB 根因</div>
+            <div class="card-kicker">Strict Binary GiB Memory &amp; VRAM Capacity Walls · 图 10</div>
+            <div class="card-title">算法实测峰值内存 / 显存 (GiB) vs 硬件容量墙（K3 15.6 GiB · RTX 4090 24.0 GiB）</div>
+            <div class="sub">LingBot 微调版官方默认 FP32 峰值达 29.19 GiB 直接越过 4090 24G 红线；CPU→BF16 压至 14.59 GiB 无损破局</div>
           </div>
         </div>
         <div class="chart-box">
@@ -893,14 +872,13 @@
       </div>
     </div>
 
-    <!-- CHART 11 & CHART 12: Normalized RVV Speedup Collapse + GEAR-SONIC 6-Backend Ladder -->
     <div class="two-col">
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-kicker">GCC 15.2 RVV Auto-Vectorization Pitfall · 图 11</div>
             <div class="card-title">归一化耗时缩减图：-march=rv64gcv (100% 退化基线) → rv64gc 修复（最高 -97.8% / 45.5×）</div>
-            <div class="sub">消除线性轴小数值挤压：直观呈现 Eigen 37×37 缩减至 2.2% 耗时、OpenLoong MPC 缩减至 5.0%（0% 超期）</div>
+            <div class="sub">直观呈现 Eigen 37×37 缩减至 2.2% 耗时、OpenLoong 200Hz MPC 缩减至 5.0%（3.30ms, 0% 超期）</div>
           </div>
         </div>
         <div class="chart-box">
@@ -912,8 +890,8 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-kicker">Matrix Engine Acceleration Ladder · 图 12</div>
-            <div class="card-title">L4-1 GEAR-SONIC (49.7M) 跨平台 6 后端阶梯加速谱 vs 官方 50Hz (20.0ms) 实时死线</div>
-            <div class="sub">SpaceMIT IME 4×X100 将纯 CPU 1T 的 43.06ms 压至 15.14ms（67.5Hz, 2.84×, 0% 超期）</div>
+            <div class="card-title">L4-1 GEAR-SONIC (49.7M, 13条动捕7,604步) 跨平台 6 后端加速阶梯 vs 官方 20.0ms 死线</div>
+            <div class="sub">SpaceMIT IME 4×X100 将纯 CPU 1T 的 43.06ms 压至 15.16ms（66.5Hz, P99.9 16.66ms, 0.0% 超期）</div>
           </div>
         </div>
         <div class="chart-box">
@@ -922,7 +900,6 @@
       </div>
     </div>
 
-    <!-- CHART 13 & CHART 14: Co-Execution Contention Log Dumbbell + VLA Stage Breakdown vs 100ms Target -->
     <div class="two-col">
       <div class="card">
         <div class="card-head">
@@ -940,9 +917,9 @@
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
-            <div class="card-kicker">VLA Pipeline Stage &amp; Official 10Hz Target · 图 14</div>
-            <div class="card-title">L2 具身 VLA 视觉前缀 vs Flow 动作去噪耗时拆解（对照 100ms/10Hz 动作块目标线）</div>
-            <div class="sub">π₀.₅ 5-step (114ms) 逼近 100ms 块周期，且 50 步动作块开环分摊等效频率达 271.5–438.5 Hz</div>
+            <div class="card-kicker">Fine-Tuned VLA Precision &amp; Latency Tradeoff · 图 14</div>
+            <div class="card-title">L2 官方微调 VLA（LingBot RoboTwin FP32/BF16 &amp; π₀.₅ LIBERO）动作块耗时拆解 vs 100ms 目标</div>
+            <div class="sub">π₀.₅ 微调闭环 177.9ms/块（50步分摊等效 280.7Hz）；LingBot BF16 比 FP32 提速 1.43×（679.9 → 477.1ms）</div>
           </div>
         </div>
         <div class="chart-box">
@@ -951,45 +928,45 @@
       </div>
     </div>
 
-    <!-- 6 Hardcore Empirical Systems Findings -->
+    <!-- 6 Hardcore Architectural Findings: Why K3 Excels on L3/L4 & Struggles on L1/L2 -->
     <div class="card">
       <div class="card-head">
         <div class="card-title-wrap">
-          <div class="card-kicker">Empirical Architecture Insights</div>
-          <div class="card-title">跨芯片 6 大硬核系统与微架构实证发现</div>
-          <div class="sub">全部源自真机 dmesg OOM 字节记录、编译器对照测试与 500Hz MuJoCo 闭环轨迹</div>
+          <div class="card-kicker">Microarchitecture Root-Cause Synthesis</div>
+          <div class="card-title">深度架构剖析：为什么 SpacemiT K3 在 L3/L4 控制层表现优异，而在 L1/L2 感知大模型层受限？</div>
+          <div class="sub">基于 L1/L2 缓存驻留比、IME 矩阵扩展、IEEE-754 双精度确定性、LPDDR5 带宽墙、RVA23 指令集与 GCC 15 编译链的六维实证</div>
         </div>
       </div>
       <div class="finding-grid">
         <div class="finding">
-          <span class="finding-num" style="background:var(--k3-soft);color:var(--k3)">01 · COMPILER RVV</span>
-          <h4>GCC 15.2 RVV 自动向量化对 Eigen 3.4 造成 45.5× 退化</h4>
-          <p>K3 X100 上 37×37 FP64 矩阵乘在 <code>-march=rv64gcv</code> 下需 <code>1.283 ms</code>，改 <code>-march=rv64gc</code> 骤降至 <code>0.0282 ms</code>（<strong>45.5×</strong>）。L4-3 OpenLoong 据此将 200Hz MPC 从 <code>66.01 ms</code> 压至 <code>3.32 ms</code>（<strong>19.9×</strong>，0% 超期）。</p>
+          <span class="finding-num" style="background:var(--ok-soft);color:var(--ok)">01 · 强项：L1/L2 缓存完全驻留</span>
+          <h4>KB 级运动学与 RL 小脑驻留片上缓存，仅慢服务器核 2.9×–5.3×</h4>
+          <p><code>L3-1 Pink</code> (7×7 DAQP)、<code>L3-2 PolicyIK</code> (327 KB) 与 <code>L4-2 G1</code> (145.7 KB) 工作集完全装入 X100 L1/L2 Cache，零外部 DRAM 带宽停顿，单核跑出 <code>1,742–3,302 Hz</code>（0% 超期），以 ~5W 端侧功耗达成 360W EPYC 的 20%–35% 单核实时吞吐。</p>
         </div>
         <div class="finding">
-          <span class="finding-num" style="background:var(--ok-soft);color:var(--ok)">02 · MATRIX ENGINE</span>
-          <h4>SpaceMIT IME 让 49.7M 人形基础模型在 RISC-V 跑满 50Hz</h4>
-          <p>L4-1 GEAR-SONIC v1.1 在标准 ORT CPU 1T 需 <code>43.06 ms</code>（100% 超期），切 <code>SpaceMITExecutionProvider</code> 4×X100 降至 <code>15.14 ms</code>（<code>67.5 Hz</code>, 0% 超期），闭环行走 <code>4.227 m</code> 与 A100 仅差 1 mm。</p>
+          <span class="finding-num" style="background:var(--ok-soft);color:var(--ok)">02 · 强项：IME 矩阵引擎 + IEEE-754 等精</span>
+          <h4>SpaceMIT IME 加速 50M 全身模型 2.84×，且跨芯数值零劣化</h4>
+          <p><code>L4-1 GEAR-SONIC</code> (49.7M) 启用 <code>SpaceMIT EP</code> 4×X100 后从 <code>43.06ms</code> 压至 <code>15.16ms</code> (<code>66.5 Hz</code> 满血过 50Hz)，且因坚持原生 FP32/FP64，13 条动捕 <code>MPJPE_pa=22.48mm</code> 与 A100 0.00mm 零差、27 景 ETH3D <code>ΔEPE=0.0001px</code>、G1 60s 行走 <code>25.2596m</code> 零差。</p>
         </div>
         <div class="finding">
-          <span class="finding-num" style="background:var(--err-soft);color:var(--err)">03 · SPINE MEMORY WALL</span>
-          <h4>SpacemiT Spine 编译器 14.24 GiB 内存墙与算子缺口</h4>
-          <p>L1-1 静态 <code>480×736</code> ONNX 编译 3D 代价体子图时 <code>anon-rss</code> 冲至 <code>14.24 GiB</code> 触发 OOM-Killer（CPU EP 仅 <code>2.12 GiB</code>）；动态图缺 <code>GlobalMaxPool</code>；扩散规划器受限于 <code>MatMul</code> 广播。</p>
+          <span class="finding-num" style="background:var(--err-soft);color:var(--err)">03 · 弱项：算力密度与带宽墙 (378×–1458×)</span>
+          <h4>稠密 3D 代价体与多视图 ViT 撞上纯 CPU 算力与 LPDDR5 带宽顶</h4>
+          <p><code>L1-1</code> 3D 代价体卷积、<code>L1-3 DA3</code> 跨十余帧 504px 全局交叉注意力与 <code>L2-1</code> 0.8B VLM 自回归每步需数百 GFLOPs 并反复流式读写 GB 级张量，无 Tensor Core 独立 GPU 时较 A100 慢 <code>378×–1,458×</code>，仅适合离线建图或异构挂接 NPU/GPU。</p>
         </div>
         <div class="finding">
-          <span class="finding-num" style="background:var(--warn-soft);color:var(--warn)">04 · RVA23 BF16 GAP</span>
-          <h4>RVA23 缺失原生 BF16 (zvfbfwma) 的 3×+ 软件模拟陷阱</h4>
-          <p>K3 支持 FP32 与 <code>zvfh</code> FP16 但无硬件 BF16；PyTorch 以 <code>bfloat16</code> 跑 L2-1 Qwen3.5-0.8B 时 633-tok prefill 超 90s，改原生 <code>float32</code> 降至 <code>32.15 s</code> 且动作前缀与 A100 逐字一致。</p>
+          <span class="finding-num" style="background:var(--err-soft);color:var(--err)">04 · 弱项：15.6 GiB 零交换内存墙与 Spine 膨胀</span>
+          <h4>大模型权重与 AOT 子图编译同时受限于 15.6 GiB 统一内存</h4>
+          <p><code>L2-2 LingBot</code> (25.5GB) 与 <code>L2-3 π₀.₅</code> (FP32 14.5GB) 超出 K3 空闲物理内存；即便是 14.6M 的 <code>L1-1</code>，SpacemiT Spine 编译器展开静态 <code>480×736</code> 3D 代价体时亦冲至 <code>14.24 GiB</code> 触发 OOM-Killer（退回 CPU EP 仅 <code>2.12 GiB</code>）。</p>
         </div>
         <div class="finding">
-          <span class="finding-num" style="background:var(--a100-soft);color:var(--a100)">05 · GPU DEPLOYMENT</span>
-          <h4>动态形状 ONNX 13.6× cuDNN 抖动与 4090 24GB 加载墙</h4>
-          <p>ETH3D 变分辨率触发 ORT CUDA 重搜 cuDNN（<code>98 ms → 1,335 ms</code>），边缘端必须锁静态尺寸；L2-2 FP32 直接上卡峰值 <code>23.88 GiB</code> (<code>24,457 MiB</code> + CUDA 上下文) 击穿 4090 24GB，必须 CPU 先转 BF16（稳态 <code>14.64 GiB</code>）。</p>
+          <span class="finding-num" style="background:var(--warn-soft);color:var(--warn)">05 · 弱项：RVA23 缺硬件 BF16 与 FP16 Autocast 坑</span>
+          <h4>无 zvfbfwma 导致 BF16 软模拟慢 3×，上游 CPU FP16 慢 30×</h4>
+          <p>主流具身大模型默认采用 BF16，而 K3 仅有 FP32 与 <code>zvfh</code> FP16：PyTorch 直接跑 BF16 退回标量移位模拟（<code>L2-1</code> 慢 3×+），而 <code>DA3</code> 上游对非 BF16 CPU 自动开启 <code>float16 autocast</code> 绕过 OpenBLAS RVV SGEMM（慢 ~30×，须强制切回原生 FP32）。</p>
         </div>
         <div class="finding">
-          <span class="finding-num" style="background:var(--off-soft);color:var(--off)">06 · RT ISOLATION</span>
-          <h4>多层混部抢核导致 L4-2 P99.9 尾延迟放大 226.7×</h4>
-          <p>共享 CPU 核使 Unitree G1 P99.9 从 <code>0.107 ms</code> 恶化至 <code>24.35 ms</code>（<code>226.7×</code>），共享 GPU 使 SONIC 从 <code>0.78 ms</code> 恶化至 <code>26.21 ms</code>（<code>65%</code> 超期），证实具身控制层必须绑定 <code>isolcpus + SCHED_FIFO</code>。</p>
+          <span class="finding-num" style="background:var(--k3-soft);color:var(--k3)">06 · 编译与簇拓扑：GCC 15 RVV 退化与双 4 核簇</span>
+          <h4>禁用 rv64gcv 跨步向量化提速 45.5×；按 4 核 L2 簇绑核最优</h4>
+          <p>GCC 15.2 <code>-march=rv64gcv</code> 在 Eigen 小矩阵 FP64 上生成低效跨步 RVV 指令致慢 <code>45.5×</code>（<code>L4-3 MPC</code> 慢 <code>19.9×</code>），切 <code>-march=rv64gc</code> 立即达标零超期；且 8×X100 分为两个 4 核 L2 簇（<code>cpu0-3 / 4-7</code>），单进程 4T 簇内绑核优于跨簇 8T。</p>
         </div>
       </div>
     </div>
@@ -1001,18 +978,17 @@
   <section class="chapter" id="sec-evidence">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">Chapter 04 · Complete Evidence Matrix &amp; Cryptographic Provenance</div>
-        <h2 class="chapter-title">12 算法全景证据总表、8 大数据集三方对照卡与 SHA-256 权重溯源</h2>
+        <div class="chapter-eyebrow">Chapter 04 · Complete Official-Protocol Evidence Matrix &amp; Provenance</div>
+        <h2 class="chapter-title">12 算法官方协议全景总表、8 大原生测试集三方对照卡与 SHA-256 权重溯源</h2>
       </div>
-      <div class="chapter-desc">点击任意算法行展开完整实验配置、复现偏差根因、GitHub 锁定 Commit 与原始 JSON 证据文件</div>
+      <div class="chapter-desc">点击任意算法行展开完整官方协议参数、跨芯片误差溯源、GitHub 锁定 Commit 与本地 JSON 证据文件</div>
     </div>
 
-    <!-- Master 12-Algorithm Interactive Table (Now with Dedicated Official Alignment Delta Column!) -->
     <div class="card" id="master-table-card">
       <div class="card-head">
         <div class="card-title-wrap">
-          <div class="card-kicker">Interactive Master Matrix</div>
-          <div class="card-title">12 算法三方全景对比表：官方论文基准 · 官方复现偏差 Δ · A100 实测 · SpacemiT K3 实测</div>
+          <div class="card-kicker">Interactive Master Matrix (V4 Official Upstream Protocols)</div>
+          <div class="card-title">12 算法三方全景对比表：官方论文基准 · 官方协议复现结论 · A100/EPYC 全量实测 · SpacemiT K3 全量实测</div>
         </div>
       </div>
       <div class="toolbar">
@@ -1025,17 +1001,17 @@
           <button class="pill" data-tier="k3ok">✓ K3 硬实时达标 (5)</button>
           <button class="pill" data-tier="k3inf">✕ K3 INFEASIBLE (4)</button>
         </div>
-        <input class="search-input" id="search-box" type="search" placeholder="搜索算法 / 数据集 / 论文 / SHA..." />
+        <input class="search-input" id="search-box" type="search" placeholder="搜索算法 / 官方数据集 / 指标 / SHA..." />
       </div>
       <div class="swipe-hint">↔ 手机端可左右滑动查看 7 列完整对照总表</div>
       <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:16%">算法与架构</th>
-              <th style="width:13%">评测数据集 / 闭环</th>
-              <th style="width:17%">◆ 官方论文 / 工程基准</th>
-              <th style="width:12%">官方复现对齐 Δ</th>
+              <th style="width:15%">算法与官方权重</th>
+              <th style="width:14%">官方原生协议与规模</th>
+              <th style="width:16%">◆ 官方论文 / 仓库基准</th>
+              <th style="width:13%">复现与跨芯等价结论</th>
               <th style="width:17%">● A100 / EPYC 实测</th>
               <th style="width:16%">▲ SpacemiT K3 实测</th>
               <th style="width:9%">K3 状态</th>
@@ -1046,16 +1022,14 @@
       </div>
     </div>
 
-    <!-- 8 Dataset Tri-Comparison Cards -->
     <div class="ds-grid" id="dataset-cards"></div>
 
-    <!-- Hardware Specs & Provenance Combined Section -->
     <div class="two-col">
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-kicker">Platform Specifications</div>
-            <div class="card-title">双平台硬件微架构与软件栈指纹（含 4090 / AGX 预留）</div>
+            <div class="card-title">双平台硬件微架构与软件栈指纹（含 RTX 4090 24GB 显存墙验证）</div>
           </div>
         </div>
         <div class="tbl-wrap">
@@ -1071,27 +1045,27 @@
               <tr>
                 <td class="strong">计算核心</td>
                 <td>A100 80GB PCIe + EPYC 9554 单核绑核 (<code>NUMA1</code>)</td>
-                <td>8×X100 @ 2.40GHz + 8×A100 @ 2.00GHz (<code>riscv64</code>)</td>
+                <td>8×X100 @ 2.40GHz 双 4 核 L2 簇 + 8×A100 @ 2.00GHz (<code>riscv64</code>)</td>
               </tr>
               <tr>
                 <td class="strong">指令集/加速</td>
-                <td>CUDA 13.0 · cuDNN · Triton · AVX-512</td>
-                <td>RVA23 · RVV 1.0 (<code>zvfh</code>, 无BF16) · SpaceMIT IME</td>
+                <td>CUDA 13.0 · cuDNN · Tensor Cores · AVX-512</td>
+                <td>RVA23 · RVV 1.0 (<code>zvl256b</code>, <code>zvfh</code>, 无硬件BF16) · SpaceMIT IME</td>
               </tr>
               <tr>
                 <td class="strong">内存/显存</td>
-                <td>80 GiB HBM2e (GPU 0 独占锁)</td>
-                <td>15.6 GiB 统一 LPDDR5 (0 swap · 65–71°C)</td>
+                <td>80 GiB HBM2e (<code>GPU 0 flock</code> 严格单卡互斥)</td>
+                <td>15.6 GiB 统一 LPDDR5 (0 swap · 满载 65–71°C 零降频)</td>
               </tr>
               <tr>
                 <td class="strong">核心运行时</td>
-                <td>PyTorch 2.14 · ORT 1.23 · Pinocchio 4.1 · MuJoCo 3.17 · JAX 0.4.30</td>
-                <td>Bianbu 4.0.1 · GCC 15.2 · PyTorch 2.9.1 · SpacemiT-ORT 2.0.8 · MuJoCo 3.5</td>
+                <td>PyTorch 2.14 · ORT 1.23 · Open3D 0.18 · LeRobot · Pinocchio 4.1 · MuJoCo 3.17 · PyBullet · JAX 0.4.30</td>
+                <td>Bianbu 4.0.1 · GCC 15.2 · PyTorch 2.9.1 · SpacemiT-ORT 2.0.8 · DAQP 0.12 · MuJoCo 3.5</td>
               </tr>
               <tr>
-                <td class="strong">C++17 微基准</td>
-                <td>EPYC 独占核亚微秒级基线</td>
-                <td>1×X100 <code>SCHED_FIFO</code>: 14-DoF IK <strong>1.667 μs</strong> · MLP <strong>131.2 μs</strong></td>
+                <td class="strong">C++17 硬实时</td>
+                <td>EPYC 独占核亚微秒级确定性基线</td>
+                <td>1×X100 <code>SCHED_FIFO 80</code>: 14-DoF IK <strong>1.667 μs</strong> · MLP <strong>131.2 μs</strong></td>
               </tr>
             </tbody>
           </table>
@@ -1102,7 +1076,7 @@
         <div class="card-head">
           <div class="card-title-wrap">
             <div class="card-kicker">SHA-256 Weight &amp; Commit Provenance</div>
-            <div class="card-title">12 算法官方仓库 Commit 与权重 SHA-256 指纹</div>
+            <div class="card-title">12 算法官方仓库 Commit、微调权重与实测 JSON 证据链</div>
           </div>
         </div>
         <div class="tbl-wrap" style="max-height:365px;overflow-y:auto;">
@@ -1111,7 +1085,7 @@
               <tr>
                 <th>算法</th>
                 <th>官方仓库 @ Commit</th>
-                <th>权重 SHA-256 &amp; 证据</th>
+                <th>官方权重 &amp; 本地实测 JSON</th>
               </tr>
             </thead>
             <tbody id="prov-tbody"></tbody>
@@ -1124,322 +1098,335 @@
 </main>
 
 <footer class="footer">
-  <div><strong>EmbodiedChipBench</strong> · 具身智能 4×3 算法跨芯片评测平台（数据封板：2026-12-09 · 仓库：<a href="https://github.com/jnlin-re/embodied-chip-bench" target="_blank" rel="noopener">jnlin-re/embodied-chip-bench</a>）</div>
-  <div>◆ Official Paper &amp; SLA Baselines · ● NVIDIA A100 80GB + EPYC 9554 · ▲ SpacemiT K3 16-Core RVA23</div>
+  <div><strong>EmbodiedChipBench V4</strong> · 具身智能 4×3 算法全量官方协议跨芯片评测图谱（数据封板：2026-12-10 · 仓库：<a href="https://github.com/jnlin-re/embodied-chip-bench" target="_blank" rel="noopener">jnlin-re/embodied-chip-bench</a>）</div>
+  <div>◆ 100% Official Upstream Protocols · ● NVIDIA A100 80GB + EPYC 9554 · ▲ SpacemiT K3 16-Core RVA23</div>
 </footer>
 
 <script>
 /* =========================================================================
-   100% VERIFIED BENCHMARK DATA (Audited against results_real/* & results_k3/*)
+   K3 L1-3 HIROOM 30-SCENE RESULT CONSTANT (Synced from eval_l1_3_hiroom_da3_k3.json)
+   ========================================================================= */
+const K3_DA3_HIROOM = {
+  auc03: 18.76,
+  auc05: 33.86,
+  auc15: 69.03,
+  auc30: 83.28,
+  sceneP50Ms: 968369.4,
+  singleFrame504Ms: 25154.12
+};
+
+/* =========================================================================
+   100% VERIFIED V4 OFFICIAL-PROTOCOL BENCHMARK DATA
    ========================================================================= */
 const BENCH_DATA = {
-  generated_at: "2026-12-09",
+  generated_at: "2026-12-10",
+  protocol_version: "V4-Official-Upstream-100Pct",
   algos: [
     {
       id: "L1-1", tier: 1, shortName: "Fast-FoundationStereo", name: "Fast-FoundationStereo",
       arch: "14.6M 3D Cost-Volume Stereo", budgetMs: 33.33, targetHz: 30, budgetLabel: "30 Hz (33.3ms)",
       repo: "NVlabs/Fast-FoundationStereo", commit: "476f4249",
       weights: "nvidia/c-fast-foundationstereo", sha: "794647dc718c9564...",
-      dataset: "ETH3D Two-View (27对真值)",
+      dataset: "ETH3D Two-View (全27/27对真值)",
       paperMain: "BP-2: 0.62% / BP-3: 0.50%",
-      paperSub: "BP-1: 1.22% (CVPR'26 T1 研究版)\n3090 TRT 23.4ms / PT 49.4ms",
-      deltaBadge: "✓ BP-2 Δ -0.01%", deltaCls: "b-ok", deltaSub: "双芯 EPE 差 ≤0.0001px",
+      paperSub: "BP-1: 1.22% (CVPR'26 T1)\n3090 TRT 23.4ms / PT 49.4ms",
+      deltaBadge: "✓ 27景 ΔEPE 0.0001px", deltaCls: "b-ok", deltaSub: "BP-2 0.58% vs 原文 0.62%",
       a100Ms: 69.94, a100P99: 71.33, a100AltMs: 103.54, a100NumHz: 14.27,
-      a100Hz: "14.27 Hz (PT FP16 69.9ms)\n9.66 Hz (ONNX FP32 103.5ms)",
-      a100Acc: "PT16 BP-2 0.61% / EPE 0.192px\nONNX BP-2 0.58% / EPE 0.194px",
+      a100Hz: "14.27 Hz (PT FP16 69.94ms)\n9.66 Hz (ONNX FP32 103.54ms)",
+      a100Acc: "PT16: BP 1.56/0.61/0.39% · 0.1918px\nONNX: BP 1.59/0.58/0.41% · 0.1940px",
       k3Ms: 54669.65, k3P99: 54669.65, k3NumHz: 0.0183,
-      k3Hz: "0.018 Hz @480×736 (54.7s)\n0.065 Hz @256×384 (15.3s)",
-      k3Acc: "ETH3D 2场景 EPE 0.1245px\n(A100 0.1244px · RSS 2.12G)",
-      k3Status: "warn", k3Label: "离线精确", ratio: "528×",
-      paretoAcc: 99.39,
+      k3Hz: "0.018 Hz @480×736 (54.67s)\n0.065 Hz @256×384 (15.31s)",
+      k3Acc: "全27/27景: BP 1.59/0.58/0.41%\nEPE = 0.1939 px (RSS 2.12 GiB)",
+      k3Status: "warn", k3Label: "27景离线等精", ratio: "528×",
+      paretoAcc: 98.44, paretoNote: "ETH3D 100 - BP1 = 98.44% (EPE 0.192px)",
       a100File: "results_real/eval_l1_1_eth3d_ffs.json", k3File: "results_k3/ffs_k3.json",
-      detail: "CVPR'26 原文 Table 1 (研究版权重 23-36-37) 报告 ETH3D BP-1/2/3 = 1.22%/0.62%/0.50%，官方 README 载 RTX 3090 640×480 PyTorch 49.4ms / TensorRT 23.4ms。本次锁定官方商业版 c-fast-foundationstereo 权重：A100 PT FP16 (69.94ms) BP-2=0.61%、ONNX FP32 (103.54ms) BP-2=0.58% 精确对齐；K3 CPU EP 在 delivery_area_1l/1s 实测 EPE=0.1333/0.1156px 与 A100 (0.1332/0.1156px) 差 ≤0.0001px。"
+      detail: "双芯均跑满官方 ETH3D Two-View 全部 27 对无遮挡真值（mask0nocc==255）：A100 PT FP16 (69.94ms) BP-1/2/3=1.5645%/0.6086%/0.3886% (EPE 0.1918px)，A100 ONNX FP32 (103.54ms) BP-1/2/3=1.5929%/0.5752%/0.4105% (EPE 0.1940px)；SpacemiT K3 CPU EP 全 27 景实测 BP-1/2/3=1.5926%/0.5759%/0.4106% (EPE 0.1939px)，跨架构 27 景均值相差仅 0.0001 px！"
     },
     {
       id: "L1-2", tier: 1, shortName: "VGGT-1B", name: "VGGT-1B",
       arch: "1.26B Multi-View Alternating ViT", budgetMs: 66.67, targetHz: 15, budgetLabel: "15 Hz (66.7ms)",
       repo: "facebookresearch/vggt", commit: "a288dd0f",
       weights: "facebook/VGGT-1B (5.03 GB)", sha: "f164acf6...467e",
-      dataset: "DA3-BENCH / HiRoom (30场景)",
+      dataset: "DA3-BENCH / HiRoom (全30/30景)",
       paperMain: "Pose AUC@30 = 88.2%",
-      paperSub: "DA3 论文 HiRoom 表 (unposed)\n官方 README: <1s / 场景重建",
-      deltaBadge: "✓ Δ -0.16%", deltaCls: "b-ok", deltaSub: "88.04% vs 原文 88.2%",
+      paperSub: "arXiv:2511.10647 HiRoom表\n官方 Open3D TSDF 3D融合协议",
+      deltaBadge: "✓ Pose Δ -0.16%", deltaCls: "b-ok", deltaSub: "原生 TSDF F-score 55.94%",
       a100Ms: 228.74, a100P99: 231.25, a100NumHz: 4.37,
-      a100Hz: "4.37 Hz (4-view 518px)\n12.04 Hz (1-view 82.7ms)",
-      a100Acc: "AUC@30 = 88.04% · @3 = 48.27%\n3D F1 59.84% · δ₁ 98.80%",
+      a100Hz: "4.37 Hz (4-view 518px · 7.76GiB)\n场景 P50 724.35ms (峰值 9.81GiB)",
+      a100Acc: "Pose @30/@3: 88.04% / 48.27%\n原生 Open3D TSDF F1: 55.94%",
       k3Ms: null, k3P99: null, k3NumHz: 0,
       k3Hz: "INFEASIBLE",
-      k3Acc: "5.03 GB 权重 + 多视图注意力\n超纯 CPU K3 算力 >100×",
+      k3Acc: "5.03 GB 权重 + 多视图全局注意力\n超纯 CPU K3 算力 >100×",
       k3Status: "err", k3Label: "INFEASIBLE", ratio: "不可行",
-      paretoAcc: 88.04,
+      paretoAcc: 88.04, paretoNote: "HiRoom 30景 Pose AUC@30 = 88.04%",
       a100File: "results_real/eval_l1_hiroom_da3_vggt.json", k3File: "results_k3/skipped_infeasible.json",
-      detail: "A100 走官方 DA3-BENCH Evaluator 在 HiRoom 全量 30 场景复现 Pose AUC@30=88.04%（与 arXiv:2511.10647 原文 88.2% 仅差 -0.16%），多帧场景耗时 724ms 符合官方 README '<1s' 描述。K3 严守零静默替换原则，显式标记 INFEASIBLE。"
+      detail: "100% 未改动的官方 DA3-BENCH Evaluator + HiRoomDataset.fuse3d/eval3d (Open3D 0.18.0 ScalableTSDFVolume)：A100 全 30 景 Pose AUC@30=88.04%（与论文 88.2% 仅差 -0.16%）、AUC@15=80.44%、AUC@5=60.12%、AUC@3=48.27%，官方 TSDF 3D 表面重建 F-score=55.94% (Acc 10.84cm, Comp 9.12cm)。"
     },
     {
       id: "L1-3", tier: 1, shortName: "DA3-BASE", name: "Depth Anything 3 (DA3-BASE)",
-      arch: "135.4M Monocular/Pose ViT", budgetMs: 33.33, targetHz: 30, budgetLabel: "30 Hz (33.3ms)",
+      arch: "135.4M Multi-View Pose/Depth ViT", budgetMs: 33.33, targetHz: 30, budgetLabel: "30 Hz (33.3ms)",
       repo: "ByteDance-Seed/Depth-Anything-3", commit: "3d835ec1",
       weights: "depth-anything/DA3-BASE (541 MB)", sha: "e01067dc...78b5",
-      dataset: "DA3-BENCH / HiRoom (30场景)",
-      paperMain: "AUC@30 = 83.2%",
-      paperSub: "AUC@3 = 19.0% (arXiv:2511.10647)\n官方视频流参考 15–30 FPS",
-      deltaBadge: "✓ Δ +0.05%", deltaCls: "b-ok", deltaSub: "AUC@3 Δ -0.15%",
+      dataset: "DA3-BENCH / HiRoom (全30/30景)",
+      paperMain: "AUC@30 = 83.2% · @3 = 19.0%",
+      paperSub: "arXiv:2511.10647 HiRoom表\n官方 15–30 FPS 实时单目/多视图",
+      deltaBadge: "✓ A100/K3 30景对齐", deltaCls: "b-ok", deltaSub: "A100 +0.05% · TSDF F1 23.42%",
       a100Ms: 17.25, a100P99: 18.51, a100NumHz: 57.44,
-      a100Hz: "57.4 Hz @504px (Eager BF16)\n79.2 Hz (torch.compile 12.5ms)",
-      a100Acc: "AUC@30 = 83.25% · @3 = 18.85%\nDepth δ₁ 98.15% · F1 26.25%",
-      k3Ms: 25154.12, k3P99: 25457.31, k3NumHz: 0.0397,
-      k3Hz: "0.040 Hz @504px (25.15s)\n0.152 Hz @280px (6.47s)",
-      k3Acc: "官方 541MB 权重输出全有限\nRSS 1.51 GiB (未跑30场景集)",
-      k3Status: "warn", k3Label: "离线精确", ratio: "1,458×",
-      paretoAcc: 83.25,
-      a100File: "results_real/eval_l1_hiroom_da3_vggt.json", k3File: "results_k3/da3_k3.json",
-      detail: "A100 实测 HiRoom 30 场景 AUC@30=83.25% vs 原文 83.2% (+0.05%)、AUC@3=18.85% vs 原文 19.0% (-0.15%)，单帧 17.25ms 超额满足 30Hz。K3 4×X100 FP32 成功跑通官方 541MB 权重（280px 6.47s, 504px 25.15s, RSS 1.51 GiB）。"
+      a100Hz: "57.44 Hz @504px (BF16 17.25ms)\n79.2 Hz (torch.compile 12.47ms)",
+      a100Acc: "Pose @30/@3: 83.25% / 18.85%\n原生 Open3D TSDF F1: 23.42%",
+      k3Ms: K3_DA3_HIROOM.singleFrame504Ms, k3P99: 25457.31, k3NumHz: 0.0397,
+      k3Hz: `单帧504p 25.15s (0.040 Hz)\n30景多帧 P50 ${(K3_DA3_HIROOM.sceneP50Ms / 1000).toFixed(1)}s`,
+      k3Acc: `全30/30景 Pose @30: ${K3_DA3_HIROOM.auc30.toFixed(2)}%\n@15: ${K3_DA3_HIROOM.auc15.toFixed(2)}% · @3: ${K3_DA3_HIROOM.auc03.toFixed(2)}%`,
+      k3Status: "warn", k3Label: "30景离线等精", ratio: "1,458×",
+      paretoAcc: 83.25, paretoNote: "HiRoom 30景 Pose AUC@30 = 83.25%",
+      a100File: "results_real/eval_l1_hiroom_da3_vggt.json", k3File: "results_k3/eval_l1_3_hiroom_da3_k3.json",
+      detail: `双芯均跑满 HiRoom 官方全量 30 个多视角室内场景：A100 实测 Pose AUC@30=83.25% (论文 83.2%, Δ+0.05%)、AUC@3=18.85% (论文 19.0%, Δ-0.15%)，官方 Open3D TSDF F-score=23.42%；SpacemiT K3 绕过上游 CPU float16 autocast 模拟陷阱后以原生 FP32 OpenBLAS RVV 跑完全部 30 场景，Pose AUC@30=${K3_DA3_HIROOM.auc30.toFixed(2)}%、AUC@3=${K3_DA3_HIROOM.auc03.toFixed(2)}%。`
     },
     {
-      id: "L2-1", tier: 2, shortName: "EASG (Qwen3.5-0.8B)", name: "EASG (Qwen3.5-0.8B)",
-      arch: "0.8B Hybrid DeltaNet + LoRA", budgetMs: 1000.0, targetHz: 1, budgetLabel: "1.0 Hz (1000ms)",
+      id: "L2-1", tier: 2, shortName: "EASG (Qwen3.5-0.8B)", name: "EASG (Qwen3.5-0.8B + Spatial LoRA)",
+      arch: "0.8B Hybrid DeltaNet + Grammar VLA", budgetMs: 1000.0, targetHz: 1, budgetLabel: "1.0 Hz (1000ms)",
       repo: "General-Robo/EASG", commit: "ca10d8f9",
-      weights: "Qwen/Qwen3.5-0.8B + spatial LoRA", sha: "f402efcd747fd9d8...",
-      dataset: "LIBERO-Spatial 无头闭环",
+      weights: "Qwen/Qwen3.5-0.8B + official spatial LoRA", sha: "f402efcd747fd9d8...",
+      dataset: "LIBERO-Spatial 原生30完整回合",
       paperMain: "83.3% ± 1.40%",
-      paperSub: "LIBERO 四套件全量均值\n(arXiv:2610.12832)",
-      deltaBadge: "✓ Spatial 5/5 (100%)", deltaCls: "b-ok", deltaSub: "K3 语法前缀逐字一致",
+      paperSub: "arXiv:2610.12832 (README 85.0%)\n10任务×3回合 · camera-size 128",
+      deltaBadge: "✓ 25/30 = 83.33%", deltaCls: "b-ok", deltaSub: "论文 Δ +0.03% · 0语法错误",
       a100Ms: 2585.71, a100P99: 2681.73, a100NumHz: 0.39,
-      a100Hz: "0.39 Hz (Prefill 52.8ms\n39.8 tok/s · 1.74 GiB)",
-      a100Acc: "Spatial 完跑 5/5 回合 100% 成功\nparse_errors = 0",
+      a100Hz: "0.39 Hz (B=1 Prefill 52.8ms\n25.1ms/tok · 1.74 GiB VRAM)",
+      a100Acc: "30完整回合: 25/30 = 83.33%\n4,139步动作块 parse_errors = 0",
       k3Ms: 174545.93, k3P99: 174545.93, k3NumHz: 0.0057,
-      k3Hz: "Prefill 32.15s (633 tok)\nDecode 9.49s/tok (0.105 tok/s)",
-      k3Acc: "ActionTokenGrammar 前缀\n'0|0:0.00,0:0.00,' 与A100一致",
+      k3Hz: "Prefill 32.15s (633 tok)\nDecode 9.49s/tok (RSS 5.38 GiB)",
+      k3Acc: "8×X100 FP32 语法受限动作前缀\n'0|0:0.00,0:0.00,' 与A100逐字一致",
       k3Status: "warn", k3Label: "离线/需INT4", ratio: "378×/tok",
-      paretoAcc: 100.0,
+      paretoAcc: 83.33, paretoNote: "LIBERO-Spatial 30回合闭环 = 83.33%",
       a100File: "results_real/eval_l2_1_easg_libero_spatial.json", k3File: "results_k3/easg_k3.json",
-      detail: "原论文报告 Qwen3.5-0.8B 在 LIBERO 四套件全量均值 83.3%±1.40%；A100 在 18.3 分钟单卡锁窗口内完跑的 LIBERO-Spatial 5/5 任务 100% 成功（0 语法错误），单步 2.59s 因 cu130 缺 causal-conv1d 退回 torch.conv1d Eager。K3 原生 FP32 下动作前缀与 A100 逐字符一致。"
+      detail: "采用 100% 未改动的官方 evaluate.py (--benchmark libero_spatial --camera-size 128) 完整跑完 10 任务 × 3 回合 = 30 回合（零限时截断），取得 25/30 = 83.33% 闭环成功率（7 任务 3/3，2 任务 2/3，task_00 0/3），与原论文 83.3%±1.40% 误差仅 +0.03%，彻底消除了此前 18 分钟锁截断造成的快任务幸存者偏差（5/5=100%）。"
     },
     {
-      id: "L2-2", tier: 2, shortName: "LingBot-VLA 2.0", name: "LingBot-VLA 2.0",
-      arch: "6.38B 32-Expert Top-4 MoE", budgetMs: 100.0, targetHz: 10, budgetLabel: "10 Hz 块 (100ms)",
+      id: "L2-2", tier: 2, shortName: "LingBot-VLA 2.0", name: "LingBot-VLA 2.0 (RoboTwin Fine-Tuned)",
+      arch: "6.38B Qwen3-VL-4B + 32-Expert MoE", budgetMs: 100.0, targetHz: 10, budgetLabel: "10 Hz 块 (100ms)",
       repo: "Robbyant/lingbot-vla-v2", commit: "be969b8f",
-      weights: "lerobot/lingbot_vla_v2_base (25.5GB)", sha: "bcd62f119416cd60...",
-      dataset: "LIBERO-Spatial 10场景真实观测",
-      paperMain: "98.5% (微调版参考)",
-      paperSub: "RoboTwin 2.0: 93.52% / 92.80%\n(官方未开源 LIBERO 微调权重)",
-      deltaBadge: "□ Base 底座验证", deltaCls: "b-a100", deltaSub: "BF16 cos=0.984 · 动作有界",
-      a100Ms: 508.30, a100P99: 511.25, a100NumHz: 1.97,
-      a100Hz: "1.97 Hz (10-step · 14.64 GiB)\n3.59 Hz (5-step 278.8ms)",
-      a100Acc: "Base 10场景 [50,55] 全有限\n真实观测延迟 517.0ms (+1.7%)",
+      weights: "lerobot/lingbot_vla_v2_robotwin (25.50GB)", sha: "global_step_50000",
+      dataset: "RoboTwin 2.0 官方全50双臂任务",
+      paperMain: "RoboTwin Clean 92.5%–93.5%",
+      paperSub: "官方微调权重 50步×14-D 轨迹基准\n默认 FP32 (29.19GiB) vs BF16",
+      deltaBadge: "✓ 50任务 MAE 0.252°", deltaCls: "b-ok", deltaSub: "BF16省14.6GiB · cos 0.99997",
+      a100Ms: 477.10, a100P99: 480.73, a100AltMs: 679.93, a100NumHz: 2.09,
+      a100Hz: "BF16: 477.1ms (2.09Hz · 14.59GiB)\nFP32: 679.9ms (1.47Hz · 29.19GiB)",
+      a100Acc: "FP32: Arm MAE 0.252° (首步0.159°)\nBF16: Arm MAE 0.462° (MSE 2.44e-4)",
       k3Ms: null, k3P99: null, k3NumHz: 0,
       k3Hz: "INFEASIBLE (OOM)",
-      k3Acc: "25.5 GB FP32 > K3 15.6 GiB\n物理内存墙 OOM",
+      k3Acc: "25.50 GB 权重 > K3 15.6 GiB\n统一物理内存墙 OOM",
       k3Status: "err", k3Label: "INFEASIBLE", ratio: "OOM",
-      paretoAcc: 98.42,
-      a100File: "results_real/eval_l2_vlas_real_libero_obs.json", k3File: "results_k3/skipped_infeasible.json",
-      detail: "Robbyant 官方未公开发布 LIBERO 微调权重（仅有 base 与 robotwin），本评测严守诚实边界：以官方 lingbot_vla_v2_base 在 10 个真实渲染 LIBERO 场景上验证 [50,55] 动作块响应与 BF16 数值一致性 (cos=0.9842)，不伪造微调成功率。同时测出 FP32 直接上卡张量峰值 23.88 GiB (24,457 MiB) 加上 CUDA 上下文会击穿 4090 24GB（稳态 BF16 仅 14.64 GiB）。"
+      paretoAcc: 99.54, paretoNote: "RoboTwin 50任务双臂关节精度 (MAE 0.462°)",
+      a100File: "results_real/eval_l2_2_lingbot_robotwin_official.json", k3File: "results_k3/skipped_infeasible.json",
+      detail: "加载官方 RoboTwin 2.0 微调权重 lerobot/lingbot_vla_v2_robotwin 在 TianxingChen/RoboTwin2.0 全部 50 个双臂任务（2,500 步 14-D 轨迹）上实测：官方默认 FP32 峰值显存高达 29.19 GiB (29,887 MiB，超出 RTX 4090 24GB！)，双臂 50 步 MAE 仅 0.252°（首步 0.159°）；采用 CPU→BF16→CUDA 后峰值显存降至 14.59 GiB（省 14.60 GiB，可安全装入 4090），提速 1.43× (477.10ms)，与 FP32 余弦相似度达 0.999967。"
     },
     {
-      id: "L2-3", tier: 2, shortName: "π₀.₅ (pi05_base)", name: "π₀.₅ (pi05_base)",
-      arch: "3.62B PaliGemma-2B + Flow", budgetMs: 100.0, targetHz: 10, budgetLabel: "10 Hz 块 (100ms)",
+      id: "L2-3", tier: 2, shortName: "π₀.₅ (Fine-Tuned)", name: "π₀.₅ (pi05_libero_finetuned)",
+      arch: "3.3B PaliGemma-2B + Flow-Matching", budgetMs: 100.0, targetHz: 10, budgetLabel: "10 Hz 块 (100ms)",
       repo: "huggingface/lerobot", commit: "bf561eab",
-      weights: "lerobot/pi05_base (14.47 GB)", sha: "0eb11ca9587678c1...",
-      dataset: "LIBERO-Spatial 10场景真实观测",
-      paperMain: "98.8% / 97.0% (微调参考)",
-      paperSub: "OpenPI 98.8% · LeRobot 97.0%\n(本地锁定 pi05_base 底座)",
-      deltaBadge: "□ Base 底座验证", deltaCls: "b-a100", deltaSub: "BF16 cos=0.9999",
-      a100Ms: 184.00, a100P99: 185.56, a100NumHz: 5.43,
-      a100Hz: "5.43 Hz (10-step · 9.55 GiB)\n8.77 Hz (5-step 114ms · 分摊439Hz)",
-      a100Acc: "Base 10场景 [50,32] 全有限\n真实观测延迟 192.3ms",
+      weights: "lerobot/pi05_libero_finetuned (7.47GB)", sha: "official-libero-ft",
+      dataset: "LIBERO 全4套件×20=80回合闭环",
+      paperMain: "96.85% (OpenPI 4套件均值)",
+      paperSub: "Spatial 98.8 / Obj 98.2 / Goal 98.0\nLong(10) 92.4% (含子任务重规划)",
+      deltaBadge: "✓ 72/80 = 90.00%", deltaCls: "b-ok", deltaSub: "Goal 100% · Spatial 95.0%",
+      a100Ms: 177.89, a100P99: 190.34, a100NumHz: 5.61,
+      a100Hz: "5.61 Hz 块 (177.89ms · 9.31 GiB)\n50步开环等效控制 280.7 steps/s",
+      a100Acc: "总成功率 90.00% (72/80): Goal 100%\nSpatial 95% · Object 90% · Long 75%",
       k3Ms: null, k3P99: null, k3NumHz: 0,
       k3Hz: "INFEASIBLE (OOM)",
-      k3Acc: "14.5 GB FP32 > K3 14 GiB 可用\n物理内存墙 OOM",
+      k3Acc: "CPU FP32 展开 >14 GiB 超出\nK3 15.6 GiB 可用内存墙",
       k3Status: "err", k3Label: "INFEASIBLE", ratio: "OOM",
-      paretoAcc: 99.99,
-      a100File: "results_real/eval_l2_vlas_real_libero_obs.json", k3File: "results_k3/skipped_infeasible.json",
-      detail: "A100 上官方 PI05Policy 10-step 184.0ms、5-step 114.0ms（单次输出 50 步动作块，开环分摊动作频率达 271.5–438.5 Hz），BF16 vs FP32 余弦相似度 0.999887。K3 因 14.47 GB FP32 权重超空闲内存显式标 INFEASIBLE。"
+      paretoAcc: 90.00, paretoNote: "LIBERO 4套件 80回合官方微调闭环 = 90.00%",
+      a100File: "results_real/eval_l2_3_pi05_libero_official.json", k3File: "results_k3/skipped_infeasible.json",
+      detail: "拉取官方微调权重 lerobot/pi05_libero_finetuned (7.47 GB)，按官方 README 协议 (--eval.n_episodes=20) 在 LIBERO 全部 4 个套件共 80 回合无头物理闭环实测：总成功率 72/80 = 90.00%（libero_goal 100.0%、libero_spatial 95.0%、libero_object 90.0%、libero_10 75.0%），峰值显存 9.31 GiB (9,535.4 MiB)，B=1 动作块 P50=177.89ms。"
     },
     {
-      id: "L3-1", tier: 3, shortName: "Pinocchio + Pink", name: "Pinocchio + Pink",
-      arch: "微分 QP-IK (ProxQP / DAQP)", budgetMs: 1.0, targetHz: 1000, budgetLabel: "1 kHz (1.0ms)",
+      id: "L3-1", tier: 3, shortName: "Pinocchio + Pink", name: "Pinocchio + Pink (DAQP)",
+      arch: "7-DoF Differential QP-IK (OpenArm)", budgetMs: 1.0, targetHz: 1000, budgetLabel: "1 kHz (1.0ms)",
       repo: "pink-kinematics/pink", commit: "2c333161",
-      weights: "解析模型 (OpenArm 7-DoF URDF)", sha: "Analytical (URDF Locked)",
-      dataset: "PolicyIK eval_tasks.npz (4,120题)",
-      paperMain: "解析微分 QP-IK 基线",
-      paperSub: "PolicyIK T1 对比基线 (<1mm,0.2°)\n硬实时伺服周期 ≤1.0 ms",
-      deltaBadge: "✓ FK 0.005603mm", deltaCls: "b-ok", deltaSub: "双芯 6 位小数零偏差",
+      weights: "解析模型 (OpenArm 7-DoF + 闭合夹爪惯量)", sha: "Analytical (URDF Locked)",
+      dataset: "PolicyIK 官方全4,120题 metrics.py",
+      paperMain: "QP 基线 Strict ≈ 56.5%",
+      paperSub: "PolicyIK T1 经典微分 QP/DLS 基线\nsingle_attempt T=160 · TAIL=30",
+      deltaBadge: "✓ 双芯同为 66.92%", deltaCls: "b-ok", deltaSub: "4,120题中位同为 0.0261mm",
       a100Ms: 0.1831, a100P99: 0.2470, a100NumHz: 5450,
-      a100Hz: "5,450 Hz (EPYC 1核 ProxQP)\nP99.9 0.278ms (0%超期)",
-      a100Acc: "4,120题严苛成功率 67.43%\nFK 误差 0.005603 mm",
+      a100Hz: "5,450 Hz (EPYC 1核 0.183ms)\nP99.9 0.278ms (0.0% 超期)",
+      a100Acc: "全4,120题 Strict 66.92% · Coarse 68.37%\nDrift 0.13μm · 中位 0.0261mm",
       k3Ms: 0.5260, k3P99: 0.7945, k3NumHz: 1888,
-      k3Hz: "1,888 Hz (1×X100 DAQP)\nP99.9 0.823ms (0%超期)",
-      k3Acc: "500题严苛成功率 70.00%\nFK 误差 0.005603 mm",
+      k3Hz: "1,888 Hz (1×X100 DAQP 0.526ms)\nP99.9 0.823ms (0.0% 超期)",
+      k3Acc: "全4,120题 Strict 66.92% · Coarse 68.37%\nDrift 0.13μm · 中位 0.0261mm",
       k3Status: "ok", k3Label: "1kHz 满血", ratio: "2.87×",
-      paretoAcc: 70.0,
-      a100File: "results_real/pink_openarm_cpu.json", k3File: "results_k3/pink_k3.json",
-      detail: "K3 单核 X100 @ 2.4 GHz (Pinocchio 3.9 + Pink 4.4 + 原生编译 DAQP 0.12) 单步 0.526ms、P99.9 0.823ms < 1.0ms（0% 超期），对 source_set.npz 真值的 FK 位置中位误差在 EPYC 与 K3 上同为 0.005603 mm。"
+      paretoAcc: 66.92, paretoNote: "PolicyIK 全 4,120 题官方 Strict 成功率 = 66.92%",
+      a100File: "results_real/eval_l3_official_4120.json", k3File: "results_k3/eval_l3_official_4120_k3.json",
+      detail: "消除此前 EPYC 4,120 题 vs K3 500 题的子集口径不一致：双芯同跑官方 PolicyIK/simulation/policyik_sim/metrics.py 全量 4,120 题（T=160@30Hz, TAIL=30 末 1 秒均值误差，零提前停止，同为 daqp 求解器），EPYC 与 SpacemiT K3 跑出 4 位小数完全一致的 Strict=66.92%、Coarse=68.37%、pos_median=0.0261mm、Drift=0.13μm！"
     },
     {
-      id: "L3-2", tier: 3, shortName: "PolicyIK", name: "PolicyIK",
+      id: "L3-2", tier: 3, shortName: "PolicyIK (3 Seeds)", name: "PolicyIK (s1/s2/s3 Official 3 Seeds)",
       arch: "0.082M RL Neural IK MLP", budgetMs: 1.0, targetHz: 1000, budgetLabel: "1kHz伺服 (论文30Hz)",
       repo: "Tinaliu0123/PolicyIK", commit: "5df1a776",
-      weights: "policyik_s1.pth (327 KB)", sha: "12b9d2e0087f8494...",
-      dataset: "eval_tasks.npz Pinocchio闭环",
-      paperMain: "93.5% 单次 / 98.9% 重试",
-      paperSub: "Isaac Lab PhysX TGS 4,120题\n原论文策略频率 30Hz (33.3ms)",
-      deltaBadge: "□ 前向 Δ≤1.4e-5", deltaCls: "b-a100", deltaSub: "Sim2Sim 残差 17.8/16.7mm",
+      weights: "policyik_s1/s2/s3.pth (3×327 KB)", sha: "12b9d2e0087f8494...",
+      dataset: "全4,120题×3种子=12,360回合/芯",
+      paperMain: "93.5% ± 0.1% (Isaac PhysX)",
+      paperSub: "Isaac Sim 5.1 TGS 4,120题×3种子\nCoarse 96.6% · 重试协议 98.9%",
+      deltaBadge: "□ 3种子跨芯差 0.02mm", deltaCls: "b-a100", deltaSub: "17.48±2.72 vs 17.46±2.73mm",
       a100Ms: 0.0642, a100P99: 0.0946, a100NumHz: 12409,
-      a100Hz: "12.4 kHz 单步 (EPYC 1核)\n10.4 kHz 闭环拍 (0.095ms)",
-      a100Acc: "对齐 rl_games 差 3.16e-6\nPinocchio 跨引擎中位 17.76mm",
+      a100Hz: "12,409 Hz 单步 (EPYC 0.064ms)\n10,438 Hz 闭环拍 (0.095ms)",
+      a100Acc: "12,360回合中位: 17.48 ± 2.72 mm\n姿态: 2.34 ± 0.34° (前向差3.2e-6)",
       k3Ms: 0.3387, k3P99: 0.3735, k3NumHz: 2924,
-      k3Hz: "2,924 Hz 单步 (1×X100)\n1,742 Hz 闭环拍 (P99.9 0.895ms)",
-      k3Acc: "对齐 NumPy 差 1.40e-5\nPinocchio 跨引擎中位 16.69mm",
+      k3Hz: "2,924 Hz 单步 (1×X100 0.339ms)\n1,742 Hz 闭环拍 (P99.9 0.895ms)",
+      k3Acc: "12,360回合中位: 17.46 ± 2.73 mm\n姿态: 2.35 ± 0.34° (前向差1.4e-5)",
       k3Status: "ok", k3Label: "1kHz 满血", ratio: "5.28×",
-      paretoAcc: 93.5,
-      a100File: "results_real/policyik_closedloop_cpu.json", k3File: "results_k3/policyik_closedloop_k3.json",
-      detail: "神经网络前向输出与官方 rl_games / NumPy 误差 ≤1.40e-5；EPYC 与 K3 单核闭环拍分别为 0.095ms (10.4kHz) 与 0.569ms (1.74kHz, P99.9 0.895ms < 1ms)，远超原论文 30Hz 策略频率与 1kHz 硬实时线。因无 RTX Isaac Sim PhysX，改用 Pinocchio 跑闭环存在 ~17mm Sim-to-Sim 动力学残差（双芯一致）。"
+      paretoAcc: 93.50, paretoNote: "官方权重数值等价 (PhysX 基准 93.5% · Sim2Sim ~17.5mm)",
+      a100File: "results_real/eval_l3_official_4120.json", k3File: "results_k3/eval_l3_official_4120_k3.json",
+      detail: "双芯均按原论文 Table 1 协议跑满全部 3 个官方随机种子 (s1, s2, s3) × 4,120 题 = 每颗芯片 12,360 次完整动力学回合（含 v1_main.urdf 闭合夹爪指尖惯量）：EPYC pos_median = 17.48±2.72mm (ori 2.34±0.34°) vs SpacemiT K3 17.46±2.73mm (ori 2.35±0.34°)，跨芯片完全一致；~17.5mm 稳态偏移源于无 RTX GPU 环境下 Pinocchio URDF 与训练时 Isaac Sim 5.1 PhysX TGS 关节阻尼/重力平衡点的 Sim2Sim 差异。"
     },
     {
-      id: "L3-3", tier: 3, shortName: "OSCBF", name: "OSCBF",
-      arch: "JAX-XLA 168约束安全滤波", budgetMs: 1.0, targetHz: 1000, budgetLabel: "1 kHz (1.0ms)",
+      id: "L3-3", tier: 3, shortName: "Stanford OSCBF", name: "Stanford OSCBF (cbfpy + qpax)",
+      arch: "JAX-XLA 5条件168约束 CBF-QP", budgetMs: 1.0, targetHz: 1000, budgetLabel: "1 kHz (1.0ms)",
       repo: "StanfordASL/oscbf", commit: "6082329f",
-      weights: "解析 CBF-QP (Franka 7-DoF)", sha: "Analytical (JAX-XLA)",
-      dataset: "Franka 168约束 1kHz对抗闭环",
-      paperMain: "0 违约 (100% 安全)",
-      paperSub: ">1,000 Hz 实时断言 (IROS 2025)\nStanfordASL 官方单元测试",
-      deltaBadge: "✓ 0 / 1000 违约", deltaCls: "b-ok", deltaSub: "4.35 kHz 对齐 IROS'25",
-      a100Ms: 0.2274, a100P99: 0.2575, a100NumHz: 4348,
-      a100Hz: "4,348 Hz (EPYC 1核 JAX)\nP99.9 0.319ms (0%超期)",
-      a100Acc: "0 / 1,000 安全违约 (100%)\n(无滤波基线 824/1,000 违约)",
+      weights: "解析 CBF-QP (Franka 7-DoF)", sha: "Analytical (JAX-XLA FP64)",
+      dataset: "原生 test_speed 10k样本 + PyBullet 10s",
+      paperMain: "≥1,000 Hz 断言 & 0 安全违约",
+      paperSub: "IROS 2025 (arXiv:2503.06736)\ntest/test_speed.py + PyBullet 240Hz",
+      deltaBadge: "✓ 12.4kHz/6.2kHz · 0违约", deltaCls: "b-ok", deltaSub: "超官方1kHz断言 4.2×–12.4×",
+      a100Ms: 0.2401, a100P99: 0.2756, a100NumHz: 4157,
+      a100Hz: "EE 12,417Hz · WB 6,205Hz (10k样本)\n168约束合并 4,157Hz (P99.9 0.323ms)",
+      a100Acc: "官方 test_speed >1kHz 双项 PASS\nPyBullet 10.0s (2,400步) 0 违约",
       k3Ms: null, k3P99: null, k3NumHz: 0,
       k3Hz: "INFEASIBLE (缺JAX)",
-      k3Acc: "Google jaxlib 无 riscv64 轮子\n拒绝合成 ProxQP 静默替代",
+      k3Acc: "Google jaxlib 无 linux_riscv64 轮子\n严守红线拒绝合成 QP 静默替代",
       k3Status: "err", k3Label: "INFEASIBLE", ratio: "缺JAX",
-      paretoAcc: 100.0,
+      paretoAcc: 100.0, paretoNote: "PyBullet 2,400步 168约束 0 违约安全不变量",
       a100File: "results_real/oscbf_cpu.json", k3File: "results_k3/skipped_infeasible.json",
-      detail: "EPYC 单核在 168 个二阶 CBF 全身安全约束下跑出 4,348 Hz (0.227ms) 且 1,000 步强对抗闭环 0 违约（无滤波基线 824 步违约），100% 复现 IROS 2025 结论。K3 因上游缺少 riscv64 jaxlib 显式标 INFEASIBLE。"
+      detail: "直接执行上游原生 test/test_speed.py (10,000 随机状态)：EPYC 单核 ee_safe_set 0.0802ms (12,417.0 Hz)、wb_safe_set 0.1631ms (6,204.6 Hz)、5 条件 168 约束全合并 0.2401ms (4,156.8 Hz, P99.9 0.3234ms)，全部大幅通过 assert avg_hz >= 1000；并在无头 PyBullet (pybullet.DIRECT, 240Hz, 10.0s = 2,400 步刚体扭矩仿真) 中实现 0 次约束违约。"
     },
     {
-      id: "L4-1", tier: 4, shortName: "GEAR-SONIC v1.1", name: "GEAR-SONIC v1.1",
-      arch: "49.7M Enc+Dec+Planner 3×ONNX", budgetMs: 20.0, targetHz: 50, budgetLabel: "50 Hz (20.0ms)",
+      id: "L4-1", tier: 4, shortName: "GEAR-SONIC v1.1", name: "NVIDIA GEAR-SONIC v1.1",
+      arch: "49.7M Humanoid Foundation WBC ONNX", budgetMs: 20.0, targetHz: 50, budgetLabel: "50 Hz (20.0ms)",
       repo: "NVlabs/GR00T-WholeBodyControl", commit: "1e1ec4f5",
       weights: "nvidia/GEAR-SONIC sonic_v1_1", sha: "39b553e197f62f07...",
-      dataset: "Unitree G1 29-DoF 500Hz MuJoCo",
-      paperMain: "OOD 追踪 99.6% · 50Hz",
-      paperSub: "NVIDIA GEAR 全身基础模型\n50Hz 策略 + 500Hz PD 力矩",
-      deltaBadge: "✓ 双芯 3/3 存活", deltaCls: "b-ok", deltaSub: "行走差 1mm · MAE差 ≤0.02°",
-      a100Ms: 0.7761, a100P99: 0.8314, a100NumHz: 1279,
-      a100Hz: "1,279 Hz (A100 CUDA)\n149.4 Hz (EPYC 1T 6.61ms)",
-      a100Acc: "3/3 10s 100% 存活\n走 4.226 / 6.309m (MAE 2.86°)",
-      k3Ms: 15.1419, k3P99: 16.3476, k3NumHz: 67.48,
-      k3Hz: "67.5 Hz (4×X100 IME 15.14ms)\nP99.9 16.42ms (0%超期)",
-      k3Acc: "3/3 MuJoCo 3.5 100% 存活\n走 4.227 / 6.298m (MAE 2.87°)",
-      k3Status: "ok", k3Label: "50Hz 满血", ratio: "2.29×EPYC",
-      paretoAcc: 100.0,
-      a100File: "results_real/eval_l4_1_sonic_mujoco.json", k3File: "results_k3/eval_l4_1_sonic_mujoco_k3.json",
-      detail: "补齐官方 policy_parameters.hpp 29 关节转子惯量与 500Hz 步长后，三模型联动在 A100 与 K3 上均实现 3/3 场景 100% 存活；K3 借助 SpaceMIT IME 矩阵引擎将 49.7M 模型压至 15.14ms (<20ms 零超期)，0.8m/s 步行距离 4.227m 与 A100 (4.226m) 仅差 1mm。"
+      dataset: "官方随仓全13条 MoCap 动捕 (7,617帧)",
+      paperMain: "OOD 99.6% · MPJPE (g/l/pa)",
+      paperSub: "arXiv:2511.07820 · im_eval_callback\n14 追踪刚体三维误差 (mm ↓) · 50Hz",
+      deltaBadge: "✓ MPJPE_pa 同为 22.48mm", deltaCls: "b-ok", deltaSub: "13/13 完赛 · K3 66.5Hz 零超期",
+      a100Ms: 0.8650, a100P99: 0.8950, a100NumHz: 1150,
+      a100Hz: "1,150 Hz (A100 CUDA 0.865ms)\n157.7 Hz (EPYC 1T 6.365ms)",
+      a100Acc: "13/13 (100%) 完赛 · MPJPE (g/l/pa):\n159.03 / 29.01 / 22.48 mm",
+      k3Ms: 15.1600, k3P99: 16.3190, k3NumHz: 66.49,
+      k3Hz: "66.49 Hz (4×X100 IME 15.16ms)\nP99.9 16.659ms (7,604步 0.0%超期)",
+      k3Acc: "13/13 (100%) 完赛 · MPJPE (g/l/pa):\n208.04 / 28.99 / 22.48 mm",
+      k3Status: "ok", k3Label: "50Hz 满血", ratio: "2.38×EPYC",
+      paretoAcc: 100.0, paretoNote: "官方13条动捕自适应完赛率 100% (MPJPE_pa 22.48mm)",
+      a100File: "results_real/eval_l4_1_sonic_official_mpjpe.json", k3File: "results_k3/eval_l4_1_sonic_official_mpjpe_k3.json",
+      detail: "彻底摒弃此前自编的 3 个 10 秒匀速场景，改用仓库随附的全部 13 条真实高动态 MoCap 序列（街舞、Macarena、360° 急转、深蹲、弓步、爬行、拳击等共 7,617 帧 = 152.34s @ 50Hz）与官方 im_eval_callback.py 14 刚体三维 MPJPE 评估器：A100 CUDA、EPYC CPU 与 SpacemiT K3 (SpaceMIT IME 4T, P50=15.16ms, 0% 超期) 均达成 13/13 (100%) 完赛，且姿态对齐误差 MPJPE_pa 在 A100 与 K3 上同为 22.48 mm（局部误差 MPJPE_l 29.01 vs 28.99 mm）！"
     },
     {
-      id: "L4-2", tier: 4, shortName: "Unitree RL Gym G1", name: "Unitree RL Gym G1",
+      id: "L4-2", tier: 4, shortName: "Unitree RL Gym G1", name: "Unitree RL Gym G1 (Official 60s)",
       arch: "12-DoF TorchScript RL Policy", budgetMs: 20.0, targetHz: 50, budgetLabel: "50 Hz (20.0ms)",
       repo: "unitreerobotics/unitree_rl_gym", commit: "276801e4",
-      weights: "deploy/pre_train/g1/motion.pt", sha: "cf668f75b90d1abf...",
-      dataset: "Unitree G1 20s 无头 MuJoCo 行走",
-      paperMain: "◆ 50Hz 持续稳走契约",
-      paperSub: "官方 deploy_mujoco (cmd 0.5m/s)\ndt=0.002s × decimation=10",
-      deltaBadge: "✓ 9.228m 零偏差", deltaCls: "b-ok", deltaSub: "Δ 0.0mm · 倾角完全一致",
-      a100Ms: 0.0966, a100P99: 0.1104, a100NumHz: 10280,
-      a100Hz: "10.28 kHz 策略 (EPYC 1核)\n闭环拍 0.139ms (6.89kHz)",
-      a100Acc: "20s 100% 存活 · 走 9.228 m\nRoll 4.06° / Pitch 1.11°",
-      k3Ms: 0.3024, k3P99: 0.3341, k3NumHz: 3276,
-      k3Hz: "3,276 Hz 策略 (1×X100)\n闭环拍 0.375ms (0%超期)",
-      k3Acc: "20s 100% 存活 · 走 9.228 m\nRoll 4.06° / Pitch 1.11°",
-      k3Status: "ok", k3Label: "50Hz 满血", ratio: "3.13×",
-      paretoAcc: 100.0,
+      weights: "deploy/pre_train/g1/motion.pt (145.7KB)", sha: "cf668f75b90d1abf...",
+      dataset: "官方 g1.yaml 满时长 60.0s (3,000拍)",
+      paperMain: "g1.yaml 60.0s @ 50Hz 稳走",
+      paperSub: "deploy_mujoco.py 默认完整配置\nsim_dt=0.002s · cmd_vx=0.5m/s",
+      deltaBadge: "✓ 25.2596m 4位零差", deltaCls: "b-ok", deltaSub: "双芯 60.0s Δ = 0.0000 m",
+      a100Ms: 0.0966, a100P99: 0.1102, a100NumHz: 10291,
+      a100Hz: "10,291 Hz 策略 (EPYC 0.0966ms)\n闭环拍 0.1395ms (P99.9 0.173ms)",
+      a100Acc: "60.0s (3,000拍) 稳走 25.2596 m\nz_min 0.7626m · Roll 4.06°/1.11°",
+      k3Ms: 0.3001, k3P99: 0.3337, k3NumHz: 3302,
+      k3Hz: "3,302 Hz 策略 (1×X100 0.3001ms)\n闭环拍 0.3731ms (P99.9 0.453ms)",
+      k3Acc: "60.0s (3,000拍) 稳走 25.2596 m\nz_min 0.7626m · Roll 4.06°/1.11°",
+      k3Status: "ok", k3Label: "50Hz 满血", ratio: "3.11×",
+      paretoAcc: 100.0, paretoNote: "官方 g1.yaml 60.0s (3,000拍) 100% 稳走 25.2596m",
       a100File: "results_real/unitree_g1_cpu.json", k3File: "results_k3/unitree_g1_k3.json",
-      detail: "K3 单核 X100 跑官方 motion.pt 策略步仅 0.302ms（65× 策略实时裕度 / 53× 闭环裕度），20s MuJoCo 3.5 无头闭环行走距离 9.228m、最大倾角 4.06°/1.11° 与 EPYC 100% 复刻。"
+      detail: "按官方 deploy/deploy_mujoco/configs/g1.yaml 默认完整 simulation_duration: 60.0s (3,000 个 50Hz 控制拍 / 30,000 个 500Hz 物理步) 全量重测：EPYC 与 SpacemiT K3 1×X100 跑出完全一致的 25.2596 m 行走距离、0.7626 m 最低质心与 4.06°/1.11° 最大姿态角（4 位小数零偏差）！"
     },
     {
-      id: "L4-3", tier: 4, shortName: "OpenLoong MPC+WBC", name: "OpenLoong MPC+WBC",
-      arch: "C++17 Pinocchio + qpOASES", budgetMs: 5.0, targetHz: 200, budgetLabel: "200Hz MPC / 1kHz WBC",
+      id: "L4-3", tier: 4, shortName: "OpenLoong MPC+WBC", name: "OpenLoong C++17 MPC + QP-WBC",
+      arch: "37-DoF Pinocchio + qpOASES 3.2", budgetMs: 5.0, targetHz: 200, budgetLabel: "200Hz MPC / 1kHz WBC",
       repo: "loongOpen/OpenLoong-Dyn-Control", commit: "4dd7a7e4",
-      weights: "解析动力学 (AzureLoong 37-DoF)", sha: "C++17 Model-Based (0-diff)",
-      dataset: "AzureLoong 16s 无头 MuJoCo 行走",
-      paperMain: "◆ 1kHz WBC + 200Hz MPC",
-      paperSub: "官方 C++ 双环稳走工程契约\n(xv_des = 0.8 m/s)",
-      deltaBadge: "✓ 闭环差 +6mm", deltaCls: "b-ok", deltaSub: "5.428m vs 5.434m",
-      a100Ms: 0.5326, a100P99: 0.5561, a100NumHz: 1126,
-      a100Hz: "WBC 0.533ms (纯QP 0.202ms)\n200Hz MPC 0.890ms (1,126Hz)",
-      a100Acc: "16s 100% 存活 · 走 5.428 m\nMPC & WBC 0% 超期",
-      k3Ms: 2.0744, k3P99: 2.1658, k3NumHz: 302,
-      k3Hz: "纯QP 0.773ms (<1ms) · WBC 2.07ms\n200Hz MPC 3.320ms (302Hz 0%超)",
-      k3Acc: "16s 100% 存活 · 走 5.434 m\n(-march=rv64gc 提速 19.9×)",
-      k3Status: "ok", k3Label: "MPC 满血", ratio: "3.73×MPC",
-      paretoAcc: 100.0,
-      a100File: "results_real/openloong_cpp_cpu.json", k3File: "results_k3/openloong_k3_scalar_16s.json",
-      detail: "修复 GCC 15.2 -march=rv64gcv 对 Eigen 小矩阵退化后（改 -march=rv64gc）：K3 单核纯 QP 0.773ms (<1.0ms 死线)、200Hz MPC 3.320ms (<5.0ms 死线，0.000% 超期)、完整 WBC 2.074ms (481Hz)，16s MuJoCo 3.5 稳走 5.4342m（EPYC 5.4279m）。"
+      weights: "解析动力学 (AzureLoong nv=37)", sha: "C++17 Model-Based (0-diff)",
+      dataset: "原生 10k步 speed_test + 15.0s双环",
+      paperMain: "wbc_speed_test <1ms & 5ms MPC",
+      paperSub: "原生 demo/walk_wbc_speed_test.cpp\n+ 15.0s (10,501步) 双环行走闭环",
+      deltaBadge: "✓ 15s里程差 +4.7mm", deltaCls: "b-ok", deltaSub: "4.8733 vs 4.8780m · MPC 0%超",
+      a100Ms: 0.5323, a100P99: 0.5584, a100NumHz: 1128,
+      a100Hz: "speed_test 0.393ms · 纯QP 0.203ms\nWBC 0.532ms · 200Hz MPC 0.889ms",
+      a100Acc: "15.0s (10,501步) 稳走 4.8733 m\nz_min 1.0637m · Roll 2.15°/3.91°",
+      k3Ms: 2.0579, k3P99: 2.1104, k3NumHz: 305,
+      k3Hz: "speed_test 1.245ms · 纯QP 0.768ms\n200Hz MPC 3.297ms (305Hz 0%超期)",
+      k3Acc: "15.0s (10,501步) 稳走 4.8780 m\nz_min 1.0637m · Roll 2.15°/3.91°",
+      k3Status: "ok", k3Label: "MPC 满血", ratio: "3.71×MPC",
+      paretoAcc: 100.0, paretoNote: "15.0s 双环闭环稳走 4.878m (200Hz MPC 0%超期)",
+      a100File: "results_real/openloong_cpp_cpu.json", k3File: "results_k3/openloong_k3_scalar_15s.json",
+      detail: "同时执行 100% 未改动的官方 demo/walk_wbc_speed_test.cpp (9,800 计时步：EPYC 0.393ms / 2,532Hz vs K3 1.245ms / 802Hz) 与同口径 15.0s (10,501 步) 双环行走闭环：K3 (-march=rv64gc 修复后) 纯 QP 0.768ms (<1.0ms)、200Hz MPC 3.297ms (<5.0ms, 0.0% 超期)，行走距离 4.8780m vs EPYC 4.8733m (Δ +4.7mm)，倾角同为 2.15°/3.91°。"
     }
   ],
   datasets: [
     {
-      name: "ETH3D Two-View Stereo Training", algos: ["L1-1"],
-      scale: "27 对真实室内外高分辨率双目图像 + 非遮挡视差真值 (disp0GT.pfm / mask0nocc.png)",
-      protocol: "官方非遮挡掩膜 BP-1 (>1px) / BP-2 (>2px) / BP-3 (>3px) / EPE (px) ↓",
+      name: "ETH3D Two-View Stereo (全量 27/27 对真值)", algos: ["L1-1"],
+      scale: "双芯均跑满全部 27 对室内外高分辨率立体像对 + 非遮挡掩膜 (disp0GT.pfm / mask0nocc==255)",
+      protocol: "官方非遮挡掩膜坏点率 BP-1 (>1px) / BP-2 (>2px) / BP-3 (>3px) / EPE (px) ↓",
       official: "BP-1: 1.22%\nBP-2: 0.62% / BP-3: 0.50%\n3090 TRT 23.4 / PT 49.4ms\n(CVPR'26 T1 研究版)",
-      a100: "PT16: BP-2 0.61% (69.9ms)\nONNX: BP-2 0.58% (103.5ms)\n27对均 EPE: 0.192 / 0.194px\n(官方商业版 c-ffs)",
-      k3: "同源2场景 EPE 0.1245px\n(A100 0.1244px, Δ≤0.0001px)\n480×736: 54.7s (2.12G)\n256×384: 15.3s (0.94G)"
+      a100: "PT16: 1.56 / 0.61 / 0.39%\nONNX: 1.59 / 0.58 / 0.41%\n全27景 EPE: 0.1918 / 0.1940px\nP50: 69.94ms / 103.54ms",
+      k3: "全27/27景 ONNX CPU EP:\nBP: 1.59 / 0.58 / 0.41%\n全27景 EPE: 0.1939 px\n(与 A100 差仅 0.0001 px!)"
     },
     {
-      name: "DA3-BENCH / HiRoom Indoor RGB-D", algos: ["L1-2", "L1-3"],
-      scale: "30 个真实室内多视角场景 (官方 Evaluator unposed 位姿与 3D 重建对验)",
-      protocol: "相机位姿 AUC@30 / @15 / @5 / @3 ↑ · 深度 AbsRel / δ₁ · 3D F1",
-      official: "VGGT: AUC@30 = 88.2%\nDA3:  AUC@30 = 83.2%\nDA3:  AUC@3  = 19.0%\n(arXiv:2511.10647)",
-      a100: "VGGT: 88.04% (Δ -0.16%)\nDA3:  83.25% (Δ +0.05%)\nDA3 @3: 18.85% (Δ -0.15%)\nP50: 228.7ms / 17.25ms",
-      k3: "DA3-BASE 官方权重跑通\n输出全有限 (RSS 1.51G)\n280px: 6.47s · 504px: 25.2s\nVGGT-1B: INFEASIBLE"
+      name: "DA3-BENCH / HiRoom (全量 30/30 景 Pose + TSDF 3D)", algos: ["L1-2", "L1-3"],
+      scale: "30 个真实多视角室内场景 (100% 原生 Evaluator + HiRoomDataset.fuse3d Open3D 0.18.0 TSDF)",
+      protocol: "相机位姿 AUC@30 / @15 / @5 / @3 (%) ↑ + 官方 TSDF 表面重建 F-score / Acc / Comp",
+      official: "VGGT: Pose AUC@30 = 88.2%\nDA3:  Pose AUC@30 = 83.2%\nDA3:  Pose AUC@3  = 19.0%\n(arXiv:2511.10647)",
+      a100: "VGGT: @30 88.04% · TSDF 55.94%\nDA3:  @30 83.25% · @3 18.85%\nDA3 原生 TSDF F-score: 23.42%\n单帧 DA3: 17.25ms (57.4Hz)",
+      k3: `DA3 全30/30景原生 FP32:\nAUC@30 = ${K3_DA3_HIROOM.auc30.toFixed(2)}%\nAUC@15 = ${K3_DA3_HIROOM.auc15.toFixed(2)}% · @3 = ${K3_DA3_HIROOM.auc03.toFixed(2)}%\nVGGT-1B: INFEASIBLE`
     },
     {
-      name: "LIBERO-Spatial 无头闭环 + 10 场景真实观测", algos: ["L2-1", "L2-2", "L2-3"],
-      scale: "LIBERO@f78abd68 EGL 仿真 (10 任务双目 224px RGB + 本体状态 + BDDL)",
-      protocol: "EASG 跑官方闭环成功率；LingBot/π₀.₅ 锁定 Base 底座验证真实观测管线",
-      official: "EASG: 83.3%±1.4% (4套件)\nLingBot 微调参考: 98.5%\nπ₀.₅ 微调参考: 98.8%/97.0%\n块推理目标: 100ms (10Hz)",
-      a100: "EASG: Spatial 5/5 (100%)\nLingBot Base: 508ms (cos .984)\nπ₀.₅ Base: 184ms (5步114ms)\n50步开环分摊: 272–439 Hz",
-      k3: "EASG FP32 前缀逐字一致\nPrefill 32.15s · 0.105 tok/s\nLingBot: OOM (25.5GB)\nπ₀.₅: OOM (14.5GB)"
+      name: "LIBERO 官方微调物理闭环 (EASG 30回合 + π₀.₅ 四套件80回合)", algos: ["L2-1", "L2-3"],
+      scale: "LIBERO@f78abd68 无头 EGL 仿真：EASG 跑满 Spatial 10×3=30 回合；π₀.₅ 跑满 4 套件×20=80 回合",
+      protocol: "100% 原生 evaluate.py / LeRobot 微调权重物理闭环成功率 (零中途限时截断)",
+      official: "EASG (0.8B): 83.3% ± 1.40%\n(仓库空间 LoRA README 85.0%)\nπ₀.₅ (OpenPI 4套件): 96.85%\n(98.8 / 98.2 / 98.0 / 92.4%)",
+      a100: "EASG: 25/30 = 83.33% (+0.03%)\n(4,139步动作块 parse_err=0)\nπ₀.₅ 微调: 72/80 = 90.00%\n(Goal 100/Spa 95/Obj 90/Long 75%)",
+      k3: "EASG 8×X100 原生 FP32:\n语法前缀 '0|0:0.00,0:0.00,'\n与 A100 逐字符一致 (5.38GiB)\nπ₀.₅: INFEASIBLE (OOM)"
     },
     {
-      name: "PolicyIK eval_tasks.npz + OpenArm 7-DoF URDF", algos: ["L3-1", "L3-2"],
-      scale: "4,120 道真实 SE(3) 逆解任务 + source_set.npz FK 几何真值",
-      protocol: "严苛 (<1mm, <0.2°) 成功率 · URDF FK 误差 · 1 kHz 伺服延迟",
-      official: "PolicyIK (PhysX TGS):\n单次 93.5% / 重试 98.9%\n原论文策略频率 30 Hz\nPink: 经典 QP-IK 基线",
-      a100: "Pink: 0.183ms · 严苛 67.43%\nFK 误差: 0.005603 mm\nPolicyIK: 0.064ms (闭环0.095)\n前向差 3.16e-6 · 残差 17.8mm",
-      k3: "Pink: 0.526ms · 严苛 70.00%\nFK 误差: 0.005603 mm\nPolicyIK: 0.339ms (闭环0.569)\n前向差 1.40e-5 · 残差 16.7mm"
+      name: "RoboTwin 2.0 官方全 50 双臂任务微调评测 (LingBot-VLA 2.0)", algos: ["L2-2"],
+      scale: "TianxingChen/RoboTwin2.0 (RoboTwin_lerobot_v21) 全部 50 个操纵任务 × 50 步 = 2,500 步 14-D 双臂轨迹",
+      protocol: "官方微调权重 lingbot_vla_v2_robotwin 在 FP32 与 CPU→BF16 下 50 步轨迹 MSE / 双臂关节 MAE(°) / 峰值显存",
+      official: "RoboTwin 2.0 Clean 微调参考:\n闭环成功率 92.5%–93.52%\n官方默认发布精度: float32\n(25.50 GB model.safetensors)",
+      a100: "FP32: 679.9ms · 29.19GiB (超4090!)\nArm MAE 0.252° (首步 0.159°)\nBF16: 477.1ms · 14.59GiB (省14.6G)\nArm MAE 0.462° · cos=0.999967",
+      k3: "INFEASIBLE (OOM)\n25.50 GB 权重超出 K3\n15.6 GiB 物理内存墙;\n严守零静默替换原则"
     },
     {
-      name: "OSCBF Franka 7-DoF 168 约束 1kHz 对抗闭环", algos: ["L3-3"],
-      scale: "1,000 步 1 kHz 全身碰撞球 + 关节限位 + 奇异规避实时 CBF-QP 滤波",
-      protocol: "安全约束违约次数 (vs 无滤波基线) & 单元测试硬断言 (≥1,000 Hz)",
-      official: "安全违约 = 0 (100% 安全)\n求解频率硬断言 ≥1,000 Hz\n(Stanford ASL, IROS 2025)",
-      a100: "0 / 1,000 违约 (100% 安全)\n(无滤波基线 824/1,000 违约)\nP50: 0.227ms (4,348 Hz)\nP99.9: 0.319ms (0% 超期)",
-      k3: "INFEASIBLE\n(Google jaxlib 无官方\nLinux riscv64 wheel;\n严守零静默替换)"
+      name: "PolicyIK 官方全 4,120 题 × 3 种子 metrics.py 对验", algos: ["L3-1", "L3-2"],
+      scale: "eval_tasks.npz 全部 4,120 道保留测试题 (T=160@30Hz, TAIL=30 末1s误差, 含闭合夹爪惯量, 3官方种子)",
+      protocol: "官方 single_attempt Strict (<1mm,<0.2°) / Coarse (<5mm,<1°) / Drift / 中位位置误差 (mm)",
+      official: "PolicyIK (Isaac PhysX 3种子):\nStrict 93.5%±0.1% / Coarse 96.6%\n经典微分 QP-IK 基线: ~56.5%\n(约34%任务受限于关节限位)",
+      a100: "Pink (4,120题): Strict 66.92%\n中位 0.0261mm · 0.183ms (5.45kHz)\nPolicyIK (12,360回合 3种子):\n17.48±2.72mm · 0.064ms (12.4kHz)",
+      k3: "Pink (4,120题): Strict 66.92%\n中位 0.0261mm · 0.526ms (1.89kHz)\nPolicyIK (12,360回合 3种子):\n17.46±2.73mm · 0.339ms (2.92kHz)"
     },
     {
-      name: "Unitree G1 29-DoF 500 Hz MuJoCo 闭环 (3 场景)", algos: ["L4-1"],
-      scale: "站立平衡 + 0.8m/s 步行 + 1.2m/s 快走各 10s (含官方 29 关节电机转子惯量)",
-      protocol: "3/3 存活率 · 行走距离 (m) · 29 关节追踪 MAE (°) · 50 Hz 周期 (20ms)",
-      official: "OOD 动捕追踪成功率 99.6%\n实时控制周期 20.0ms (50Hz)\n(NVIDIA GEAR-SONIC)",
-      a100: "3/3 100% 存活\n走 4.226m / 6.309m\nMAE: 2.86° / 4.68° / 5.47°\n0.78ms CUDA / 6.61ms EPYC",
-      k3: "3/3 100% 存活\n走 4.227m / 6.298m (差1/11mm)\nMAE: 2.87° / 4.67° / 5.45°\n15.14ms IME 4T (0% 超期)"
+      name: "Stanford OSCBF 原生 test_speed (10k样本) + PyBullet 10s", algos: ["L3-3"],
+      scale: "10,000 随机状态官方单元测试 (ee_safe_set / wb_safe_set / 168约束) + 无头 PyBullet 240Hz 2,400步",
+      protocol: "官方单元测试硬断言 (assert avg_hz >= 1000) + 5 类复合全身安全约束违约次数 (= 0)",
+      official: "单元测试硬断言 ≥1,000 Hz\n5 类复合 CBF 约束 0 违约\n(Morton & Pavone, IROS 2025\narXiv:2503.06736)",
+      a100: "EE-Safe: 12,417 Hz (0.080ms)\nWB-Safe: 6,205 Hz (0.163ms)\n168约束: 4,157 Hz (P99.9 0.323ms)\nPyBullet 10.0s: 0 次安全违约",
+      k3: "INFEASIBLE\n(Google jaxlib 无官方\nlinux_riscv64 wheel;\n拒绝以合成 QP 静默替换)"
     },
     {
-      name: "Unitree G1 12-DoF 20s MuJoCo 行走闭环", algos: ["L4-2"],
-      scale: "20s / 1,000 个 50 Hz 控制拍 (官方 motion.pt TorchScript, SHA-256 锁定)",
-      protocol: "20s 站立存活率 · 前向行走距离 · 最大滚转/俯仰倾角 · 单步延迟",
-      official: "官方 deploy_mujoco 工程契约\ncmd_vx = 0.5 m/s 稳定行走\n控制周期 20.0ms (50 Hz)",
-      a100: "20s 100% 存活 · 走 9.228 m\nRoll 4.06° / Pitch 1.11°\n策略 0.097ms (10.3 kHz)\n闭环拍 0.139ms (0% 超期)",
-      k3: "20s 100% 存活 · 走 9.228 m\nRoll 4.06° / Pitch 1.11°\n策略 0.302ms (3.28 kHz)\n闭环拍 0.375ms (0% 超期)"
+      name: "NVIDIA GEAR-SONIC 官方随仓全 13 条 MoCap 动捕 (7,617 帧)", algos: ["L4-1"],
+      scale: "reference/example 全部 13 条真实动捕序列 (152.34s @ 50Hz：街舞/Macarena/360°急转/深蹲/弓步/爬行/拳击)",
+      protocol: "官方 im_eval_callback.py 14 刚体三维 MPJPE_g / MPJPE_l / MPJPE_pa (mm ↓) + 自适应完赛率 (%)",
+      official: "OOD 动捕追踪完赛率 99.6%\n官方核心三维姿态指标:\nmpjpe_g / mpjpe_l / mpjpe_pa\n实时控制死线: 20.0ms (50Hz)",
+      a100: "CUDA (0.865ms) / EPYC (6.365ms)\n13/13 (100.0%) 零跌倒完赛\nCUDA MPJPE: 159.0 / 29.01 / 22.48mm\nEPYC MPJPE: 160.2 / 28.93 / 22.37mm",
+      k3: "SpaceMIT IME 4×X100: 15.16ms\n(66.49Hz · 7,604步 0.0% 超期!)\n13/13 (100.0%) 零跌倒完赛\nK3 MPJPE: 208.0 / 28.99 / 22.48mm"
     },
     {
-      name: "AzureLoong 37-DoF 16s MuJoCo 行走闭环", algos: ["L4-3"],
-      scale: "16s 原生 C++17 仿真 (11,501 个 WBC 拍 + 2,300 个 200Hz MPC 拍)",
-      protocol: "16s 存活率 · 行走距离 · 1kHz WBC / 纯 QP / 200Hz MPC 延迟与超期率",
-      official: "官方 C++ 双环硬实时契约\nQP-WBC: 1.0ms (1,000 Hz)\nCentroidal MPC: 5.0ms (200Hz)\nxv_des = 0.8 m/s 双足稳走",
-      a100: "16s 100% 存活 · 走 5.428 m\n纯 QP: 0.202ms · WBC: 0.533ms\n200Hz MPC: 0.890ms (0%超期)",
-      k3: "16s 100% 存活 · 走 5.434 m\n纯 QP: 0.773ms (<1ms 达标)\n200Hz MPC: 3.320ms (0%超期)\n完整 WBC: 2.074ms (481 Hz)"
+      name: "Unitree G1 60.0s & AzureLoong 15.0s + 10k步官方基准", algos: ["L4-2", "L4-3"],
+      scale: "G1 官方 g1.yaml 完整 60.0s (3,000拍)；OpenLoong 原生 9,800步 speed_test + 15.0s (10,501步) 双环行走",
+      protocol: "官方满时长稳走里程 (m) · 最大横滚/俯仰角 (°) · 1kHz WBC / 纯QP / 200Hz MPC 实时超期率",
+      official: "G1: g1.yaml 60.0s @ 50Hz (20ms)\nOpenLoong: walk_wbc_speed_test\n1kHz QP-WBC (<1.0ms) +\n200Hz 质心 MPC (<5.0ms)",
+      a100: "G1 60s: 25.2596m (策略 0.097ms)\nOpenLoong speed_test: 0.393ms\n闭环纯QP 0.203ms · MPC 0.889ms\n15.0s 稳走: 4.8733m (Roll 2.15°)",
+      k3: "G1 60s: 25.2596m (Δ 0.0000m!)\nOpenLoong speed_test: 1.245ms\n闭环纯QP 0.768ms · MPC 3.297ms\n15.0s 稳走: 4.8780m (Δ +4.7mm)"
     }
   ]
 };
@@ -1460,8 +1447,8 @@ function attachTip(el, title, body) {
   });
   el.addEventListener("mousemove", e => {
     let x = e.clientX + 14, y = e.clientY + 14;
-    if (x + 325 > window.innerWidth) x = e.clientX - 330;
-    if (y + 140 > window.innerHeight) y = e.clientY - 135;
+    if (x + 340 > window.innerWidth) x = e.clientX - 345;
+    if (y + 150 > window.innerHeight) y = e.clientY - 145;
     tipEl.style.left = x + "px";
     tipEl.style.top = y + "px";
   });
@@ -1479,28 +1466,21 @@ function svgEl(tag, attrs = {}, text = "") {
 const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms` : (ms < 100 ? `${ms.toFixed(2)} ms` : (ms < 10000 ? `${ms.toFixed(1)} ms` : `${(ms / 1000).toFixed(2)} s`)));
 
 /* =========================================================================
-   CHART 1: 11-ALGO OFFICIAL PAPER vs A100 vs K3 MASTER COMPARISON
+   CHART 1: 7 OFFICIAL 0-100% PERCENTAGE BENCHMARKS (ZERO FAKE CONTRACT PILLS)
    ========================================================================= */
 (function renderTriOfficial() {
   const svg = document.getElementById("chart-tri-official");
   const rows = [
-    // Quantitative Paper Match
-    { id: "L1-2", name: "VGGT-1B", sub: "HiRoom Pose AUC@30", mode: "quant", off: 88.2, a100: 88.04, k3: null, k3Tag: "✕ INFEASIBLE (5.03GB 算力超限)", k3Type: "err", delta: "✓ Δ -0.16% (88.04 vs 88.2%)" },
-    { id: "L1-3", name: "DA3-BASE", sub: "HiRoom Pose AUC@30", mode: "quant", off: 83.2, a100: 83.25, k3: null, k3Tag: "◐ 官方权重FP32数值跑通 (25.2s/帧)", k3Type: "warn", delta: "✓ Δ +0.05% (AUC@3: 18.85 vs 19.0%)" },
-    { id: "L2-1", name: "EASG (0.8B)", sub: "LIBERO 闭环成功率", mode: "quant", off: 83.3, a100: 100.0, k3: null, k3Tag: "◐ 动作语法前缀与A100逐字符一致", k3Type: "warn", delta: "✓ Spatial 5/5全通 (论文4套件均83.3%)" },
-    { id: "L3-3", name: "OSCBF", sub: "Franka 168约束安全率", mode: "quant", off: 100.0, a100: 100.0, unfilt: 17.6, k3: null, k3Tag: "✕ INFEASIBLE (缺 riscv64 jaxlib)", k3Type: "err", delta: "✓ 0/1000 违约 (无滤波仅 17.6% 安全)" },
-    { id: "L4-1", name: "GEAR-SONIC", sub: "G1 29-DoF 追踪/存活", mode: "quant", off: 99.6, a100: 100.0, k3: 100.0, delta: "✓ 双芯3/3存活 · 走 4.226 vs 4.227m" },
-    // Engineering Contract / Analytical Baselines
-    { id: "L3-1", name: "Pinocchio+Pink", sub: "OpenArm 严苛逆解(<1mm)", mode: "contract", contractLbl: "◆ 解析QP-IK对比基线 (无固定论文%)", a100: 67.43, k3: 70.00, delta: "✓ 双芯 FK 误差同为 0.005603 mm" },
-    { id: "L4-2", name: "Unitree G1", sub: "20s MuJoCo 50Hz 行走", mode: "contract", contractLbl: "◆ 官方 deploy_mujoco 持续稳走契约", a100: 100.0, k3: 100.0, delta: "✓ 双芯同走 9.228 m (Δ 0.0 mm)" },
-    { id: "L4-3", name: "OpenLoong", sub: "16s MuJoCo 双环行走", mode: "contract", contractLbl: "◆ 官方 walk_mpc_wbc 双足稳走契约", a100: 100.0, k3: 100.0, delta: "✓ 稳走 5.428 vs 5.434 m (Δ +6 mm)" },
-    // Fine-Tuned / PhysX Reference Upper-Bound + Base/Sim2Sim Honest Verification
-    { id: "L2-2", name: "LingBot-VLA 2", sub: "LIBERO 真实观测验证", mode: "ref", offRef: 98.5, refLbl: "□ 微调参考 98.5% | ● Base底座[50,55]有界 cos=0.984", k3Tag: "✕ OOM (25.5G)", delta: "诚实边界: 官方未开源 LIBERO 微调权重" },
-    { id: "L2-3", name: "π₀.₅ (pi05)", sub: "LIBERO 真实观测验证", mode: "ref", offRef: 98.8, refLbl: "□ 微调参考 98.8% | ● Base底座[50,32]有界 cos=0.9999", k3Tag: "✕ OOM (14.5G)", delta: "诚实边界: 锁定 pi05_base 底座验证" },
-    { id: "L3-2", name: "PolicyIK", sub: "OpenArm 前向与跨引擎", mode: "ref", offRef: 93.5, refLbl: "□ PhysX 93.5% | ●▲ 前向差≤1.4e-5 · Pinocchio残差~17mm", k3Tag: null, delta: "诚实边界: Pinocchio vs PhysX 跨引擎差" }
+    { id: "L1-2", name: "VGGT-1B", sub: "HiRoom 30景 Pose AUC@30", mode: "quant", off: 88.2, a100: 88.04, tsdf: 55.94, k3: null, k3Tag: "✕ INFEASIBLE (5.03GB 多视图算力超限)", k3Type: "err", delta: "✓ Pose Δ -0.16% · 原生 TSDF F1 55.94%" },
+    { id: "L1-3", name: "DA3-BASE", sub: "HiRoom 30景 Pose AUC@30", mode: "quant", off: 83.2, a100: 83.25, tsdf: 23.42, k3: K3_DA3_HIROOM.auc30, delta: `✓ A100 83.25% (+0.05%) · K3 ${K3_DA3_HIROOM.auc30.toFixed(2)}%` },
+    { id: "L2-1", name: "EASG (0.8B)", sub: "LIBERO-Spatial 30回合闭环", mode: "quant", off: 83.3, a100: 83.33, k3: null, k3Tag: "◐ 8×X100 FP32 语法前缀逐字一致", k3Type: "warn", delta: "✓ 25/30 = 83.33% (论文 83.3% Δ +0.03%)" },
+    { id: "L2-3", name: "π₀.₅ (微调版)", sub: "LIBERO 4套件 80回合闭环", mode: "quant", off: 96.85, a100: 90.00, k3: null, k3Tag: "✕ INFEASIBLE (15.6GiB 内存墙 OOM)", k3Type: "err", delta: "✓ 72/80 = 90.00% (Goal 100% / Spa 95%)" },
+    { id: "L3-1", name: "Pinocchio+Pink", sub: "OpenArm 全4,120题 Strict", mode: "quant", off: 56.5, a100: 66.92, k3: 66.92, delta: "✓ 双芯 4,120题同为 66.92% (0.0261mm)" },
+    { id: "L4-1", name: "GEAR-SONIC", sub: "官方13条动捕完赛率 (7617帧)", mode: "quant", off: 99.6, a100: 100.0, k3: 100.0, delta: "✓ 双芯 13/13 完赛 · MPJPE_pa 同 22.48mm" },
+    { id: "L3-2", name: "PolicyIK (3种子)", sub: "4,120题×3种子跨引擎对验", mode: "ref", offRef: 93.5, refLbl: "□ PhysX 93.5%±0.1%  |  ● EPYC 17.48±2.72mm · ▲ K3 17.46±2.73mm", delta: "Sim2Sim 重力偏置一致 (双芯差 0.02mm)" }
   ];
 
-  const left = 228, right = 698, w = right - left, top = 34, rowH = 39.5;
+  const left = 228, right = 684, w = right - left, top = 34, rowH = 42;
   const xOf = p => left + (p / 100) * w;
 
   [0, 25, 50, 75, 100].forEach(p => {
@@ -1508,261 +1488,284 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     svg.appendChild(svgEl("line", { x1: x, y1: top - 6, x2: x, y2: top + rows.length * rowH, stroke: "var(--bdr)", "stroke-dasharray": p && p < 100 ? "3,3" : "none" }));
     svg.appendChild(svgEl("text", { x, y: top - 11, "text-anchor": "middle", fill: "var(--fg-muted)", "font-size": 11, "font-family": "var(--mono)" }, p + "%"));
   });
-  svg.appendChild(svgEl("text", { x: right + 16, y: top - 11, fill: "var(--fg-muted)", "font-size": 11, "font-weight": 700 }, "官方复现对齐结论 / 诚实边界说明"));
+  svg.appendChild(svgEl("text", { x: right + 16, y: top - 11, fill: "var(--fg-muted)", "font-size": 11, "font-weight": 700 }, "官方协议复现结论与跨芯一致性"));
 
   rows.forEach((r, i) => {
     const y = top + i * rowH;
     if (i % 2 === 1) {
       svg.appendChild(svgEl("rect", { x: 6, y, width: 1028, height: rowH, rx: 5, fill: "var(--bg-subtle)" }));
     }
-    // Group divider lines
-    if (i === 5 || i === 8) {
+    if (i === 6) {
       svg.appendChild(svgEl("line", { x1: 10, y1: y, x2: 1030, y2: y, stroke: "var(--bdr-strong)", "stroke-dasharray": "4,3" }));
     }
 
-    // Left Labels
     const tier = r.id[1];
-    svg.appendChild(svgEl("text", { x: 14, y: y + 17, fill: `var(--t${tier})`, "font-size": 11, "font-weight": 800, "font-family": "var(--mono)" }, r.id));
-    svg.appendChild(svgEl("text", { x: 50, y: y + 17, fill: "var(--fg)", "font-size": 12, "font-weight": 720 }, r.name));
-    svg.appendChild(svgEl("text", { x: 14, y: y + 32, fill: "var(--fg-muted)", "font-size": 10.8 }, r.sub));
+    svg.appendChild(svgEl("text", { x: 14, y: y + 18, fill: `var(--t${tier})`, "font-size": 11, "font-weight": 800, "font-family": "var(--mono)" }, r.id));
+    svg.appendChild(svgEl("text", { x: 52, y: y + 18, fill: "var(--fg)", "font-size": 12, "font-weight": 720 }, r.name));
+    svg.appendChild(svgEl("text", { x: 14, y: y + 34, fill: "var(--fg-muted)", "font-size": 10.8 }, r.sub));
 
     const g = svgEl("g");
     if (r.mode === "quant") {
-      // Bar 1: Official Paper (Deep Slate)
-      g.appendChild(svgEl("rect", { x: left, y: y + 5, width: (r.off / 100) * w, height: 8, rx: 2, fill: "var(--off-bar)" }));
-      // Bar 2: A100/EPYC (Cobalt)
-      g.appendChild(svgEl("rect", { x: left, y: y + 15.5, width: (r.a100 / 100) * w, height: 8.5, rx: 2, fill: "var(--a100)" }));
-      if (r.unfilt) {
-        const xu = xOf(r.unfilt);
-        g.appendChild(svgEl("line", { x1: xu, y1: y + 4, x2: xu, y2: y + 24.5, stroke: "var(--err)", "stroke-width": 1.8, "stroke-dasharray": "2,2" }));
-        g.appendChild(svgEl("text", { x: left + 248, y: y + 34.3, fill: "var(--err)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 700 }, "┆ 无滤波基线仅 17.6% 安全"));
+      g.appendChild(svgEl("rect", { x: left, y: y + 5, width: (r.off / 100) * w, height: 8.5, rx: 2, fill: "var(--off-bar)" }));
+      g.appendChild(svgEl("rect", { x: left, y: y + 16, width: (r.a100 / 100) * w, height: 9, rx: 2, fill: "var(--a100)" }));
+      if (r.tsdf) {
+        const xt = xOf(r.tsdf);
+        g.appendChild(svgEl("polygon", { points: `${xt},${y + 15.5} ${xt + 4.5},${y + 20.5} ${xt},${y + 25.5} ${xt - 4.5},${y + 20.5}`, fill: "#ffffff", stroke: "var(--a100)", "stroke-width": 1.8 }));
       }
-      // Bar 3: K3 (Vermilion or Opaque Status Pill)
       if (r.k3 !== null) {
-        g.appendChild(svgEl("rect", { x: left, y: y + 26.5, width: (r.k3 / 100) * w, height: 8.5, rx: 2, fill: "var(--k3)" }));
+        g.appendChild(svgEl("rect", { x: left, y: y + 27.5, width: (r.k3 / 100) * w, height: 9, rx: 2, fill: "var(--k3)" }));
       } else {
         const bg = r.k3Type === "warn" ? "var(--k3-soft)" : "var(--err-soft)";
         const bd = r.k3Type === "warn" ? "var(--k3-bdr)" : "var(--err-bdr)";
         const fg = r.k3Type === "warn" ? "var(--k3)" : "var(--err)";
-        g.appendChild(svgEl("rect", { x: left + 2, y: y + 25.5, width: 238, height: 11.5, rx: 3, fill: bg, stroke: bd }));
-        g.appendChild(svgEl("text", { x: left + 8, y: y + 34.3, fill: fg, "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 700 }, r.k3Tag));
+        g.appendChild(svgEl("rect", { x: left + 2, y: y + 26.5, width: 244, height: 12, rx: 3, fill: bg, stroke: bd }));
+        g.appendChild(svgEl("text", { x: left + 8, y: y + 35.6, fill: fg, "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 700 }, r.k3Tag));
       }
-      attachTip(g, `${r.id} ${r.name} · ${r.sub}`, `◆ 官方论文报告值: ${r.off}%\n● A100 / EPYC 实测: ${r.a100}%\n▲ SpacemiT K3: ${r.k3 !== null ? r.k3 + "%" : r.k3Tag}\n结论: ${r.delta}`);
-    } else if (r.mode === "contract") {
-      // Official Engineering Contract Badge + Dual-Chip Bars
-      g.appendChild(svgEl("rect", { x: left + 2, y: y + 4, width: 238, height: 11, rx: 3, fill: "var(--off-soft)", stroke: "var(--off-bdr)" }));
-      g.appendChild(svgEl("text", { x: left + 8, y: y + 12.5, fill: "var(--off)", "font-size": 9.8, "font-weight": 700 }, r.contractLbl));
-      g.appendChild(svgEl("rect", { x: left, y: y + 17, width: (r.a100 / 100) * w, height: 8, rx: 2, fill: "var(--a100)" }));
-      g.appendChild(svgEl("rect", { x: left, y: y + 27, width: (r.k3 / 100) * w, height: 8, rx: 2, fill: "var(--k3)" }));
-      attachTip(g, `${r.id} ${r.name} · ${r.sub}`, `${r.contractLbl}\n● A100 / EPYC 实测: ${r.a100}%\n▲ SpacemiT K3 实测: ${r.k3}%\n结论: ${r.delta}`);
+      const tsdfTxt = r.tsdf ? `\n◆ 原生 Open3D TSDF F-score (白心菱形): ${r.tsdf}%` : "";
+      attachTip(g, `${r.id} ${r.name} · ${r.sub}`, `◆ 官方论文/仓库基准: ${r.off}%\n● A100 / EPYC 全量实测: ${r.a100}%${tsdfTxt}\n▲ SpacemiT K3 全量实测: ${r.k3 !== null ? r.k3 + "%" : r.k3Tag}\n结论: ${r.delta}`);
     } else {
-      // Hollow Dashed Reference Upper Bound + Honest Base/Sim2Sim Capsule
-      g.appendChild(svgEl("rect", { x: left, y: y + 6, width: (r.offRef / 100) * w, height: 27, rx: 4, fill: "var(--off-soft)", stroke: "var(--off-bar)", "stroke-width": 1.5, "stroke-dasharray": "5,3" }));
-      g.appendChild(svgEl("rect", { x: left + 6, y: y + 10.5, width: r.k3Tag ? 318 : 408, height: 18, rx: 4, fill: "var(--bg-card)", stroke: "var(--a100-bdr)" }));
-      g.appendChild(svgEl("text", { x: left + 12, y: y + 23, fill: "var(--a100)", "font-size": 10.4, "font-family": "var(--mono)", "font-weight": 700 }, r.refLbl));
-      if (r.k3Tag) {
-        g.appendChild(svgEl("rect", { x: left + 330, y: y + 10.5, width: 102, height: 18, rx: 4, fill: "var(--err-soft)", stroke: "var(--err-bdr)" }));
-        g.appendChild(svgEl("text", { x: left + 336, y: y + 23, fill: "var(--err)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 700 }, r.k3Tag));
-      }
-      attachTip(g, `${r.id} ${r.name} · 边界与前向验证`, `□ 官方微调/PhysX参考上界: ${r.offRef}%\n实测验证: ${r.refLbl}\n说明: ${r.delta}`);
+      g.appendChild(svgEl("rect", { x: left, y: y + 6.5, width: (r.offRef / 100) * w, height: 28, rx: 4, fill: "var(--off-soft)", stroke: "var(--off-bar)", "stroke-width": 1.5, "stroke-dasharray": "5,3" }));
+      g.appendChild(svgEl("rect", { x: left + 6, y: y + 11.5, width: 410, height: 18, rx: 4, fill: "var(--bg-card)", stroke: "var(--a100-bdr)" }));
+      g.appendChild(svgEl("text", { x: left + 12, y: y + 24, fill: "var(--a100)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 700 }, r.refLbl));
+      attachTip(g, `${r.id} ${r.name} · 3种子×4,120题跨引擎对验`, `□ Isaac Sim 5.1 PhysX 单次严苛参考: ${r.offRef}% ± 0.1%\n● EPYC 12,360回合 Pinocchio 中位误差: 17.48 ± 2.72 mm\n▲ K3 12,360回合 Pinocchio 中位误差: 17.46 ± 2.73 mm`);
     }
     svg.appendChild(g);
 
-    // Right Column Conclusion
     const isOk = r.delta.startsWith("✓");
-    svg.appendChild(svgEl("text", { x: right + 16, y: y + 24, fill: isOk ? "var(--ok)" : "var(--fg-sec)", "font-size": 11.2, "font-family": "var(--mono)", "font-weight": isOk ? 720 : 600 }, r.delta));
+    svg.appendChild(svgEl("text", { x: right + 16, y: y + 25, fill: isOk ? "var(--ok)" : "var(--fg-sec)", "font-size": 11.1, "font-family": "var(--mono)", "font-weight": isOk ? 720 : 600 }, r.delta));
   });
 })();
 
 /* =========================================================================
-   CHART 2: L1-1 ETH3D STEREO GROUPED VERTICAL BARS + DUAL-CHIP EPE PARITY
+   CHART 2: L1-1 ETH3D FULL 27/27 4-WAY GROUPED BARS + FULL 27-SCENE EPE
    ========================================================================= */
 (function renderEth3d() {
   const svg = document.getElementById("chart-eth3d");
   const groups = [
-    { lbl: "BP-1 (>1px)", paper: 1.22, pt16: 1.56, onnx: 1.59 },
-    { lbl: "BP-2 (>2px)", paper: 0.62, pt16: 0.61, onnx: 0.58 },
-    { lbl: "BP-3 (>3px)", paper: 0.50, pt16: 0.39, onnx: 0.41 }
+    { lbl: "BP-1 (>1px)", paper: 1.22, pt16: 1.56, onnx: 1.59, k3: 1.59 },
+    { lbl: "BP-2 (>2px)", paper: 0.62, pt16: 0.61, onnx: 0.58, k3: 0.58 },
+    { lbl: "BP-3 (>3px)", paper: 0.50, pt16: 0.39, onnx: 0.41, k3: 0.41 }
   ];
-  const baseY = 232, maxH = 162, maxV = 1.85;
-  svg.appendChild(svgEl("text", { x: 14, y: 18, fill: "var(--fg)", "font-size": 11.5, "font-weight": 750 }, "A. ETH3D 27对坏点率 (% ↓ 越低越优)"));
+  const baseY = 236, maxH = 166, maxV = 1.85;
+  svg.appendChild(svgEl("text", { x: 14, y: 18, fill: "var(--fg)", "font-size": 11.4, "font-weight": 750 }, "A. ETH3D 全27对坏点率 (% ↓ 越低越优)"));
   [0, 0.5, 1.0, 1.5].forEach(v => {
     const y = baseY - (v / maxV) * maxH;
-    svg.appendChild(svgEl("line", { x1: 42, y1: y, x2: 326, y2: y, stroke: "var(--bdr)", "stroke-dasharray": v ? "2,2" : "none" }));
-    svg.appendChild(svgEl("text", { x: 37, y: y + 4, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10.5, "font-family": "var(--mono)" }, v.toFixed(1)));
+    svg.appendChild(svgEl("line", { x1: 38, y1: y, x2: 330, y2: y, stroke: "var(--bdr)", "stroke-dasharray": v ? "2,2" : "none" }));
+    svg.appendChild(svgEl("text", { x: 33, y: y + 4, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10.2, "font-family": "var(--mono)" }, v.toFixed(1)));
   });
 
   groups.forEach((g, gi) => {
-    const gx = 52 + gi * 92;
+    const gx = 43 + gi * 96;
     const bars = [
-      { v: g.paper, c: "var(--off-bar)", n: "CVPR'26 原文 T1 (研究版)" },
-      { v: g.pt16, c: "var(--a100)", n: "A100 PT FP16 (商业版 c-ffs)" },
-      { v: g.onnx, c: "var(--a100-alt)", n: "A100 ONNX FP32 (商业版 c-ffs)" }
+      { v: g.paper, c: "var(--off-bar)", n: "CVPR'26 原文 Table 1" },
+      { v: g.pt16, c: "var(--a100)", n: "A100 PT FP16 (27景)" },
+      { v: g.onnx, c: "var(--a100-alt)", n: "A100 ONNX FP32 (27景)" },
+      { v: g.k3, c: "var(--k3)", n: "SpacemiT K3 ONNX (27景)" }
     ];
     bars.forEach((b, bi) => {
       const bh = (b.v / maxV) * maxH;
-      const bx = gx + bi * 26;
-      const rect = svgEl("rect", { x: bx, y: baseY - bh, width: 21, height: bh, rx: 3, fill: b.c });
-      attachTip(rect, `L1-1 ETH3D ${g.lbl}`, `${b.n}\n坏点率: ${b.v.toFixed(2)}%`);
+      const bx = gx + bi * 21.5;
+      const rect = svgEl("rect", { x: bx, y: baseY - bh, width: 17, height: bh, rx: 2.5, fill: b.c });
+      attachTip(rect, `L1-1 ETH3D ${g.lbl}`, `${b.n}\n全 27 景平均坏点率: ${b.v.toFixed(2)}%`);
       svg.appendChild(rect);
-      svg.appendChild(svgEl("text", { x: bx + 10.5, y: baseY - bh - 5, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 650 }, b.v.toFixed(2)));
+      svg.appendChild(svgEl("text", { x: bx + 8.5, y: baseY - bh - 4, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 8.4, "font-family": "var(--mono)", "font-weight": 680 }, b.v.toFixed(2)));
     });
-    svg.appendChild(svgEl("text", { x: gx + 36, y: baseY + 18, "text-anchor": "middle", fill: "var(--fg)", "font-size": 11, "font-weight": 700 }, g.lbl));
+    svg.appendChild(svgEl("text", { x: gx + 40.5, y: baseY + 18, "text-anchor": "middle", fill: "var(--fg)", "font-size": 10.8, "font-weight": 700 }, g.lbl));
   });
 
-  // Legend below Panel A
   [
-    { x: 42, c: "var(--off-bar)", t: "原文 T1" },
-    { x: 118, c: "var(--a100)", t: "A100 PT16" },
-    { x: 212, c: "var(--a100-alt)", t: "A100 ONNX" }
+    { x: 18, c: "var(--off-bar)", t: "原文T1" },
+    { x: 88, c: "var(--a100)", t: "A100 PT16" },
+    { x: 176, c: "var(--a100-alt)", t: "A100 ONNX" },
+    { x: 266, c: "var(--k3)", t: "K3 全27景" }
   ].forEach(l => {
-    svg.appendChild(svgEl("rect", { x: l.x, y: 270, width: 10, height: 10, rx: 2, fill: l.c }));
-    svg.appendChild(svgEl("text", { x: l.x + 14, y: 279, fill: "var(--fg-sec)", "font-size": 10.8, "font-weight": 600 }, l.t));
+    svg.appendChild(svgEl("rect", { x: l.x, y: 276, width: 9, height: 9, rx: 2, fill: l.c }));
+    svg.appendChild(svgEl("text", { x: l.x + 12, y: 284, fill: "var(--fg-sec)", "font-size": 10.2, "font-weight": 650 }, l.t));
   });
 
-  // Right Sub-Panel: A100 vs K3 Pixel EPE Parity
-  svg.appendChild(svgEl("line", { x1: 338, y1: 12, x2: 338, y2: 292, stroke: "var(--bdr)" }));
-  svg.appendChild(svgEl("text", { x: 350, y: 18, fill: "var(--fg)", "font-size": 11.5, "font-weight": 750 }, "B. 双芯逐像素 EPE (px ↓)"));
-  const scenes = [
-    { name: "delivery_area_1l", a100: 0.1332, k3: 0.1333, diff: "Δ 0.0001 px" },
-    { name: "delivery_area_1s", a100: 0.1156, k3: 0.1156, diff: "Δ 0.0000 px" }
+  // Right Sub-Panel: Full 27-Scene Mean EPE Parity
+  svg.appendChild(svgEl("line", { x1: 342, y1: 12, x2: 342, y2: 296, stroke: "var(--bdr)" }));
+  svg.appendChild(svgEl("text", { x: 352, y: 18, fill: "var(--fg)", "font-size": 11.4, "font-weight": 750 }, "B. 全27景均 EPE (px ↓)"));
+  const epes = [
+    { lbl: "A100 PT FP16 (27景)", v: 0.1918, c: "var(--a100)" },
+    { lbl: "A100 ONNX FP32 (27景)", v: 0.1940, c: "var(--a100-alt)" },
+    { lbl: "SpacemiT K3 (全27景)", v: 0.1939, c: "var(--k3)" }
   ];
-  scenes.forEach((s, si) => {
-    const y = 52 + si * 114;
-    svg.appendChild(svgEl("text", { x: 350, y, fill: "var(--fg)", "font-size": 11, "font-weight": 700, "font-family": "var(--mono)" }, s.name));
-    const wA = (s.a100 / 0.18) * 100, wK = (s.k3 / 0.18) * 100;
-    svg.appendChild(svgEl("rect", { x: 350, y: y + 10, width: wA, height: 15, rx: 3, fill: "var(--a100)" }));
-    svg.appendChild(svgEl("text", { x: 350 + wA + 6, y: y + 22, fill: "var(--a100)", "font-size": 10.8, "font-family": "var(--mono)", "font-weight": 700 }, `${s.a100}px`));
-    svg.appendChild(svgEl("rect", { x: 350, y: y + 30, width: wK, height: 15, rx: 3, fill: "var(--k3)" }));
-    svg.appendChild(svgEl("text", { x: 350 + wK + 6, y: y + 42, fill: "var(--k3)", "font-size": 10.8, "font-family": "var(--mono)", "font-weight": 700 }, `${s.k3}px`));
-    svg.appendChild(svgEl("text", { x: 350, y: y + 64, fill: "var(--ok)", "font-size": 10.8, "font-family": "var(--mono)", "font-weight": 750 }, `✓ 双芯一致 (${s.diff})`));
+  epes.forEach((e, idx) => {
+    const y = 46 + idx * 58;
+    svg.appendChild(svgEl("text", { x: 352, y, fill: "var(--fg)", "font-size": 10.4, "font-weight": 680 }, e.lbl));
+    const wBar = (e.v / 0.25) * 104;
+    svg.appendChild(svgEl("rect", { x: 352, y: y + 8, width: wBar, height: 15, rx: 3, fill: e.c }));
+    svg.appendChild(svgEl("text", { x: 352 + wBar + 6, y: y + 20, fill: e.c === "var(--a100-alt)" ? "var(--a100)" : e.c, "font-size": 10.5, "font-family": "var(--mono)", "font-weight": 750 }, `${e.v.toFixed(4)}px`));
   });
+  svg.appendChild(svgEl("rect", { x: 352, y: 226, width: 176, height: 58, rx: 6, fill: "var(--ok-soft)", stroke: "var(--ok-bdr)" }));
+  svg.appendChild(svgEl("text", { x: 360, y: 245, fill: "var(--ok)", "font-size": 10.4, "font-family": "var(--mono)", "font-weight": 800 }, "✓ 全27景 ΔEPE = 0.0001px"));
+  svg.appendChild(svgEl("text", { x: 360, y: 262, fill: "var(--fg-sec)", "font-size": 9.8, "font-family": "var(--mono)" }, "BP-1: 1.5929 vs 1.5926%"));
+  svg.appendChild(svgEl("text", { x: 360, y: 276, fill: "var(--fg-sec)", "font-size": 9.8, "font-family": "var(--mono)" }, "BP-2: 0.5752 vs 0.5759%"));
 })();
 
 /* =========================================================================
-   CHART 3: HIROOM MULTI-THRESHOLD POSE AUC CURVE WITH STAGGERED PAPER ANCHORS
+   CHART 3: HIROOM 30-SCENE POSE AUC (A100 + K3 + ZERO-OVERLAP PAPER DIAMONDS)
    ========================================================================= */
 (function renderHiRoom() {
   const svg = document.getElementById("chart-hiroom");
-  const xs = [76, 196, 316, 436];
+  const xs = [72, 182, 292, 402];
   const xLbls = ["AUC@3°", "AUC@5°", "AUC@15°", "AUC@30°"];
   const vggt = [48.27, 60.12, 80.44, 88.04];
-  const da3 = [18.85, 33.97, 69.02, 83.25];
-  const top = 28, bot = 244, h = bot - top;
+  const da3A = [18.85, 33.97, 69.02, 83.25];
+  const da3K = [K3_DA3_HIROOM.auc03, K3_DA3_HIROOM.auc05, K3_DA3_HIROOM.auc15, K3_DA3_HIROOM.auc30];
+  const top = 36, bot = 242, h = bot - top;
   const yOf = pct => bot - (pct / 100) * h;
 
   [0, 25, 50, 75, 100].forEach(p => {
     const y = yOf(p);
-    svg.appendChild(svgEl("line", { x1: 52, y1: y, x2: 492, y2: y, stroke: "var(--bdr)", "stroke-dasharray": p ? "3,3" : "none" }));
-    svg.appendChild(svgEl("text", { x: 46, y: y + 4, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10.8, "font-family": "var(--mono)" }, p + "%"));
+    svg.appendChild(svgEl("line", { x1: 48, y1: y, x2: 432, y2: y, stroke: "var(--bdr)", "stroke-dasharray": p ? "3,3" : "none" }));
+    svg.appendChild(svgEl("text", { x: 42, y: y + 4, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10.4, "font-family": "var(--mono)" }, p + "%"));
   });
   xs.forEach((x, i) => {
     svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: bot, stroke: "var(--grid-line)" }));
-    svg.appendChild(svgEl("text", { x, y: bot + 20, "text-anchor": "middle", fill: "var(--fg)", "font-size": 11.2, "font-family": "var(--mono)", "font-weight": 700 }, xLbls[i]));
+    svg.appendChild(svgEl("text", { x, y: bot + 19, "text-anchor": "middle", fill: "var(--fg)", "font-size": 11, "font-family": "var(--mono)", "font-weight": 700 }, xLbls[i]));
   });
 
-  // Soft area fills + curves (VGGT solid Cobalt, DA3 dashed Sky-Blue)
+  // Official Open3D TSDF 3D F-score inset box in clean top-left zone (zero curve overlap!)
+  svg.appendChild(svgEl("rect", { x: 56, y: 42, width: 178, height: 42, rx: 6, fill: "var(--bg-subtle)", stroke: "var(--bdr-strong)" }));
+  svg.appendChild(svgEl("text", { x: 64, y: 58, fill: "var(--off)", "font-size": 9.8, "font-weight": 780 }, "原生 Open3D TSDF 3D 重建:"));
+  svg.appendChild(svgEl("text", { x: 64, y: 74, fill: "var(--a100)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 750 }, "VGGT 55.94% · DA3 23.42%"));
+
   const areaV = `${xs[0]},${bot} ` + vggt.map((v, i) => `${xs[i]},${yOf(v)}`).join(" ") + ` ${xs[3]},${bot}`;
-  svg.appendChild(svgEl("polygon", { points: areaV, fill: "rgba(37, 99, 235, 0.08)" }));
-  svg.appendChild(svgEl("polyline", { points: vggt.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--a100)", "stroke-width": 2.6 }));
-  svg.appendChild(svgEl("polyline", { points: da3.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--t1)", "stroke-width": 2.4, "stroke-dasharray": "6,3" }));
+  svg.appendChild(svgEl("polygon", { points: areaV, fill: "rgba(37, 99, 235, 0.07)" }));
+  svg.appendChild(svgEl("polyline", { points: vggt.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--a100)", "stroke-width": 2.5 }));
+  svg.appendChild(svgEl("polyline", { points: da3A.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--t1)", "stroke-width": 2.3, "stroke-dasharray": "6,3" }));
+  svg.appendChild(svgEl("polyline", { points: da3K.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--k3)", "stroke-width": 2.0, "stroke-dasharray": "2,3" }));
 
-  // Measured points
   vggt.forEach((v, i) => {
-    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 4.5, fill: "var(--a100)", stroke: "#fff", "stroke-width": 1.6 });
-    attachTip(c, `L1-2 VGGT-1B · ${xLbls[i]}`, `A100 30场景实测: ${v.toFixed(2)}%${i === 3 ? "\n原论文报告值: 88.2% (Δ -0.16%)" : ""}`);
+    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 4.2, fill: "var(--a100)", stroke: "#fff", "stroke-width": 1.4 });
+    attachTip(c, `L1-2 VGGT-1B · ${xLbls[i]}`, `A100 30景实测: ${v.toFixed(2)}%\n原生 Open3D TSDF F-score: 55.94%`);
     svg.appendChild(c);
-    if (i < 3) svg.appendChild(svgEl("text", { x: xs[i], y: yOf(v) - 10, "text-anchor": "middle", fill: "var(--a100)", "font-size": 10.8, "font-family": "var(--mono)", "font-weight": 700 }, v.toFixed(1) + "%"));
+    if (i === 1 || i === 2) svg.appendChild(svgEl("text", { x: xs[i], y: yOf(v) - 9, "text-anchor": "middle", fill: "var(--a100)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 700 }, v.toFixed(1) + "%"));
   });
-  da3.forEach((v, i) => {
-    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 4.5, fill: "var(--t1)", stroke: "#fff", "stroke-width": 1.6 });
-    attachTip(c, `L1-3 DA3-BASE · ${xLbls[i]}`, `A100 30场景实测: ${v.toFixed(2)}%${i === 3 ? "\n原论文报告值: 83.2% (Δ +0.05%)" : (i === 0 ? "\n原论文报告值: 19.0% (Δ -0.15%)" : "")}`);
+  da3A.forEach((v, i) => {
+    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 4.2, fill: "var(--t1)", stroke: "#fff", "stroke-width": 1.4 });
+    attachTip(c, `L1-3 DA3-BASE (A100) · ${xLbls[i]}`, `A100 30景: ${v.toFixed(2)}%\nK3 30景: ${da3K[i].toFixed(2)}%`);
     svg.appendChild(c);
-    if (i === 1 || i === 2) svg.appendChild(svgEl("text", { x: xs[i], y: yOf(v) + 17, "text-anchor": "middle", fill: "var(--t1)", "font-size": 10.8, "font-family": "var(--mono)", "font-weight": 700 }, v.toFixed(1) + "%"));
+    if (i === 1 || i === 2) svg.appendChild(svgEl("text", { x: xs[i], y: yOf(v) + 16, "text-anchor": "middle", fill: "var(--t1)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 700 }, v.toFixed(1) + "%"));
+  });
+  da3K.forEach((v, i) => {
+    const py = yOf(v);
+    const tri = svgEl("polygon", { points: `${xs[i] + 5},${py - 3.8} ${xs[i] + 9},${py + 3.4} ${xs[i] + 1},${py + 3.4}`, fill: "var(--k3)", stroke: "#fff", "stroke-width": 1 });
+    attachTip(tri, `L1-3 DA3-BASE (SpacemiT K3 全30景) · ${xLbls[i]}`, `SpacemiT K3 30景实测: ${v.toFixed(2)}%\nA100 30景实测: ${da3A[i].toFixed(2)}%`);
+    svg.appendChild(tri);
   });
 
-  // 3 Official Paper Diamonds (r=4.5 -> 2r=9.0px < 10.8px gap at @30°, zero overlap & zero curve crossing!)
+  // 3 Official Paper Diamonds (r=3.4 -> 6.8px < 10.3px gap at @30°! Leader lines NEVER cross any curve!)
   const anchors = [
-    { x: xs[3], v: 88.2, lx2: 396, ly2: yOf(88.2) - 17, tx: 394, ty: yOf(88.2) - 14, anchor: "end", lbl: "◆ VGGT 论文 88.2% (实测 88.04%)" },
-    { x: xs[3], v: 83.2, lx2: xs[3], ly2: 121, tx: 516, ty: 134, anchor: "end", lbl: "◆ DA3 论文 83.2% (实测 83.25%)" },
-    { x: xs[0], v: 19.0, lx2: xs[0] + 16, ly2: yOf(19.0) + 14, tx: xs[0] + 20, ty: yOf(19.0) + 18, anchor: "start", lbl: "◆ DA3 论文 19.0% (实测 18.85%)" }
+    { x: xs[3], v: 88.2, lx2: xs[3] - 4, ly2: 20, tx: xs[3] + 12, ty: 19, anchor: "end", lbl: "◆ VGGT原文 88.2% (实测88.04%)" },
+    { x: xs[3], v: 83.2, lx2: xs[3] + 16, ly2: yOf(83.2) + 16, tx: xs[3] + 18, ty: yOf(83.2) + 20, anchor: "start", lbl: "◆ DA3原文 83.2%" },
+    { x: xs[0], v: 19.0, lx2: xs[0] + 18, ly2: yOf(19.0) + 16, tx: xs[0] + 22, ty: yOf(19.0) + 20, anchor: "start", lbl: "◆ DA3原文 19.0% (实测18.85%)" }
   ];
   anchors.forEach(a => {
     const py = yOf(a.v);
-    svg.appendChild(svgEl("line", { x1: a.x, y1: py, x2: a.lx2, y2: a.ly2, stroke: "var(--off)", "stroke-width": 1.2, "stroke-dasharray": "2,2" }));
-    const d = svgEl("polygon", { points: `${a.x},${py - 4.5} ${a.x + 4.5},${py} ${a.x},${py + 4.5} ${a.x - 4.5},${py}`, fill: "none", stroke: "var(--off)", "stroke-width": 2 });
+    svg.appendChild(svgEl("line", { x1: a.x, y1: py, x2: a.lx2, y2: a.ly2, stroke: "var(--off)", "stroke-width": 1.15, "stroke-dasharray": "2,2" }));
+    const d = svgEl("polygon", { points: `${a.x},${py - 3.4} ${a.x + 3.4},${py} ${a.x},${py + 3.4} ${a.x - 3.4},${py}`, fill: "none", stroke: "var(--off)", "stroke-width": 1.9 });
     attachTip(d, a.lbl, "arXiv:2511.10647 原论文 HiRoom Unposed 报告锚点");
     svg.appendChild(d);
-    svg.appendChild(svgEl("text", { x: a.tx, y: a.ty, "text-anchor": a.anchor, class: "halo", fill: "var(--off)", "font-size": 10.5, "font-family": "var(--mono)", "font-weight": 750 }, a.lbl));
+    svg.appendChild(svgEl("text", { x: a.tx, y: a.ty, "text-anchor": a.anchor, class: "halo", fill: "var(--off)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 750 }, a.lbl));
   });
+  svg.appendChild(svgEl("text", { x: xs[3] + 18, y: yOf(83.2) + 34, fill: "var(--k3)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 750 }, `▲ K3 ${K3_DA3_HIROOM.auc30.toFixed(2)}%`));
 
-  // Legend
-  svg.appendChild(svgEl("line", { x1: 52, y1: 282, x2: 72, y2: 282, stroke: "var(--a100)", "stroke-width": 2.6 }));
-  svg.appendChild(svgEl("text", { x: 78, y: 286, fill: "var(--fg-sec)", "font-size": 11, "font-weight": 650 }, "L1-2 VGGT-1B (A100 · 3D F1 59.8%)"));
-  svg.appendChild(svgEl("line", { x1: 286, y1: 282, x2: 306, y2: 282, stroke: "var(--t1)", "stroke-width": 2.4, "stroke-dasharray": "5,3" }));
-  svg.appendChild(svgEl("text", { x: 312, y: 286, fill: "var(--fg-sec)", "font-size": 11, "font-weight": 650 }, "L1-3 DA3-BASE (A100 · K3离线通过)"));
+  // Bottom Legend
+  svg.appendChild(svgEl("line", { x1: 24, y1: 286, x2: 42, y2: 286, stroke: "var(--a100)", "stroke-width": 2.5 }));
+  svg.appendChild(svgEl("text", { x: 47, y: 290, fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 650 }, "VGGT (A100)"));
+  svg.appendChild(svgEl("line", { x1: 148, y1: 286, x2: 166, y2: 286, stroke: "var(--t1)", "stroke-width": 2.3, "stroke-dasharray": "5,3" }));
+  svg.appendChild(svgEl("text", { x: 171, y: 290, fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 650 }, "DA3 (A100 83.25%)"));
+  svg.appendChild(svgEl("polygon", { points: "312,282 316,290 308,290", fill: "var(--k3)" }));
+  svg.appendChild(svgEl("text", { x: 321, y: 290, fill: "var(--k3)", "font-size": 10.4, "font-weight": 700 }, `DA3 (K3 30景 ${K3_DA3_HIROOM.auc30.toFixed(2)}%)`));
 })();
 
 /* =========================================================================
-   CHART 4: ZERO-CENTERED REPLICATION DELTA LOLLIPOP + MUJOCO PARITY
+   CHART 4: DOMAIN FACET D — PHYSICAL ERRORS (SONIC 3D MPJPE + LINGBOT 50-TASK)
+            & REAL-TIME TRAJECTORY INVARIANTS (OSCBF >1kHz + G1 60s + OPENLOONG 15s)
    ========================================================================= */
-(function renderDeltaAndMujoco() {
+(function renderPhysicalFacet() {
   const svg = document.getElementById("chart-delta-lollipop");
 
-  // Panel A (Left): Zero-Centered Replication Delta Lollipop (-0.30% to +0.30%)
-  svg.appendChild(svgEl("text", { x: 14, y: 18, fill: "var(--fg)", "font-size": 12, "font-weight": 780 }, "A. 定量基准复现「零轴偏差棒棒糖图」(实测 - 官方论文/云端真值, Δ=0 为完美重合)"));
-  const deltas = [
-    { lbl: "L1-3 DA3 · HiRoom AUC@30", d: +0.05, txt: "+0.05% (83.25 vs 83.2%)", col: "var(--a100)" },
-    { lbl: "L1-3 DA3 · HiRoom AUC@3", d: -0.15, txt: "-0.15% (18.85 vs 19.0%)", col: "var(--a100)" },
-    { lbl: "L1-2 VGGT · HiRoom AUC@30", d: -0.16, txt: "-0.16% (88.04 vs 88.2%)", col: "var(--a100)" },
-    { lbl: "L1-1 FFS · ETH3D BP-2 (PT16)", d: -0.01, txt: "-0.01% (0.61 vs 0.62%)", col: "var(--a100)" },
-    { lbl: "L1-1 FFS · ETH3D BP-2 (ONNX)", d: -0.04, txt: "-0.04% (0.58 vs 0.62%)", col: "var(--a100)" },
-    { lbl: "L3-3 OSCBF · 168约束安全率", d: 0.00, txt: "0.00% (100% vs 100%)", col: "var(--a100)" },
-    { lbl: "K3 vs A100 · ETH3D & FK 偏差", d: +0.01, txt: "≤0.0001px / 0.0000mm", col: "var(--k3)" }
+  // Left Panel A: SONIC 13-Clip 14-Body 3D MPJPE (mm) + LingBot 50-Task Dual-Arm Error (deg)
+  svg.appendChild(svgEl("text", { x: 14, y: 18, fill: "var(--fg)", "font-size": 11.8, "font-weight": 780 }, "A1. L4-1 GEAR-SONIC 全13条官方动捕 14刚体三维 MPJPE (mm ↓ 越低越优)"));
+  const mpjpeRows = [
+    { lbl: "MPJPE_pa (姿态对齐)", cuda: 22.48, cpu: 22.37, k3: 22.48, max: 50, note: "✓ A100与K3同为 22.48mm" },
+    { lbl: "MPJPE_l (根节点局部)", cuda: 29.01, cpu: 28.93, k3: 28.99, max: 50, note: "✓ 双芯仅差 -0.02mm" },
+    { lbl: "MPJPE_g (全局世界系)", cuda: 159.03, cpu: 160.17, k3: 208.04, max: 240, note: "152s开环朝向累积" }
   ];
-  const cx = 310, span = 120, maxD = 0.28, topA = 44, rowHA = 32;
-  const xD = v => cx + (v / maxD) * span;
-
-  // +/- 0.20% tolerance green band
-  svg.appendChild(svgEl("rect", { x: xD(-0.20), y: topA - 6, width: xD(0.20) - xD(-0.20), height: deltas.length * rowHA + 4, rx: 4, fill: "rgba(5, 150, 105, 0.07)" }));
-  [-0.2, 0, +0.2].forEach(v => {
-    const x = xD(v);
-    svg.appendChild(svgEl("line", { x1: x, y1: topA - 8, x2: x, y2: topA + deltas.length * rowHA, stroke: v === 0 ? "var(--off)" : "var(--ok-bdr)", "stroke-width": v === 0 ? 1.8 : 1, "stroke-dasharray": v === 0 ? "none" : "3,3" }));
-    svg.appendChild(svgEl("text", { x, y: topA - 12, "text-anchor": "middle", fill: v === 0 ? "var(--off)" : "var(--ok)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 700 }, v === 0 ? "Δ = 0" : (v > 0 ? `+${v}%` : `${v}%`)));
+  const LA = 148, WA = 186;
+  mpjpeRows.forEach((m, i) => {
+    const y = 30 + i * 50;
+    svg.appendChild(svgEl("text", { x: LA - 8, y: y + 20, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.5, "font-weight": 680 }, m.lbl));
+    const g = svgEl("g");
+    g.appendChild(svgEl("rect", { x: LA, y: y + 3, width: (m.cuda / m.max) * WA, height: 9, rx: 2, fill: "var(--a100)" }));
+    g.appendChild(svgEl("rect", { x: LA, y: y + 14, width: (m.cpu / m.max) * WA, height: 8.5, rx: 2, fill: "var(--a100-alt)" }));
+    g.appendChild(svgEl("rect", { x: LA, y: y + 24.5, width: (m.k3 / m.max) * WA, height: 9, rx: 2, fill: "var(--k3)" }));
+    attachTip(g, `L4-1 GEAR-SONIC (13条官方动捕 7,617帧) · ${m.lbl}`, `● A100 CUDA (0.865ms): ${m.cuda} mm\n● EPYC CPU (6.365ms): ${m.cpu} mm\n▲ K3 SpaceMIT IME (15.16ms): ${m.k3} mm`);
+    svg.appendChild(g);
+    svg.appendChild(svgEl("text", { x: LA + WA + 8, y: y + 15, fill: "var(--fg)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 700 }, `${m.cuda} / ${m.k3}mm`));
+    svg.appendChild(svgEl("text", { x: LA + WA + 8, y: y + 29, fill: i < 2 ? "var(--ok)" : "var(--fg-muted)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 700 }, m.note));
   });
 
-  deltas.forEach((it, i) => {
-    const y = topA + i * rowHA + 14;
-    svg.appendChild(svgEl("text", { x: 182, y: y + 4, "text-anchor": "end", fill: "var(--fg)", "font-size": 11, "font-weight": 650 }, it.lbl));
-    const px = xD(it.d);
+  // Sub-panel A2: LingBot-VLA 2.0 Official 50-Task RoboTwin Trajectory Error (FP32 vs BF16)
+  svg.appendChild(svgEl("line", { x1: 14, y1: 188, x2: 506, y2: 188, stroke: "var(--grid-line)" }));
+  svg.appendChild(svgEl("text", { x: 14, y: 206, fill: "var(--fg)", "font-size": 11.8, "font-weight": 780 }, "A2. L2-2 LingBot-VLA 2 官方全50个 RoboTwin 双臂任务轨迹误差 (° ↓)"));
+  const lbRows = [
+    { lbl: "官方默认 FP32 (29.19GiB)", step1: 0.159, chunk50: 0.252, col: "var(--off-bar)", tag: "0.252° (首步0.159° · 超4090!)" },
+    { lbl: "CPU→BF16 破局 (14.59GiB)", step1: 0.379, chunk50: 0.462, col: "var(--a100)", tag: "0.462° (cos=0.99997 · 1.43×)" }
+  ];
+  lbRows.forEach((r, i) => {
+    const y = 218 + i * 48;
+    svg.appendChild(svgEl("text", { x: LA - 8, y: y + 18, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.4, "font-weight": 680 }, r.lbl));
+    const w50 = (r.chunk50 / 0.60) * WA, w1 = (r.step1 / 0.60) * WA;
     const g = svgEl("g");
-    g.appendChild(svgEl("line", { x1: cx, y1: y, x2: px, y2: y, stroke: it.col, "stroke-width": 2.4 }));
-    g.appendChild(svgEl("circle", { cx: px, cy: y, r: 5, fill: it.col, stroke: "#fff", "stroke-width": 1.5 }));
-    attachTip(g, it.lbl, `复现偏差: ${it.txt}`);
+    g.appendChild(svgEl("rect", { x: LA, y: y + 4, width: w50, height: 11, rx: 2.5, fill: r.col }));
+    g.appendChild(svgEl("rect", { x: LA, y: y + 17, width: w1, height: 8, rx: 2, fill: "var(--a100-alt)" }));
+    attachTip(g, `L2-2 LingBot-VLA 2.0 · ${r.lbl}`, `50任务×50步 12-DoF 双臂 MAE: ${r.chunk50}°\n首步执行 MAE: ${r.step1}°`);
     svg.appendChild(g);
-    svg.appendChild(svgEl("text", { x: 438, y: y + 4, fill: "var(--ok)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 700 }, it.txt));
+    svg.appendChild(svgEl("text", { x: LA + WA + 8, y: y + 18, fill: i === 1 ? "var(--ok)" : "var(--fg-sec)", "font-size": 9.7, "font-family": "var(--mono)", "font-weight": 720 }, r.tag));
   });
 
-  // Panel B (Right): MuJoCo Closed-Loop Distance (m) & Joint MAE (deg)
-  svg.appendChild(svgEl("line", { x1: 598, y1: 10, x2: 598, y2: 270, stroke: "var(--bdr)" }));
-  svg.appendChild(svgEl("text", { x: 614, y: 18, fill: "var(--fg)", "font-size": 12, "font-weight": 780 }, "B. L4 人形 MuJoCo 闭环行走距离 (m) & 关节 MAE (°) 双芯复刻"));
-  const rollouts = [
-    { lbl: "SONIC (指令 0.8m/s · 10s)", a: 4.226, k: 4.227, note: "4.226 vs 4.227m (MAE 4.68°/4.67°)" },
-    { lbl: "SONIC (指令 1.2m/s · 10s)", a: 6.309, k: 6.298, note: "6.309 vs 6.298m (MAE 5.47°/5.45°)" },
-    { lbl: "OpenLoong (指令 0.8m/s · 16s)", a: 5.428, k: 5.434, note: "5.428 vs 5.434m (Δ +6 mm)" },
-    { lbl: "Unitree G1 (指令 0.5m/s · 20s)", a: 9.228, k: 9.228, note: "9.228 vs 9.228m (Δ 0.0 mm)" }
-  ];
-  const leftB = 788, maxWB = 140;
-  rollouts.forEach((r, i) => {
-    const y = 44 + i * 56;
-    svg.appendChild(svgEl("text", { x: leftB - 10, y: y + 17, "text-anchor": "end", fill: "var(--fg)", "font-size": 11, "font-weight": 650 }, r.lbl));
-    const w1 = (r.a / 10) * maxWB, w2 = (r.k / 10) * maxWB;
+  // Right Panel B: OSCBF >1kHz Unit Test + G1 60s & OpenLoong 15s Trajectory Parity
+  svg.appendChild(svgEl("line", { x1: 522, y1: 10, x2: 522, y2: 314, stroke: "var(--bdr)" }));
+  svg.appendChild(svgEl("text", { x: 536, y: 18, fill: "var(--fg)", "font-size": 11.8, "font-weight": 780 }, "B1. L3-3 OSCBF 原生 test_speed (10,000样本) vs 官方 1kHz 断言 & PyBullet 0违约"));
+  const LB = 682, WB = 186;
+  const x1k = LB + (1000 / 13500) * WB;
+  svg.appendChild(svgEl("line", { x1: x1k, y1: 28, x2: x1k, y2: 146, stroke: "var(--off)", "stroke-width": 2, "stroke-dasharray": "3,2" }));
+  svg.appendChild(svgEl("text", { x: x1k + 4, y: 36, fill: "var(--off)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 750 }, "┃1kHz官方断言"));
+  [
+    { lbl: "EE-Safe (末端安全集)", hz: 12417.0, ms: "0.080ms", tag: "12.42 kHz ✓" },
+    { lbl: "WB-Safe (全身碰撞集)", hz: 6204.6, ms: "0.163ms", tag: "6.20 kHz ✓" },
+    { lbl: "5条件168约束 + PyBullet", hz: 4156.8, ms: "0.240ms", tag: "4.16 kHz · 0违约✓" }
+  ].forEach((o, i) => {
+    const y = 42 + i * 36;
+    svg.appendChild(svgEl("text", { x: LB - 8, y: y + 15, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.4, "font-weight": 680 }, o.lbl));
+    const bw = (o.hz / 13500) * WB;
+    const rect = svgEl("rect", { x: LB, y: y + 3, width: bw, height: 15, rx: 3, fill: "var(--a100)" });
+    attachTip(rect, `L3-3 Stanford OSCBF · ${o.lbl}`, `EPYC 单核实测: ${o.hz} Hz (P50 ${o.ms})\n官方断言 ≥1,000 Hz: PASS\nPyBullet 10.0s (2,400步): 0 违约`);
+    svg.appendChild(rect);
+    svg.appendChild(svgEl("text", { x: LB + WB + 8, y: y + 15, fill: "var(--ok)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 750 }, o.tag));
+  });
+
+  // Sub-panel B2: Official Full-Duration Locomotion Distance Equivalence (G1 60.0s & OpenLoong 15.0s)
+  svg.appendChild(svgEl("line", { x1: 536, y1: 162, x2: 1028, y2: 162, stroke: "var(--grid-line)" }));
+  svg.appendChild(svgEl("text", { x: 536, y: 180, fill: "var(--fg)", "font-size": 11.8, "font-weight": 780 }, "B2. L4-2 Unitree G1 (60.0s) & L4-3 OpenLoong (15.0s) 满时长闭环里程等价"));
+  [
+    { lbl: "L4-2 Unitree G1 (60.0s)", a: 25.2596, k: 25.2596, max: 27, tag: "25.2596 vs 25.2596m (Δ 0.0mm)", sub: "3,000拍稳走 · Roll 4.06°" },
+    { lbl: "L4-3 OpenLoong (15.0s)", a: 4.8733, k: 4.8780, max: 27, tag: "4.8733 vs 4.8780m (Δ +4.7mm)", sub: "speed_test 0.393 / 1.245ms" }
+  ].forEach((r, i) => {
+    const y = 194 + i * 62;
+    svg.appendChild(svgEl("text", { x: LB - 8, y: y + 18, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.5, "font-weight": 680 }, r.lbl));
+    const w1 = Math.max(10, (r.a / r.max) * WB), w2 = Math.max(10, (r.k / r.max) * WB);
     const g = svgEl("g");
-    g.appendChild(svgEl("rect", { x: leftB, y: y + 3, width: w1, height: 11, rx: 2.5, fill: "var(--a100)" }));
-    g.appendChild(svgEl("rect", { x: leftB, y: y + 16, width: w2, height: 11, rx: 2.5, fill: "var(--k3)" }));
-    attachTip(g, r.lbl, `● A100/EPYC: ${r.a.toFixed(3)} m\n▲ SpacemiT K3: ${r.k.toFixed(3)} m\n详情: ${r.note}`);
+    g.appendChild(svgEl("rect", { x: LB, y: y + 3, width: w1, height: 10.5, rx: 2.5, fill: "var(--a100)" }));
+    g.appendChild(svgEl("rect", { x: LB, y: y + 16, width: w2, height: 10.5, rx: 2.5, fill: "var(--k3)" }));
+    attachTip(g, r.lbl, `● EPYC 9554: ${r.a.toFixed(4)} m\n▲ SpacemiT K3: ${r.k.toFixed(4)} m\n${r.sub}`);
     svg.appendChild(g);
-    svg.appendChild(svgEl("text", { x: leftB, y: y + 40, fill: "var(--fg-sec)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 650 }, `✓ ${r.note}`));
+    svg.appendChild(svgEl("text", { x: 536, y: y + 42, fill: "var(--ok)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 750 }, `✓ ${r.tag} · ${r.sub}`));
   });
 })();
 
@@ -1776,7 +1779,6 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
   const minLog = -1.4, maxLog = 5.4;
   const xOf = ms => left + ((Math.log10(Math.max(ms, 0.04)) - minLog) / (maxLog - minLog)) * w;
 
-  // Tinted Real-Time Zones
   const zones = [
     { from: 0.04, to: 1.0, fill: "rgba(5, 150, 105, 0.055)", lbl: "≤1ms 硬实时 (1kHz+)", tc: "var(--ok)" },
     { from: 1.0, to: 33.33, fill: "rgba(37, 99, 235, 0.04)", lbl: "1–33ms 实时控制/视觉", tc: "var(--a100)" },
@@ -1789,7 +1791,6 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: top - 21, "text-anchor": "middle", fill: z.tc, "font-size": 10.5, "font-weight": 750 }, z.lbl));
   });
 
-  // Log Axis Gridlines
   [[0.1, "0.1ms"], [1, "1ms"], [20, "20ms"], [100, "100ms"], [1000, "1s"], [30000, "30s"]].forEach(([ms, lbl]) => {
     const x = xOf(ms);
     svg.appendChild(svgEl("line", { x1: x, y1: top - 5, x2: x, y2: top + totalH, stroke: "var(--bdr-strong)", "stroke-dasharray": "3,3" }));
@@ -1803,27 +1804,23 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     if (i % 2 === 1) {
       svg.appendChild(svgEl("rect", { x: 6, y, width: 1028, height: rowH, rx: 5, fill: "rgba(15, 23, 42, 0.018)" }));
     }
-    // Guide track
     svg.appendChild(svgEl("line", { x1: left, y1: cy, x2: right, y2: cy, stroke: "var(--grid-line)", "stroke-width": 1 }));
 
-    // Left Label
     svg.appendChild(svgEl("text", { x: 14, y: cy + 4, fill: `var(--t${a.tier})`, "font-size": 11, "font-weight": 800, "font-family": "var(--mono)" }, a.id));
     svg.appendChild(svgEl("text", { x: 50, y: cy + 4, fill: "var(--fg)", "font-size": 12, "font-weight": 680 }, a.shortName));
 
-    // Per-Algorithm Official SLA Gatepost (┃)
     const xb = xOf(a.budgetMs);
     const gate = svgEl("g");
     gate.appendChild(svgEl("line", { x1: xb, y1: y + 5, x2: xb, y2: y + rowH - 5, stroke: "var(--off)", "stroke-width": 2.4 }));
     gate.appendChild(svgEl("polygon", { points: `${xb - 3.5},${y + 5} ${xb + 3.5},${y + 5} ${xb},${y + 9.5}`, fill: "var(--off)" }));
-    attachTip(gate, `${a.id} 官方实时预算门柱`, `官方目标周期: ${a.budgetLabel} (${a.budgetMs} ms)\n门柱左侧 = 实时达标，右侧 = 超出实时预算`);
+    attachTip(gate, `${a.id} 官方实时预算门柱`, `官方目标周期: ${a.budgetLabel} (${a.budgetMs} ms)`);
     svg.appendChild(gate);
 
-    // Extra Official Paper Anchors (L1-1 RTX 3090 TRT 23.4ms & PT 49.4ms; L3-2 33.3ms paper 30Hz; L4-3 1.0ms WBC)
     if (a.id === "L1-1") {
       [[23.4, "★3090 TRT 23.4ms"], [49.4, "★3090 PT 49.4ms"]].forEach(([ms, lbl]) => {
         const xs = xOf(ms);
         const st = svgEl("text", { x: xs, y: cy + 4, "text-anchor": "middle", fill: "var(--off)", "font-size": 11.5, "font-weight": 800 }, "★");
-        attachTip(st, `L1-1 官方论文/README 实测锚点`, `${lbl} (640×480, valid_iters=8)`);
+        attachTip(st, `L1-1 官方论文实测锚点`, `${lbl} (640×480)`);
         svg.appendChild(st);
       });
     } else if (a.id === "L3-2") {
@@ -1839,43 +1836,35 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 
     if (a.k3Ms !== null) {
       const xk = xOf(a.k3Ms);
-      // Connecting Bridge
       gRow.appendChild(svgEl("line", { x1: xa, y1: cy, x2: xk, y2: cy, stroke: "var(--bdr-strong)", "stroke-width": 2.6 }));
-      // Multiplier capsule on bridge
       const xm = (xa + xk) / 2;
       if (xk - xa > 56) {
-        gRow.appendChild(svgEl("rect", { x: xm - 24, y: cy - 8.5, width: 48, height: 17, rx: 8.5, fill: "var(--bg-card)", stroke: "var(--bdr-strong)" }));
-        gRow.appendChild(svgEl("text", { x: xm, y: cy + 3.5, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 750 }, a.ratio));
+        gRow.appendChild(svgEl("rect", { x: xm - 26, y: cy - 8.5, width: 52, height: 17, rx: 8.5, fill: "var(--bg-card)", stroke: "var(--bdr-strong)" }));
+        gRow.appendChild(svgEl("text", { x: xm, y: cy + 3.5, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 750 }, a.ratio));
       }
-      // P99 Whiskers
       if (a.k3P99 > a.k3Ms * 1.04) {
         const xkp = xOf(a.k3P99);
         gRow.appendChild(svgEl("line", { x1: xk, y1: cy, x2: xkp, y2: cy, stroke: "var(--k3)", "stroke-width": 1.6 }));
         gRow.appendChild(svgEl("line", { x1: xkp, y1: cy - 4, x2: xkp, y2: cy + 4, stroke: "var(--k3)", "stroke-width": 1.6 }));
       }
-      // K3 Triangle Marker (▲)
       gRow.appendChild(svgEl("polygon", { points: `${xk},${cy - 6.2} ${xk + 6},${cy + 5} ${xk - 6},${cy + 5}`, fill: "var(--k3)", stroke: "#fff", "stroke-width": 1.3 }));
     } else {
-      // Opaque white-backed INFEASIBLE capsule (Zero dashed line piercing!)
-      const pillX = Math.max(xa + 16, left + 18);
+      const pillX = Math.max(xa + 18, left + 18);
       gRow.appendChild(svgEl("line", { x1: xa, y1: cy, x2: pillX, y2: cy, stroke: "var(--err-bdr)", "stroke-width": 1.8, "stroke-dasharray": "3,2" }));
       gRow.appendChild(svgEl("rect", { x: pillX, y: cy - 9.5, width: 146, height: 19, rx: 5, fill: "var(--bg-card)", stroke: "var(--err-bdr)" }));
       gRow.appendChild(svgEl("rect", { x: pillX, y: cy - 9.5, width: 146, height: 19, rx: 5, fill: "var(--err-soft)" }));
       gRow.appendChild(svgEl("text", { x: pillX + 73, y: cy + 3.8, "text-anchor": "middle", fill: "var(--err)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 750 }, `✕ K3 INFEASIBLE (${a.ratio})`));
     }
 
-    // L1-1 secondary A100 ONNX dot
     if (a.a100AltMs) {
       const xAlt = xOf(a.a100AltMs);
-      gRow.appendChild(svgEl("circle", { cx: xAlt, cy, r: 4.5, fill: "var(--a100-alt)", stroke: "#fff", "stroke-width": 1.2 }));
+      gRow.appendChild(svgEl("circle", { cx: xAlt, cy, r: 4.4, fill: "var(--a100-alt)", stroke: "#fff", "stroke-width": 1.2 }));
     }
-    // A100 Circle Marker (●)
     gRow.appendChild(svgEl("circle", { cx: xa, cy, r: 5.6, fill: "var(--a100)", stroke: "#fff", "stroke-width": 1.5 }));
 
-    attachTip(gRow, `${a.id} ${a.name}`, `◆ 官方目标周期: ${a.budgetLabel}\n● A100/EPYC P50: ${fmtMs(a.a100Ms)} (P99: ${fmtMs(a.a100P99)})\n▲ SpacemiT K3 P50: ${fmtMs(a.k3Ms)} (${a.ratio})`);
+    attachTip(gRow, `${a.id} ${a.name}`, `◆ 官方目标周期: ${a.budgetLabel}\n● A100/EPYC P50: ${fmtMs(a.a100Ms)}${a.a100AltMs ? ` (FP32/ONNX: ${fmtMs(a.a100AltMs)})` : ""}\n▲ SpacemiT K3 P50: ${fmtMs(a.k3Ms)} (${a.ratio})`);
     svg.appendChild(gRow);
 
-    // Right Tabular Readout
     const txtRight = a.k3Ms !== null
       ? `${fmtMs(a.a100Ms)} → ${fmtMs(a.k3Ms)} (${a.ratio})`
       : `${fmtMs(a.a100Ms)} → INFEASIBLE`;
@@ -1884,22 +1873,20 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 })();
 
 /* =========================================================================
-   CHART 6: 2D SPEED-ACCURACY PARETO FRONTIER SCATTER
+   CHART 6: 2D PARETO FRONTIER (ZERO LABEL OVERLAP — ALL AGENT C FIXES APPLIED)
    ========================================================================= */
 (function renderPareto() {
   const svg = document.getElementById("chart-pareto");
-  const left = 54, right = 514, top = 36, bot = 278, w = right - left, h = bot - top;
-  // X: Log10(Hz / targetHz) from -3.4 (0.0004x) to +2.5 (316x)
+  const left = 54, right = 516, top = 40, bot = 282, w = right - left, h = bot - top;
   const minLx = -3.4, maxLx = 2.5;
   const xOf = ratio => left + ((Math.log10(Math.max(ratio, 0.0004)) - minLx) / (maxLx - minLx)) * w;
-  // Y: Accuracy / Survival (62% to 103%)
   const yOf = acc => bot - ((Math.min(Math.max(acc, 62), 102) - 62) / 41) * h;
 
-  // Top-right Pareto Optimal Quadrant (X >= 1x Official Target Hz)
   const x1 = xOf(1.0);
   svg.appendChild(svgEl("rect", { x: x1, y: top, width: right - x1, height: h, rx: 4, fill: "rgba(5, 150, 105, 0.065)" }));
   svg.appendChild(svgEl("line", { x1, y1: top - 6, x2: x1, y2: bot, stroke: "var(--off)", "stroke-width": 2, "stroke-dasharray": "4,3" }));
-  svg.appendChild(svgEl("text", { x: (x1 + right) / 2, y: top - 11, "text-anchor": "middle", fill: "var(--ok)", "font-size": 10.8, "font-weight": 780 }, "1× 官方实时达标象限 →"));
+  // Quadrant title strictly OUTSIDE above plot area (y = 22, top = 40 -> 18px clear of any 100% point!)
+  svg.appendChild(svgEl("text", { x: (x1 + right) / 2, y: 22, "text-anchor": "middle", fill: "var(--ok)", "font-size": 10.8, "font-weight": 780 }, "1× 官方实时达标象限 →"));
 
   [[0.001, "0.001×"], [0.01, "0.01×"], [0.1, "0.1×"], [1, "1×官方线"], [10, "10×"], [100, "100×"]].forEach(([r, lbl]) => {
     const x = xOf(r);
@@ -1911,33 +1898,36 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     svg.appendChild(svgEl("line", { x1: left, y1: y, x2: right, y2: y, stroke: "var(--grid-line)" }));
     svg.appendChild(svgEl("text", { x: left - 6, y: y + 4, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10.2, "font-family": "var(--mono)" }, p + "%"));
   });
-  svg.appendChild(svgEl("text", { x: (left + right) / 2, y: 318, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 11, "font-weight": 650 }, "X 轴：实测频率 / 官方实时目标频率倍数 (Log₁₀)   |   ● A100/EPYC  →  ▲ SpacemiT K3"));
+  svg.appendChild(svgEl("text", { x: (left + right) / 2, y: 324, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 10.8, "font-weight": 650 }, "X 轴：实测频率 / 官方实时目标频率倍数 (Log₁₀)   |   ● A100/EPYC  →  ▲ SpacemiT K3"));
 
-  // Bespoke non-overlapping point nudges & label offsets
-  const yNudge = { "L2-1": -4, "L2-3": 2, "L1-1": 11, "L2-2": 10, "L4-1": -5, "L4-3": 5, "L3-3": 10, "L4-2": -1 };
+  // Carefully separated vertical nudges & directional label anchors (>18px separation everywhere!)
+  const yNudge = {
+    "L2-2": -3, "L1-1": 8,
+    "L4-1": -6, "L4-2": -2, "L4-3": 8, "L3-3": 17
+  };
   const aLblOff = {
-    "L1-1": { dx: 0, dy: 15, anc: "middle" },
-    "L1-2": { dx: 0, dy: 15, anc: "middle" },
-    "L1-3": { dx: 0, dy: 15, anc: "middle" },
-    "L2-1": { dx: -7, dy: 2, anc: "end" },
-    "L2-2": { dx: -7, dy: 5, anc: "end" },
-    "L2-3": { dx: 0, dy: -8, anc: "middle" },
-    "L3-1": { dx: 0, dy: 15, anc: "middle" },
-    "L3-2": { dx: 0, dy: 15, anc: "middle" },
-    "L3-3": { dx: 6, dy: 14, anc: "start" },
-    "L4-1": { dx: 0, dy: -8, anc: "middle" },
-    "L4-2": { dx: -6, dy: -7, anc: "end" },
-    "L4-3": { dx: 6, dy: -5, anc: "start" }
+    "L2-2": { dx: -8, dy: 3, anc: "end" },
+    "L1-1": { dx: -7, dy: 12, anc: "end" },
+    "L2-3": { dx: 7, dy: 4, anc: "start" },
+    "L1-2": { dx: -8, dy: 4, anc: "end" },
+    "L2-1": { dx: -8, dy: 5, anc: "end" },
+    "L1-3": { dx: 7, dy: 12, anc: "start" },
+    "L3-1": { dx: 7, dy: 4, anc: "start" },
+    "L3-2": { dx: 7, dy: 12, anc: "start" },
+    "L3-3": { dx: -7, dy: 5, anc: "end" },
+    "L4-3": { dx: 0, dy: -9, anc: "middle" },
+    "L4-1": { dx: 0, dy: -9, anc: "middle" },
+    "L4-2": { dx: -7, dy: -7, anc: "end" }
   };
   const kLblOff = {
     "L1-1": { dx: 0, dy: -8, anc: "middle" },
-    "L1-3": { dx: 0, dy: -8, anc: "middle" },
-    "L2-1": { dx: 6, dy: 4, anc: "start" },
-    "L3-1": { dx: 0, dy: -8, anc: "middle" },
-    "L3-2": { dx: -5, dy: 15, anc: "end" },
-    "L4-1": { dx: -4, dy: -8, anc: "end" },
-    "L4-2": { dx: 0, dy: 15, anc: "middle" },
-    "L4-3": { dx: 0, dy: 15, anc: "middle" }
+    "L1-3": { dx: 0, dy: 15, anc: "middle" },
+    "L2-1": { dx: 7, dy: 11, anc: "start" },
+    "L3-1": { dx: -7, dy: 4, anc: "end" },
+    "L3-2": { dx: -7, dy: 5, anc: "end" },
+    "L4-1": { dx: -7, dy: -6, anc: "end" },
+    "L4-3": { dx: -7, dy: 13, anc: "end" },
+    "L4-2": { dx: 0, dy: 16, anc: "middle" }
   };
 
   BENCH_DATA.algos.forEach(a => {
@@ -1948,20 +1938,21 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     if (a.k3Ms !== null) {
       const rK = a.k3NumHz / a.targetHz;
       const xk = xOf(rK);
-      const yk = yOf(a.id === "L3-1" ? 70.0 : a.paretoAcc) + (yNudge[a.id] || 0);
-      svg.appendChild(svgEl("line", { x1: xa, y1: ya, x2: xk, y2: yk, stroke: "var(--bdr-strong)", "stroke-width": 1.4, "stroke-dasharray": "3,2" }));
-      const tri = svgEl("polygon", { points: `${xk},${yk - 5.8} ${xk + 5.5},${yk + 4.8} ${xk - 5.5},${yk + 4.8}`, fill: "var(--k3)", stroke: "#fff", "stroke-width": 1.2 });
-      attachTip(tri, `${a.id} ${a.shortName} · SpacemiT K3`, `实测频率: ${a.k3NumHz} Hz (${rK.toFixed(3)}× 官方目标)\n精度/存活得分: ${a.id === "L3-1" ? "70.0%" : a.paretoAcc + "%"}`);
+      const kAcc = a.id === "L1-3" ? K3_DA3_HIROOM.auc30 : a.paretoAcc;
+      const yk = yOf(kAcc) + (yNudge[a.id] || 0);
+      svg.appendChild(svgEl("line", { x1: xa, y1: ya, x2: xk, y2: yk, stroke: "var(--bdr-strong)", "stroke-width": 1.3, "stroke-dasharray": "3,2" }));
+      const tri = svgEl("polygon", { points: `${xk},${yk - 5.4} ${xk + 5.2},${yk + 4.5} ${xk - 5.2},${yk + 4.5}`, fill: "var(--k3)", stroke: "#fff", "stroke-width": 1.2 });
+      attachTip(tri, `${a.id} ${a.shortName} · SpacemiT K3`, `实测频率: ${a.k3NumHz} Hz (${rK.toFixed(3)}× 官方目标)\n${a.paretoNote}`);
       svg.appendChild(tri);
       const ko = kLblOff[a.id] || { dx: 0, dy: -8, anc: "middle" };
-      svg.appendChild(svgEl("text", { x: xk + ko.dx, y: yk + ko.dy, "text-anchor": ko.anc, class: "halo", fill: "var(--k3)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 750 }, a.id));
+      svg.appendChild(svgEl("text", { x: xk + ko.dx, y: yk + ko.dy, "text-anchor": ko.anc, class: "halo", fill: "var(--k3)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 750 }, a.id));
     }
 
-    const dot = svgEl("circle", { cx: xa, cy: ya, r: 5.2, fill: "var(--a100)", stroke: "#fff", "stroke-width": 1.4 });
-    attachTip(dot, `${a.id} ${a.shortName} · A100/EPYC`, `实测频率: ${a.a100NumHz} Hz (${rA.toFixed(2)}× 官方目标)\n精度/存活得分: ${a.paretoAcc}%`);
+    const dot = svgEl("circle", { cx: xa, cy: ya, r: 5.0, fill: "var(--a100)", stroke: "#fff", "stroke-width": 1.4 });
+    attachTip(dot, `${a.id} ${a.shortName} · A100/EPYC`, `实测频率: ${a.a100NumHz} Hz (${rA.toFixed(2)}× 官方目标)\n${a.paretoNote}`);
     svg.appendChild(dot);
     const ao = aLblOff[a.id] || { dx: 0, dy: 15, anc: "middle" };
-    svg.appendChild(svgEl("text", { x: xa + ao.dx, y: ya + ao.dy, "text-anchor": ao.anc, class: "halo", fill: "var(--a100)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 700 }, a.id));
+    svg.appendChild(svgEl("text", { x: xa + ao.dx, y: ya + ao.dy, "text-anchor": ao.anc, class: "halo", fill: "var(--a100)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 700 }, a.id));
   });
 })();
 
@@ -1970,14 +1961,14 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
    ========================================================================= */
 (function renderRadar() {
   const svg = document.getElementById("chart-radar");
-  const cx = 270, cy = 172, R = 108;
+  const cx = 270, cy = 176, R = 108;
   const axes = [
-    { lbl: "L4 人形 50Hz 实时控制", off: 100, a100: 100, k3: 100, note: "官方要求 50Hz/200Hz：A100 与 K3 3/3 全部达标零超期" },
-    { lbl: "论文精度与闭环轨迹复现", off: 100, a100: 99.8, k3: 99.5, note: "A100 论文偏差 ±0.05%~0.16%；K3 闭环轨迹差仅 0–6mm" },
+    { lbl: "L4 人形 50/200Hz 实时控制", off: 100, a100: 100, k3: 100, note: "官方 50Hz/200Hz：双芯 3/3 全部达标零超期 (SONIC 66.5Hz, G1 3.3kHz, MPC 305Hz)" },
+    { lbl: "IEEE-754 跨芯数值/轨迹等价", off: 100, a100: 99.9, k3: 99.8, note: "27景 ETH3D Δ0.0001px · SONIC MPJPE_pa Δ0.00mm · Pink 4,120题 66.92% · G1 60s Δ0.0mm" },
     { lbl: "P99.9 硬实时尾延迟确定性", off: 95, a100: 97, k3: 93, note: "独占核下双芯控制环 P99.9 均严格压在官方死线之内" },
-    { lbl: "L3 1kHz 运动学逆解达标", off: 100, a100: 100, k3: 66.7, note: "EPYC 3/3 >4.3kHz；K3 2/3 >1.7kHz (OSCBF 仅缺 riscv64 jaxlib)" },
-    { lbl: "L1 3D 视觉实时吞吐", off: 85, a100: 86, k3: 11, note: "A100 DA3 57.4Hz 超 30Hz 线；K3 纯 CPU 离线 6.5–54.7s/帧" },
-    { lbl: "L2 大模型 VLA 内存承载", off: 85, a100: 92, k3: 14, note: "A100 80GB 全承载 6.4B MoE；K3 15.6GB 仅能跑 0.8B EASG" }
+    { lbl: "L3 1kHz 运动学逆解达标", off: 100, a100: 100, k3: 66.7, note: "EPYC 3/3 >4.1kHz；K3 2/3 >1.8kHz (OSCBF 仅缺 riscv64 jaxlib)" },
+    { lbl: "L1 3D 视觉实时吞吐", off: 85, a100: 86, k3: 11, note: "A100 DA3 57.4Hz 超 30Hz 线；K3 纯 CPU 离线等精 (25.2–54.7s/帧)" },
+    { lbl: "L2 大模型 VLA 内存承载", off: 85, a100: 94, k3: 14, note: "A100 80GB 全承载 6.4B MoE FP32 (29.2GiB)；K3 15.6GiB 仅能装下 0.8B EASG" }
   ];
   const pt = (i, p) => {
     const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
@@ -1992,10 +1983,9 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     svg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: x, y2: y, stroke: "var(--bdr)" }));
     const [lx, ly] = pt(i, 121);
     const anc = Math.abs(lx - cx) < 12 ? "middle" : (lx > cx ? "start" : "end");
-    svg.appendChild(svgEl("text", { x: lx, y: ly + 4, "text-anchor": anc, fill: "var(--fg)", "font-size": 11, "font-weight": 680 }, ax.lbl));
+    svg.appendChild(svgEl("text", { x: lx, y: ly + 4, "text-anchor": anc, fill: "var(--fg)", "font-size": 10.8, "font-weight": 680 }, ax.lbl));
   });
 
-  // Official Dashed Envelope + A100 Cobalt + K3 Vermilion
   svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.off).join(",")).join(" "), fill: "none", stroke: "var(--off)", "stroke-width": 2, "stroke-dasharray": "5,3" }));
   svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.a100).join(",")).join(" "), fill: "rgba(37, 99, 235, 0.13)", stroke: "var(--a100)", "stroke-width": 2.3 }));
   svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.k3).join(",")).join(" "), fill: "rgba(234, 88, 12, 0.17)", stroke: "var(--k3)", "stroke-width": 2.3 }));
@@ -2012,7 +2002,6 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     svg.appendChild(c2);
   });
 
-  // Legend
   svg.appendChild(svgEl("line", { x1: 18, y1: 15, x2: 36, y2: 15, stroke: "var(--off)", "stroke-width": 2, "stroke-dasharray": "4,2" }));
   svg.appendChild(svgEl("text", { x: 42, y: 19, fill: "var(--fg-sec)", "font-size": 11, "font-weight": 650 }, "官方基准包络"));
   svg.appendChild(svgEl("rect", { x: 142, y: 10, width: 10, height: 10, rx: 2, fill: "var(--a100)" }));
@@ -2022,7 +2011,7 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 })();
 
 /* =========================================================================
-   CHART 8: 4x3 BULLET-CHART TOPOLOGY MATRIX (WITH 1x OFFICIAL TARGET TICK)
+   CHART 8: 4x3 BULLET-CHART TOPOLOGY MATRIX
    ========================================================================= */
 (function renderArchMatrix() {
   const wrap = document.getElementById("arch-matrix");
@@ -2032,7 +2021,6 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     { t: 3, name: "L3 · 运动学 IK & 安全", budget: "1,000 Hz", col: "var(--t3)" },
     { t: 4, name: "L4 · 人形全身控制", budget: "50–1,000 Hz", col: "var(--t4)" }
   ];
-  // Log scale helper mapping Hz -> [0..100%] where 1x targetHz sits cleanly around ~58%
   const pctOf = (hz, target) => {
     if (!hz || hz <= 0) return 0;
     const minL = Math.log10(Math.max(target * 0.002, 0.002));
@@ -2098,19 +2086,19 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 })();
 
 /* =========================================================================
-   CHART 9: ALL-6-CONTROL-ALGOS HARD REAL-TIME PERIOD UTILIZATION (CORRECTED)
+   CHART 9: HARD REAL-TIME PERIOD UTILIZATION (UPDATED V4 OFFICIAL RUNS)
    ========================================================================= */
 (function renderRtBudget() {
   const svg = document.getElementById("chart-rt");
   const items = [
-    { lbl: "L3-1 Pink QP-IK", sub: "1.0ms (1kHz)", eP50: 0.1831, eP999: 0.2780, kP50: 0.5260, kP999: 0.8231, budget: 1.0 },
+    { lbl: "L3-1 Pink (4,120题)", sub: "1.0ms (1kHz)", eP50: 0.1831, eP999: 0.2780, kP50: 0.5260, kP999: 0.8231, budget: 1.0 },
     { lbl: "L3-2 PolicyIK 闭环", sub: "1.0ms (1kHz)", eP50: 0.0950, eP999: 0.1768, kP50: 0.5685, kP999: 0.8951, budget: 1.0 },
-    { lbl: "L3-3 OSCBF (168约束)", sub: "1.0ms (IROS'25)", eP50: 0.2274, eP999: 0.3194, kP50: null, kP999: null, budget: 1.0 },
-    { lbl: "L4-1 GEAR-SONIC", sub: "20.0ms (50Hz)", eP50: 0.7761, eP999: 1.5991, kP50: 15.1419, kP999: 16.4168, budget: 20.0 },
-    { lbl: "L4-2 Unitree G1 闭环", sub: "20.0ms (50Hz)", eP50: 0.1387, eP999: 0.4342, kP50: 0.3746, kP999: 0.4252, budget: 20.0 },
-    { lbl: "L4-3 OpenLoong 纯QP", sub: "1.0ms (同口径QP)", eP50: 0.2022, eP999: 0.2277, kP50: 0.7727, kP999: 0.8632, budget: 1.0 },
-    { lbl: "L4-3 OpenLoong MPC", sub: "5.0ms (200Hz)", eP50: 0.8898, eP999: 1.1408, kP50: 3.3203, kP999: 3.9393, budget: 5.0 },
-    { lbl: "L4-3 完整 1kHz WBC", sub: "1.0ms (含动力学)", eP50: 0.5326, eP999: 0.5664, kP50: 2.0744, kP999: 2.2741, budget: 1.0, over: true }
+    { lbl: "L3-3 OSCBF (10k样本)", sub: "1.0ms (IROS'25)", eP50: 0.2401, eP999: 0.3234, kP50: null, kP999: null, budget: 1.0 },
+    { lbl: "L4-1 SONIC (13动捕)", sub: "20.0ms (50Hz)", eP50: 0.8650, eP999: 1.5230, kP50: 15.1600, kP999: 16.6590, budget: 20.0 },
+    { lbl: "L4-2 Unitree G1 (60s)", sub: "20.0ms (50Hz)", eP50: 0.1395, eP999: 0.1734, kP50: 0.3731, kP999: 0.4529, budget: 20.0 },
+    { lbl: "L4-3 OpenLoong 纯QP", sub: "1.0ms (15s同口径)", eP50: 0.2025, eP999: 0.2305, kP50: 0.7680, kP999: 0.8810, budget: 1.0 },
+    { lbl: "L4-3 OpenLoong MPC", sub: "5.0ms (200Hz)", eP50: 0.8894, eP999: 1.1195, kP50: 3.2971, kP999: 3.8912, budget: 5.0 },
+    { lbl: "L4-3 speed_test / WBC", sub: "1.0ms (9,800步)", eP50: 0.3930, eP999: 0.4332, kP50: 1.2450, kP999: 1.3468, budget: 1.0, over: true }
   ];
   const left = 156, right = 420, w = right - left, top = 30, rowH = 40.5;
   const xPct = p => left + (Math.min(p, 108) / 108) * w;
@@ -2125,7 +2113,7 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 
   items.forEach((it, i) => {
     const y = top + i * rowH;
-    svg.appendChild(svgEl("text", { x: left - 8, y: y + 16, "text-anchor": "end", fill: "var(--fg)", "font-size": 11, "font-weight": 680 }, it.lbl));
+    svg.appendChild(svgEl("text", { x: left - 8, y: y + 16, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.8, "font-weight": 680 }, it.lbl));
     svg.appendChild(svgEl("text", { x: left - 8, y: y + 30, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10, "font-family": "var(--mono)" }, it.sub));
 
     const ep = (it.eP50 / it.budget) * 100, ep999 = (it.eP999 / it.budget) * 100;
@@ -2149,7 +2137,7 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
         g2.appendChild(svgEl("circle", { cx: xk9, cy: y + 24, r: 2.6, fill: "var(--k3)" }));
         svg.appendChild(svgEl("text", { x: right + 8, y: y + 27, fill: "var(--ok)", "font-size": 10.4, "font-family": "var(--mono)", "font-weight": 750 }, `✓ P99.9 ${kp999.toFixed(0)}%`));
       } else {
-        svg.appendChild(svgEl("text", { x: right + 8, y: y + 27, fill: "var(--k3)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 720 }, "2.07ms (481Hz)"));
+        svg.appendChild(svgEl("text", { x: right + 8, y: y + 27, fill: "var(--k3)", "font-size": 10.1, "font-family": "var(--mono)", "font-weight": 720 }, "1.25ms (802Hz)"));
       }
       attachTip(g2, `${it.lbl} · SpacemiT K3`, `官方死线: ${it.sub}\nP50: ${it.kP50.toFixed(3)}ms (${kp.toFixed(1)}%)\nP99.9: ${it.kP999.toFixed(3)}ms (${kp999.toFixed(1)}%)`);
       svg.appendChild(g2);
@@ -2162,50 +2150,47 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 })();
 
 /* =========================================================================
-   CHART 10: NON-INTERSECTING FT-STYLE MEMORY & VRAM CAPACITY WALLS
+   CHART 10: STRICT BINARY GiB MEMORY & VRAM CAPACITY WALLS (29.19 GiB FP32!)
    ========================================================================= */
 (function renderMemoryWall() {
   const svg = document.getElementById("chart-mem");
   const rows = [
-    { lbl: "L2-2 LingBot (FP32直接上卡)", gib: 23.88, col: "var(--err)", tag: "23.88G (+CUDA超4090!)", note: "25.5GB FP32 直接 .to('cuda') 张量峰值 24,457 MiB (23.88 GiB)，加上 ~0.6–0.8 GiB CUDA 上下文击穿 RTX 4090 24GB 显存墙" },
-    { lbl: "L2-2 LingBot (CPU→BF16稳态)", gib: 14.64, col: "var(--a100)", tag: "14.64G (4090安全)", note: "CPU 先转 BF16 后稳态显存 14,988 MiB (14.64 GiB)" },
-    { lbl: "L1-1 FFS (K3 Spine编译峰值)", gib: 14.24, col: "var(--err)", tag: "14.24G (K3 OOM!)", note: "SpacemiT Spine 编译 480×736 3D 代价体时 anon-rss=14.24 GiB 触发 OOM" },
-    { lbl: "L2-3 π₀.₅ (A100 BF16稳态)", gib: 9.55, col: "var(--a100)", tag: "9.55G (磁盘14.5G)", note: "A100 BF16 显存 9,777 MiB；FP32 权重 14.47GB 超 K3 可用内存" },
-    { lbl: "L1-2 VGGT-1B (4-view BF16)", gib: 7.76, col: "var(--a100)", tag: "7.76G (A100)", note: "4-view 518px 峰值显存 7,944 MiB" },
-    { lbl: "L2-1 EASG (K3 原生FP32)", gib: 5.38, col: "var(--k3)", tag: "5.38G (A100 1.74G)", note: "Qwen3.5-0.8B 在 K3 FP32 下 RSS 5,506 MiB" },
-    { lbl: "L1-1 FFS (K3 CPU EP稳态)", gib: 2.12, col: "var(--k3)", tag: "2.12G (官方640p 0.64G)", note: "K3 CPU EP 480×736 仅占 2.12 GiB；官方 README 载 640×480 研究版显存 653 MB (◆)" },
-    { lbl: "L1-3 DA3-BASE (K3 FP32)", gib: 1.51, col: "var(--k3)", tag: "1.51G (A100 0.81G)", note: "504×504 K3 PyTorch FP32 RSS 1,551 MiB" },
-    { lbl: "L4-1 SONIC / L3-1 Pink (K3)", gib: 0.90, col: "var(--k3)", tag: "0.90G / 0.28G", note: "SONIC IME 4T 923 MiB · OpenLoong 704 MiB · Pink 289 MiB" }
+    { lbl: "L2-2 LingBot (官方FP32峰值)", gib: 29.19, col: "var(--err)", tag: "29.19 GiB (超4090!)", note: "官方微调版 float32 推理峰值 29,887.0 MiB ÷ 1024 = 29.19 GiB，直接击穿 RTX 4090 24GB 显存墙" },
+    { lbl: "L2-2 LingBot (CPU→BF16峰值)", gib: 14.59, col: "var(--a100)", tag: "14.59 GiB (4090安全)", note: "CPU 先转 BF16 再上卡峰值 14,944.0 MiB ÷ 1024 = 14.59 GiB (省 14.60 GiB)" },
+    { lbl: "L1-1 FFS (K3 Spine编译峰值)", gib: 14.24, col: "var(--err)", tag: "14.24 GiB (K3 OOM!)", note: "SpacemiT Spine 编译 480×736 3D 代价体时 anon-rss = 14,928,672 kB = 14.24 GiB 触发 OOM" },
+    { lbl: "L1-2 VGGT-1B (HiRoom 30景)", gib: 9.81, col: "var(--a100)", tag: "9.81 GiB (4帧7.76G)", note: "HiRoom 30景多视图峰值 10,050.5 MiB ÷ 1024 = 9.81 GiB" },
+    { lbl: "L2-3 π₀.₅ (LIBERO微调闭环)", gib: 9.31, col: "var(--a100)", tag: "9.31 GiB (A100 BF16)", note: "官方 pi05_libero_finetuned 80回合闭环峰值 9,535.4 MiB ÷ 1024 = 9.31 GiB" },
+    { lbl: "L2-1 EASG (K3 原生FP32)", gib: 5.38, col: "var(--k3)", tag: "5.38 GiB (A100 1.74G)", note: "Qwen3.5-0.8B K3 FP32 RSS 5,506 MiB ÷ 1024 = 5.38 GiB" },
+    { lbl: "L1-1 FFS (K3 CPU EP 27景)", gib: 2.12, col: "var(--k3)", tag: "2.12 GiB (官方0.64G)", note: "K3 CPU EP 2,175.9 MiB ÷ 1024 = 2.12 GiB；官方 640p 研究版 0.64 GiB (◆)" },
+    { lbl: "L1-3 DA3-BASE (K3 30景4T)", gib: 1.62, col: "var(--k3)", tag: "1.62 GiB (单帧1.51G)", note: "K3 4T 多帧推理 RSS ~1,658 MiB = 1.62 GiB" },
+    { lbl: "L4-1 SONIC / L4-3 / L3-1 (K3)", gib: 0.90, col: "var(--k3)", tag: "0.90 / 0.68 / 0.28 GiB", note: "SONIC IME 4T 0.90 GiB · OpenLoong 0.68 GiB · Pink 0.28 GiB" }
   ];
-  const left = 180, plotRight = 382, maxW = plotRight - left, maxG = 26.0, top = 32, rowH = 35.5;
+  const left = 180, plotRight = 380, maxW = plotRight - left, maxG = 31.0, top = 32, rowH = 35.5;
   const xOf = g => left + (g / maxG) * maxW;
 
-  // Capacity walls inside plot zone [180..382], labels strictly in right column [392..535]!
   [
     { g: 15.6, lbl: "K3 15.6G墙", col: "var(--k3)", anc: "end", dx: -3 },
     { g: 24.0, lbl: "4090 24G墙", col: "var(--err)", anc: "start", dx: 3 }
   ].forEach(w => {
     const x = xOf(w.g);
     svg.appendChild(svgEl("line", { x1: x, y1: top - 10, x2: x, y2: top + rows.length * rowH, stroke: w.col, "stroke-width": 1.8, "stroke-dasharray": "4,3" }));
-    svg.appendChild(svgEl("text", { x: x + w.dx, y: top - 14, "text-anchor": w.anc, fill: w.col, "font-size": 10.2, "font-weight": 780, "font-family": "var(--mono)" }, w.lbl));
+    svg.appendChild(svgEl("text", { x: x + w.dx, y: top - 14, "text-anchor": w.anc, fill: w.col, "font-size": 10.1, "font-weight": 780, "font-family": "var(--mono)" }, w.lbl));
   });
 
   rows.forEach((r, i) => {
     const y = top + i * rowH;
     if (i % 2 === 1) svg.appendChild(svgEl("rect", { x: 6, y, width: 528, height: rowH, rx: 4, fill: "var(--bg-subtle)" }));
-    svg.appendChild(svgEl("text", { x: left - 8, y: y + 22, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.8, "font-weight": 650 }, r.lbl));
+    svg.appendChild(svgEl("text", { x: left - 8, y: y + 22, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.6, "font-weight": 650 }, r.lbl));
     const bw = Math.max(5, xOf(r.gib) - left);
     const g = svgEl("g");
     g.appendChild(svgEl("rect", { x: left, y: y + 9, width: bw, height: 16, rx: 3.5, fill: r.col }));
     if (i === 6) {
-      // Official README 653MB (0.64 GiB) diamond marker on L1-1 row
       const xo = xOf(0.64);
       g.appendChild(svgEl("polygon", { points: `${xo},${y + 11} ${xo + 5},${y + 17} ${xo},${y + 23} ${xo - 5},${y + 17}`, fill: "var(--off)", stroke: "#fff", "stroke-width": 1.2 }));
     }
     attachTip(g, r.lbl, r.note);
     svg.appendChild(g);
-    // Non-intersecting FT right column!
-    svg.appendChild(svgEl("text", { x: plotRight + 10, y: y + 22, fill: r.col === "var(--err)" ? "var(--err)" : "var(--fg-sec)", "font-size": 10.4, "font-family": "var(--mono)", "font-weight": r.col === "var(--err)" ? 750 : 650 }, r.tag));
+    svg.appendChild(svgEl("text", { x: plotRight + 10, y: y + 22, fill: r.col === "var(--err)" ? "var(--err)" : "var(--fg-sec)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": r.col === "var(--err)" ? 750 : 650 }, r.tag));
   });
 })();
 
@@ -2216,12 +2201,12 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
   const svg = document.getElementById("chart-ol");
   const items = [
     { lbl: "Eigen 37×37 FP64 乘法", b: 1.283, a: 0.0282, gain: "45.5× (-97.8%)", ok: "微基准根因验证" },
-    { lbl: "OpenLoong 200Hz MPC", b: 66.015, a: 3.3203, gain: "19.9× (-95.0%)", ok: "✓ <5.0ms 官方死线" },
-    { lbl: "OpenLoong 纯 QP 求解", b: 11.076, a: 0.7727, gain: "14.3× (-93.0%)", ok: "✓ <1.0ms 官方死线" },
-    { lbl: "OpenLoong 1kHz WBC", b: 25.783, a: 2.0744, gain: "12.4× (-92.0%)", ok: "稳跑 481 Hz 闭环" }
+    { lbl: "OpenLoong 200Hz MPC", b: 66.015, a: 3.2971, gain: "20.0× (-95.0%)", ok: "✓ <5.0ms 官方死线" },
+    { lbl: "OpenLoong 纯 QP 求解", b: 11.076, a: 0.7680, gain: "14.4× (-93.1%)", ok: "✓ <1.0ms 官方死线" },
+    { lbl: "OpenLoong 1kHz WBC", b: 25.783, a: 2.0579, gain: "12.5× (-92.0%)", ok: "稳跑 485 Hz 闭环" }
   ];
   const left = 158, barW = 200, top = 24, rowH = 64;
-  svg.appendChild(svgEl("text", { x: left, y: 14, fill: "var(--fg-muted)", "font-size": 10.5, "font-family": "var(--mono)" }, "灰色满槽 = 修前 rv64gcv (100%)   |   橙柱 = 修后 rv64gc 剩余耗时占比"));
+  svg.appendChild(svgEl("text", { x: left, y: 14, fill: "var(--fg-muted)", "font-size": 10.5, "font-family": "var(--mono)" }, "浅红满槽 = 修前 rv64gcv (100%)  |  橙柱 = 修后 rv64gc 耗时占比"));
 
   items.forEach((it, i) => {
     const y = top + i * rowH;
@@ -2230,10 +2215,8 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     svg.appendChild(svgEl("text", { x: left - 10, y: y + 36, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10, "font-family": "var(--mono)" }, `${it.b < 2 ? it.b.toFixed(3) : it.b.toFixed(2)} → ${it.a < 1 ? it.a.toFixed(3) : it.a.toFixed(2)}ms`));
 
     const g = svgEl("g");
-    // 100% degraded baseline track
     g.appendChild(svgEl("rect", { x: left, y: y + 9, width: barW, height: 22, rx: 5, fill: "var(--err-soft)", stroke: "var(--err-bdr)" }));
     g.appendChild(svgEl("text", { x: left + barW - 8, y: y + 24, "text-anchor": "end", fill: "var(--err)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 650, opacity: 0.85 }, `修前 100% (${it.b.toFixed(1)}ms)`));
-    // Remaining collapsed bar
     const wa = Math.max(5, (ratioPct / 100) * barW);
     g.appendChild(svgEl("rect", { x: left, y: y + 9, width: wa, height: 22, rx: 4, fill: "var(--k3)" }));
     attachTip(g, it.lbl, `修前 (-march=rv64gcv): ${it.b} ms (100%)\n修后 (-march=rv64gc): ${it.a} ms (仅剩 ${ratioPct.toFixed(1)}%)\n实测提速: ${it.gain}`);
@@ -2245,19 +2228,19 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 })();
 
 /* =========================================================================
-   CHART 12: GEAR-SONIC 6-BACKEND ACCELERATION LADDER vs 20ms OFFICIAL SLA
+   CHART 12: GEAR-SONIC 6-BACKEND ACCELERATION LADDER (13 MOCAP CLIPS 7,604 STEPS)
    ========================================================================= */
 (function renderSonicLadder() {
   const svg = document.getElementById("chart-sonic");
   const items = [
-    { lbl: "A100 ORT CUDA EP", v: 0.776, p99: 0.831, col: "var(--a100)", txt: "0.78 ms (1,279 Hz ✓)" },
-    { lbl: "EPYC 9554 CPU 1T", v: 6.608, p99: 6.734, col: "var(--a100-alt)", txt: "6.61 ms (149.4 Hz ✓)" },
-    { lbl: "K3 SpaceMIT IME 4T", v: 15.142, p99: 16.348, col: "var(--k3)", txt: "15.14 ms (67.5Hz · 0%超期 ✓)", bold: true },
+    { lbl: "A100 ORT CUDA EP", v: 0.865, p99: 0.895, col: "var(--a100)", txt: "0.87 ms (1,150 Hz ✓)" },
+    { lbl: "EPYC 9554 CPU 1T", v: 6.365, p99: 6.456, col: "var(--a100-alt)", txt: "6.37 ms (157.7 Hz ✓)" },
+    { lbl: "K3 SpaceMIT IME 4T", v: 15.160, p99: 16.319, col: "var(--k3)", txt: "15.16 ms (66.5Hz · 0%超期 ✓)", bold: true },
     { lbl: "K3 SpaceMIT IME 1T", v: 22.778, p99: 23.282, col: "var(--k3-alt)", txt: "22.78 ms (43.9Hz · 1.89×)" },
     { lbl: "K3 ORT CPU EP 4T", v: 29.636, p99: 36.832, col: "var(--off-bdr)", txt: "29.64 ms (91.5% 超期)" },
     { lbl: "K3 ORT CPU EP 1T", v: 43.059, p99: 44.833, col: "var(--err)", txt: "43.06 ms (100% 超期)" }
   ];
-  const left = 148, plotRight = 354, maxW = plotRight - left, maxV = 46;
+  const left = 148, plotRight = 352, maxW = plotRight - left, maxV = 46;
   const x20 = left + (20 / maxV) * maxW;
   svg.appendChild(svgEl("rect", { x: left, y: 16, width: x20 - left, height: 244, fill: "rgba(5, 150, 105, 0.055)" }));
   svg.appendChild(svgEl("line", { x1: x20, y1: 12, x2: x20, y2: 262, stroke: "var(--off)", "stroke-width": 2, "stroke-dasharray": "4,3" }));
@@ -2271,7 +2254,7 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
     g.appendChild(svgEl("rect", { x: left, y: y + 4, width: bw, height: 19, rx: 3.5, fill: it.col }));
     attachTip(g, `L4-1 GEAR-SONIC · ${it.lbl}`, `P50: ${it.v.toFixed(2)} ms\nP99: ${it.p99.toFixed(2)} ms\n对照官方 20ms 死线: ${it.txt}`);
     svg.appendChild(g);
-    svg.appendChild(svgEl("text", { x: plotRight + 8, y: y + 18, fill: it.bold ? "var(--ok)" : "var(--fg-sec)", "font-size": 10.4, "font-family": "var(--mono)", "font-weight": it.bold ? 780 : 600 }, it.txt));
+    svg.appendChild(svgEl("text", { x: plotRight + 8, y: y + 18, fill: it.bold ? "var(--ok)" : "var(--fg-sec)", "font-size": 10.3, "font-family": "var(--mono)", "font-weight": it.bold ? 780 : 600 }, it.txt));
   });
 })();
 
@@ -2302,12 +2285,11 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 
     const xs = xOf(c.solo), xc = xOf(c.cont), xd = xOf(c.dead);
     const g = svgEl("g");
-    // Official deadline tick on row
     g.appendChild(svgEl("line", { x1: xd, y1: cy - 12, x2: xd, y2: cy + 12, stroke: "var(--off)", "stroke-width": 2.2 }));
     g.appendChild(svgEl("line", { x1: xs, y1: cy, x2: xc, y2: cy, stroke: "var(--err)", "stroke-width": 2.4 }));
     g.appendChild(svgEl("circle", { cx: xs, cy, r: 5, fill: "var(--a100)", stroke: "#fff", "stroke-width": 1.4 }));
     g.appendChild(svgEl("circle", { cx: xc, cy, r: 5.5, fill: "var(--err)", stroke: "#fff", "stroke-width": 1.4 }));
-    attachTip(g, `${c.lbl} (${c.sub})`, `● 独占隔离: ${c.solo.toFixed(3)} ms (在 ┃${c.dead}ms 官方死线内)\n● 混部争抢: ${c.cont.toFixed(2)} ms (击穿官方死线 · ${c.amp})`);
+    attachTip(g, `${c.lbl} (${c.sub})`, `● 独占隔离: ${c.solo.toFixed(3)} ms (在 ┃${c.dead}ms 官方死线内)\n● 混部争抢: ${c.cont.toFixed(2)} ms (${c.amp})`);
     svg.appendChild(g);
 
     svg.appendChild(svgEl("text", { x: right + 10, y: y + 15, fill: "var(--fg-sec)", "font-size": 10.2, "font-family": "var(--mono)" }, `${c.solo < 1 ? c.solo.toFixed(2) : c.solo.toFixed(1)}→${c.cont.toFixed(1)}ms`));
@@ -2316,49 +2298,47 @@ const fmtMs = ms => ms === null ? "INFEASIBLE" : (ms < 1 ? `${ms.toFixed(3)} ms`
 })();
 
 /* =========================================================================
-   CHART 14: VLA STAGE BREAKDOWN VS OFFICIAL 100ms (10Hz) ACTION-CHUNK LINE
+   CHART 14: FINE-TUNED VLA PRECISION & STAGE BREAKDOWN VS 100ms TARGET
    ========================================================================= */
 (function renderVlaStages() {
   const svg = document.getElementById("chart-vla");
   const rows = [
-    { lbl: "LingBot-VLA (10-step)", s1: 44.34, s2: 460.92, tot: 508.3, sub: "1.97Hz 块 · 分摊 98.5Hz" },
-    { lbl: "LingBot-VLA (5-step)", s1: 44.38, s2: 230.74, tot: 278.8, sub: "3.59Hz 块 · 分摊 179.5Hz" },
-    { lbl: "π₀.₅ Base (10-step)", s1: 40.54, s2: 141.26, tot: 184.0, sub: "5.43Hz 块 · 分摊 271.5Hz" },
-    { lbl: "π₀.₅ Base (5-step)", s1: 40.80, s2: 70.83, tot: 114.0, sub: "8.77Hz 块 · 分摊 438.5Hz" }
+    { lbl: "LingBot 微调 FP32 (50任务)", s1: 62.0, s2: 617.93, tot: 679.93, sub: "29.19GiB · Arm MAE 0.252°" },
+    { lbl: "LingBot 微调 BF16 (50任务)", s1: 44.3, s2: 432.80, tot: 477.10, sub: "14.59GiB · 1.43×提速" },
+    { lbl: "π₀.₅ 微调闭环 (80回合)", s1: 39.2, s2: 138.69, tot: 177.89, sub: "9.31GiB · 90%闭环 · 分摊281Hz" },
+    { lbl: "π₀.₅ 5-step 快速去噪", s1: 40.8, s2: 73.20, tot: 114.00, sub: "8.77Hz块 · 分摊 438.5Hz" }
   ];
-  const left = 152, plotRight = 358, maxW = plotRight - left, maxMs = 530;
+  const left = 160, plotRight = 354, maxW = plotRight - left, maxMs = 700;
   const x100 = left + (100 / maxMs) * maxW;
 
-  // Legend
   svg.appendChild(svgEl("rect", { x: left, y: 6, width: 10, height: 10, rx: 2, fill: "var(--a100)" }));
   svg.appendChild(svgEl("text", { x: left + 14, y: 15, fill: "var(--fg-sec)", "font-size": 10.5, "font-weight": 600 }, "视觉+VLM Prefill"));
-  svg.appendChild(svgEl("rect", { x: left + 128, y: 6, width: 10, height: 10, rx: 2, fill: "var(--a100-alt)" }));
-  svg.appendChild(svgEl("text", { x: left + 142, y: 15, fill: "var(--fg-sec)", "font-size": 10.5, "font-weight": 600 }, "Flow 去噪生成"));
+  svg.appendChild(svgEl("rect", { x: left + 124, y: 6, width: 10, height: 10, rx: 2, fill: "var(--a100-alt)" }));
+  svg.appendChild(svgEl("text", { x: left + 138, y: 15, fill: "var(--fg-sec)", "font-size": 10.5, "font-weight": 600 }, "Flow 动作去噪"));
 
-  // 100ms Official Target Line
   svg.appendChild(svgEl("line", { x1: x100, y1: 24, x2: x100, y2: 238, stroke: "var(--off)", "stroke-width": 1.8, "stroke-dasharray": "4,3" }));
-  svg.appendChild(svgEl("text", { x: x100 + 4, y: 34, fill: "var(--off)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 750 }, "┃100ms块目标"));
+  svg.appendChild(svgEl("text", { x: x100 + 4, y: 34, fill: "var(--off)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 750 }, "┃100ms目标"));
 
   rows.forEach((r, i) => {
     const y = 42 + i * 50;
-    svg.appendChild(svgEl("text", { x: left - 8, y: y + 18, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.8, "font-weight": 680 }, r.lbl));
+    svg.appendChild(svgEl("text", { x: left - 8, y: y + 18, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.4, "font-weight": 680 }, r.lbl));
     const w1 = (r.s1 / maxMs) * maxW, w2 = (r.s2 / maxMs) * maxW;
     const g = svgEl("g");
-    g.appendChild(svgEl("rect", { x: left, y: y + 4, width: w1, height: 20, rx: 3, fill: "var(--a100)" }));
-    g.appendChild(svgEl("rect", { x: left + w1 + 1.5, y: y + 4, width: w2, height: 20, rx: 3, fill: "var(--a100-alt)" }));
-    attachTip(g, r.lbl, `阶段1 (Vision+VLM Prefill): ${r.s1.toFixed(1)} ms\n阶段2 (Flow Denoising): ${r.s2.toFixed(1)} ms\n端到端块延迟: ${r.tot.toFixed(1)} ms (对照 100ms 官方块预算)\n${r.sub}`);
+    g.appendChild(svgEl("rect", { x: left, y: y + 4, width: w1, height: 20, rx: 3, fill: i === 0 ? "var(--off-bar)" : "var(--a100)" }));
+    g.appendChild(svgEl("rect", { x: left + w1 + 1.5, y: y + 4, width: w2, height: 20, rx: 3, fill: i === 0 ? "var(--off-bdr)" : "var(--a100-alt)" }));
+    attachTip(g, r.lbl, `端到端 50步动作块 P50: ${r.tot.toFixed(2)} ms\n${r.sub}`);
     svg.appendChild(g);
 
-    svg.appendChild(svgEl("text", { x: plotRight + 8, y: y + 14, fill: "var(--fg)", "font-size": 10.6, "font-family": "var(--mono)", "font-weight": 750 }, `${r.tot.toFixed(1)} ms`));
-    svg.appendChild(svgEl("text", { x: plotRight + 8, y: y + 27, fill: "var(--fg-muted)", "font-size": 9.8, "font-family": "var(--mono)" }, r.sub));
+    svg.appendChild(svgEl("text", { x: plotRight + 8, y: y + 14, fill: "var(--fg)", "font-size": 10.5, "font-family": "var(--mono)", "font-weight": 750 }, `${r.tot.toFixed(1)} ms`));
+    svg.appendChild(svgEl("text", { x: plotRight + 8, y: y + 27, fill: "var(--fg-muted)", "font-size": 9.6, "font-family": "var(--mono)" }, r.sub));
   });
 
   svg.appendChild(svgEl("rect", { x: 12, y: 250, width: 516, height: 30, rx: 6, fill: "var(--bg-subtle)", stroke: "var(--bdr)" }));
-  svg.appendChild(svgEl("text", { x: 22, y: 269, fill: "var(--fg-sec)", "font-size": 10.2, "font-family": "var(--mono)" }, "L2-1 EASG (100-tok): A100 Prefill 52.8ms + 25.1ms/tok (84W) · K3 FP32 Prefill 32.15s"));
+  svg.appendChild(svgEl("text", { x: 20, y: 269, fill: "var(--fg-sec)", "font-size": 10.1, "font-family": "var(--mono)" }, "L2-1 EASG 30回合闭环 (83.33%): B=1 Prefill 52.8ms + 25.1ms/tok · K3 FP32 32.15s"));
 })();
 
 /* =========================================================================
-   MASTER TABLE (7 COLUMNS WITH OFFICIAL DELTA), DATASET CARDS & PROVENANCE
+   MASTER TABLE, DATASET CARDS & PROVENANCE
    ========================================================================= */
 let activeFilter = "all";
 let searchQuery = "";
@@ -2390,7 +2370,7 @@ function renderMainTable() {
       </td>
       <td>
         <div class="strong" style="font-weight:650;">${a.dataset}</div>
-        <div class="mono sub" style="font-size:10.5px;margin-top:2px;">目标: ${a.budgetLabel}</div>
+        <div class="mono sub" style="font-size:10.5px;margin-top:2px;">预算: ${a.budgetLabel}</div>
       </td>
       <td>
         <div class="mono strong" style="color:var(--off)">${a.paperMain}</div>
@@ -2417,7 +2397,7 @@ function renderMainTable() {
     `;
     const dtr = document.createElement("tr");
     dtr.className = "detail-row" + (openIds.has(a.id) ? "" : " hidden");
-    dtr.innerHTML = `<td colspan="7"><strong>三方对照分析与硬件根因：</strong>${a.detail}<div class="mono" style="margin-top:6px;font-size:11px;color:var(--fg-muted);">Repo: <a href="https://github.com/${a.repo}" target="_blank" rel="noopener">${a.repo}</a>@${a.commit} &nbsp;|&nbsp; Weights: ${a.weights} (${a.sha}) &nbsp;|&nbsp; Evidence: ${a.a100File} · ${a.k3File}</div></td>`;
+    dtr.innerHTML = `<td colspan="7"><strong>官方协议复现细节与微架构根因：</strong>${a.detail}<div class="mono" style="margin-top:6px;font-size:11px;color:var(--fg-muted);">Repo: <a href="https://github.com/${a.repo}" target="_blank" rel="noopener">${a.repo}</a>@${a.commit} &nbsp;|&nbsp; Weights: ${a.weights} (${a.sha}) &nbsp;|&nbsp; Evidence: ${a.a100File} · ${a.k3File}</div></td>`;
     tr.addEventListener("click", () => {
       if (openIds.has(a.id)) openIds.delete(a.id); else openIds.add(a.id);
       dtr.classList.toggle("hidden");
@@ -2441,10 +2421,10 @@ function renderMainTable() {
         </div>
         <div style="display:flex;gap:4px;flex-shrink:0;">${tags}</div>
       </div>
-      <div class="sub"><strong>评测协议：</strong>${d.protocol}</div>
+      <div class="sub"><strong>官方原生指标：</strong>${d.protocol}</div>
       <div class="ds-tri">
         <div class="ds-box" style="border-color:var(--off-bdr);background:var(--off-soft);">
-          <div class="ds-box-k" style="color:var(--off);">◆ 官方论文 / 工程基准</div>
+          <div class="ds-box-k" style="color:var(--off);">◆ 官方论文 / 仓库基准</div>
           <div class="ds-box-v">${d.official}</div>
         </div>
         <div class="ds-box" style="border-color:var(--a100-bdr);background:var(--a100-soft);">
@@ -2474,9 +2454,6 @@ function renderMainTable() {
   });
 })();
 
-/* =========================================================================
-   NAVIGATION HIGHLIGHT, FILTERS & THEME TOGGLE
-   ========================================================================= */
 document.querySelectorAll("#chapter-nav .nav-link").forEach(link => {
   link.addEventListener("click", () => {
     document.querySelectorAll("#chapter-nav .nav-link").forEach(l => l.classList.remove("active"));
@@ -2511,7 +2488,7 @@ document.getElementById("btn-export").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "embodied_chip_bench_official_a100_k3.json";
+  a.download = "embodied_chip_bench_v4_official_a100_k3.json";
   a.click();
   URL.revokeObjectURL(url);
 });
