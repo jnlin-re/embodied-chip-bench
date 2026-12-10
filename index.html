@@ -6,30 +6,36 @@
 <title>EmbodiedChipBench · 具身智能 12 项基准算法跨平台实测（NVIDIA A100 与 SpacemiT K3）</title>
 <style>
   :root, [data-theme="light"] {
-    /* === EDITORIAL WARM-PORCELAIN & SUBTLE LIQUID GLASS TOKENS === */
-    /* Grounded in GlassKit / open-glass-ui / Financial Times / Tufte light palettes */
-    --bg-canvas: #f5f3ee;
-    --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 252, 249, 0.72) 100%);
-    --glass-nav: rgba(255, 255, 255, 0.78);
-    --glass-seg: rgba(238, 234, 226, 0.76);
-    --glass-hover: rgba(255, 255, 255, 0.94);
+    /* === EDITORIAL WARM-PORCELAIN & TRANSLUCENT LIQUID GLASS TOKENS === */
+    --bg-canvas: #f3f0e9;
+    --glass-card: linear-gradient(148deg, rgba(255, 255, 255, 0.62) 0%, rgba(253, 251, 247, 0.44) 55%, rgba(255, 255, 255, 0.54) 100%);
+    --glass-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 253, 249, 0.28) 100%);
+    --glass-tooltip: rgba(255, 254, 251, 0.78);
+    --glass-seg: rgba(236, 232, 223, 0.56);
+    --glass-hover: rgba(255, 255, 255, 0.74);
     --surface-solid: #ffffff;
-    --surface-tint: #f8f6f1;
-    --bg-code: rgba(238, 234, 226, 0.72);
+    --surface-tint: rgba(248, 246, 241, 0.76);
+    --bg-code: rgba(235, 231, 222, 0.62);
 
+    --glass-rim: rgba(255, 255, 255, 0.74);
     --hairline: rgba(24, 26, 31, 0.085);
     --hairline-strong: rgba(24, 26, 31, 0.16);
-    --grid-line: #e7e3db;
-    --grid-subtle: #efeae2;
+    --grid-line: rgba(214, 209, 199, 0.82);
+    --grid-subtle: rgba(226, 221, 212, 0.72);
 
-    /* Restrained Apple Liquid Glass optical bevel without harsh shadows */
+    /* True Translucent Apple Liquid Glass optical bevel */
     --glass-shadow:
-      0 14px 34px -18px rgba(24, 26, 31, 0.11),
-      0 2px 8px -2px rgba(24, 26, 31, 0.04),
-      inset 0 1px 0 rgba(255, 255, 255, 0.96);
-    --glass-shadow-sm:
-      0 6px 18px -10px rgba(24, 26, 31, 0.10),
-      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      0 18px 42px -18px rgba(24, 26, 31, 0.12),
+      0 2px 10px -2px rgba(24, 26, 31, 0.04),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+      inset 0 -1px 0 rgba(24, 26, 31, 0.045),
+      0 0 0 1px rgba(24, 26, 31, 0.045);
+    --glass-shadow-nav:
+      0 12px 32px -12px rgba(24, 26, 31, 0.14),
+      0 2px 6px rgba(24, 26, 31, 0.04),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 rgba(24, 26, 31, 0.06),
+      0 0 0 1px rgba(24, 26, 31, 0.05);
     --shadow-pop: 0 16px 38px -10px rgba(24, 26, 31, 0.18), 0 2px 8px rgba(24, 26, 31, 0.06);
 
     /* Carbon & Warm Stone Ink */
@@ -79,30 +85,34 @@
     --rad-lg: 12px;
     --rad-md: 8px;
     --sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
-    --mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
   }
 
   [data-theme="dark"] {
-    --bg-canvas: #121419;
-    --glass-card: linear-gradient(155deg, rgba(28, 32, 40, 0.84) 0%, rgba(22, 25, 32, 0.74) 100%);
-    --glass-nav: rgba(24, 28, 35, 0.82);
-    --glass-seg: rgba(34, 39, 49, 0.86);
-    --glass-hover: rgba(38, 44, 56, 0.94);
+    --bg-canvas: #101217;
+    --glass-card: linear-gradient(148deg, rgba(30, 35, 45, 0.56) 0%, rgba(20, 24, 31, 0.40) 100%);
+    --glass-nav: linear-gradient(180deg, rgba(28, 33, 43, 0.48) 0%, rgba(18, 22, 29, 0.32) 100%);
+    --glass-tooltip: rgba(24, 28, 36, 0.84);
+    --glass-seg: rgba(34, 39, 49, 0.62);
+    --glass-hover: rgba(42, 49, 62, 0.72);
     --surface-solid: #1a1d24;
-    --surface-tint: #171a21;
-    --bg-code: rgba(34, 39, 49, 0.90);
+    --surface-tint: rgba(23, 26, 33, 0.78);
+    --bg-code: rgba(34, 39, 49, 0.78);
 
-    --hairline: rgba(255, 255, 255, 0.08);
-    --hairline-strong: rgba(255, 255, 255, 0.16);
+    --glass-rim: rgba(255, 255, 255, 0.14);
+    --hairline: rgba(255, 255, 255, 0.085);
+    --hairline-strong: rgba(255, 255, 255, 0.17);
     --grid-line: #272c36;
     --grid-subtle: #20242d;
 
     --glass-shadow:
-      0 16px 38px -14px rgba(0, 0, 0, 0.52),
-      inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    --glass-shadow-sm:
-      0 8px 20px -10px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      0 18px 42px -14px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+    --glass-shadow-nav:
+      0 12px 30px -10px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 0 1px rgba(255, 255, 255, 0.07);
 
     --fg: #eceae4;
     --fg-sec: #b5bcc6;
@@ -155,7 +165,7 @@
     overflow-x: hidden;
   }
 
-  /* Subtle museum-gallery daylight wash + ultra-fine mineral paper grain */
+  /* Richer soft daylight refraction washes so translucent Liquid Glass visibly catches ambient color */
   body::before {
     content: "";
     position: fixed;
@@ -163,9 +173,10 @@
     z-index: -2;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 68% 48% at 10% -4%, rgba(186, 209, 216, 0.36) 0%, transparent 62%),
-      radial-gradient(ellipse 56% 42% at 92% 4%, rgba(226, 206, 194, 0.32) 0%, transparent 58%),
-      radial-gradient(ellipse 52% 46% at 50% 96%, rgba(206, 214, 210, 0.24) 0%, transparent 62%);
+      radial-gradient(ellipse 68% 46% at 8% -2%, rgba(164, 198, 209, 0.52) 0%, transparent 60%),
+      radial-gradient(ellipse 56% 42% at 92% 4%, rgba(224, 192, 174, 0.46) 0%, transparent 56%),
+      radial-gradient(ellipse 62% 44% at 18% 54%, rgba(182, 206, 200, 0.34) 0%, transparent 58%),
+      radial-gradient(ellipse 58% 44% at 82% 88%, rgba(218, 196, 182, 0.36) 0%, transparent 60%);
   }
   body::after {
     content: "";
@@ -173,13 +184,14 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.028;
+    opacity: 0.024;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   [data-theme="dark"] body::before {
     background:
-      radial-gradient(ellipse 64% 48% at 12% 0%, rgba(45, 92, 108, 0.22) 0%, transparent 62%),
-      radial-gradient(ellipse 52% 42% at 90% 10%, rgba(145, 76, 54, 0.16) 0%, transparent 58%);
+      radial-gradient(ellipse 64% 48% at 12% 0%, rgba(45, 92, 108, 0.30) 0%, transparent 62%),
+      radial-gradient(ellipse 52% 42% at 90% 10%, rgba(155, 82, 58, 0.24) 0%, transparent 58%),
+      radial-gradient(ellipse 56% 44% at 50% 82%, rgba(46, 86, 78, 0.18) 0%, transparent 60%);
   }
 
   a { color: var(--a100); text-decoration: none; }
@@ -193,13 +205,13 @@
     color: var(--fg);
   }
 
-  /* === SUBTLE LIQUID GLASS SURFACE === */
+  /* === TRANSLUCENT LIQUID GLASS SURFACE === */
   .lg-surface {
     position: relative;
     background: var(--glass-card);
-    backdrop-filter: blur(22px) saturate(145%);
-    -webkit-backdrop-filter: blur(22px) saturate(145%);
-    border: 1px solid var(--hairline);
+    backdrop-filter: blur(26px) saturate(175%);
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    border: 1px solid var(--glass-rim);
     box-shadow: var(--glass-shadow);
     border-radius: var(--rad-2xl);
     transition: border-color .2s ease, box-shadow .2s ease;
@@ -211,15 +223,15 @@
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.38), transparent 64%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.42), transparent 64%);
     transition: opacity .28s ease;
   }
   .lg-surface:hover::after { opacity: 1; }
   [data-theme="dark"] .lg-surface::after {
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.06), transparent 64%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.08), transparent 64%);
   }
 
-  /* === FLOATING CAPSULE NAVIGATION === */
+  /* === EXTRA-TRANSLUCENT FLOATING CAPSULE NAVIGATION === */
   .topbar-wrap {
     position: sticky;
     top: 12px;
@@ -236,10 +248,10 @@
     padding: 8px 14px;
     border-radius: 999px;
     background: var(--glass-nav);
-    backdrop-filter: blur(26px) saturate(150%);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
-    border: 1px solid var(--hairline);
-    box-shadow: var(--glass-shadow-sm);
+    backdrop-filter: blur(24px) saturate(195%) brightness(1.03);
+    -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.03);
+    border: 1px solid var(--glass-rim);
+    box-shadow: var(--glass-shadow-nav);
   }
   .brand {
     display: flex;
@@ -292,19 +304,24 @@
   }
   .nav-link:hover {
     color: var(--fg);
-    background: rgba(24, 26, 31, 0.045);
+    background: rgba(255, 255, 255, 0.42);
     text-decoration: none;
   }
+  [data-theme="dark"] .nav-link:hover { background: rgba(255, 255, 255, 0.08); }
   .nav-link.active {
-    background: var(--surface-solid);
+    background: rgba(255, 255, 255, 0.72);
     color: var(--fg);
     font-weight: 660;
-    box-shadow: 0 1px 4px rgba(24, 26, 31, 0.07);
+    box-shadow: 0 1px 6px rgba(24, 26, 31, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  [data-theme="dark"] .nav-link.active {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
   .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .btn-sm {
     border: 1px solid var(--hairline);
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.42);
     color: var(--fg-sec);
     padding: 6px 12px;
     border-radius: 999px;
@@ -316,8 +333,9 @@
     gap: 5px;
     transition: all .15s ease;
     white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
-  [data-theme="dark"] .btn-sm { background: rgba(34, 39, 49, 0.78); }
+  [data-theme="dark"] .btn-sm { background: rgba(34, 39, 49, 0.48); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
   .btn-sm:hover {
     color: var(--fg);
     border-color: var(--hairline-strong);
@@ -392,9 +410,9 @@
   .arch-stage {
     padding: 14px 16px 12px;
     border-radius: var(--rad-xl);
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.72) 0%, rgba(247, 245, 240, 0.54) 100%);
-    border: 1px solid var(--hairline);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.52) 0%, rgba(247, 245, 240, 0.34) 100%);
+    border: 1px solid var(--glass-rim);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
   }
   [data-theme="dark"] .arch-stage {
     background: linear-gradient(150deg, rgba(32, 37, 47, 0.72) 0%, rgba(22, 26, 33, 0.62) 100%);
@@ -951,10 +969,10 @@
     opacity: 0;
     transform: translateY(4px);
     transition: opacity .12s ease, transform .12s ease;
-    background: var(--glass-nav);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border: 1px solid var(--hairline-strong);
+    background: var(--glass-tooltip);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid var(--glass-rim);
     box-shadow: var(--shadow-pop);
     border-radius: 12px;
     padding: 11px 14px;
@@ -1196,14 +1214,14 @@
       <div class="kpi-note">SONIC 7,617 帧 MPJPE_pa 双芯同为 22.48 mm</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">K3 实时闭环达标</div>
+      <div class="kpi-label">K3 运控实时闭环</div>
       <div class="kpi-val" style="color:var(--k3)">5 / 5 项</div>
-      <div class="kpi-note">SONIC 66.5 Hz · Pink 1.89 kHz · G1 60s 25.2596 m</div>
+      <div class="kpi-note">L3/L4 可行 5 项全达标（OSCBF 缺 jaxlib）</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">编译优化倍率</div>
+      <div class="kpi-label">Eigen 编译优化提速</div>
       <div class="kpi-val" style="color:var(--k3)">45.5×</div>
-      <div class="kpi-note">改用 rv64gc 恢复 45.5×；LingBot BF16 省 14.60 GiB</div>
+      <div class="kpi-note">K3 关 rv64gcv 改 rv64gc，MPC 66→3.3 ms</div>
     </div>
   </section>
 
