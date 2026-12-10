@@ -8,16 +8,31 @@
   :root, [data-theme="light"] {
     /* === EDITORIAL WARM-PORCELAIN & TRANSLUCENT LIQUID GLASS TOKENS === */
     --bg-canvas: #f3f0e9;
-    --glass-card: linear-gradient(148deg, rgba(255, 255, 255, 0.62) 0%, rgba(253, 251, 247, 0.44) 55%, rgba(255, 255, 255, 0.54) 100%);
-    --glass-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 253, 249, 0.28) 100%);
-    --glass-tooltip: rgba(255, 254, 251, 0.78);
-    --glass-seg: rgba(236, 232, 223, 0.56);
-    --glass-hover: rgba(255, 255, 255, 0.74);
+    --glass-card: linear-gradient(148deg, rgba(255, 255, 255, 0.56) 0%, rgba(253, 251, 247, 0.38) 55%, rgba(255, 255, 255, 0.48) 100%);
+    --glass-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 253, 249, 0.22) 100%);
+    --glass-nav-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
+    --glass-tooltip: rgba(255, 254, 251, 0.84);
+    --glass-seg: rgba(236, 232, 223, 0.48);
+    --glass-hover: rgba(255, 255, 255, 0.58);
     --surface-solid: #ffffff;
-    --surface-tint: rgba(248, 246, 241, 0.76);
-    --bg-code: rgba(235, 231, 222, 0.62);
+    --halo-bg: #f6f4ee;
+    --surface-tint: rgba(248, 246, 241, 0.72);
+    --bg-code: rgba(235, 231, 222, 0.58);
 
-    --glass-rim: rgba(255, 255, 255, 0.74);
+    --grad-a100-0: #194f5f;
+    --grad-a100-1: #276e82;
+    --grad-k3-0: #a54e33;
+    --grad-k3-1: #c46648;
+    --grad-off-0: #484e59;
+    --grad-off-1: #616875;
+    --hatch-stroke: rgba(123, 130, 142, 0.14);
+    --die-a100-0: rgba(29, 92, 110, 0.14);
+    --die-a100-1: rgba(29, 92, 110, 0.04);
+    --die-k3-0: rgba(181, 88, 59, 0.15);
+    --die-k3-1: rgba(181, 88, 59, 0.04);
+
+    --glass-rim: rgba(255, 255, 255, 0.72);
+    --glass-nav-rim: rgba(255, 255, 255, 0.66);
     --hairline: rgba(24, 26, 31, 0.085);
     --hairline-strong: rgba(24, 26, 31, 0.16);
     --grid-line: rgba(214, 209, 199, 0.82);
@@ -25,17 +40,17 @@
 
     /* True Translucent Apple Liquid Glass optical bevel */
     --glass-shadow:
-      0 18px 42px -18px rgba(24, 26, 31, 0.12),
+      0 18px 42px -18px rgba(24, 26, 31, 0.11),
       0 2px 10px -2px rgba(24, 26, 31, 0.04),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
       inset 0 -1px 0 rgba(24, 26, 31, 0.045),
       0 0 0 1px rgba(24, 26, 31, 0.045);
     --glass-shadow-nav:
-      0 12px 32px -12px rgba(24, 26, 31, 0.14),
-      0 2px 6px rgba(24, 26, 31, 0.04),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-      inset 0 -1px 0 rgba(24, 26, 31, 0.06),
-      0 0 0 1px rgba(24, 26, 31, 0.05);
+      0 12px 32px -12px rgba(24, 26, 31, 0.15),
+      0 2px 8px -2px rgba(24, 26, 31, 0.05),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+      inset 0 -1.5px 2px rgba(24, 26, 31, 0.07),
+      0 0 0 0.5px rgba(24, 26, 31, 0.06);
     --shadow-pop: 0 16px 38px -10px rgba(24, 26, 31, 0.18), 0 2px 8px rgba(24, 26, 31, 0.06);
 
     /* Carbon & Warm Stone Ink */
@@ -90,16 +105,31 @@
 
   [data-theme="dark"] {
     --bg-canvas: #101217;
-    --glass-card: linear-gradient(148deg, rgba(30, 35, 45, 0.56) 0%, rgba(20, 24, 31, 0.40) 100%);
-    --glass-nav: linear-gradient(180deg, rgba(28, 33, 43, 0.48) 0%, rgba(18, 22, 29, 0.32) 100%);
-    --glass-tooltip: rgba(24, 28, 36, 0.84);
-    --glass-seg: rgba(34, 39, 49, 0.62);
-    --glass-hover: rgba(42, 49, 62, 0.72);
+    --glass-card: linear-gradient(148deg, rgba(30, 35, 45, 0.50) 0%, rgba(20, 24, 31, 0.34) 100%);
+    --glass-nav: linear-gradient(180deg, rgba(26, 31, 42, 0.44) 0%, rgba(16, 20, 28, 0.28) 100%);
+    --glass-nav-pill: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.10) 100%);
+    --glass-tooltip: rgba(24, 28, 36, 0.86);
+    --glass-seg: rgba(34, 39, 49, 0.54);
+    --glass-hover: rgba(42, 49, 62, 0.62);
     --surface-solid: #1a1d24;
-    --surface-tint: rgba(23, 26, 33, 0.78);
-    --bg-code: rgba(34, 39, 49, 0.78);
+    --halo-bg: #171b22;
+    --surface-tint: rgba(23, 26, 33, 0.74);
+    --bg-code: rgba(34, 39, 49, 0.72);
+
+    --grad-a100-0: #4b96ad;
+    --grad-a100-1: #6fb9ce;
+    --grad-k3-0: #cc7458;
+    --grad-k3-1: #e3957b;
+    --grad-off-0: #7c8493;
+    --grad-off-1: #9ba3b2;
+    --hatch-stroke: rgba(255, 255, 255, 0.13);
+    --die-a100-0: rgba(94, 170, 192, 0.22);
+    --die-a100-1: rgba(94, 170, 192, 0.06);
+    --die-k3-0: rgba(220, 134, 106, 0.22);
+    --die-k3-1: rgba(220, 134, 106, 0.06);
 
     --glass-rim: rgba(255, 255, 255, 0.14);
+    --glass-nav-rim: rgba(255, 255, 255, 0.18);
     --hairline: rgba(255, 255, 255, 0.085);
     --hairline-strong: rgba(255, 255, 255, 0.17);
     --grid-line: #272c36;
@@ -162,7 +192,7 @@
     -webkit-font-smoothing: antialiased;
     font-variant-numeric: tabular-nums;
     position: relative;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Richer soft daylight refraction washes so translucent Liquid Glass visibly catches ambient color */
@@ -231,7 +261,7 @@
     background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.08), transparent 64%);
   }
 
-  /* === EXTRA-TRANSLUCENT FLOATING CAPSULE NAVIGATION === */
+  /* === EXTRA-TRANSLUCENT LIQUID GLASS CAPSULE NAVIGATION === */
   .topbar-wrap {
     position: sticky;
     top: 12px;
@@ -241,17 +271,49 @@
     padding: 0 22px;
   }
   .topbar {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 8px 14px;
+    padding: 7px 13px;
     border-radius: 999px;
     background: var(--glass-nav);
-    backdrop-filter: blur(24px) saturate(195%) brightness(1.03);
-    -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.03);
-    border: 1px solid var(--glass-rim);
+    backdrop-filter: blur(22px) saturate(210%) contrast(1.03) brightness(1.03);
+    -webkit-backdrop-filter: blur(22px) saturate(210%) contrast(1.03) brightness(1.03);
+    border: 1px solid var(--glass-nav-rim);
     box-shadow: var(--glass-shadow-nav);
+  }
+  .topbar::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.96) 28%, rgba(255, 255, 255, 0.96) 72%, transparent 100%);
+  }
+  [data-theme="dark"] .topbar::before {
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 30%, rgba(255, 255, 255, 0.28) 70%, transparent 100%);
+  }
+  .scroll-progress {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 1px;
+    height: 2px;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 99px;
+  }
+  .scroll-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--a100) 0%, var(--k3) 100%);
+    opacity: 0.86;
+    transition: width 0.12s ease-out;
   }
   .brand {
     display: flex;
@@ -286,42 +348,67 @@
     white-space: nowrap;
   }
   .nav-links {
+    position: relative;
     display: flex;
     gap: 2px;
     align-items: center;
     overflow-x: auto;
     scrollbar-width: none;
+    padding: 2px;
   }
   .nav-links::-webkit-scrollbar { display: none; }
+  .nav-slider {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-radius: 999px;
+    background: var(--glass-nav-pill);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 2px 10px -2px rgba(24, 26, 31, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease;
+    will-change: transform, width, height;
+  }
+  [data-theme="dark"] .nav-slider {
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
   .nav-link {
+    position: relative;
+    z-index: 1;
     font-size: 12px;
-    font-weight: 580;
+    font-weight: 600;
     color: var(--fg-sec);
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: 999px;
     white-space: nowrap;
-    transition: background .16s ease, color .16s ease;
+    transition: color .2s ease, background .16s ease;
   }
   .nav-link:hover {
     color: var(--fg);
-    background: rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.26);
     text-decoration: none;
   }
-  [data-theme="dark"] .nav-link:hover { background: rgba(255, 255, 255, 0.08); }
+  [data-theme="dark"] .nav-link:hover { background: rgba(255, 255, 255, 0.06); }
   .nav-link.active {
-    background: rgba(255, 255, 255, 0.72);
     color: var(--fg);
-    font-weight: 660;
-    box-shadow: 0 1px 6px rgba(24, 26, 31, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  }
-  [data-theme="dark"] .nav-link.active {
-    background: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    font-weight: 600;
+    text-shadow: 0 0 0.01px currentColor;
+    background: transparent;
   }
   .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .btn-sm {
-    border: 1px solid var(--hairline);
-    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.28);
     color: var(--fg-sec);
     padding: 6px 12px;
     border-radius: 999px;
@@ -331,11 +418,15 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    transition: all .15s ease;
+    transition: all .16s ease;
     white-space: nowrap;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(24, 26, 31, 0.04);
   }
-  [data-theme="dark"] .btn-sm { background: rgba(34, 39, 49, 0.48); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  [data-theme="dark"] .btn-sm {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(34, 39, 49, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
   .btn-sm:hover {
     color: var(--fg);
     border-color: var(--hairline-strong);
@@ -419,8 +510,10 @@
   }
   .arch-cap {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-family: var(--mono);
     font-size: 10px;
     letter-spacing: 0.08em;
@@ -542,6 +635,15 @@
     letter-spacing: -0.025em;
     line-height: 1.2;
     color: var(--fg);
+    white-space: nowrap;
+  }
+  .kpi-unit {
+    font-family: var(--sans);
+    font-size: 0.56em;
+    font-weight: 600;
+    margin-left: 3px;
+    color: var(--fg-sec);
+    letter-spacing: 0;
   }
   .kpi-note {
     margin-top: 5px;
@@ -596,6 +698,7 @@
   .card {
     padding: 24px 26px 22px;
     margin-bottom: 18px;
+    min-width: 0;
   }
   .two-col > .card { margin-bottom: 0; }
   .two-col + .card, .card + .two-col { margin-top: 18px; }
@@ -694,8 +797,8 @@
   .hoverable:hover { opacity: 0.86; }
   .halo {
     paint-order: stroke;
-    stroke: var(--surface-solid);
-    stroke-width: 3.5px;
+    stroke: var(--halo-bg);
+    stroke-width: 3.4px;
     stroke-linejoin: round;
   }
   .swipe-hint {
@@ -800,6 +903,21 @@
     color: var(--fg-muted);
     font-family: var(--mono);
   }
+  .finding .finding-toggle::after { content: "− 收起"; }
+  .finding.collapsed .finding-toggle::after { content: "+ 展开"; }
+  .table-hint {
+    font-size: 11.4px;
+    color: var(--fg-muted);
+    margin: -4px 0 10px;
+  }
+  .row-caret {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--fg-muted);
+    margin-right: 5px;
+    transition: transform .16s ease;
+  }
+  tr.data-row.open .row-caret { transform: rotate(90deg); color: var(--a100); }
   .finding h4 {
     margin: 0 0 6px;
     font-size: 14.2px;
@@ -1000,14 +1118,15 @@
 
   /* === RESPONSIVE === */
   @media (max-width: 1080px) {
-    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .hero-visual-col { padding-left: 0; border-left: none; border-top: 1px solid var(--hairline); padding-top: 20px; }
     .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .kpi-cell:nth-child(3) { border-right: none; }
     .kpi-cell:nth-child(n+4) { border-top: 1px solid var(--hairline); }
-    .two-col, .ds-grid, .finding-grid, .sub-stage-grid { grid-template-columns: 1fr; }
+    .two-col, .ds-grid, .finding-grid, .sub-stage-grid { grid-template-columns: minmax(0, 1fr); }
+    .sub-stage-col { min-width: 0; }
     .sub-stage-col + .sub-stage-col { padding-left: 0; border-left: none; padding-top: 20px; border-top: 1px solid var(--hairline); }
-    .brief-grid { grid-template-columns: 1fr; }
+    .brief-grid { grid-template-columns: minmax(0, 1fr); }
     .brief-col, .brief-col:nth-child(2), .brief-col:last-child {
       padding: 16px 0;
       border-right: none;
@@ -1019,7 +1138,15 @@
     .topbar-wrap { padding: 0 12px; top: 8px; }
     .topbar { border-radius: 16px; flex-wrap: wrap; padding: 10px 12px; }
     .brand-sub, .btn-txt { display: none; }
-    .nav-links { order: 3; width: 100%; padding-top: 6px; border-top: 1px solid var(--hairline); }
+    .nav-links {
+      order: 3; width: 100%; padding: 6px 8px 2px; border-top: 1px solid var(--hairline);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
+    }
+    .chapter, #sec-overview { scroll-margin-top: 120px !important; }
+    .glass-seg { border-radius: 14px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .glass-seg::-webkit-scrollbar { display: none; }
+    svg.vchart { min-width: 500px; }
     .container { padding: 16px 12px 54px; }
     .hero { padding: 22px 18px; }
     .hero h1 { font-size: 24px; }
@@ -1042,35 +1169,35 @@
   <div class="tt-b" id="ct-body"></div>
 </div>
 
-<!-- Shared SVG Gradients & Architectural Hatch Definitions -->
+<!-- Shared Theme-Aware SVG Gradients & Architectural Hatch Definitions -->
 <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
   <defs>
     <pattern id="hatch-na" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(123, 130, 142, 0.14)" stroke-width="1.2" />
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--hatch-stroke)" stroke-width="1.2" />
     </pattern>
     <linearGradient id="grad-a100" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#194f5f" />
-      <stop offset="100%" stop-color="#276e82" />
+      <stop offset="0%" style="stop-color:var(--grad-a100-0)" />
+      <stop offset="100%" style="stop-color:var(--grad-a100-1)" />
     </linearGradient>
     <linearGradient id="grad-k3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a54e33" />
-      <stop offset="100%" stop-color="#c46648" />
+      <stop offset="0%" style="stop-color:var(--grad-k3-0)" />
+      <stop offset="100%" style="stop-color:var(--grad-k3-1)" />
     </linearGradient>
     <linearGradient id="grad-off" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#484e59" />
-      <stop offset="100%" stop-color="#616875" />
+      <stop offset="0%" style="stop-color:var(--grad-off-0)" />
+      <stop offset="100%" style="stop-color:var(--grad-off-1)" />
     </linearGradient>
     <linearGradient id="grad-area-a100" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1d5c6e" stop-opacity="0.13" />
-      <stop offset="100%" stop-color="#1d5c6e" stop-opacity="0.0" />
+      <stop offset="0%" style="stop-color:var(--a100)" stop-opacity="0.14" />
+      <stop offset="100%" style="stop-color:var(--a100)" stop-opacity="0.0" />
     </linearGradient>
     <linearGradient id="die-a100" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="rgba(29, 92, 110, 0.14)" />
-      <stop offset="100%" stop-color="rgba(29, 92, 110, 0.04)" />
+      <stop offset="0%" style="stop-color:var(--die-a100-0)" />
+      <stop offset="100%" style="stop-color:var(--die-a100-1)" />
     </linearGradient>
     <linearGradient id="die-k3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="rgba(181, 88, 59, 0.15)" />
-      <stop offset="100%" stop-color="rgba(181, 88, 59, 0.04)" />
+      <stop offset="0%" style="stop-color:var(--die-k3-0)" />
+      <stop offset="100%" style="stop-color:var(--die-k3-1)" />
     </linearGradient>
   </defs>
 </svg>
@@ -1086,7 +1213,9 @@
       </div>
     </div>
     <nav class="nav-links" id="chapter-nav">
-      <a class="nav-link active" href="#sec-official">01 精度对照</a>
+      <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
+      <a class="nav-link active" href="#sec-overview">概览</a>
+      <a class="nav-link" href="#sec-official">01 精度对照</a>
       <a class="nav-link" href="#sec-latency">02 延迟与帕累托</a>
       <a class="nav-link" href="#sec-systems">03 实时与内存墙</a>
       <a class="nav-link" href="#sec-conclusions">04 结论与机理</a>
@@ -1096,13 +1225,14 @@
       <button class="btn-sm" id="btn-export" title="下载实测 JSON 数据"><span class="mono">JSON</span><span class="btn-txt"> 导出</span></button>
       <button class="btn-sm" id="btn-theme" title="切换浅色/深色外观">深色</button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
   </header>
 </div>
 
 <main class="container">
 
   <!-- ==================== EDITORIAL HERO ==================== -->
-  <section class="hero lg-surface">
+  <section class="hero lg-surface" id="sec-overview" style="scroll-margin-top:88px;">
     <div>
       <div class="hero-kicker">BENCHMARK REPORT · 12 UPSTREAM PROTOCOLS · DEC 2026</div>
       <h1>具身智能跨平台实测<span>NVIDIA A100 80GB 与 SpacemiT K3 异构边界评测</span></h1>
@@ -1121,65 +1251,65 @@
       <div class="arch-stage">
         <div class="arch-cap">
           <span>FIG. 00 · 实测硬件异构分工架构</span>
-          <span>SHA-256 VERIFIED</span>
+          <span>A100 80GB × SPACEMIT K3</span>
         </div>
-        <svg viewBox="0 0 460 190" style="width:100%;height:auto;display:block;" aria-label="双芯异构分工架构图">
+        <svg viewBox="0 0 460 198" style="width:100%;height:auto;display:block;" aria-label="双芯异构分工架构图">
           <!-- Subtle coordinate corner ticks -->
-          <path d="M 4 12 L 4 4 L 12 4 M 448 4 L 456 4 L 456 12 M 4 178 L 4 186 L 12 186 M 448 186 L 456 186 L 456 178" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
+          <path d="M 4 12 L 4 4 L 12 4 M 448 4 L 456 4 L 456 12 M 4 186 L 4 194 L 12 194 M 448 194 L 456 194 L 456 186" fill="none" stroke="var(--hairline-strong)" stroke-width="1" />
 
           <!-- Left Silicon Die: NVIDIA A100 80GB (High-Bandwidth Perception & VLA) -->
-          <rect x="14" y="14" width="186" height="162" rx="10" fill="url(#die-a100)" stroke="var(--a100-bdr)" stroke-width="1.2" />
-          <rect x="22" y="22" width="170" height="34" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
-          <circle cx="33" cy="39" r="3.5" fill="var(--a100)" />
-          <text x="42" y="36" fill="var(--fg)" font-size="10.8" font-weight="700">NVIDIA A100 80GB</text>
-          <text x="42" y="49" fill="var(--fg-muted)" font-size="8.6" font-family="var(--mono)">HBM2e 1,935 GB/s · 312 TFLOPS</text>
+          <rect x="14" y="14" width="186" height="170" rx="10" fill="url(#die-a100)" stroke="var(--a100-bdr)" stroke-width="1.2" />
+          <rect x="22" y="22" width="170" height="36" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
+          <circle cx="33" cy="40" r="3.5" fill="var(--a100)" />
+          <text x="42" y="37" fill="var(--fg)" font-size="10.8" font-weight="700">NVIDIA A100 80GB</text>
+          <text x="42" y="50" fill="var(--fg-muted)" font-size="8.4" font-family="var(--mono)">HBM2e 1,935 GB/s · 312 TFLOPS</text>
 
-          <rect x="22" y="65" width="170" height="44" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
-          <text x="30" y="80" fill="var(--a100)" font-size="9.2" font-family="var(--mono)" font-weight="700">L1 · 三维视觉重建</text>
-          <text x="30" y="94" fill="var(--fg-sec)" font-size="8.8" font-family="var(--mono)">DA3 57.4 Hz · VGGT 88.04%</text>
-          <text x="30" y="104" fill="var(--fg-muted)" font-size="8.2" font-family="var(--mono)">ETH3D EPE 0.1918 px</text>
+          <rect x="22" y="66" width="170" height="50" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
+          <text x="30" y="81" fill="var(--a100)" font-size="9.2" font-family="var(--mono)" font-weight="700">L1 · 三维视觉重建</text>
+          <text x="30" y="95" fill="var(--fg-sec)" font-size="8.6" font-family="var(--mono)">DA3 57.4 Hz · VGGT 88.04%</text>
+          <text x="30" y="108" fill="var(--fg-muted)" font-size="8.2" font-family="var(--mono)">ETH3D EPE 0.1918 px</text>
 
-          <rect x="22" y="117" width="170" height="50" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
-          <text x="30" y="132" fill="var(--a100)" font-size="9.2" font-family="var(--mono)" font-weight="700">L2 · 十亿级 VLA 决策</text>
-          <text x="30" y="146" fill="var(--fg-sec)" font-size="8.8" font-family="var(--mono)">EASG 83.33% · π₀.₅ 90.0%</text>
-          <text x="30" y="159" fill="var(--fg-muted)" font-size="8.2" font-family="var(--mono)">LingBot BF16 14.59 GiB</text>
+          <rect x="22" y="124" width="170" height="50" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
+          <text x="30" y="139" fill="var(--a100)" font-size="9.2" font-family="var(--mono)" font-weight="700">L2 · 十亿级 VLA 决策</text>
+          <text x="30" y="153" fill="var(--fg-sec)" font-size="8.6" font-family="var(--mono)">EASG 83.33% · π₀.₅ 90.0%</text>
+          <text x="30" y="166" fill="var(--fg-muted)" font-size="8.2" font-family="var(--mono)">LingBot BF16 14.59 GiB</text>
 
           <!-- Optical Bus Bridge -->
-          <line x1="204" y1="95" x2="254" y2="95" stroke="var(--fg-muted)" stroke-width="1.2" stroke-dasharray="3,2" />
-          <polygon points="256,95 249,91.5 249,98.5" fill="var(--fg-muted)" />
-          <rect x="206" y="72" width="46" height="17" rx="4" fill="var(--surface-solid)" stroke="var(--hairline)" />
-          <text x="229" y="83.5" text-anchor="middle" fill="var(--fg-sec)" font-size="8.2" font-family="var(--mono)" font-weight="600">10–30Hz</text>
-          <text x="229" y="111" text-anchor="middle" fill="var(--fg-muted)" font-size="7.8">目标轨迹</text>
-          <text x="229" y="121" text-anchor="middle" fill="var(--fg-muted)" font-size="7.8">动作块</text>
+          <line x1="204" y1="99" x2="254" y2="99" stroke="var(--fg-muted)" stroke-width="1.2" stroke-dasharray="3,2" />
+          <polygon points="256,99 249,95.5 249,102.5" fill="var(--fg-muted)" />
+          <rect x="206" y="76" width="46" height="17" rx="4" fill="var(--surface-solid)" stroke="var(--hairline)" />
+          <text x="229" y="87.5" text-anchor="middle" fill="var(--fg-sec)" font-size="8.2" font-family="var(--mono)" font-weight="600">10–30Hz</text>
+          <text x="229" y="115" text-anchor="middle" fill="var(--fg-muted)" font-size="7.8">目标轨迹</text>
+          <text x="229" y="126" text-anchor="middle" fill="var(--fg-muted)" font-size="7.8">动作块</text>
 
           <!-- Right Silicon Die: SpacemiT K3 RVA23 (5-8W Hard Real-Time Control) -->
-          <rect x="260" y="14" width="186" height="162" rx="10" fill="url(#die-k3)" stroke="var(--k3-bdr)" stroke-width="1.2" />
-          <rect x="268" y="22" width="170" height="34" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
-          <polygon points="279,35.5 283,42.5 275,42.5" fill="var(--k3)" />
-          <text x="288" y="36" fill="var(--fg)" font-size="10.8" font-weight="700">SpacemiT K3 RVA23</text>
-          <text x="288" y="49" fill="var(--fg-muted)" font-size="8.6" font-family="var(--mono)">8×X100 · IME · 5–8W · 15.6G</text>
+          <rect x="260" y="14" width="186" height="170" rx="10" fill="url(#die-k3)" stroke="var(--k3-bdr)" stroke-width="1.2" />
+          <rect x="268" y="22" width="170" height="36" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
+          <polygon points="279,36.5 283,43.5 275,43.5" fill="var(--k3)" />
+          <text x="288" y="37" fill="var(--fg)" font-size="10.8" font-weight="700">SpacemiT K3 RVA23</text>
+          <text x="288" y="50" fill="var(--fg-muted)" font-size="8.4" font-family="var(--mono)">8×X100 · IME · 5–8W · 15.6G</text>
 
-          <rect x="268" y="65" width="170" height="44" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
-          <text x="276" y="80" fill="var(--k3)" font-size="9.2" font-family="var(--mono)" font-weight="700">L3 · 千赫兹运动学逆解</text>
-          <text x="276" y="94" fill="var(--fg-sec)" font-size="8.8" font-family="var(--mono)">Pink 1.89 kHz · 66.92% 等价</text>
-          <text x="276" y="104" fill="var(--fg-muted)" font-size="8.2" font-family="var(--mono)">PolicyIK 2.92 kHz · 3 种子</text>
+          <rect x="268" y="66" width="170" height="50" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
+          <text x="276" y="81" fill="var(--k3)" font-size="9.2" font-family="var(--mono)" font-weight="700">L3 · 千赫兹运动学逆解</text>
+          <text x="276" y="95" fill="var(--fg-sec)" font-size="8.6" font-family="var(--mono)">Pink 1.89 kHz · 66.92% 等价</text>
+          <text x="276" y="108" fill="var(--fg-muted)" font-size="8.2" font-family="var(--mono)">PolicyIK 2.92 kHz · 3 种子</text>
 
-          <rect x="268" y="117" width="170" height="50" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
-          <text x="276" y="132" fill="var(--k3)" font-size="9.2" font-family="var(--mono)" font-weight="700">L4 · 人形全身实时控制</text>
-          <text x="276" y="146" fill="var(--fg-sec)" font-size="8.8" font-family="var(--mono)">SONIC 66.5 Hz · Δ 0.00 mm</text>
-          <text x="276" y="159" fill="var(--ok)" font-size="8.2" font-family="var(--mono)" font-weight="650">5/5 闭环 0% 超期 · G1 60s 零差</text>
+          <rect x="268" y="124" width="170" height="50" rx="5" fill="var(--surface-solid)" stroke="var(--hairline)" />
+          <text x="276" y="139" fill="var(--k3)" font-size="9.2" font-family="var(--mono)" font-weight="700">L4 · 人形全身实时控制</text>
+          <text x="276" y="153" fill="var(--fg-sec)" font-size="8.6" font-family="var(--mono)">SONIC 66.5 Hz · Δ 0.00 mm</text>
+          <text x="276" y="166" fill="var(--ok)" font-size="8.2" font-family="var(--mono)" font-weight="650">3/3 闭环 0% 超期 · G1 60s 零差</text>
         </svg>
       </div>
 
       <div class="ledger-compact">
         <div class="lc-item">
           <div class="lc-k" style="color:var(--off)">官方原生协议</div>
-          <div class="lc-v">12 / 12 项</div>
+          <div class="lc-v">12 / 12<span class="kpi-unit">项</span></div>
           <div class="lc-s">原脚本与微调权重全量对验</div>
         </div>
         <div class="lc-item">
           <div class="lc-k" style="color:var(--a100)">A100 + EPYC</div>
-          <div class="lc-v">12 / 12 完成</div>
+          <div class="lc-v">12 / 12<span class="kpi-unit">完成</span></div>
           <div class="lc-s">全栈覆盖 · 含 6.4B MoE</div>
         </div>
         <div class="lc-item">
@@ -1194,34 +1324,34 @@
   <!-- ==================== ARCHITECTURAL METRIC STRIP ==================== -->
   <section class="kpi-strip lg-surface">
     <div class="kpi-cell">
-      <div class="kpi-label">原生协议覆盖</div>
+      <div class="kpi-label">L1–L4 原生协议</div>
       <div class="kpi-val">12 / 12</div>
-      <div class="kpi-note">上游脚本与微调权重全量运行，无中途截断</div>
+      <div class="kpi-note">上游脚本与微调权重全量运行，无截断</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">论文定量偏差</div>
+      <div class="kpi-label">A100 · L2&#8209;1 复现差</div>
       <div class="kpi-val" style="color:var(--ok)">+0.03%</div>
-      <div class="kpi-note">EASG 83.33% 对 83.3%；DA3 83.25% 对 83.2%</div>
+      <div class="kpi-note">EASG 83.33% vs. 83.3%；L1&#8209;3 DA3 +0.05%</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">27 景双目双芯差</div>
-      <div class="kpi-val" style="color:var(--a100)">0.0001 px</div>
-      <div class="kpi-note">ETH3D 均 EPE：A100 0.1940 对 K3 0.1939 px</div>
+      <div class="kpi-label">双芯 · L1&#8209;1 双目差</div>
+      <div class="kpi-val" style="color:var(--a100)">0.0001<span class="kpi-unit">px</span></div>
+      <div class="kpi-note">ETH3D 27 景 EPE：A100 0.1940 vs. K3 0.1939</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">13 条动捕姿态差</div>
-      <div class="kpi-val">0.00 mm</div>
-      <div class="kpi-note">SONIC 7,617 帧 MPJPE_pa 双芯同为 22.48 mm</div>
+      <div class="kpi-label">双芯 · L4&#8209;1 姿态差</div>
+      <div class="kpi-val">0.00<span class="kpi-unit">mm</span></div>
+      <div class="kpi-note">SONIC 13 动捕 MPJPE_pa 双芯同为 22.48&nbsp;mm</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">K3 运控实时闭环</div>
-      <div class="kpi-val" style="color:var(--k3)">5 / 5 项</div>
-      <div class="kpi-note">L3/L4 可行 5 项全达标（OSCBF 缺 jaxlib）</div>
+      <div class="kpi-label">K3 · L3/L4 实时闭环</div>
+      <div class="kpi-val" style="color:var(--k3)">5 / 5<span class="kpi-unit">项</span></div>
+      <div class="kpi-note">可运行运控 5 项全达标（L3&#8209;3 缺 jaxlib）</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">Eigen 编译优化提速</div>
+      <div class="kpi-label">K3 · L4&#8209;3 矩阵编译提速</div>
       <div class="kpi-val" style="color:var(--k3)">45.5×</div>
-      <div class="kpi-note">K3 关 rv64gcv 改 rv64gc，MPC 66→3.3 ms</div>
+      <div class="kpi-note">K3 改 rv64gc：Eigen 快 45.5×，MPC 66→3.3&nbsp;ms</div>
     </div>
   </section>
 
@@ -1242,7 +1372,7 @@
       <div class="card-head">
         <div class="card-title-wrap">
           <div class="card-kicker">FIG. 01 · Official 0–100% Benchmarks</div>
-          <div class="card-title">百分率任务基准三方对照（HiRoom 位姿与 TSDF、LIBERO 闭环、OpenArm 4,120 题逆解与 SONIC 动捕）</div>
+          <div class="card-title">百分率任务基准三方对照（HiRoom、LIBERO、OpenArm 与 SONIC 动捕）</div>
           <div class="sub">仅汇总原生量纲为 0–100% 的基准指标；白心菱形标注 Open3D TSDF 3D 重建 F-score，虚线框为 PolicyIK 在 Isaac PhysX 下的跨引擎参考。</div>
         </div>
         <div class="legend">
@@ -1268,6 +1398,7 @@
             <div class="sub">数值越低越好。双芯在全量 27 对非遮挡真值上的平均 EPE 分别为 0.1940 与 0.1939 px，差值 0.0001 px。</div>
           </div>
         </div>
+        <div class="swipe-hint">左右滑动可查看完整坏点率与 EPE 图</div>
         <div class="chart-plane">
           <svg id="chart-eth3d" class="vchart" viewBox="0 0 540 308" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
@@ -1281,8 +1412,9 @@
             <div class="sub">DA3 全 30 景 AUC@30：论文报告 83.2%，A100 实测 83.25%，SpacemiT K3 实测 83.28%。</div>
           </div>
         </div>
+        <div class="swipe-hint">左右滑动可查看完整曲线图</div>
         <div class="chart-plane">
-          <svg id="chart-hiroom" class="vchart" viewBox="0 0 540 308" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="chart-hiroom" class="vchart" viewBox="0 0 540 314" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
     </div>
@@ -1295,10 +1427,15 @@
           <div class="card-title">物理误差与闭环等价对照（GEAR-SONIC 三维 MPJPE、LingBot 双臂误差、OSCBF 频率与满时长行走里程）</div>
           <div class="sub">SONIC 7,617 帧姿态对齐误差双芯同为 22.48 mm；LingBot 转 BF16 后显存减半且余弦相似度 0.99997；Unitree G1 60 秒行程双芯均为 25.2596 m。</div>
         </div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>A100 / EPYC</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--a100-alt)"></span>EPYC CPU / A2 首步 MAE</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>SpacemiT K3</span>
+        </div>
       </div>
       <div class="swipe-hint">左右滑动可查看完整双联图</div>
       <div class="chart-plane">
-        <svg id="chart-delta-lollipop" class="vchart wide" viewBox="0 0 1040 326" preserveAspectRatio="xMidYMid meet"></svg>
+        <svg id="chart-delta-lollipop" class="vchart wide" viewBox="0 0 1040 342" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
     </div>
   </section>
@@ -1345,6 +1482,7 @@
             <div class="sub">横轴 ≥ 1× 表示达到实时频率。L3/L4 双芯同处右上实时高精区域；L1/L2 在 K3 上向左平移，精度保持不变。</div>
           </div>
         </div>
+        <div class="swipe-hint">左右滑动可查看完整帕累托图</div>
         <div class="chart-plane">
           <svg id="chart-pareto" class="vchart" viewBox="0 0 540 338" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
@@ -1358,6 +1496,7 @@
             <div class="sub">右侧三项（人形运控、数值等价、尾延迟稳定性）高度重合，差距集中在左侧三维视觉吞吐与大模型内存承载。</div>
           </div>
         </div>
+        <div class="swipe-hint">左右滑动可查看完整雷达图</div>
         <div class="chart-plane">
           <svg id="chart-radar" class="vchart" viewBox="0 0 540 338" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
@@ -1386,9 +1525,14 @@
             <div class="card-title">L3/L4 周期预算占用率（P50 与 P99.9 极值）</div>
             <div class="sub">除 OpenLoong 单步速度测试（1.25 ms / 802 Hz）外，K3 在其余闭环任务上的 P99.9 全部位于 100% 周期线内。</div>
           </div>
+          <div class="legend" style="padding-top:4px;">
+            <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>A100 / EPYC P50+P99.9</span>
+            <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>K3 P50+P99.9</span>
+          </div>
         </div>
+        <div class="swipe-hint">左右滑动可查看完整周期图</div>
         <div class="chart-plane">
-          <svg id="chart-rt" class="vchart" viewBox="0 0 540 356" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="chart-rt" class="vchart" viewBox="0 0 540 364" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
 
@@ -1406,8 +1550,9 @@
             <button class="seg-btn" data-mw="32.0">Orin 32G</button>
           </div>
         </div>
+        <div class="swipe-hint">左右滑动可查看完整内存图</div>
         <div class="chart-plane">
-          <svg id="chart-mem" class="vchart" viewBox="0 0 540 356" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="chart-mem" class="vchart" viewBox="0 0 540 364" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </div>
     </div>
@@ -1442,12 +1587,12 @@
       <div class="sub-stage-grid" id="sys-pane-cont" style="display:none">
         <div class="sub-stage-col">
           <div class="chart-plane">
-            <svg id="chart-coexec" class="vchart" viewBox="0 0 520 282" preserveAspectRatio="xMidYMid meet"></svg>
+            <svg id="chart-coexec" class="vchart" viewBox="0 0 520 304" preserveAspectRatio="xMidYMid meet"></svg>
           </div>
         </div>
         <div class="sub-stage-col">
           <div class="chart-plane">
-            <svg id="chart-vla" class="vchart" viewBox="0 0 520 282" preserveAspectRatio="xMidYMid meet"></svg>
+            <svg id="chart-vla" class="vchart" viewBox="0 0 520 304" preserveAspectRatio="xMidYMid meet"></svg>
           </div>
         </div>
       </div>
@@ -1469,7 +1614,7 @@
     <div class="card lg-surface">
       <div class="card-kicker" style="margin-bottom:8px;">Part 01 · 简要结论</div>
       <p class="brief-headline">
-        具身机器人硬件选型宜采用「独立 GPU 处理三维视觉与 VLA + RISC-V K3 绑核负责高频运控」的双芯片分工：两者分别落在各自硬件甜点区内，既保证控制回路低功耗与微秒级确定性，也避免大模型被端侧内存墙卡死。
+        具身机器人硬件选型宜采用「独立 GPU 处理三维视觉与 VLA + RISC-V K3 绑核负责高频运控」的双芯片分工：小模型控制环在 5–8W 下即可满足硬实时周期，十亿级模型则交由高带宽大显存 GPU，绕开端侧 15.6 GiB 内存与算力瓶颈。
       </p>
 
       <!-- TIER 1: BRIEF & HUMAN -->
@@ -1477,7 +1622,7 @@
         <div class="brief-col">
           <div class="brief-idx" style="color:var(--ok)">01 · 运控与逆解表现</div>
           <h3>5–8W 下完成全部实时闭环，数值与 A100 一致</h3>
-          <p>逆解、QP 与轻量 RL 策略体积在百 KB 级，可直接驻留 K3 片上缓存；50M 参数全身模型可交由片上 <code>IME</code> 矩阵单元加速。所有运算保持原生 <code>FP32/FP64</code>，因此 4,120 题逆解（<code>66.92%</code>）、13 条动捕姿态（<code>22.48 mm</code>）与 60 秒行走（<code>25.2596 m</code>）与 A100 无偏差。</p>
+          <p>逆解、QP 与轻量 RL 策略体积在百 KB 级，可直接驻留 K3 片上缓存；50M 参数全身模型可交由片上 <code>IME</code> 矩阵单元加速。所有运算保持原生 <code>FP32/FP64</code>，4,120 题逆解（<code>66.92%</code>）、13 条动捕姿态（<code>22.48 mm</code>）与 60 秒行走（<code>25.2596 m</code>）三项核心指标与 A100 完全一致。</p>
         </div>
 
         <div class="brief-col">
@@ -1506,7 +1651,7 @@
         <div class="finding">
           <div class="finding-top">
             <span class="finding-cat">01 · L1/L2 Cache Residency</span>
-            <span class="finding-toggle">收起 / 展开</span>
+            <span class="finding-toggle" aria-hidden="true"></span>
           </div>
           <h4>百 KB 级运控模型常驻片上缓存，单核延迟仅慢服务器 2.9–5.3 倍</h4>
           <p class="finding-lead">不依赖外部内存总线的小模型控制回路，端侧单核即可跑出 1.7–3.3 kHz。</p>
@@ -1516,27 +1661,27 @@
         <div class="finding">
           <div class="finding-top">
             <span class="finding-cat">02 · SpaceMIT IME &amp; IEEE-754</span>
-            <span class="finding-toggle">收起 / 展开</span>
+            <span class="finding-toggle" aria-hidden="true"></span>
           </div>
           <h4>片上 IME 矩阵单元将 50M 全身模型提速 2.84 倍，且未引入量化误差</h4>
-          <p class="finding-lead">无需有损 INT8 量化即可跨过 50 Hz 死线，三维姿态误差与 A100 完全相等。</p>
+          <p class="finding-lead">无需有损 INT8 量化即可压入 50 Hz（20 ms）周期内，三维姿态误差与 A100 完全相等。</p>
           <p class="finding-detail"><code>L4-1 GEAR-SONIC</code>（49.7M / 191 MB）超出 L2 容量，纯 ORT CPU 1T/4T 耗时 <code>43.06 / 29.64 ms</code>，均超出 20 ms 周期。启用 <code>SpaceMITExecutionProvider</code> 将静态 GEMM/Conv 卸载至 4 核 X100 IME 矩阵阵列后，中位耗时降至 <code>15.16 ms</code>（66.5 Hz，7,604 步 0% 超期），全部 13 条动捕序列的 <code>MPJPE_pa</code> 为 <code>22.48 mm</code>，与 A100 CUDA 差值为 <code>0.00 mm</code>。</p>
         </div>
 
         <div class="finding">
           <div class="finding-top">
             <span class="finding-cat">03 · Compute &amp; Bandwidth Roofline</span>
-            <span class="finding-toggle">收起 / 展开</span>
+            <span class="finding-toggle" aria-hidden="true"></span>
           </div>
           <h4>三维代价体与多视图注意力触及纯 CPU 算力与 LPDDR5 带宽上限</h4>
-          <p class="finding-lead">百 GFLOPs 级密集计算叠加 GB 级特征读写，缺少专用张量核时必然退化为离线任务。</p>
+          <p class="finding-lead">百 GFLOPs 级密集计算叠加 GB 级特征读写，缺少专用张量核时只能以离线方式完成等价复现。</p>
           <p class="finding-detail"><code>L1-1</code>（480×736 三维代价体卷积）、<code>L1-3 DA3-BASE</code>（10–19 帧 504×504 全局注意力，单景 P50 <code>968.4 s</code>）与 <code>L2-1 EASG</code>（0.8B 自回归解码 <code>9.49 s/tok</code>）受限于统一 LPDDR5 数十 GB/s 带宽（对比 A100 HBM2e <code>1,935 GB/s</code> 与 <code>312 TFLOPS</code> Tensor Core）。K3 在 DA3 全 30 景上能得到 <code>83.28%</code> 的无损离线精度，但无法承担实时在线感知。</p>
         </div>
 
         <div class="finding">
           <div class="finding-top">
             <span class="finding-cat">04 · 15.6 GiB Ceiling &amp; AOT Bloat</span>
-            <span class="finding-toggle">收起 / 展开</span>
+            <span class="finding-toggle" aria-hidden="true"></span>
           </div>
           <h4>15.6 GiB 无交换内存同时限制了大模型加载与静态图 AOT 编译</h4>
           <p class="finding-lead">除十亿级 VLA 权重装不下之外，14.6M 立体模型在 AOT 编译展开阶段也会冲高至 14.24 GiB。</p>
@@ -1546,7 +1691,7 @@
         <div class="finding">
           <div class="finding-top">
             <span class="finding-cat">05 · Missing BF16 ISA &amp; Autocast Trap</span>
-            <span class="finding-toggle">收起 / 展开</span>
+            <span class="finding-toggle" aria-hidden="true"></span>
           </div>
           <h4>缺少硬件 BF16 乘加指令令 BF16 慢 3 倍，上游 CPU FP16 自动转换慢 30 倍</h4>
           <p class="finding-lead">在 K3 上运行 PyTorch 视觉与语言模型时，应显式固定为原生 float32 路径。</p>
@@ -1556,7 +1701,7 @@
         <div class="finding">
           <div class="finding-top">
             <span class="finding-cat">06 · GCC 15 RVV &amp; Core Isolation</span>
-            <span class="finding-toggle">收起 / 展开</span>
+            <span class="finding-toggle" aria-hidden="true"></span>
           </div>
           <h4>关闭 GCC 15 rv64gcv 自动向量化提速 45.5 倍；混部抢核使尾延迟放大 226.7 倍</h4>
           <p class="finding-lead">调整编译选项让双足 MPC 超期率由 100% 降至 0%，按 4 核 L2 簇绑核隔离是硬实时前提。</p>
@@ -1597,17 +1742,18 @@
           </div>
           <input class="search-input" id="search-box" type="search" placeholder="筛选算法、数据集、指标或 SHA..." />
         </div>
-        <div class="swipe-hint">左右滑动可查看完整 7 列总表，点击任意行展开细节与日志路径</div>
+        <div class="table-hint">点击任意算法行可展开实测细节、上游仓库 Commit 与 JSON 结果路径。</div>
+        <div class="swipe-hint">左右滑动可查看完整 7 列总表</div>
         <div class="tbl-wrap">
           <table>
             <thead>
               <tr>
                 <th style="width:15%">算法与权重</th>
-                <th style="width:14%">官方协议与规模</th>
-                <th style="width:16%">官方论文 / 仓库基线</th>
-                <th style="width:13%">复现与跨芯对比</th>
-                <th style="width:17%">A100 / EPYC 实测</th>
-                <th style="width:16%">SpacemiT K3 实测</th>
+                <th style="width:13%">官方协议与规模</th>
+                <th style="width:15%">官方论文 / 仓库基线</th>
+                <th style="width:12%">复现与跨芯对比</th>
+                <th style="width:18%">A100 / EPYC 实测</th>
+                <th style="width:18%">SpacemiT K3 实测</th>
                 <th style="width:9%">K3 状态</th>
               </tr>
             </thead>
@@ -1647,7 +1793,7 @@
                 <tr>
                   <td><strong>计算核心</strong></td>
                   <td>A100 80GB PCIe + EPYC 9554 单核绑核（<code>NUMA1</code>）</td>
-                  <td>8×X100 @ 2.40 GHz 双 4 核 L2 簇 + 8×A100 @ 2.00 GHz（<code>riscv64</code>）</td>
+                  <td>8×X100 性能核 @ 2.40 GHz（双 4 核 L2 簇）+ 8×SpacemiT A100 能效核 @ 2.00 GHz（<code>riscv64</code>）</td>
                 </tr>
                 <tr>
                   <td><strong>指令集与加速</strong></td>
@@ -1666,7 +1812,7 @@
                 </tr>
                 <tr>
                   <td><strong>C++17 实时微基准</strong></td>
-                  <td>EPYC 独占核亚微秒基线</td>
+                  <td>EPYC 独占核：1 kHz 微分 IK <strong>0.183 ms</strong> · PolicyIK 单步 <strong>64.2 μs</strong></td>
                   <td>1×X100 <code>SCHED_FIFO 80</code>：14-DoF IK <strong>1.667 μs</strong> · MLP <strong>131.2 μs</strong></td>
                 </tr>
               </tbody>
@@ -1760,7 +1906,7 @@ const BENCH_DATA = {
       k3Ms: null, k3P99: null, k3NumHz: 0,
       k3Hz: "不可行",
       k3Acc: "5.03 GB 权重与多视图全局注意力\n超出纯 CPU 端侧算力范围",
-      k3Status: "err", k3Label: "算力超限", ratio: "不可行",
+      k3Status: "err", k3Label: "算力超限", ratio: "算力超限",
       paretoAcc: 88.04, paretoNote: "HiRoom 30 景 Pose AUC@30 = 88.04%",
       a100File: "results_real/eval_l1_hiroom_da3_vggt.json", k3File: "results_k3/skipped_infeasible.json",
       detail: "采用未改动上游 DA3-BENCH Evaluator 与 HiRoomDataset.fuse3d/eval3d（Open3D 0.18.0 ScalableTSDFVolume）：A100 全 30 景 Pose AUC@30 = 88.04%（与论文 88.2% 相差 -0.16%）、AUC@15 = 80.44%、AUC@5 = 60.12%、AUC@3 = 48.27%，TSDF 三维表面重建 F-score = 55.94%（Acc 10.84 cm，Comp 9.12 cm）。"
@@ -1914,7 +2060,7 @@ const BENCH_DATA = {
       paperMain: "OOD 99.6% · MPJPE (g/l/pa)",
       paperSub: "arXiv:2511.07820 · im_eval_callback\n14 追踪刚体三维误差（mm ↓）· 50 Hz",
       deltaBadge: "MPJPE_pa 同为 22.48 mm", deltaCls: "st-ok", deltaSub: "13/13 完赛 · K3 66.5 Hz",
-      a100Ms: 0.8650, a100P99: 0.8950, a100NumHz: 1150,
+      a100Ms: 0.8650, a100P99: 0.8950, a100AltMs: 6.3650, a100NumHz: 1150,
       a100Hz: "1,150 Hz（A100 CUDA 0.865 ms）\n157.7 Hz（EPYC 1T 6.365 ms）",
       a100Acc: "13/13 (100%) 完赛 · MPJPE (g/l/pa):\n159.03 / 29.01 / 22.48 mm",
       k3Ms: 15.1600, k3P99: 16.3190, k3NumHz: 66.49,
@@ -2127,9 +2273,9 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
       if (r.k3 !== null) {
         g.appendChild(svgEl("rect", { x: left, y: y + 29, width: (r.k3 / 100) * w, height: 7.5, rx: 1.5, fill: "url(#grad-k3)" }));
       } else {
-        // Architectural diagonal hatch track instead of noisy pink pills
-        g.appendChild(svgEl("rect", { x: left, y: y + 28.5, width: 260, height: 10.5, rx: 1.5, fill: "url(#hatch-na)", stroke: "var(--hairline)" }));
-        g.appendChild(svgEl("text", { x: left + 6, y: y + 37, fill: r.k3Type === "warn" ? "var(--warn)" : "var(--err)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, r.k3Tag));
+        // Full-track architectural diagonal hatch so width is never mistaken for a score
+        g.appendChild(svgEl("rect", { x: left, y: y + 28.5, width: w, height: 10.5, rx: 1.5, fill: "url(#hatch-na)", stroke: "var(--hairline)" }));
+        g.appendChild(svgEl("text", { x: left + 8, y: y + 37, fill: r.k3Type === "warn" ? "var(--warn)" : "var(--err)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, r.k3Tag));
       }
       const tsdfTxt = r.tsdf ? `\nOpen3D TSDF F-score（白心菱形）: ${r.tsdf}%` : "";
       attachTip(g, `${r.id} ${r.name} · ${r.sub}`, `官方基准: ${r.off}%\nA100 / EPYC: ${r.a100}%${tsdfTxt}\nSpacemiT K3: ${r.k3 !== null ? r.k3 + "%" : r.k3Tag}\n说明: ${r.delta}`);
@@ -2158,12 +2304,12 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
   svg.appendChild(svgEl("text", { x: 10, y: 16, fill: "var(--fg)", "font-size": 11.2, "font-weight": 660 }, "A. 全 27 对坏点率（% ↓）"));
   [0, 0.5, 1.0, 1.5].forEach(v => {
     const y = baseY - (v / maxV) * maxH;
-    svg.appendChild(svgEl("line", { x1: 36, y1: y, x2: 326, y2: y, stroke: v === 0 ? "var(--hairline-strong)" : "var(--grid-line)", "stroke-dasharray": v ? "2,3" : "none" }));
-    svg.appendChild(svgEl("text", { x: 30, y: y + 3.5, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10, "font-family": "var(--mono)" }, v.toFixed(1)));
+    svg.appendChild(svgEl("line", { x1: 32, y1: y, x2: 356, y2: y, stroke: v === 0 ? "var(--hairline-strong)" : "var(--grid-line)", "stroke-dasharray": v ? "2,3" : "none" }));
+    svg.appendChild(svgEl("text", { x: 27, y: y + 3.5, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 9.6, "font-family": "var(--mono)" }, v.toFixed(1)));
   });
 
   groups.forEach((g, gi) => {
-    const gx = 44 + gi * 95;
+    const gx = 38 + gi * 108;
     const bars = [
       { v: g.paper, c: "var(--off-bar)", n: "CVPR'26 论文 Table 1" },
       { v: g.pt16, c: "var(--a100)", n: "A100 PT FP16 (27 景)" },
@@ -2172,44 +2318,44 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
     ];
     bars.forEach((b, bi) => {
       const bh = (b.v / maxV) * maxH;
-      const bx = gx + bi * 20;
-      const rect = svgEl("rect", { x: bx, y: baseY - bh, width: 15, height: bh, rx: 1.5, fill: b.c });
+      const bx = gx + bi * 24;
+      const rect = svgEl("rect", { x: bx, y: baseY - bh, width: 14, height: bh, rx: 1.5, fill: b.c });
       attachTip(rect, `L1-1 ETH3D ${g.lbl}`, `${b.n}\n27 景均值坏点率: ${b.v.toFixed(2)}%`);
       svg.appendChild(rect);
-      svg.appendChild(svgEl("text", { x: bx + 7.5, y: baseY - bh - 5, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 8.4, "font-family": "var(--mono)", "font-weight": 600 }, b.v.toFixed(2)));
+      svg.appendChild(svgEl("text", { x: bx + 7, y: baseY - bh - 5, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 7.6, "font-family": "var(--mono)", "font-weight": 600 }, b.v.toFixed(2)));
     });
-    svg.appendChild(svgEl("text", { x: gx + 37.5, y: baseY + 19, "text-anchor": "middle", fill: "var(--fg)", "font-size": 10.6, "font-weight": 620 }, g.lbl));
+    svg.appendChild(svgEl("text", { x: gx + 43, y: baseY + 19, "text-anchor": "middle", fill: "var(--fg)", "font-size": 10.4, "font-weight": 620 }, g.lbl));
   });
 
   [
     { x: 14, c: "var(--off-bar)", t: "论文 T1" },
-    { x: 86, c: "var(--a100)", t: "A100 PT16" },
-    { x: 174, c: "var(--a100-alt)", t: "A100 ONNX" },
-    { x: 262, c: "var(--k3)", t: "K3 27 景" }
+    { x: 92, c: "var(--a100)", t: "A100 PT16" },
+    { x: 184, c: "var(--a100-alt)", t: "A100 ONNX" },
+    { x: 276, c: "var(--k3)", t: "K3 27 景" }
   ].forEach(l => {
     svg.appendChild(svgEl("rect", { x: l.x, y: 274, width: 10, height: 4.5, rx: 1.5, fill: l.c }));
-    svg.appendChild(svgEl("text", { x: l.x + 14, y: 280, fill: "var(--fg-sec)", "font-size": 10, "font-weight": 560 }, l.t));
+    svg.appendChild(svgEl("text", { x: l.x + 14, y: 280, fill: "var(--fg-sec)", "font-size": 9.8, "font-weight": 560 }, l.t));
   });
 
-  svg.appendChild(svgEl("line", { x1: 342, y1: 8, x2: 342, y2: 290, stroke: "var(--hairline)" }));
-  svg.appendChild(svgEl("text", { x: 356, y: 16, fill: "var(--fg)", "font-size": 11.2, "font-weight": 660 }, "B. 平均 EPE（px ↓）"));
+  svg.appendChild(svgEl("line", { x1: 364, y1: 8, x2: 364, y2: 290, stroke: "var(--hairline)" }));
+  svg.appendChild(svgEl("text", { x: 376, y: 16, fill: "var(--fg)", "font-size": 11.2, "font-weight": 660 }, "B. 平均 EPE（px ↓）"));
   [
     { lbl: "A100 PT FP16", v: 0.1918, c: "var(--a100)" },
     { lbl: "A100 ONNX FP32", v: 0.1940, c: "var(--a100-alt)" },
     { lbl: "SpacemiT K3", v: 0.1939, c: "var(--k3)" }
   ].forEach((e, idx) => {
     const y = 46 + idx * 56;
-    svg.appendChild(svgEl("text", { x: 356, y, fill: "var(--fg-sec)", "font-size": 10.6, "font-weight": 600 }, e.lbl));
-    const wBar = (e.v / 0.25) * 102;
-    svg.appendChild(svgEl("rect", { x: 356, y: y + 9, width: wBar, height: 10, rx: 1.5, fill: e.c }));
-    svg.appendChild(svgEl("text", { x: 356 + wBar + 8, y: y + 18, fill: e.c === "var(--a100-alt)" ? "var(--a100)" : e.c, "font-size": 10.6, "font-family": "var(--mono)", "font-weight": 680 }, `${e.v.toFixed(4)} px`));
+    svg.appendChild(svgEl("text", { x: 376, y, fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 600 }, e.lbl));
+    const wBar = (e.v / 0.25) * 86;
+    svg.appendChild(svgEl("rect", { x: 376, y: y + 9, width: wBar, height: 10, rx: 1.5, fill: e.c }));
+    svg.appendChild(svgEl("text", { x: 376 + wBar + 7, y: y + 18, fill: e.c === "var(--a100-alt)" ? "var(--a100)" : e.c, "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 680 }, `${e.v.toFixed(4)} px`));
   });
 
-  // Clean hairline summary note (no green box)
-  svg.appendChild(svgEl("line", { x1: 356, y1: 214, x2: 526, y2: 214, stroke: "var(--hairline-strong)" }));
-  svg.appendChild(svgEl("text", { x: 356, y: 234, fill: "var(--ok)", "font-size": 10.5, "font-family": "var(--mono)", "font-weight": 680 }, "双芯 ΔEPE = 0.0001 px"));
-  svg.appendChild(svgEl("text", { x: 356, y: 252, fill: "var(--fg-muted)", "font-size": 9.8, "font-family": "var(--mono)" }, "BP-1: 1.5929 对 1.5926%"));
-  svg.appendChild(svgEl("text", { x: 356, y: 268, fill: "var(--fg-muted)", "font-size": 9.8, "font-family": "var(--mono)" }, "BP-2: 0.5752 对 0.5759%"));
+  // Clean hairline summary note
+  svg.appendChild(svgEl("line", { x1: 376, y1: 214, x2: 530, y2: 214, stroke: "var(--hairline-strong)" }));
+  svg.appendChild(svgEl("text", { x: 376, y: 234, fill: "var(--ok)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 680 }, "双芯 ΔEPE = 0.0001 px"));
+  svg.appendChild(svgEl("text", { x: 376, y: 252, fill: "var(--fg-muted)", "font-size": 9.4, "font-family": "var(--mono)" }, "BP-1: 1.5929 vs. 1.5926%"));
+  svg.appendChild(svgEl("text", { x: 376, y: 268, fill: "var(--fg-muted)", "font-size": 9.4, "font-family": "var(--mono)" }, "BP-2: 0.5752 vs. 0.5759%"));
 })();
 
 /* =========================================================================
@@ -2222,7 +2368,7 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
   const vggt = [48.27, 60.12, 80.44, 88.04];
   const da3A = [18.85, 33.97, 69.02, 83.25];
   const da3K = [K3_DA3_HIROOM.auc03, K3_DA3_HIROOM.auc05, K3_DA3_HIROOM.auc15, K3_DA3_HIROOM.auc30];
-  const top = 34, bot = 238, h = bot - top;
+  const top = 42, bot = 244, h = bot - top;
   const yOf = pct => bot - (pct / 100) * h;
 
   [0, 25, 50, 75, 100].forEach(p => {
@@ -2236,55 +2382,57 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
   });
 
   // Subtle unboxed TSDF annotation
-  svg.appendChild(svgEl("line", { x1: 58, y1: 42, x2: 58, y2: 74, stroke: "var(--a100)", "stroke-width": 2 }));
-  svg.appendChild(svgEl("text", { x: 66, y: 54, fill: "var(--fg-sec)", "font-size": 9.8, "font-weight": 640 }, "Open3D TSDF 3D F-score"));
-  svg.appendChild(svgEl("text", { x: 66, y: 70, fill: "var(--a100)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 660 }, "VGGT 55.94% · DA3 23.42%"));
+  svg.appendChild(svgEl("line", { x1: 58, y1: 50, x2: 58, y2: 82, stroke: "var(--a100)", "stroke-width": 2 }));
+  svg.appendChild(svgEl("text", { x: 66, y: 62, fill: "var(--fg-sec)", "font-size": 9.8, "font-weight": 640 }, "Open3D TSDF 3D F-score"));
+  svg.appendChild(svgEl("text", { x: 66, y: 78, fill: "var(--a100)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 660 }, "VGGT 55.94% · DA3 23.42%"));
 
   const areaV = `${xs[0]},${bot} ` + vggt.map((v, i) => `${xs[i]},${yOf(v)}`).join(" ") + ` ${xs[3]},${bot}`;
   svg.appendChild(svgEl("polygon", { points: areaV, fill: "url(#grad-area-a100)" }));
   svg.appendChild(svgEl("polyline", { points: vggt.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--a100)", "stroke-width": 2.2 }));
   svg.appendChild(svgEl("polyline", { points: da3A.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--a100-alt)", "stroke-width": 2.1, "stroke-dasharray": "5,3" }));
-  svg.appendChild(svgEl("polyline", { points: da3K.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--k3)", "stroke-width": 1.9, "stroke-dasharray": "2,3" }));
+  svg.appendChild(svgEl("polyline", { points: da3K.map((v, i) => `${xs[i]},${yOf(v)}`).join(" "), fill: "none", stroke: "var(--k3)", "stroke-width": 1.8, "stroke-dasharray": "2,3" }));
 
   vggt.forEach((v, i) => {
-    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 4.2, fill: "var(--a100)", stroke: "var(--surface-solid)", "stroke-width": 1.6 });
+    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 4.1, fill: "var(--a100)", stroke: "var(--halo-bg)", "stroke-width": 1.6 });
     attachTip(c, `L1-2 VGGT-1B · ${xLbls[i]}`, `A100 30 景: ${v.toFixed(2)}%\nOpen3D TSDF F-score: 55.94%`);
     svg.appendChild(c);
-    if (i === 1 || i === 2) svg.appendChild(svgEl("text", { x: xs[i], y: yOf(v) - 9, "text-anchor": "middle", fill: "var(--a100)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 660 }, v.toFixed(1) + "%"));
+    if (i === 1 || i === 2) svg.appendChild(svgEl("text", { x: xs[i], y: yOf(v) - 10, "text-anchor": "middle", class: "halo", fill: "var(--a100)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 660 }, v.toFixed(1) + "%"));
   });
-  da3A.forEach((v, i) => {
-    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 4.1, fill: "var(--a100-alt)", stroke: "var(--surface-solid)", "stroke-width": 1.6 });
-    attachTip(c, `L1-3 DA3-BASE (A100) · ${xLbls[i]}`, `A100 30 景: ${v.toFixed(2)}%\nK3 30 景: ${da3K[i].toFixed(2)}%`);
-    svg.appendChild(c);
-    if (i === 1 || i === 2) svg.appendChild(svgEl("text", { x: xs[i], y: yOf(v) + 16, "text-anchor": "middle", fill: "var(--a100)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 640 }, v.toFixed(1) + "%"));
-  });
+  // Concentric K3 outer ring around coincident A100 inner dot for crisp alignment
   da3K.forEach((v, i) => {
     const py = yOf(v);
-    const tri = svgEl("polygon", { points: `${xs[i] + 5.5},${py - 3.8} ${xs[i] + 9.5},${py + 3.4} ${xs[i] + 1.5},${py + 3.4}`, fill: "var(--k3)", stroke: "var(--surface-solid)", "stroke-width": 1.2 });
-    attachTip(tri, `L1-3 DA3-BASE (SpacemiT K3 30 景) · ${xLbls[i]}`, `K3 30 景: ${v.toFixed(2)}%\nA100 30 景: ${da3A[i].toFixed(2)}%`);
-    svg.appendChild(tri);
+    const ring = svgEl("circle", { cx: xs[i], cy: py, r: 6.3, fill: "none", stroke: "var(--k3)", "stroke-width": 1.9 });
+    attachTip(ring, `L1-3 DA3-BASE (SpacemiT K3 30 景) · ${xLbls[i]}`, `K3 30 景: ${v.toFixed(2)}%\nA100 30 景: ${da3A[i].toFixed(2)}%`);
+    svg.appendChild(ring);
+  });
+  da3A.forEach((v, i) => {
+    const c = svgEl("circle", { cx: xs[i], cy: yOf(v), r: 3.4, fill: "var(--a100-alt)", stroke: "var(--halo-bg)", "stroke-width": 1.2 });
+    attachTip(c, `L1-3 DA3-BASE (A100) · ${xLbls[i]}`, `A100 30 景: ${v.toFixed(2)}%\nK3 30 景: ${da3K[i].toFixed(2)}%`);
+    svg.appendChild(c);
+    if (i === 1) svg.appendChild(svgEl("text", { x: xs[i] + 16, y: yOf(v) + 17, "text-anchor": "start", class: "halo", fill: "var(--a100)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 640 }, v.toFixed(1) + "%"));
+    if (i === 2) svg.appendChild(svgEl("text", { x: xs[i] + 16, y: yOf(v) + 16, "text-anchor": "start", class: "halo", fill: "var(--a100)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 640 }, v.toFixed(1) + "%"));
   });
 
   [
-    { x: xs[3], v: 88.2, lx2: xs[3] - 4, ly2: 19, tx: xs[3] + 12, ty: 18, anchor: "end", lbl: "论文 VGGT 88.2%（实测 88.04%）" },
-    { x: xs[3], v: 83.2, lx2: xs[3] + 16, ly2: yOf(83.2) + 14, tx: xs[3] + 19, ty: yOf(83.2) + 18, anchor: "start", lbl: "论文 DA3 83.2%" },
-    { x: xs[0], v: 19.0, lx2: xs[0] + 18, ly2: yOf(19.0) + 16, tx: xs[0] + 22, ty: yOf(19.0) + 20, anchor: "start", lbl: "论文 DA3 19.0%（实测 18.85%）" }
+    { x: xs[3], v: 88.2, lx2: xs[3] - 4, ly2: 26, tx: xs[3] + 12, ty: 24, anchor: "end", lbl: "论文 VGGT 88.2%（实测 88.04%）" },
+    { x: xs[3], v: 83.2, lx2: xs[3] + 16, ly2: yOf(83.2) + 14, tx: xs[3] + 20, ty: yOf(83.2) + 18, anchor: "start", lbl: "论文 DA3 83.2%" },
+    { x: xs[0], v: 19.0, lx2: xs[0] + 20, ly2: yOf(19.0) + 18, tx: xs[0] + 24, ty: yOf(19.0) + 22, anchor: "start", lbl: "论文 DA3 19.0%（实测 18.85%）" }
   ].forEach(a => {
     const py = yOf(a.v);
     svg.appendChild(svgEl("line", { x1: a.x, y1: py, x2: a.lx2, y2: a.ly2, stroke: "var(--off-bar)", "stroke-width": 1, "stroke-dasharray": "2,2" }));
-    const d = svgEl("polygon", { points: `${a.x},${py - 3.4} ${a.x + 3.4},${py} ${a.x},${py + 3.4} ${a.x - 3.4},${py}`, fill: "var(--surface-solid)", stroke: "var(--off)", "stroke-width": 1.7 });
+    const d = svgEl("polygon", { points: `${a.x},${py - 3.3} ${a.x + 3.3},${py} ${a.x},${py + 3.3} ${a.x - 3.3},${py}`, fill: "var(--surface-solid)", stroke: "var(--off)", "stroke-width": 1.6 });
     attachTip(d, a.lbl, "arXiv:2511.10647 论文 HiRoom 报告锚点");
     svg.appendChild(d);
     svg.appendChild(svgEl("text", { x: a.tx, y: a.ty, "text-anchor": a.anchor, class: "halo", fill: "var(--off)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 660 }, a.lbl));
   });
-  svg.appendChild(svgEl("text", { x: xs[3] + 19, y: yOf(83.2) + 33, fill: "var(--k3)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 680 }, `K3 ${K3_DA3_HIROOM.auc30.toFixed(2)}%`));
+  svg.appendChild(svgEl("text", { x: xs[3] + 20, y: yOf(83.2) + 33, fill: "var(--k3)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 680 }, `K3 ${K3_DA3_HIROOM.auc30.toFixed(2)}%`));
 
-  svg.appendChild(svgEl("line", { x1: 24, y1: 282, x2: 42, y2: 282, stroke: "var(--a100)", "stroke-width": 2.2 }));
-  svg.appendChild(svgEl("text", { x: 47, y: 286, fill: "var(--fg-sec)", "font-size": 10.2 }, "VGGT (A100)"));
-  svg.appendChild(svgEl("line", { x1: 144, y1: 282, x2: 162, y2: 282, stroke: "var(--a100-alt)", "stroke-width": 2.1, "stroke-dasharray": "5,3" }));
-  svg.appendChild(svgEl("text", { x: 167, y: 286, fill: "var(--fg-sec)", "font-size": 10.2 }, "DA3 (A100 83.25%)"));
-  svg.appendChild(svgEl("polygon", { points: "306,278 310,286 302,286", fill: "var(--k3)" }));
-  svg.appendChild(svgEl("text", { x: 315, y: 286, fill: "var(--k3)", "font-size": 10.2, "font-weight": 640 }, `DA3 (K3 ${K3_DA3_HIROOM.auc30.toFixed(2)}%)`));
+  svg.appendChild(svgEl("line", { x1: 24, y1: 288, x2: 42, y2: 288, stroke: "var(--a100)", "stroke-width": 2.2 }));
+  svg.appendChild(svgEl("text", { x: 47, y: 292, fill: "var(--fg-sec)", "font-size": 10.2 }, "VGGT (A100)"));
+  svg.appendChild(svgEl("line", { x1: 144, y1: 288, x2: 162, y2: 288, stroke: "var(--a100-alt)", "stroke-width": 2.1, "stroke-dasharray": "5,3" }));
+  svg.appendChild(svgEl("text", { x: 167, y: 292, fill: "var(--fg-sec)", "font-size": 10.2 }, "DA3 (A100 83.25%)"));
+  svg.appendChild(svgEl("circle", { cx: 306, cy: 288, r: 4.5, fill: "none", stroke: "var(--k3)", "stroke-width": 1.8 }));
+  svg.appendChild(svgEl("text", { x: 316, y: 292, fill: "var(--k3)", "font-size": 10.2, "font-weight": 640 }, `DA3 (K3 ${K3_DA3_HIROOM.auc30.toFixed(2)}%)`));
 })();
 
 /* =========================================================================
@@ -2293,14 +2441,17 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
 (function renderPhysicalFacet() {
   const svg = document.getElementById("chart-delta-lollipop");
   svg.appendChild(svgEl("text", { x: 8, y: 16, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "A1. GEAR-SONIC 13 条动捕 14 刚体三维 MPJPE（mm ↓）"));
+  svg.appendChild(svgEl("text", { x: 504, y: 16, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 9.2, "font-family": "var(--mono)" }, "量程 0–50 mm"));
   const mpjpeRows = [
-    { lbl: "MPJPE_pa（姿态对齐）", cuda: 22.48, cpu: 22.37, k3: 22.48, max: 50, note: "A100 与 K3 同为 22.48 mm" },
-    { lbl: "MPJPE_l（根节点局部）", cuda: 29.01, cpu: 28.93, k3: 28.99, max: 50, note: "双芯差 -0.02 mm" },
-    { lbl: "MPJPE_g（全局世界系）", cuda: 159.03, cpu: 160.17, k3: 208.04, max: 240, note: "152 s 开环朝向累积" }
+    { lbl: "MPJPE_pa（姿态对齐）", cuda: 22.48, cpu: 22.37, k3: 22.48, max: 50, y: 28, note: "A100 与 K3 同为 22.48 mm" },
+    { lbl: "MPJPE_l（根节点局部）", cuda: 29.01, cpu: 28.93, k3: 28.99, max: 50, y: 74, note: "双芯差 -0.02 mm" },
+    { lbl: "MPJPE_g（全局世界系）", cuda: 159.03, cpu: 160.17, k3: 208.04, max: 240, y: 136, note: "152 s 开环朝向累积" }
   ];
   const LA = 148, WA = 186;
+  svg.appendChild(svgEl("line", { x1: LA, y1: 120, x2: 504, y2: 120, stroke: "var(--grid-line)", "stroke-dasharray": "3,3" }));
+  svg.appendChild(svgEl("text", { x: 504, y: 132, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 9.2, "font-family": "var(--mono)" }, "独立量程 0–240 mm"));
   mpjpeRows.forEach((m, i) => {
-    const y = 30 + i * 50;
+    const y = m.y;
     svg.appendChild(svgEl("text", { x: LA - 10, y: y + 20, "text-anchor": "end", fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 600 }, m.lbl));
     const g = svgEl("g");
     g.appendChild(svgEl("rect", { x: LA, y: y + 4, width: (m.cuda / m.max) * WA, height: 7, rx: 1.5, fill: "var(--a100)" }));
@@ -2312,13 +2463,14 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
     svg.appendChild(svgEl("text", { x: LA + WA + 10, y: y + 29, fill: i < 2 ? "var(--ok)" : "var(--fg-muted)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 600 }, m.note));
   });
 
-  svg.appendChild(svgEl("line", { x1: 8, y1: 186, x2: 504, y2: 186, stroke: "var(--hairline)" }));
-  svg.appendChild(svgEl("text", { x: 8, y: 206, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "A2. LingBot-VLA 2.0 全 50 双臂任务轨迹误差（° ↓）"));
+  svg.appendChild(svgEl("line", { x1: 8, y1: 194, x2: 504, y2: 194, stroke: "var(--hairline)" }));
+  svg.appendChild(svgEl("text", { x: 8, y: 214, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "A2. LingBot-VLA 2.0 全 50 双臂任务轨迹误差（° ↓）"));
+  svg.appendChild(svgEl("text", { x: 504, y: 214, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 9.2, "font-family": "var(--mono)" }, "长条 50步均值 · 短条首步"));
   [
     { lbl: "默认 FP32 (29.19 GiB)", step1: 0.159, chunk50: 0.252, col: "var(--off-bar)", tag: "0.252°（首步 0.159° · 超 4090）" },
     { lbl: "CPU→BF16 (14.59 GiB)", step1: 0.379, chunk50: 0.462, col: "var(--a100)", tag: "0.462°（cos 0.99997 · 快 1.43×）" }
   ].forEach((r, i) => {
-    const y = 220 + i * 48;
+    const y = 230 + i * 48;
     svg.appendChild(svgEl("text", { x: LA - 10, y: y + 18, "text-anchor": "end", fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 600 }, r.lbl));
     const w50 = (r.chunk50 / 0.60) * WA, w1 = (r.step1 / 0.60) * WA;
     const g = svgEl("g");
@@ -2329,18 +2481,18 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
     svg.appendChild(svgEl("text", { x: LA + WA + 10, y: y + 18, fill: i === 1 ? "var(--ok)" : "var(--fg-sec)", "font-size": 9.7, "font-family": "var(--mono)", "font-weight": 640 }, r.tag));
   });
 
-  svg.appendChild(svgEl("line", { x1: 522, y1: 6, x2: 522, y2: 316, stroke: "var(--hairline)" }));
+  svg.appendChild(svgEl("line", { x1: 522, y1: 6, x2: 522, y2: 332, stroke: "var(--hairline)" }));
   svg.appendChild(svgEl("text", { x: 540, y: 16, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B1. Stanford OSCBF 10,000 样本测试与 1 kHz 断言"));
   const LB = 690, WB = 186;
   const x1k = LB + (1000 / 13500) * WB;
-  svg.appendChild(svgEl("line", { x1: x1k, y1: 28, x2: x1k, y2: 146, stroke: "var(--off)", "stroke-width": 1.6, "stroke-dasharray": "3,2" }));
+  svg.appendChild(svgEl("line", { x1: x1k, y1: 28, x2: x1k, y2: 158, stroke: "var(--off)", "stroke-width": 1.6, "stroke-dasharray": "3,2" }));
   svg.appendChild(svgEl("text", { x: x1k + 5, y: 36, fill: "var(--off)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 660 }, "1 kHz 断言"));
   [
     { lbl: "EE-Safe（末端安全集）", hz: 12417.0, ms: "0.080 ms", tag: "12.42 kHz" },
     { lbl: "WB-Safe（全身碰撞集）", hz: 6204.6, ms: "0.163 ms", tag: "6.20 kHz" },
     { lbl: "5 条件 168 约束 + PyBullet", hz: 4156.8, ms: "0.240 ms", tag: "4.16 kHz · 0 违约" }
   ].forEach((o, i) => {
-    const y = 44 + i * 35;
+    const y = 46 + i * 38;
     svg.appendChild(svgEl("text", { x: LB - 10, y: y + 13, "text-anchor": "end", fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 600 }, o.lbl));
     const bw = (o.hz / 13500) * WB;
     const rect = svgEl("rect", { x: LB, y: y + 4, width: bw, height: 11, rx: 1.5, fill: "url(#grad-a100)" });
@@ -2349,13 +2501,13 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
     svg.appendChild(svgEl("text", { x: LB + WB + 10, y: y + 13, fill: "var(--ok)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 650 }, o.tag));
   });
 
-  svg.appendChild(svgEl("line", { x1: 540, y1: 162, x2: 1030, y2: 162, stroke: "var(--hairline)" }));
-  svg.appendChild(svgEl("text", { x: 540, y: 182, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B2. Unitree G1 (60 s) 与 OpenLoong (15 s) 满时长行走里程"));
+  svg.appendChild(svgEl("line", { x1: 540, y1: 194, x2: 1030, y2: 194, stroke: "var(--hairline)" }));
+  svg.appendChild(svgEl("text", { x: 540, y: 214, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B2. Unitree G1 (60 s) 与 OpenLoong (15 s) 满时长行走里程"));
   [
     { lbl: "Unitree G1 (60.0 s)", a: 25.2596, k: 25.2596, max: 27, tag: "25.2596 m（Δ 0.0 mm）", sub: "3,000 拍 · Roll 4.06°" },
     { lbl: "OpenLoong (15.0 s)", a: 4.8733, k: 4.8780, max: 27, tag: "4.873 / 4.878 m（+4.7 mm）", sub: "speed_test 0.39 / 1.25 ms" }
   ].forEach((r, i) => {
-    const y = 200 + i * 56;
+    const y = 230 + i * 52;
     svg.appendChild(svgEl("text", { x: LB - 10, y: y + 14, "text-anchor": "end", fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 600 }, r.lbl));
     svg.appendChild(svgEl("text", { x: LB - 10, y: y + 28, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 9.3, "font-family": "var(--mono)" }, r.sub));
     const w1 = Math.max(10, (r.a / r.max) * WB), w2 = Math.max(10, (r.k / r.max) * WB);
@@ -2382,19 +2534,19 @@ function renderDumbbell() {
   });
   const left = 220, right = 786, w = right - left, top = 40, rowH = 35;
   const totalH = list.length * rowH;
-  svg.setAttribute("viewBox", `0 0 1040 ${top + totalH + 14}`);
+  svg.setAttribute("viewBox", `0 0 1040 ${top + totalH + 34}`);
   const minLog = -1.4, maxLog = 5.4;
   const xOf = ms => left + ((Math.log10(Math.max(ms, 0.04)) - minLog) / (maxLog - minLog)) * w;
 
   [
-    { from: 0.04, to: 1.0, fill: "rgba(45, 106, 84, 0.045)", lbl: "≤ 1 ms（千赫兹级）", tc: "var(--ok)" },
-    { from: 1.0, to: 33.33, fill: "rgba(29, 92, 110, 0.035)", lbl: "1–33 ms（实时控制/视觉）", tc: "var(--a100)" },
-    { from: 33.33, to: 1000.0, fill: "rgba(24, 26, 31, 0.015)", lbl: "33 ms–1 s（动作块）", tc: "var(--fg-sec)" },
-    { from: 1000.0, to: 250000, fill: "rgba(181, 88, 59, 0.04)", lbl: "> 1 s（离线计算）", tc: "var(--k3)" }
+    { from: 0.04, to: 1.0, fill: "rgba(45, 106, 84, 0.045)", lbl: "≤ 1 ms · 千赫兹", tc: "var(--ok)" },
+    { from: 1.0, to: 33.33, fill: "rgba(29, 92, 110, 0.035)", lbl: "1–33 ms · 实时", tc: "var(--a100)" },
+    { from: 33.33, to: 1000.0, fill: "rgba(24, 26, 31, 0.015)", lbl: "33 ms–1 s · 动作块", tc: "var(--fg-sec)" },
+    { from: 1000.0, to: 250000, fill: "rgba(181, 88, 59, 0.04)", lbl: "> 1 s · 离线计算", tc: "var(--k3)" }
   ].forEach(z => {
     const x1 = xOf(z.from), x2 = xOf(z.to);
     svg.appendChild(svgEl("rect", { x: x1, y: top, width: x2 - x1, height: totalH, fill: z.fill }));
-    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: top - 23, "text-anchor": "middle", fill: z.tc, "font-size": 10.2, "font-weight": 640 }, z.lbl));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: top - 23, "text-anchor": "middle", fill: z.tc, "font-size": 9.8, "font-weight": 640 }, z.lbl));
   });
 
   [[0.1, "0.1 ms"], [1, "1 ms"], [20, "20 ms"], [100, "100 ms"], [1000, "1 s"], [30000, "30 s"]].forEach(([ms, lbl]) => {
@@ -2435,26 +2587,43 @@ function renderDumbbell() {
     if (a.k3Ms !== null) {
       const xk = xOf(a.k3Ms);
       gRow.appendChild(svgEl("line", { x1: xa, y1: cy, x2: xk, y2: cy, stroke: "var(--hairline-strong)", "stroke-width": 2.2 }));
-      const xm = (xa + xk) / 2;
+      let xm = (xa + xk) / 2;
+      if (a.a100AltMs) {
+        const xAlt = xOf(a.a100AltMs);
+        if (Math.abs(xAlt - xm) < 34) xm = (xa + xAlt) / 2;
+      }
       if (xk - xa > 56) {
         gRow.appendChild(svgEl("rect", { x: xm - 27, y: cy - 8, width: 54, height: 16, rx: 8, fill: "var(--surface-solid)", stroke: "var(--hairline-strong)" }));
         gRow.appendChild(svgEl("text", { x: xm, y: cy + 3.4, "text-anchor": "middle", fill: "var(--fg-sec)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 660 }, a.ratio));
       }
-      gRow.appendChild(svgEl("polygon", { points: `${xk},${cy - 5.8} ${xk + 5.6},${cy + 4.8} ${xk - 5.6},${cy + 4.8}`, fill: "var(--k3)", stroke: "var(--surface-solid)", "stroke-width": 1.4 }));
+      gRow.appendChild(svgEl("polygon", { points: `${xk},${cy - 5.8} ${xk + 5.6},${cy + 4.8} ${xk - 5.6},${cy + 4.8}`, fill: "var(--k3)", stroke: "var(--halo-bg)", "stroke-width": 1.4 }));
     } else {
       const pillX = Math.max(xa + 18, xb + 14);
+      const naTxt = a.ratio === "不可行" ? "K3 不可行" : `K3 不可行 (${a.ratio})`;
       gRow.appendChild(svgEl("line", { x1: xa, y1: cy, x2: pillX, y2: cy, stroke: "var(--err-bdr)", "stroke-width": 1.3, "stroke-dasharray": "3,2" }));
-      gRow.appendChild(svgEl("rect", { x: pillX, y: cy - 7.5, width: 138, height: 15, rx: 2, fill: "url(#hatch-na)", stroke: "var(--hairline)" }));
-      gRow.appendChild(svgEl("text", { x: pillX + 69, y: cy + 3.4, "text-anchor": "middle", fill: "var(--err)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 640 }, `K3 不可行 (${a.ratio})`));
+      gRow.appendChild(svgEl("rect", { x: pillX, y: cy - 7.5, width: 140, height: 15, rx: 2, fill: "url(#hatch-na)", stroke: "var(--hairline)" }));
+      gRow.appendChild(svgEl("text", { x: pillX + 70, y: cy + 3.4, "text-anchor": "middle", fill: "var(--err)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 640 }, naTxt));
     }
-    if (a.a100AltMs) gRow.appendChild(svgEl("circle", { cx: xOf(a.a100AltMs), cy, r: 4.1, fill: "var(--a100-alt)", stroke: "var(--surface-solid)", "stroke-width": 1.3 }));
-    gRow.appendChild(svgEl("circle", { cx: xa, cy, r: 5.2, fill: "var(--a100)", stroke: "var(--surface-solid)", "stroke-width": 1.6 }));
+    if (a.a100AltMs) gRow.appendChild(svgEl("circle", { cx: xOf(a.a100AltMs), cy, r: 4.1, fill: "var(--a100-alt)", stroke: "var(--halo-bg)", "stroke-width": 1.3 }));
+    gRow.appendChild(svgEl("circle", { cx: xa, cy, r: 5.2, fill: "var(--a100)", stroke: "var(--halo-bg)", "stroke-width": 1.6 }));
     attachTip(gRow, `${a.id} ${a.name}`, `目标周期: ${a.budgetLabel}\nA100 / EPYC P50: ${fmtMs(a.a100Ms)}\nSpacemiT K3 P50: ${fmtMs(a.k3Ms)} (${a.ratio})`);
     svg.appendChild(gRow);
 
     const txtRight = a.k3Ms !== null ? `${fmtMs(a.a100Ms)} → ${fmtMs(a.k3Ms)} (${a.ratio})` : `${fmtMs(a.a100Ms)} → 不可行`;
     svg.appendChild(svgEl("text", { x: right + 16, y: cy + 3.8, fill: a.k3Ms === null ? "var(--err)" : (a.k3Status === "ok" ? "var(--fg)" : "var(--fg-sec)"), "font-size": 10.6, "font-family": "var(--mono)", "font-weight": a.k3Status === "ok" ? 650 : 520 }, txtRight));
   });
+
+  // Compact bottom legend row
+  const ly = top + totalH + 22;
+  svg.appendChild(svgEl("circle", { cx: 226, cy: ly - 3, r: 4.2, fill: "var(--a100)" }));
+  svg.appendChild(svgEl("text", { x: 235, y: ly, fill: "var(--fg-sec)", "font-size": 10 }, "A100 / EPYC 主配置"));
+  svg.appendChild(svgEl("circle", { cx: 356, cy: ly - 3, r: 3.6, fill: "var(--a100-alt)" }));
+  svg.appendChild(svgEl("text", { x: 365, y: ly, fill: "var(--fg-sec)", "font-size": 10 }, "对照后端 (ONNX / FP32 / EPYC)"));
+  svg.appendChild(svgEl("polygon", { points: `542,${ly - 7} 546.5,${ly + 1} 537.5,${ly + 1}`, fill: "var(--k3)" }));
+  svg.appendChild(svgEl("text", { x: 552, y: ly, fill: "var(--fg-sec)", "font-size": 10 }, "SpacemiT K3"));
+  svg.appendChild(svgEl("line", { x1: 636, y1: ly - 9, x2: 636, y2: ly + 2, stroke: "var(--off)", "stroke-width": 2 }));
+  svg.appendChild(svgEl("text", { x: 643, y: ly, fill: "var(--fg-sec)", "font-size": 10 }, "官方周期线（虚线为次级周期）"));
+  svg.appendChild(svgEl("text", { x: 816, y: ly, fill: "var(--off)", "font-size": 10.5 }, "☆ 论文 RTX 3090 参考"));
 }
 renderDumbbell();
 document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
@@ -2474,7 +2643,7 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
   const left = 54, right = 516, top = 40, bot = 280, w = right - left, h = bot - top;
   const minLx = -3.4, maxLx = 2.5;
   const xOf = ratio => left + ((Math.log10(Math.max(ratio, 0.0004)) - minLx) / (maxLx - minLx)) * w;
-  const yOf = acc => bot - ((Math.min(Math.max(acc, 62), 102) - 62) / 41) * h;
+  const yOf = acc => bot - ((Math.min(Math.max(acc, 62), 104) - 62) / 42) * h;
 
   const x1 = xOf(1.0);
   svg.appendChild(svgEl("rect", { x: x1, y: top, width: right - x1, height: h, fill: "rgba(45, 106, 84, 0.055)" }));
@@ -2493,20 +2662,20 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
   });
   svg.appendChild(svgEl("text", { x: (left + right) / 2, y: 322, "text-anchor": "middle", fill: "var(--fg-muted)", "font-size": 10.4 }, "实测频率 / 目标频率倍数 (Log₁₀)   ·   圆点 A100 / EPYC   三角 SpacemiT K3"));
 
-  const yNudge = { "L2-2": -3, "L1-1": 8, "L4-1": -6, "L4-2": -2, "L4-3": 8, "L3-3": 17 };
+  const yNudge = { "L2-2": 2, "L1-1": 8, "L4-1": 0, "L4-2": 0, "L4-3": 8, "L3-3": 16 };
   const aLblOff = {
     "L2-2": { dx: -8, dy: 3, anc: "end" }, "L1-1": { dx: -7, dy: 12, anc: "end" },
-    "L2-3": { dx: 7, dy: 4, anc: "start" }, "L1-2": { dx: -8, dy: 4, anc: "end" },
+    "L2-3": { dx: -8, dy: 3, anc: "end" }, "L1-2": { dx: -8, dy: 4, anc: "end" },
     "L2-1": { dx: -8, dy: 5, anc: "end" }, "L1-3": { dx: 7, dy: 12, anc: "start" },
     "L3-1": { dx: 7, dy: 4, anc: "start" }, "L3-2": { dx: 7, dy: 12, anc: "start" },
-    "L3-3": { dx: -7, dy: 5, anc: "end" }, "L4-3": { dx: 0, dy: -9, anc: "middle" },
-    "L4-1": { dx: 0, dy: -9, anc: "middle" }, "L4-2": { dx: -7, dy: -7, anc: "end" }
+    "L3-3": { dx: 7, dy: 5, anc: "start" }, "L4-3": { dx: 0, dy: -9, anc: "middle" },
+    "L4-1": { dx: 0, dy: -9, anc: "middle" }, "L4-2": { dx: -7, dy: -8, anc: "end" }
   };
   const kLblOff = {
     "L1-1": { dx: 0, dy: -8, anc: "middle" }, "L1-3": { dx: 0, dy: 15, anc: "middle" },
     "L2-1": { dx: 7, dy: 11, anc: "start" }, "L3-1": { dx: -7, dy: 4, anc: "end" },
-    "L3-2": { dx: -7, dy: 5, anc: "end" }, "L4-1": { dx: -7, dy: -6, anc: "end" },
-    "L4-3": { dx: -7, dy: 13, anc: "end" }, "L4-2": { dx: 0, dy: 16, anc: "middle" }
+    "L3-2": { dx: -7, dy: 5, anc: "end" }, "L4-1": { dx: 8, dy: -6, anc: "start" },
+    "L4-3": { dx: 8, dy: 11, anc: "start" }, "L4-2": { dx: 0, dy: 16, anc: "middle" }
   };
 
   BENCH_DATA.algos.forEach(a => {
@@ -2515,13 +2684,13 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
       const rK = a.k3NumHz / a.targetHz, xk = xOf(rK);
       const yk = yOf(a.id === "L1-3" ? K3_DA3_HIROOM.auc30 : a.paretoAcc) + (yNudge[a.id] || 0);
       svg.appendChild(svgEl("line", { x1: xa, y1: ya, x2: xk, y2: yk, stroke: "var(--hairline-strong)", "stroke-width": 1.15, "stroke-dasharray": "2,2" }));
-      const tri = svgEl("polygon", { points: `${xk},${yk - 5.2} ${xk + 5},${yk + 4.3} ${xk - 5},${yk + 4.3}`, fill: "var(--k3)", stroke: "var(--surface-solid)", "stroke-width": 1.4 });
+      const tri = svgEl("polygon", { points: `${xk},${yk - 5.2} ${xk + 5},${yk + 4.3} ${xk - 5},${yk + 4.3}`, fill: "var(--k3)", stroke: "var(--halo-bg)", "stroke-width": 1.4 });
       attachTip(tri, `${a.id} ${a.shortName} · SpacemiT K3`, `实测频率: ${a.k3NumHz} Hz (${rK.toFixed(3)}× 目标)\n${a.paretoNote}`);
       svg.appendChild(tri);
       const ko = kLblOff[a.id] || { dx: 0, dy: -8, anc: "middle" };
       svg.appendChild(svgEl("text", { x: xk + ko.dx, y: yk + ko.dy, "text-anchor": ko.anc, class: "halo", fill: "var(--k3)", "font-size": 9.3, "font-family": "var(--mono)", "font-weight": 680 }, a.id));
     }
-    const dot = svgEl("circle", { cx: xa, cy: ya, r: 4.8, fill: "var(--a100)", stroke: "var(--surface-solid)", "stroke-width": 1.5 });
+    const dot = svgEl("circle", { cx: xa, cy: ya, r: 4.8, fill: "var(--a100)", stroke: "var(--halo-bg)", "stroke-width": 1.5 });
     attachTip(dot, `${a.id} ${a.shortName} · A100 / EPYC`, `实测频率: ${a.a100NumHz} Hz (${rA.toFixed(2)}× 目标)\n${a.paretoNote}`);
     svg.appendChild(dot);
     const ao = aLblOff[a.id] || { dx: 0, dy: 15, anc: "middle" };
@@ -2557,17 +2726,25 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
   });
 
   svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.off).join(",")).join(" "), fill: "none", stroke: "var(--off)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
-  svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.a100).join(",")).join(" "), fill: "rgba(29, 92, 110, 0.13)", stroke: "var(--a100)", "stroke-width": 2 }));
-  svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.k3).join(",")).join(" "), fill: "rgba(181, 88, 59, 0.15)", stroke: "var(--k3)", "stroke-width": 2 }));
+  svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.a100).join(",")).join(" "), fill: "var(--a100-soft)", stroke: "var(--a100)", "stroke-width": 2 }));
+  svg.appendChild(svgEl("polygon", { points: axes.map((a, i) => pt(i, a.k3).join(",")).join(" "), fill: "var(--k3-soft)", stroke: "var(--k3)", "stroke-width": 2 }));
 
   axes.forEach((ax, i) => {
     const [ax1, ay1] = pt(i, ax.a100), [kx1, ky1] = pt(i, ax.k3);
-    const c1 = svgEl("circle", { cx: ax1, cy: ay1, r: 4, fill: "var(--a100)", stroke: "var(--surface-solid)", "stroke-width": 1.4 });
+    const coincident = Math.hypot(ax1 - kx1, ay1 - ky1) < 3;
+    if (coincident) {
+      const ring = svgEl("circle", { cx: kx1, cy: ky1, r: 6.2, fill: "none", stroke: "var(--k3)", "stroke-width": 1.8 });
+      attachTip(ring, `${ax.lbl} · 双芯重合`, ax.note);
+      svg.appendChild(ring);
+    }
+    const c1 = svgEl("circle", { cx: ax1, cy: ay1, r: 3.8, fill: "var(--a100)", stroke: "var(--halo-bg)", "stroke-width": 1.3 });
     attachTip(c1, `${ax.lbl} · A100 / EPYC`, ax.note);
     svg.appendChild(c1);
-    const c2 = svgEl("circle", { cx: kx1, cy: ky1, r: 4, fill: "var(--k3)", stroke: "var(--surface-solid)", "stroke-width": 1.4 });
-    attachTip(c2, `${ax.lbl} · SpacemiT K3`, ax.note);
-    svg.appendChild(c2);
+    if (!coincident) {
+      const c2 = svgEl("circle", { cx: kx1, cy: ky1, r: 3.8, fill: "var(--k3)", stroke: "var(--halo-bg)", "stroke-width": 1.3 });
+      attachTip(c2, `${ax.lbl} · SpacemiT K3`, ax.note);
+      svg.appendChild(c2);
+    }
   });
 
   svg.appendChild(svgEl("line", { x1: 16, y1: 15, x2: 34, y2: 15, stroke: "var(--off)", "stroke-width": 1.6, "stroke-dasharray": "4,2" }));
@@ -2627,13 +2804,15 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
         g2.appendChild(svgEl("circle", { cx: xk9, cy: y + 23.75, r: 2.4, fill: "var(--k3)" }));
         svg.appendChild(svgEl("text", { x: right + 10, y: y + 26, fill: "var(--ok)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 650 }, `P99.9 ${kp999.toFixed(0)}%`));
       } else {
-        svg.appendChild(svgEl("text", { x: right + 10, y: y + 26, fill: "var(--k3)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 640 }, "1.25 ms (802 Hz)"));
+        // Explicit overflow chevron so 124.5% is visually distinct from 108% cap
+        g2.appendChild(svgEl("polygon", { points: `${left + w2 + 1},${y + 20} ${left + w2 + 6},${y + 23.75} ${left + w2 + 1},${y + 27.5}`, fill: "var(--err)" }));
+        svg.appendChild(svgEl("text", { x: right + 10, y: y + 26, fill: "var(--err)", "font-size": 10, "font-family": "var(--mono)", "font-weight": 640 }, "125% (802 Hz)"));
       }
       attachTip(g2, `${it.lbl} · SpacemiT K3`, `P50: ${it.kP50.toFixed(3)} ms (${kp.toFixed(1)}%)\nP99.9: ${it.kP999.toFixed(3)} ms (${kp999.toFixed(1)}%)`);
       svg.appendChild(g2);
     } else {
-      svg.appendChild(svgEl("rect", { x: left, y: y + 19, width: 118, height: 10.5, rx: 1.5, fill: "url(#hatch-na)", stroke: "var(--hairline)" }));
-      svg.appendChild(svgEl("text", { x: left + 6, y: y + 27, fill: "var(--err)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 620 }, "缺少 riscv64 jaxlib"));
+      svg.appendChild(svgEl("rect", { x: left, y: y + 19, width: w, height: 10.5, rx: 1.5, fill: "url(#hatch-na)", stroke: "var(--hairline)" }));
+      svg.appendChild(svgEl("text", { x: left + 8, y: y + 27, fill: "var(--err)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 620 }, "缺少 riscv64 jaxlib"));
       svg.appendChild(svgEl("text", { x: right + 10, y: y + 26, fill: "var(--fg-muted)", "font-size": 10, "font-family": "var(--mono)" }, "EPYC 32%"));
     }
   });
@@ -2657,8 +2836,15 @@ function renderMemoryWall() {
     { lbl: "DA3-BASE K3 30 景 4T", gib: 1.62, baseCol: "var(--k3)", tag: "1.62 GiB（单帧 1.51G）", note: "K3 4 线程多帧推理 RSS 1.62 GiB" },
     { lbl: "SONIC / OpenLoong / Pink", gib: 0.90, baseCol: "var(--k3)", tag: "0.90 / 0.68 / 0.28 GiB", note: "全部运控与逆解任务均低于 1 GiB" }
   ];
-  const left = 166, plotRight = 382, maxW = plotRight - left, maxG = 33.0, top = 32, rowH = 35;
+  const left = 166, plotRight = 382, maxW = plotRight - left, maxG = 33.0, top = 28, rowH = 34;
   const xOf = g => left + (g / maxG) * maxW;
+
+  // Binary GiB scale ticks along bottom
+  [0, 8, 16, 24, 32].forEach(g => {
+    const x = xOf(g);
+    svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: top + rows.length * rowH, stroke: g === 0 ? "var(--hairline-strong)" : "var(--grid-subtle)" }));
+    svg.appendChild(svgEl("text", { x, y: top + rows.length * rowH + 16, "text-anchor": "middle", fill: "var(--fg-muted)", "font-size": 9.4, "font-family": "var(--mono)" }, g + "G"));
+  });
 
   if (memWallSim === "all") {
     [
@@ -2759,12 +2945,19 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
 
   // 10B-Left: Co-execution contention
   const sCo = document.getElementById("chart-coexec");
+  sCo.appendChild(svgEl("text", { x: 4, y: 15, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B1. 多任务混部抢核与同卡并发尾延迟放大（Log₁₀）"));
+  sCo.appendChild(svgEl("circle", { cx: 154, cy: 29, r: 3.5, fill: "var(--a100)" }));
+  sCo.appendChild(svgEl("text", { x: 162, y: 32, fill: "var(--fg-sec)", "font-size": 9.5 }, "独占运行"));
+  sCo.appendChild(svgEl("circle", { cx: 222, cy: 29, r: 3.5, fill: "var(--err)" }));
+  sCo.appendChild(svgEl("text", { x: 230, y: 32, fill: "var(--fg-sec)", "font-size": 9.5 }, "混部抢占"));
+  sCo.appendChild(svgEl("line", { x1: 288, y1: 24, x2: 288, y2: 34, stroke: "var(--off)", "stroke-width": 1.8 }));
+  sCo.appendChild(svgEl("text", { x: 295, y: 32, fill: "var(--fg-sec)", "font-size": 9.5 }, "目标周期线"));
   const leftC = 148, rightC = 362, wC = rightC - leftC, minLC = -1.1, maxLC = 2.0;
   const xC = ms => leftC + ((Math.log10(ms) - minLC) / (maxLC - minLC)) * wC;
   [[0.1, "0.1 ms"], [1, "1 ms"], [10, "10 ms"], [30, "30 ms"], [100, "100 ms"]].forEach(([m, l]) => {
     const x = xC(m);
-    sCo.appendChild(svgEl("line", { x1: x, y1: 24, x2: x, y2: 268, stroke: "var(--grid-subtle)" }));
-    sCo.appendChild(svgEl("text", { x, y: 17, "text-anchor": "middle", fill: "var(--fg-muted)", "font-size": 9.8, "font-family": "var(--mono)" }, l));
+    sCo.appendChild(svgEl("line", { x1: x, y1: 52, x2: x, y2: 292, stroke: "var(--grid-subtle)" }));
+    sCo.appendChild(svgEl("text", { x, y: 46, "text-anchor": "middle", fill: "var(--fg-muted)", "font-size": 9.4, "font-family": "var(--mono)" }, l));
   });
   [
     { lbl: "L4-2 Unitree G1", sub: "同核抢占 P99.9", solo: 0.1074, cont: 24.3456, dead: 20.0, amp: "226.7×（超 20 ms）" },
@@ -2772,36 +2965,39 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
     { lbl: "L4-1 GEAR-SONIC", sub: "同卡混跑 VLA P50", solo: 0.7765, cont: 26.2073, dead: 20.0, amp: "33.8×（65% 超期）" },
     { lbl: "L1-3 DA3-BASE", sub: "同卡并发 P99", solo: 18.5051, cont: 68.7261, dead: 33.33, amp: "3.71×（超 33 ms）" }
   ].forEach((c, i) => {
-    const y = 32 + i * 59, cy = y + 18;
+    const y = 60 + i * 58, cy = y + 18;
     if (i > 0) sCo.appendChild(svgEl("line", { x1: 6, y1: y - 4, x2: 514, y2: y - 4, stroke: "var(--grid-subtle)" }));
     sCo.appendChild(svgEl("text", { x: leftC - 10, y: y + 14, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.6, "font-weight": 620 }, c.lbl));
     sCo.appendChild(svgEl("text", { x: leftC - 10, y: y + 28, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 9.6, "font-family": "var(--mono)" }, c.sub));
     const xs = xC(c.solo), xc = xC(c.cont), xd = xC(c.dead);
     sCo.appendChild(svgEl("line", { x1: xd, y1: cy - 11, x2: xd, y2: cy + 11, stroke: "var(--off)", "stroke-width": 1.8 }));
     sCo.appendChild(svgEl("line", { x1: xs, y1: cy, x2: xc, y2: cy, stroke: "var(--err)", "stroke-width": 2 }));
-    sCo.appendChild(svgEl("circle", { cx: xs, cy, r: 4.6, fill: "var(--a100)", stroke: "var(--surface-solid)", "stroke-width": 1.4 }));
-    sCo.appendChild(svgEl("circle", { cx: xc, cy, r: 5, fill: "var(--err)", stroke: "var(--surface-solid)", "stroke-width": 1.4 }));
+    sCo.appendChild(svgEl("circle", { cx: xs, cy, r: 4.6, fill: "var(--a100)", stroke: "var(--halo-bg)", "stroke-width": 1.4 }));
+    sCo.appendChild(svgEl("circle", { cx: xc, cy, r: 5, fill: "var(--err)", stroke: "var(--halo-bg)", "stroke-width": 1.4 }));
     sCo.appendChild(svgEl("text", { x: rightC + 10, y: y + 15, fill: "var(--fg-sec)", "font-size": 9.8, "font-family": "var(--mono)" }, `${c.solo < 1 ? c.solo.toFixed(2) : c.solo.toFixed(1)} → ${c.cont.toFixed(1)} ms`));
     sCo.appendChild(svgEl("text", { x: rightC + 10, y: y + 29, fill: "var(--err)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 660 }, c.amp));
   });
 
   // 10B-Right: VLA stages
   const sVla = document.getElementById("chart-vla");
+  sVla.appendChild(svgEl("text", { x: 4, y: 15, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B2. VLA 动作块两阶段耗时拆解（ms）"));
   const leftV = 152, plotRightV = 342, maxWV = plotRightV - leftV, maxMsV = 700;
   const x100 = leftV + (100 / maxMsV) * maxWV;
-  sVla.appendChild(svgEl("rect", { x: leftV, y: 8, width: 12, height: 5, rx: 1.5, fill: "var(--a100)" }));
-  sVla.appendChild(svgEl("text", { x: leftV + 16, y: 14, fill: "var(--fg-sec)", "font-size": 10.2 }, "视觉与 VLM Prefill"));
-  sVla.appendChild(svgEl("rect", { x: leftV + 124, y: 8, width: 12, height: 5, rx: 1.5, fill: "var(--a100-alt)" }));
-  sVla.appendChild(svgEl("text", { x: leftV + 140, y: 14, fill: "var(--fg-sec)", "font-size": 10.2 }, "Flow 动作去噪"));
-  sVla.appendChild(svgEl("line", { x1: x100, y1: 24, x2: x100, y2: 234, stroke: "var(--off)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
-  sVla.appendChild(svgEl("text", { x: x100 + 5, y: 34, fill: "var(--off)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 660 }, "100 ms 目标"));
+  sVla.appendChild(svgEl("rect", { x: leftV, y: 27, width: 11, height: 5, rx: 1.5, fill: "var(--a100)" }));
+  sVla.appendChild(svgEl("text", { x: leftV + 15, y: 33, fill: "var(--fg-sec)", "font-size": 9.6 }, "VLM Prefill"));
+  sVla.appendChild(svgEl("rect", { x: leftV + 86, y: 27, width: 11, height: 5, rx: 1.5, fill: "var(--a100-alt)" }));
+  sVla.appendChild(svgEl("text", { x: leftV + 101, y: 33, fill: "var(--fg-sec)", "font-size": 9.6 }, "Flow 去噪"));
+  sVla.appendChild(svgEl("rect", { x: leftV + 166, y: 27, width: 11, height: 5, rx: 1.5, fill: "var(--off-bar)" }));
+  sVla.appendChild(svgEl("text", { x: leftV + 181, y: 33, fill: "var(--fg-sec)", "font-size": 9.6 }, "FP32 对照 (超 4090)"));
+  sVla.appendChild(svgEl("line", { x1: x100, y1: 44, x2: x100, y2: 262, stroke: "var(--off)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+  sVla.appendChild(svgEl("text", { x: x100 + 5, y: 54, fill: "var(--off)", "font-size": 9.2, "font-family": "var(--mono)", "font-weight": 660 }, "100 ms 目标"));
   [
     { lbl: "LingBot 微调 FP32", s1: 62.0, s2: 617.93, tot: 679.93, sub: "29.19 GiB · MAE 0.252°" },
     { lbl: "LingBot 微调 BF16", s1: 44.3, s2: 432.80, tot: 477.10, sub: "14.59 GiB · 提速 1.43×" },
     { lbl: "π₀.₅ 微调闭环 (80 ep)", s1: 39.2, s2: 138.69, tot: 177.89, sub: "9.31 GiB · 分摊 281 Hz" },
     { lbl: "π₀.₅ 5-step 快速去噪", s1: 40.8, s2: 73.20, tot: 114.00, sub: "8.77 Hz 块 · 分摊 439 Hz" }
   ].forEach((r, i) => {
-    const y = 44 + i * 48;
+    const y = 64 + i * 49;
     sVla.appendChild(svgEl("text", { x: leftV - 10, y: y + 17, "text-anchor": "end", fill: "var(--fg-sec)", "font-size": 10.3, "font-weight": 600 }, r.lbl));
     const w1 = (r.s1 / maxMsV) * maxWV, w2 = (r.s2 / maxMsV) * maxWV;
     sVla.appendChild(svgEl("rect", { x: leftV, y: y + 6, width: w1, height: 14, rx: 1.5, fill: i === 0 ? "var(--off-bar)" : "var(--a100)" }));
@@ -2809,7 +3005,7 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
     sVla.appendChild(svgEl("text", { x: plotRightV + 10, y: y + 13, fill: "var(--fg)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 660 }, `${r.tot.toFixed(1)} ms`));
     sVla.appendChild(svgEl("text", { x: plotRightV + 10, y: y + 26, fill: "var(--fg-muted)", "font-size": 9.4, "font-family": "var(--mono)" }, r.sub));
   });
-  sVla.appendChild(svgEl("text", { x: 8, y: 264, fill: "var(--fg-muted)", "font-size": 9.8, "font-family": "var(--mono)" }, "L2-1 EASG 30 回合闭环 (83.33%): Prefill 52.8 ms + 25.1 ms/tok · K3 32.15 s"));
+  sVla.appendChild(svgEl("text", { x: leftV, y: 288, fill: "var(--fg-muted)", "font-size": 9.4, "font-family": "var(--mono)" }, "EASG 30ep (83.33%): Prefill 52.8 ms + 25.1 ms/tok · K3 32.15 s"));
 })();
 
 document.querySelectorAll("#sys-tabs .seg-btn").forEach(b => {
@@ -2822,6 +3018,9 @@ document.querySelectorAll("#sys-tabs .seg-btn").forEach(b => {
     document.getElementById("sys-stage-title").textContent = isRvv
       ? "GCC 15 RVV 编译参数修复（45.5×）与 SpaceMIT IME 矩阵加速阶梯"
       : "多任务混部抢核尾延迟放大（226.7×）与 VLA 动作块耗时拆解";
+    document.getElementById("sys-stage-sub").textContent = isRvv
+      ? "点击右侧切换可查看多任务混部抢核尾延迟放大（226.7×）与 VLA 动作块耗时拆解。"
+      : "点击左侧可切回 GCC 15 RVV 编译参数修复（45.5×）与 SpaceMIT IME 矩阵加速阶梯。";
   });
 });
 
@@ -2868,12 +3067,12 @@ function renderMainTable() {
 
   list.forEach(a => {
     const tr = document.createElement("tr");
-    tr.className = "data-row";
+    tr.className = "data-row" + (openIds.has(a.id) ? " open" : "");
     const bCls = a.k3Status === "ok" ? "st-ok" : (a.k3Status === "warn" ? "st-warn" : "st-err");
     tr.innerHTML = `
       <td>
-        <div><span class="tier-tag">${a.id}</span> <strong style="margin-left:4px;">${a.name}</strong></div>
-        <div class="sub" style="margin-top:2px;">${a.arch}</div>
+        <div><span class="row-caret">▸</span><span class="tier-tag">${a.id}</span> <strong style="margin-left:4px;">${a.name}</strong></div>
+        <div class="sub" style="margin-top:2px;padding-left:13px;">${a.arch}</div>
       </td>
       <td>
         <div style="font-weight:600;">${a.dataset}</div>
@@ -2907,6 +3106,7 @@ function renderMainTable() {
     dtr.innerHTML = `<td colspan="7"><strong>实测说明：</strong>${a.detail}<div class="mono" style="margin-top:6px;font-size:11px;color:var(--fg-muted);">Repo: <a href="https://github.com/${a.repo}" target="_blank" rel="noopener">${a.repo}</a>@${a.commit} &nbsp;|&nbsp; Weights: ${a.weights} (${a.sha}) &nbsp;|&nbsp; JSON: ${a.a100File} · ${a.k3File}</div></td>`;
     tr.addEventListener("click", () => {
       if (openIds.has(a.id)) openIds.delete(a.id); else openIds.add(a.id);
+      tr.classList.toggle("open");
       dtr.classList.toggle("hidden");
     });
     tbody.appendChild(tr);
@@ -2961,12 +3161,142 @@ function renderMainTable() {
   });
 })();
 
-document.querySelectorAll("#chapter-nav .nav-link").forEach(link => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll("#chapter-nav .nav-link").forEach(l => l.classList.remove("active"));
-    link.classList.add("active");
+/* =========================================================================
+   SMOOTH SPRING-SLIDING LIQUID GLASS SCROLL-SPY NAVIGATION
+   ========================================================================= */
+(function initSmoothScrollSpy() {
+  const nav = document.getElementById("chapter-nav");
+  const slider = document.getElementById("nav-slider");
+  const progressBar = document.getElementById("scroll-progress-bar");
+  const links = Array.from(nav.querySelectorAll(".nav-link"));
+  const sections = links
+    .map(l => ({ link: l, id: l.getAttribute("href").slice(1), el: document.querySelector(l.getAttribute("href")) }))
+    .filter(x => x.el);
+
+  let currentId = sections[0]?.id || "";
+  let clickLockUntil = 0;
+  let rafPending = false;
+
+  function positionSlider(linkEl, instant = false) {
+    if (!linkEl || !slider) return;
+    if (instant) {
+      slider.style.transition = "none";
+    }
+    const left = linkEl.offsetLeft;
+    const top = linkEl.offsetTop;
+    const width = linkEl.offsetWidth;
+    const height = linkEl.offsetHeight;
+    slider.style.width = `${width}px`;
+    slider.style.height = `${height}px`;
+    slider.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+    slider.style.opacity = "1";
+    if (instant) {
+      slider.offsetHeight; // force reflow
+      slider.style.transition = "";
+    }
+  }
+
+  function setActive(id, { scrollNav = true, instant = false } = {}) {
+    if (id === currentId && !instant) return;
+    currentId = id;
+    let activeLink = null;
+    links.forEach(l => {
+      const match = l.getAttribute("href") === `#${id}`;
+      l.classList.toggle("active", match);
+      if (match) activeLink = l;
+    });
+    if (activeLink) {
+      positionSlider(activeLink, instant);
+      if (scrollNav && nav.scrollWidth > nav.clientWidth + 4) {
+        const targetScrollLeft = activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2;
+        nav.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: "smooth" });
+      }
+    }
+  }
+
+  function updateOnScroll() {
+    rafPending = false;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docH > 0) {
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    }
+    if (Date.now() < clickLockUntil) return;
+
+    // Bottom of page lock -> highlight last section
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+      setActive(sections[sections.length - 1].id);
+      return;
+    }
+    // Top of page -> overview
+    if (window.scrollY < 140) {
+      setActive(sections[0].id);
+      return;
+    }
+
+    const triggerLine = Math.min(window.innerHeight * 0.30, 230);
+    let chosen = sections[0].id;
+    for (const s of sections) {
+      const rect = s.el.getBoundingClientRect();
+      if (rect.top <= triggerLine) {
+        chosen = s.id;
+      } else {
+        break;
+      }
+    }
+    setActive(chosen);
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(updateOnScroll);
+    }
+  }, { passive: true });
+
+  links.forEach(link => {
+    link.addEventListener("click", e => {
+      const id = link.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      clickLockUntil = Date.now() + 1500;
+      setActive(id, { scrollNav: true });
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", `#${id}`);
+    });
   });
-});
+
+  if ("onscrollend" in window) {
+    window.addEventListener("scrollend", () => {
+      if (clickLockUntil > 0) {
+        clickLockUntil = 0;
+        updateOnScroll();
+      }
+    }, { passive: true });
+  }
+  ["wheel", "touchstart"].forEach(ev => {
+    window.addEventListener(ev, () => { clickLockUntil = 0; }, { passive: true });
+  });
+
+  window.addEventListener("resize", () => {
+    const active = nav.querySelector(".nav-link.active") || links[0];
+    positionSlider(active, true);
+  });
+
+  // Initial snap without animation
+  requestAnimationFrame(() => {
+    const active = nav.querySelector(".nav-link.active") || links[0];
+    positionSlider(active, true);
+    updateOnScroll();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const active = nav.querySelector(".nav-link.active") || links[0];
+      positionSlider(active, true);
+    });
+  }
+})();
 
 document.querySelectorAll("#tier-filters .pill").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -2983,11 +3313,19 @@ document.getElementById("search-box").addEventListener("input", e => {
 });
 
 const themeBtn = document.getElementById("btn-theme");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  themeBtn.textContent = t === "light" ? "深色" : "浅色";
+}
+try {
+  const savedTheme = localStorage.getItem("ecb_theme");
+  if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme);
+} catch (_) {}
 themeBtn.addEventListener("click", () => {
   const cur = document.documentElement.getAttribute("data-theme") || "light";
   const next = cur === "light" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", next);
-  themeBtn.textContent = next === "light" ? "深色" : "浅色";
+  applyTheme(next);
+  try { localStorage.setItem("ecb_theme", next); } catch (_) {}
 });
 
 document.getElementById("btn-export").addEventListener("click", () => {
