@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const MEDIA_VER = "?v=4";
+  const MEDIA_VER = "?v=5";
 
   // Probe actual browser / Electron WebView codec decoders synchronously
   const _probe = document.createElement("video");
@@ -121,7 +121,73 @@
   }
 
   const G1_VIDEOS = [
+    // --- 0. Featured Hero: Over-1-Meter (101.7 cm) True Airborne Spinning Flip ---
+    {
+      id: "dyn_airborne_flip",
+      cat: "stunt",
+      catBadge: "1.02m 真滞空特技",
+      catCls: "cat-easter",
+      title: "高动态极限腾空翻转特技（101.7 cm 真滞空）",
+      source: "Extreme MoCap",
+      dur: "7.5s",
+      video: "assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/stunts/04_dyn_extreme_airborne_flip_sim.jpg",
+      desc: "从官方干净底座采用原版纯净奖励 + 温和 DR 微调（单卡 A100 4h）：双脚离地最高滞空达 101.7 cm（持续 0.60s 完全腾空旋转）并以 34.7 mm 稳姿落地，而 Dyn (186.8 mm) 与 SONIC v1.1 (193.4 mm) 均落地失稳摔倒。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 34.7, up: true, text: "34.7 mm · UP (滞空1.02m)" },
+      dyn:  { name: "SuperMimic Dyn", mm: 186.8, up: false, text: "186.8 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 193.4, up: false, text: "193.4 mm · DOWN" },
+      inChart: true, shortLabel: "高动态腾空翻转(1.02m)"
+    },
+
     // --- 1. CMU Easter-Egg & BV14qsa6eEFd High-Dynamic Series + Sim2Real Stress Test (7) ---
+    {
+      id: "cmu_87_01_jump_spin_kick",
+      cat: "cmu",
+      catBadge: "CMU 高动态滞空",
+      catCls: "cat-easter",
+      title: "高动态 · 助跑 360° 腾空旋风飞踢（47 cm 滞空）",
+      source: "CMU 87_01",
+      dur: "5.1s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.jpg",
+      desc: "CMU Subject #87 杂技高难动作：助跑跃起双脚离地滞空 47 cm 完成空中 360° 旋风飞踢，单卡 4h 纯净微调版以 65.3 mm 精准落地稳立，Dyn (286.2 mm) 与 SONIC v1.1 (287.5 mm) 均摔倒。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 65.3, up: true, text: "65.3 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 286.2, up: false, text: "286.2 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 287.5, up: false, text: "287.5 mm · DOWN" },
+      inChart: true, shortLabel: "CMU·360°旋风飞踢"
+    },
+    {
+      id: "cmu_90_14_front_hand_flip",
+      cat: "cmu",
+      catBadge: "CMU 高动态同款",
+      catCls: "cat-easter",
+      title: "高动态 · 举臂助跑鱼跃前手翻",
+      source: "CMU 90_14",
+      dur: "7.0s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/06_cmu_90_14_front_hand_flip_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/06_cmu_90_14_front_hand_flip_sim.jpg",
+      desc: "对应 BV14qsa6eEFd 29s~33s 高举双臂俯冲撑地鱼跃前手翻：去掉手工倾角惩罚后腾空离地 11.7 cm 翻越过顶，以 53.9 mm 唯一成功稳姿站起亮相。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 53.9, up: true, text: "53.9 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 209.1, up: false, text: "209.1 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 227.2, up: false, text: "227.2 mm · DOWN" },
+      inChart: true, shortLabel: "CMU·鱼跃前手翻"
+    },
+    {
+      id: "cmu_75_12_atomic_jump",
+      cat: "cmu",
+      catBadge: "CMU 高动态同款",
+      catCls: "cat-easter",
+      title: "原子弹 · 团身收腿爆发高跳",
+      source: "CMU 75_12",
+      dur: "3.8s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.jpg",
+      desc: "对应 BV14qsa6eEFd “震惊瘫坐原子弹”中的团身收腿高跳：深蹲蓄力 → 双腿同步爆发腾空收膝 → 双踝并联杆落地缓冲（42.7 mm，三方误差最低）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 42.7, up: true, text: "42.7 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 62.8, up: true, text: "62.8 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 48.6, up: true, text: "48.6 mm · UP OK" },
+      inChart: true, shortLabel: "CMU·原子弹团身跳"
+    },
     {
       id: "cmu_90_28_easter_egg",
       cat: "cmu",
@@ -132,10 +198,10 @@
       dur: "6.4s",
       video: "assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4",
       poster: "assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg",
-      desc: "对标 BV14qsa6eEFd 结尾彩蛋同源 CMU 原始动捕：站立走位 → 大回环旋风扫腿 → 顺势屈膝戏剧化瘫坐在地，仅 SuperMimic（单卡A100 4h）全程稳住直立坐姿收尾（178.3 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 178.3, up: true, text: "178.3 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 250.8, up: false, text: "250.8 mm · DOWN" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 190.4, up: false, text: "190.4 mm · DOWN" },
+      desc: "对标 BV14qsa6eEFd 结尾彩蛋同源 CMU 原始动捕：站立走位 → 大回环旋风扫腿 → 顺势屈膝戏剧化瘫坐在地，仅 SuperMimic（单卡A100 4h）全程稳住坐姿收尾（177.3 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 177.3, up: true, text: "177.3 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 248.9, up: false, text: "248.9 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 201.2, up: false, text: "201.2 mm · DOWN" },
       inChart: true, shortLabel: "CMU彩蛋·旋风瘫坐"
     },
     {
@@ -148,43 +214,11 @@
       dur: "5.0s",
       video: "assets/supermimic_sonic/videos/cmu_dr/02_cmu_90_17_banana_slip_shock_sit_sim.mp4",
       poster: "assets/supermimic_sonic/posters/cmu_dr/02_cmu_90_17_banana_slip_shock_sit_sim.jpg",
-      desc: "CMU 经典戏剧化彩蛋 (BananaPeelSlip)：正常迈步途中突发脚底打滑 → 双手夸张高举过头顶震惊失衡 → 柔顺缓冲瘫坐落地，单卡 4h 微调版误差降至 118.6 mm（三方最优）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 118.6, up: true, text: "118.6 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 162.2, up: true, text: "162.2 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 190.6, up: true, text: "190.6 mm · UP OK" },
+      desc: "CMU 经典戏剧化彩蛋 (BananaPeelSlip)：正常迈步途中突发脚底打滑 → 双手夸张高举过头顶震惊失衡 → 柔顺缓冲瘫坐落地，单卡 4h 微调版误差 135.4 mm（三方最低）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 135.4, up: true, text: "135.4 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 164.4, up: true, text: "164.4 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 190.2, up: true, text: "190.2 mm · UP OK" },
       inChart: true, shortLabel: "CMU彩蛋·震惊瘫地"
-    },
-    {
-      id: "cmu_75_12_atomic_jump",
-      cat: "cmu",
-      catBadge: "CMU 高动态同款",
-      catCls: "cat-easter",
-      title: "原子弹 · 团身收腿爆发高跳",
-      source: "CMU 75_12",
-      dur: "3.9s",
-      video: "assets/supermimic_sonic/videos/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.mp4",
-      poster: "assets/supermimic_sonic/posters/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.jpg",
-      desc: "对应 BV14qsa6eEFd “震惊瘫坐原子弹”中的团身收腿高跳：极限深蹲蓄力 → 双腿同步爆发腾空收膝 → 双踝 4 杆并联连杆大冲击柔顺落地（40.7 mm，优于 SONIC 47.8 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 40.7, up: true, text: "40.7 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 62.2, up: true, text: "62.2 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 47.8, up: true, text: "47.8 mm · UP OK" },
-      inChart: true, shortLabel: "CMU·原子弹团身跳"
-    },
-    {
-      id: "cmu_87_01_jump_spin_kick",
-      cat: "cmu",
-      catBadge: "CMU 高动态同款",
-      catCls: "cat-easter",
-      title: "高动态 · 助跑 360° 腾空旋风飞踢",
-      source: "CMU 87_01",
-      dur: "5.1s",
-      video: "assets/supermimic_sonic/videos/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.mp4",
-      poster: "assets/supermimic_sonic/posters/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.jpg",
-      desc: "CMU Subject #87 杂技高难动作：助跑起跳双脚完全腾空 360° 旋转飞踢，单卡 4h 微调版以 67.7 mm 精准落地站稳，而 Dyn (283.2 mm) 与 SONIC v1.1 (289.0 mm) 均落地摔倒。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 67.7, up: true, text: "67.7 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 283.2, up: false, text: "283.2 mm · DOWN" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 289.0, up: false, text: "289.0 mm · DOWN" },
-      inChart: true, shortLabel: "CMU·360°旋风飞踢"
     },
     {
       id: "cmu_88_09_stretch_cartwheel",
@@ -193,30 +227,14 @@
       catCls: "cat-easter",
       title: "高动态 · 双臂平展体操大回环侧手翻",
       source: "CMU 88_09",
-      dur: "3.2s",
+      dur: "3.1s",
       video: "assets/supermimic_sonic/videos/cmu_dr/05_cmu_88_09_stretch_cartwheel_sim.mp4",
       poster: "assets/supermimic_sonic/posters/cmu_dr/05_cmu_88_09_stretch_cartwheel_sim.jpg",
-      desc: "对应 BV14qsa6eEFd 12s~16.5s 双臂平展体操起势接 360° 倒立大回环侧手翻：单卡 4h 微调版误差降至 170.0 mm（优于 SONIC 202.2 mm 及摔倒的 Dyn 254.9 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 170.0, up: true, text: "170.0 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 254.9, up: false, text: "254.9 mm · DOWN" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 202.2, up: true, text: "202.2 mm · UP OK" },
+      desc: "原始未校准 CMU 88_09 侧手翻（撑地帧参考轨迹含 -12.5 cm 地面穿透挑战）：机器人在 3.1s 结束时回升至蹲姿 (z=0.54m)，严格按直立阈值记为未完全回正 (223.4 mm)。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 223.4, up: false, text: "223.4 mm · DOWN" },
+      dyn:  { name: "SuperMimic Dyn", mm: 248.7, up: false, text: "248.7 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 215.5, up: true, text: "215.5 mm · UP OK" },
       inChart: true, shortLabel: "CMU·展臂侧手翻"
-    },
-    {
-      id: "cmu_90_14_front_hand_flip",
-      cat: "cmu",
-      catBadge: "CMU 高动态同款",
-      catCls: "cat-easter",
-      title: "高动态 · 举臂助跑鱼跃前手翻",
-      source: "CMU 90_14",
-      dur: "7.0s",
-      video: "assets/supermimic_sonic/videos/cmu_dr/06_cmu_90_14_front_hand_flip_sim.mp4",
-      poster: "assets/supermimic_sonic/posters/cmu_dr/06_cmu_90_14_front_hand_flip_sim.jpg",
-      desc: "对应 BV14qsa6eEFd 29s~33s 高举双臂俯冲撑地鱼跃前手翻：过顶触地瞬间冲击力极大，单卡 4h 微调版以 70.4 mm 唯一成功稳姿站起亮相。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 70.4, up: true, text: "70.4 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 213.1, up: false, text: "213.1 mm · DOWN" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 227.2, up: false, text: "227.2 mm · DOWN" },
-      inChart: true, shortLabel: "CMU·鱼跃前手翻"
     },
     {
       id: "sim2real_dr_ice_push",
@@ -224,14 +242,14 @@
       catBadge: "冰面强侧推实测",
       catCls: "cat-dr",
       title: "冰面(μ=0.24) + 腰踝并联杆失配 + 两次强侧推实测",
-      source: "11项扰动压力测试",
+      source: "扰动泛化压力测试",
       dur: "7.2s",
       video: "assets/supermimic_sonic/videos/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.mp4",
       poster: "assets/supermimic_sonic/posters/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.jpg",
-      desc: "同时注入湿滑冰面 (μ=0.24)、腰踝并联杆电枢惯量 +35% 失配、编码器零点偏置 ±0.032rad、躯干偏载 +12% 及两次 2.55m/s 强侧推：单卡 4h 微调版仅 44.2 mm 稳如磐石（SONIC 260.9 mm 滑倒）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 44.2, up: true, text: "44.2 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn (无推搡扰动)", mm: 98.9, up: true, text: "98.9 mm · 剧烈滑移" },
-      sonic:{ name: "SONIC v1.1 (冰面+强侧推)", mm: 260.9, up: false, text: "260.9 mm · DOWN" },
+      desc: "训练仅使用温和地面摩擦 [0.40,1.20] 与并联杆惯量微扰，测试越界注入冰面 (μ=0.24)、并联杆惯量 +35% 及两次 2.55m/s 强侧推：SuperMimic 仍唯一全程站稳完赛（Dyn 与 SONIC 均滑倒）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 125.1, up: true, text: "125.1 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 183.2, up: false, text: "183.2 mm · DOWN" },
+      sonic:{ name: "SONIC v1.1 (冰面+强侧推)", mm: 260.6, up: false, text: "260.6 mm · DOWN" },
       inChart: true, shortLabel: "抗扰·冰面强侧推"
     },
 
@@ -247,7 +265,7 @@
       video: "assets/supermimic_sonic/videos/dances/03a_zongmen_7robot_whitesuit_mv_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/03a_zongmen_7robot_whitesuit_mv_sim.jpg",
       desc: "同一 MuJoCo 物理世界挂载 7 台 29-DoF 宇树 G1（203 个电机闭环：1 台白西装宗主 + 6 台深色护法伴舞），复刻夜景斑马线滑步群舞，右上角附原片帧同步画中画。",
-      ours: { name: "SuperMimic 7机阵列 (4h)", mm: 25.6, up: true, text: "7/7 稳立 · 25.6 mm" },
+      ours: { name: "SuperMimic 7机阵列 (4h)", mm: 31.8, up: true, text: "7/7 稳立 · 31.8 mm" },
       dyn:  { name: "物理世界规模", mm: null, up: true, text: "203 电机 / 252 DoF" },
       sonic:{ name: "防碰撞约束", mm: null, up: true, text: "间距 ≥0.82m 零穿模" },
       inChart: false
@@ -262,10 +280,10 @@
       dur: "8.4s",
       video: "assets/supermimic_sonic/videos/dances/03b_zongmen_14robot_7v7_battle_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/03b_zongmen_14robot_7v7_battle_sim.jpg",
-      desc: "左阵 7 台 SuperMimic（单卡 A100 4h 微调，25.6 mm）对阵右阵 7 台 NVIDIA SONIC v1.1（30.6 mm），共 14 台实体宇树 G1 在城市夜景斑马线舞台同步演绎白西装宗主与 6 名伴舞编舞。",
-      ours: { name: "SuperMimic 左阵 (7机)", mm: 25.6, up: true, text: "7/7 全员稳立" },
+      desc: "左阵 7 台 SuperMimic（单卡 A100 4h 纯净微调，31.8 mm）对阵右阵 7 台 NVIDIA SONIC v1.1（31.6 mm），共 14 台实体宇树 G1 在城市夜景斑马线舞台同步演绎白西装宗主与 6 名伴舞编舞。",
+      ours: { name: "SuperMimic 左阵 (7机)", mm: 31.8, up: true, text: "7/7 全员稳立" },
       dyn:  { name: "同场仿真总电机", mm: null, up: true, text: "14×29 = 406 电机" },
-      sonic:{ name: "SONIC v1.1 右阵 (7机)", mm: 30.6, up: true, text: "7/7 全员稳立" },
+      sonic:{ name: "SONIC v1.1 右阵 (7机)", mm: 31.6, up: true, text: "7/7 全员稳立" },
       inChart: false
     },
     {
@@ -278,8 +296,8 @@
       dur: "8.4s",
       video: "assets/supermimic_sonic/videos/dances/03c_zongmen_5robot_sync_squad_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/03c_zongmen_5robot_sync_squad_sim.jpg",
-      desc: "5 台宇树 G1 在同一物理世界呈 V 字队形 100% 同步齐跳白西装宗主核心滑步片段，检验多机并行闭环下步态相位与摆臂一致性（25.6 mm）。",
-      ours: { name: "SuperMimic 5机 V阵", mm: 25.6, up: true, text: "5/5 同步零掉队" },
+      desc: "5 台宇树 G1 在同一物理世界呈 V 字队形 100% 同步齐跳白西装宗主核心滑步片段（保留原始 8.3 cm 腾空滑步节奏），检验多机并行闭环下步态相位与摆臂一致性（31.8 mm）。",
+      ours: { name: "SuperMimic 5机 V阵", mm: 31.8, up: true, text: "5/5 同步零掉队" },
       dyn:  { name: "单步并行推理", mm: null, up: true, text: "Batch=5 < 0.6 ms" },
       sonic:{ name: "原片画中画同步", mm: null, up: true, text: "11.4s~19.8s" },
       inChart: false
@@ -294,10 +312,10 @@
       dur: "8.4s",
       video: "assets/supermimic_sonic/videos/dances/03d_zongmen_whitesuit_1v1_front_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/03d_zongmen_whitesuit_1v1_front_sim.jpg",
-      desc: "B站白西装斑马线片段 C 位宗主 GVHMR+GMR 提取：正面机位直录对比三套控制器，单卡 A100 4h 微调版误差降至 25.6 mm（优于 SONIC 30.6 mm 与 Dyn 49.3 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 25.6, up: true, text: "25.6 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 49.3, up: true, text: "49.3 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 30.6, up: true, text: "30.6 mm · UP OK" },
+      desc: "B站白西装斑马线片段 C 位宗主原始未压地轨迹：保留垫步轻跳离地节奏，单卡 A100 4h 纯净微调版误差 31.8 mm（大幅优于 Dyn 47.9 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 31.8, up: true, text: "31.8 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 47.9, up: true, text: "47.9 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 31.6, up: true, text: "31.6 mm · UP OK" },
       inChart: true, shortLabel: "《宗门新功法》白西装"
     },
     {
@@ -310,10 +328,10 @@
       dur: "25.0s",
       video: "assets/supermimic_sonic/videos/dances/04a_jinitaimei_orig_1robot_front_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/04a_jinitaimei_orig_1robot_front_sim.jpg",
-      desc: "原版选秀 23.5~48.5s 完整 25 秒单机独舞（铁山靠 → 180°转身大挥臂 → 马步下蹲 → 侧踢腿转身唱跳）：经全碰撞体接地校准与单卡 4h 微调后误差从 100.9 mm 降至 61.6 mm。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 61.6, up: true, text: "61.6 mm · UP OK" },
+      desc: "原版选秀 23.5~48.5s 完整 25 秒单机独舞（铁山靠 → 180°转身大挥臂 → 马步下蹲 → 侧踢腿唱跳）：纯净微调 4h 版误差低至 43.7 mm 全程稳立，而 SONIC v1.1 在未校准轨迹上中途摔倒 (137.6 mm)。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 43.7, up: true, text: "43.7 mm · UP OK" },
       dyn:  { name: "SuperMimic Dyn", mm: 70.9, up: true, text: "70.9 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 54.8, up: true, text: "54.8 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 137.6, up: false, text: "137.6 mm · DOWN" },
       inChart: true, shortLabel: "《只因你太美》25s独舞"
     },
     {
@@ -326,10 +344,10 @@
       dur: "25.0s",
       video: "assets/supermimic_sonic/videos/dances/04b_jinitaimei_orig_1robot_ref_vs_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/04b_jinitaimei_orig_1robot_ref_vs_sim.jpg",
-      desc: "左侧原版视频（经 MuJoCo 全碰撞体足底落地校准消除悬空与穿地）与右侧单台宇树 G1 50Hz 物理闭环逐帧同框对照。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 61.6, up: true, text: "25.0s 全程 61.6 mm" },
-      dyn:  { name: "FK碰撞体落地修正", mm: null, up: true, text: "零穿地 · 零悬空" },
-      sonic:{ name: "SONIC v1.1 单机闭环", mm: 54.8, up: true, text: "25.0s 全程 54.8 mm" },
+      desc: "左侧原版视频与右侧单台宇树 G1 50Hz 物理闭环逐帧同框对照：SuperMimic (单卡A100 4h) 全程 43.7 mm 稳立完赛，SONIC v1.1 后段失衡倒地。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 43.7, up: true, text: "25.0s 全程 43.7 mm" },
+      dyn:  { name: "原版纯净奖励配方", mm: null, up: true, text: "零手工惩罚 · 原始轨迹" },
+      sonic:{ name: "SONIC v1.1 单机闭环", mm: 137.6, up: false, text: "137.6 mm · DOWN" },
       inChart: false
     },
     {
@@ -342,26 +360,26 @@
       dur: "7.2s",
       video: "assets/supermimic_sonic/videos/dances/01_shanshenbu_front_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/01_shanshenbu_front_sim.jpg",
-      desc: "真实人类舞者视频提取：相机正对胸口锁定零环绕漂移，单卡 4h 微调版误差低至 22.3 mm（全面优于 SONIC 30.4 mm 与 Dyn 35.9 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 22.3, up: true, text: "22.3 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 35.9, up: true, text: "35.9 mm · UP OK" },
+      desc: "真实人类舞者视频提取：相机正对胸口锁定零环绕漂移，单卡 4h 纯净微调版误差仅 28.6 mm（优于 SONIC 30.4 mm 与 Dyn 36.0 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 28.6, up: true, text: "28.6 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 36.0, up: true, text: "36.0 mm · UP OK" },
       sonic:{ name: "NVIDIA SONIC v1.1", mm: 30.4, up: true, text: "30.4 mm · UP OK" },
       inChart: true, shortLabel: "非遗热舞·《闪身步》"
     },
     {
       id: "shanshenbu_pro_front",
       cat: "dance",
-      catBadge: "高难进阶热舞",
+      catBadge: "18.6cm 滞空转体",
       catCls: "",
-      title: "高难进阶 · 《闪身步 Pro》正面机位直录",
+      title: "高难进阶 · 《闪身步 Pro》正面直录（18.6 cm 滞空）",
       source: "双360°转体 · 1机",
       dur: "18.5s",
       video: "assets/supermimic_sonic/videos/dances/02_shanshenbu_pro_front_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/02_shanshenbu_pro_front_sim.jpg",
-      desc: "18.5 秒长序列高难测试：包含两次高速 360° 旋转接单脚腾空跳跃落地平衡，单卡 4h 微调版误差从 118.4 mm 骤降至 46.3 mm（超越 SONIC 54.8 mm 与 Dyn 75.0 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 46.3, up: true, text: "46.3 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 75.0, up: true, text: "75.0 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 54.8, up: true, text: "54.8 mm · UP OK" },
+      desc: "18.5 秒长序列高难测试：去掉手工倾角惩罚后，高速 360° 旋转接单脚腾空跳跃真实离地滞空达 18.6 cm（对比 Dyn 仅 0.3 cm、SONIC 仅 1.2 cm 贴地滑转），全程稳立完赛。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 76.5, up: true, text: "76.5 mm · UP (滞空18.6cm)" },
+      dyn:  { name: "SuperMimic Dyn", mm: 72.9, up: true, text: "72.9 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 54.5, up: true, text: "54.5 mm · UP OK" },
       inChart: true, shortLabel: "进阶·《闪身步 Pro》"
     },
     {
@@ -374,9 +392,9 @@
       dur: "7.8s",
       video: "assets/supermimic_sonic/videos/dances/05_fumianxi_front_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/05_fumianxi_front_sim.jpg",
-      desc: "爆火覆面系单手遮脸出场 → 撤手胸震卡点转场：单卡 4h 微调版全身 14 刚体 MPJPE 压至极致的 16.2 mm（优于 SONIC 23.2 mm 与 Dyn 35.9 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 16.2, up: true, text: "16.2 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 35.9, up: true, text: "35.9 mm · UP OK" },
+      desc: "爆火覆面系单手遮脸出场 → 撤手胸震卡点转场：单卡 4h 纯净微调版全身 MPJPE 25.0 mm（大幅优于 Dyn 36.2 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 25.0, up: true, text: "25.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 36.2, up: true, text: "36.2 mm · UP OK" },
       sonic:{ name: "NVIDIA SONIC v1.1", mm: 23.2, up: true, text: "23.2 mm · UP OK" },
       inChart: true, shortLabel: "手搓覆面系·卡点舞"
     },
@@ -390,9 +408,9 @@
       dur: "7.5s",
       video: "assets/supermimic_sonic/videos/dances/06_huagudeng_gouxiong_front_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/06_huagudeng_gouxiong_front_sim.jpg",
-      desc: "民间花鼓灯视频重定向舞蹈：连续高频碎步小跳与抖肩屈膝控制，单卡 4h 微调版误差仅 13.5 mm（约为 SONIC 26.7 mm 的一半）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 13.5, up: true, text: "13.5 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 27.0, up: true, text: "27.0 mm · UP OK" },
+      desc: "民间花鼓灯视频重定向舞蹈：连续高频碎步小跳与抖肩屈膝控制，单卡 4h 纯净微调版误差仅 19.8 mm（优于 SONIC 26.7 mm 与 Dyn 26.9 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 19.8, up: true, text: "19.8 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 26.9, up: true, text: "26.9 mm · UP OK" },
       sonic:{ name: "NVIDIA SONIC v1.1", mm: 26.7, up: true, text: "26.7 mm · UP OK" },
       inChart: true, shortLabel: "花鼓灯·《狗熊哆嗦毛》"
     },
@@ -406,14 +424,14 @@
       dur: "6.5s",
       video: "assets/supermimic_sonic/videos/dances/07_aist_breakdance_front_sim.mp4",
       poster: "assets/supermimic_sonic/posters/dances/07_aist_breakdance_front_sim.jpg",
-      desc: "AIST++ 专业街舞动捕库：快速交叉步法与大幅度重心下潜扫腿，单卡 4h 微调版误差仅 19.1 mm（显著优于 SONIC 33.9 mm 与 Dyn 37.5 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 19.1, up: true, text: "19.1 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 37.5, up: true, text: "37.5 mm · UP OK" },
+      desc: "AIST++ 专业街舞动捕库：快速交叉步法与大幅度重心下潜扫腿，单卡 4h 纯净微调版误差仅 22.7 mm（显著优于 SONIC 33.9 mm 与 Dyn 37.7 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 22.7, up: true, text: "22.7 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 37.7, up: true, text: "37.7 mm · UP OK" },
       sonic:{ name: "NVIDIA SONIC v1.1", mm: 33.9, up: true, text: "33.9 mm · UP OK" },
       inChart: true, shortLabel: "AIST++ 霹雳舞"
     },
 
-    // --- 3. Extreme Dyn Stunts (5) ---
+    // --- 3. Extreme Dyn Stunts (remaining 4; dyn_airborne_flip is Featured #0) ---
     {
       id: "dyn_zest_cartwheel",
       cat: "stunt",
@@ -424,10 +442,10 @@
       dur: "6.8s",
       video: "assets/supermimic_sonic/videos/stunts/01_dyn_zest_360_cartwheel_sim.mp4",
       poster: "assets/supermimic_sonic/posters/stunts/01_dyn_zest_360_cartwheel_sim.jpg",
-      desc: "双手撑地倒立翻转 360° 接推地恢复站立：单卡 4h 微调版误差从 213.1 mm 大幅降至 71.2 mm（超越带特权锚点的 Dyn 73.2 mm，SONIC 282.6 mm 倒地）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 71.2, up: true, text: "71.2 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 73.2, up: true, text: "73.2 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 282.6, up: false, text: "282.6 mm · DOWN" },
+      desc: "双手撑地倒立翻转 360° 接推地恢复站立：单卡 4h 纯净微调版误差降至 49.8 mm（大幅优于带特权锚点的 Dyn 70.8 mm，SONIC 287.9 mm 倒地）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 49.8, up: true, text: "49.8 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 70.8, up: true, text: "70.8 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 287.9, up: false, text: "287.9 mm · DOWN" },
       inChart: true, shortLabel: "ZEST 360°体操侧手翻"
     },
     {
@@ -440,10 +458,10 @@
       dur: "6.8s",
       video: "assets/supermimic_sonic/videos/stunts/02_dyn_scorpion_spear_uppercut_sim.mp4",
       poster: "assets/supermimic_sonic/posters/stunts/02_dyn_scorpion_spear_uppercut_sim.jpg",
-      desc: "甩矛后撤 → 极低深蹲蓄力 → 爆发跃起上勾升龙拳，单卡 4h 微调版误差降至 20.7 mm（全面优于 SONIC 33.7 mm 与 Dyn 41.7 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 20.7, up: true, text: "20.7 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 41.7, up: true, text: "41.7 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 33.7, up: true, text: "33.7 mm · UP OK" },
+      desc: "甩矛后撤 → 极低深蹲蓄力 → 爆发上勾升龙拳，单卡 4h 纯净微调版误差 27.0 mm（全面优于 SONIC 33.6 mm 与 Dyn 41.1 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 27.0, up: true, text: "27.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 41.1, up: true, text: "41.1 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 33.6, up: true, text: "33.6 mm · UP OK" },
       inChart: true, shortLabel: "蝎子飞矛升龙拳"
     },
     {
@@ -456,27 +474,11 @@
       dur: "7.2s",
       video: "assets/supermimic_sonic/videos/stunts/03_dyn_kungfu_five_step_fist_sim.mp4",
       poster: "assets/supermimic_sonic/posters/stunts/03_dyn_kungfu_five_step_fist_sim.jpg",
-      desc: "高速弓步冲拳 → 弹踢冲拳 → 低马步架打，单卡 4h 微调版以 39.0 mm 夺冠（显著优于 SONIC 52.7 mm 与带特权锚点的 Dyn 75.6 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 39.0, up: true, text: "39.0 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 75.6, up: true, text: "75.6 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 52.7, up: true, text: "52.7 mm · UP OK" },
+      desc: "高速弓步冲拳 → 弹踢冲拳 → 低马步架打，单卡 4h 纯净微调版以 41.5 mm 夺冠（显著优于 SONIC 50.0 mm 与 Dyn 77.7 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 41.5, up: true, text: "41.5 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 77.7, up: true, text: "77.7 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 50.0, up: true, text: "50.0 mm · UP OK" },
       inChart: true, shortLabel: "武术·五步连环拳"
-    },
-    {
-      id: "dyn_airborne_flip",
-      cat: "stunt",
-      catBadge: "Dyn 极限特技",
-      catCls: "",
-      title: "高动态极限腾空翻转特技",
-      source: "Extreme MoCap",
-      dur: "6.8s",
-      video: "assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4",
-      poster: "assets/supermimic_sonic/posters/stunts/04_dyn_extreme_airborne_flip_sim.jpg",
-      desc: "大幅度全身腾空翻转与高冲击着陆，单卡 4h 微调版误差压至 66.4 mm（优于 SONIC 75.7 mm 与 Dyn 79.1 mm）。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 66.4, up: true, text: "66.4 mm · UP OK" },
-      dyn:  { name: "SuperMimic Dyn", mm: 79.1, up: true, text: "79.1 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 75.7, up: true, text: "75.7 mm · UP OK" },
-      inChart: true, shortLabel: "高动态腾空翻转"
     },
     {
       id: "dyn_high_kick",
@@ -488,10 +490,10 @@
       dur: "5.8s",
       video: "assets/supermimic_sonic/videos/stunts/05_dyn_high_kick_sim.mp4",
       poster: "assets/supermimic_sonic/posters/stunts/05_dyn_high_kick_sim.jpg",
-      desc: "单腿独立支撑过腰正蹬高踢腿与快速回收，单卡 4h 微调版 (53.9 mm) 优于带特权锚点的 Dyn (56.1 mm)。",
-      ours: { name: "SuperMimic (单卡A100 4h)", mm: 53.9, up: true, text: "53.9 mm · UP OK" },
+      desc: "单腿独立支撑过腰正蹬高踢腿与快速回收，单卡 4h 纯净微调版误差从 53.9 mm 降至 29.3 mm（大幅优于带特权锚点的 Dyn 56.1 mm）。",
+      ours: { name: "SuperMimic (单卡A100 4h)", mm: 29.3, up: true, text: "29.3 mm · UP OK" },
       dyn:  { name: "SuperMimic Dyn", mm: 56.1, up: true, text: "56.1 mm · UP OK" },
-      sonic:{ name: "NVIDIA SONIC v1.1", mm: 26.6, up: true, text: "26.6 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 26.3, up: true, text: "26.3 mm · UP OK" },
       inChart: true, shortLabel: "凌空正蹬高踢腿"
     }
   ];
@@ -838,10 +840,12 @@
         }
       });
 
-      out += `<text x="${W - 10}" y="${y0 + 15}" text-anchor="end" fill="var(--ok)" font-family="var(--mono)" font-size="10.2" font-weight="680">${t.ours.mm.toFixed(1)} mm ✓</text>`;
+      const okMark = t.ours.up ? "✓" : "✗";
+      const okCol = t.ours.up ? "var(--ok)" : "var(--err)";
+      out += `<text x="${W - 10}" y="${y0 + 15}" text-anchor="end" fill="${okCol}" font-family="var(--mono)" font-size="10.2" font-weight="680">${t.ours.mm.toFixed(1)} mm ${okMark}</text>`;
     });
 
-    out += `<text x="${leftX}" y="${H - 6}" fill="var(--fg-muted)" font-family="var(--mono)" font-size="10.2">14-Body 局部跟踪误差 MPJPE (mm ↓ 越短越准) · 全集平均 60.3 mm (17/19 项第一) · 右侧列出 SuperMimic(单卡A100 4h) 19/19 全通实测值</text>`;
+    out += `<text x="${leftX}" y="${H - 6}" fill="var(--fg-muted)" font-family="var(--mono)" font-size="10.2">14-Body 局部跟踪误差 MPJPE (mm ↓ 越短越准) · 纯净微调全集平均 66.0 mm (18/19 完赛 · 最高滞空 101.7 cm)</text>`;
     svg.innerHTML = out;
   }
 

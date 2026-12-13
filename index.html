@@ -1141,7 +1141,7 @@
     .swipe-hint { display: block; }
   }
 </style>
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=4" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=5" />
 </head>
 <body>
 
@@ -1232,7 +1232,7 @@
         <span class="hero-meta-item"><span class="agx-mark"></span>Jetson AGX（待硬件就位 · <code>run_agx.sh</code> 就绪）</span>
       </div>
       <div class="hero-g1-jump">
-        <span><strong>新增 L4 专项 · 宇树 G1 (29-DoF) 全身运控与 Sim2Real 实测：</strong>SuperMimic（单卡 A100 4h · 19/19 全通 · 平均 60.3 mm）vs SuperMimic Dyn vs NVIDIA SONIC v1.1（23 支闭环物理视频）</span>
+        <span><strong>新增 L4 专项 · 宇树 G1 (29-DoF) 全身运控与真滞空特技实测：</strong>SuperMimic（单卡 A100 4h · 原版纯净奖励 + 温和 DR · 18/19 完赛 · 平均 66.0 mm · 最高真滞空 101.7 cm）vs SuperMimic Dyn vs NVIDIA SONIC v1.1（23 支闭环物理视频，支持一键导出 MP4）</span>
         <span class="hero-g1-links">
           <a href="#sec-g1-wbc">在线播放视频 ↓</a>
           <a href="g1-wbc-bench.html">独立技术报告页 ↗</a>
@@ -1879,35 +1879,35 @@
         <div class="chapter-eyebrow">Section 06 · Unitree G1 (29-DoF) Whole-Body Control, CMU Easter Egg &amp; Sim2Real DR</div>
         <h2 class="chapter-title">宇树 G1 全身运动控制：SuperMimic (+Sim2Real DR) vs SONIC v1.1 闭环视频与微调全流程</h2>
       </div>
-      <div class="chapter-desc">全部 23 支视频均由 <strong>MuJoCo 3.16</strong> 刚体接触求解器按 50Hz/200Hz 与 500Hz 双物理控制栈实时闭环直录（零 AI 生成），涵盖爆火热舞、7机/14机斑马线群舞、Dyn 极限特技、CMU 高动态与结尾瘫坐彩蛋及 11 项全量 Sim2Real DR 冰面强侧推实测。</div>
+      <div class="chapter-desc">全部 23 支视频均由 <strong>MuJoCo 3.16</strong> 刚体接触求解器按 50Hz/200Hz 与 500Hz 双物理控制栈实时闭环直录（零 AI 生成，全部支持一键导出 H.264 <code>.mp4</code>），涵盖 <strong>101.7 cm 真滞空腾空翻转</strong>、47 cm 腾空旋风飞踢、18.6 cm 滞空《闪身步 Pro》、7机/14机斑马线群舞、CMU 结尾瘫坐彩蛋与冰面强侧推泛化实测。</div>
     </div>
 
     <!-- KPI Strip -->
     <div class="g1-kpi-bar lg-surface">
       <div class="kpi-cell">
         <div class="kpi-label">SuperMimic(单卡4h) 完赛率</div>
-        <div class="kpi-val" style="color:var(--ok)">19/19<span class="kpi-unit">100%</span></div>
-        <div class="kpi-note">平均 MPJPE 60.3 mm (17/19 项第一) · Dyn 15/19 · SONIC 14/19</div>
+        <div class="kpi-val" style="color:var(--ok)">18/19<span class="kpi-unit">94.7%</span></div>
+        <div class="kpi-note">平均 MPJPE 66.0 mm · Dyn 13/19 (113.9mm) · SONIC 12/19 (124.2mm)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">最高双脚离地真滞空</div>
+        <div class="kpi-val" style="color:var(--ok)">101.7<span class="kpi-unit">cm</span></div>
+        <div class="kpi-note">0.60s 完全腾空翻转 34.7mm 稳落（旋风踢 47cm · 闪身步Pro 18.6cm）</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">单卡 A100 训练时长</div>
         <div class="kpi-val" style="color:var(--a100)">4.0<span class="kpi-unit">h</span></div>
-        <div class="kpi-note">单台 NVIDIA A100 80GB 4 小时算力（累计 2.13 亿闭环物理步）</div>
-      </div>
-      <div class="kpi-cell">
-        <div class="kpi-label">冰面强侧推抗扰误差</div>
-        <div class="kpi-val" style="color:var(--ok)">44.2<span class="kpi-unit">mm</span></div>
-        <div class="kpi-note">μ=0.24 冰面 + 并联杆惯量+35% + 2.6m/s 侧推稳姿（SONIC 260.9mm 滑倒）</div>
+        <div class="kpi-note">单台 NVIDIA A100 80GB 4 小时算力（原版纯净奖励 · 1.49 亿物理步）</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">共享物理世界多机峰值</div>
         <div class="kpi-val">14<span class="kpi-unit">台 G1</span></div>
-        <div class="kpi-note">《宗门新功法》7机斑马线复刻 (203电机) 与 14机 7v7 同台对决</div>
+        <div class="kpi-note">《宗门新功法》7机斑马线 7/7 稳立 (203电机) 与 14机 7v7 同台对决</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">在线可播物理直录成片</div>
-        <div class="kpi-val" style="color:var(--k3)">23<span class="kpi-unit">支 HD</span></div>
-        <div class="kpi-note">支持卡片直接播放与顶部大屏 0.5× 慢放检视落地触地细节</div>
+        <div class="kpi-label">在线可播 &amp; MP4 直出</div>
+        <div class="kpi-val" style="color:var(--k3)">23<span class="kpi-unit">支 MP4</span></div>
+        <div class="kpi-note">支持单卡/批量一键导出中文名 MP4 与大屏 0.5× 慢放检视滞空落地</div>
       </div>
     </div>
 
@@ -1946,15 +1946,15 @@
       <div class="card-head">
         <div class="card-title-wrap">
           <div class="card-kicker">Featured Physics Simulation Cinema · MuJoCo 3.16 Closed-Loop</div>
-          <div class="card-title">大屏物理仿真检视台（支持 0.5× 慢动作逐拍观察脚踝落地缓冲与多机编队）</div>
-          <div class="sub">左侧蓝色参考骨架为 50Hz 输入目标；右侧并列对比 <strong>SuperMimic（单卡 A100 微调 + 11 项 Full DR）</strong>、<strong>SuperMimic Dyn</strong> 与 <strong>NVIDIA SONIC v1.1</strong>。下方全部 23 张卡片亦支持点击直接原地播放。</div>
+          <div class="card-title">大屏物理仿真检视台（支持 0.5× 慢动作逐拍观察双脚腾空滞空、脚踝落地缓冲与多机编队，支持一键导出 MP4）</div>
+          <div class="sub">左侧蓝色参考骨架为 50Hz 原始未压地目标；右侧并列对比 <strong>SuperMimic（单卡 A100 4h · 原版纯净奖励 + 温和 DR）</strong>、<strong>SuperMimic Dyn</strong> 与 <strong>NVIDIA SONIC v1.1</strong>。下方全部 23 张卡片均支持原地播放与单支/批量 <code>.mp4</code> 导出。</div>
         </div>
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg?v=4" data-vid-id="cmu_90_28_easter_egg" data-mp4="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4">
-            <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4?v=4" type='video/mp4; codecs="avc1.4D401F"' />
-            <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.webm?v=4" type='video/webm; codecs="vp9"' />
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/stunts/04_dyn_extreme_airborne_flip_sim.jpg?v=5" data-vid-id="dyn_airborne_flip" data-mp4="assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4">
+            <source src="assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4?v=5" type='video/mp4; codecs="avc1.4D401F"' />
+            <source src="assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.webm?v=5" type='video/webm; codecs="vp9"' />
           </video>
         </div>
         <div class="g1-cinema-meta">
@@ -2005,13 +2005,13 @@
         <div class="card-title-wrap">
           <div class="card-kicker">FIG. 11 · 19-Task Whole-Body Tracking Error (MPJPE) &amp; Closed-Loop Survival</div>
           <div class="card-title">19 项热舞、Dyn 特技、CMU 彩蛋与冰面强侧推任务闭环误差对照（14-Body MPJPE · mm ↓）</div>
-          <div class="sub">零特权传感器口径下，<strong>SuperMimic（单卡 A100 训练 4 小时 · +11 项全量物理扰动）</strong>实现 19/19（100%）完赛且全集平均 MPJPE 低至 <strong>60.3 mm</strong>（17/19 项精度第一）；红色 <code>DOWN</code> 标出中途倾覆或滑倒任务。</div>
+          <div class="sub">零特权传感器与原始未压地轨迹口径下，<strong>SuperMimic（单卡 A100 训练 4 小时 · 原版 Table A.2 纯净奖励 + 温和 DR）</strong>实现 18/19（94.7%）完赛、全集平均 MPJPE <strong>66.0 mm</strong> 且最高双脚离地真滞空达 <strong>101.7 cm</strong>；红色 <code>DOWN</code> 标出中途倾覆或未回正任务。</div>
         </div>
         <div class="legend">
-          <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100 4h · 19/19 · 60.3mm)</span>
-          <span class="leg-item"><span class="leg-bar" style="background:var(--agx)"></span>SuperMimic Dyn (15/19 · 108.1mm)</span>
-          <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>NVIDIA SONIC v1.1 (14/19 · 114.6mm)</span>
-          <span class="leg-item"><span class="leg-bar" style="background:var(--err)"></span>中途摔倒 / 滑倒 (DOWN)</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100 4h · 18/19 · 66.0mm)</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--agx)"></span>SuperMimic Dyn (13/19 · 113.9mm)</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>NVIDIA SONIC v1.1 (12/19 · 124.2mm)</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--err)"></span>中途摔倒 / 未回正 (DOWN)</span>
         </div>
       </div>
       <div class="swipe-hint">左右滑动可查看完整 19 项误差对比图</div>
@@ -2045,19 +2045,19 @@
             <div class="g1-pipe-body">网络视频经 GVHMR 联合重力系与相机系还原真实朝向；CMU 120fps BVH 跳过第 0 帧 T-pose 并按头踝链长自适应缩放，统一经 Mink QP 逆解映射至 G1 29 关节。</div>
           </div>
           <div class="g1-pipe-step">
-            <div class="g1-pipe-num">STAGE 03 · 物理可追踪后处理</div>
-            <div class="g1-pipe-title">MuJoCo FK 落地校准 &amp; SLERP 50Hz</div>
-            <div class="g1-pipe-body">逐帧运行 mj_forward 将最低足底贴合地面消除 45cm 悬空伪影，7 机施加 ≥0.82m 水平排斥防碰撞；四元数 SLERP 升频至 50Hz 并对 &gt;14 rad/s 毛刺做高斯平滑。</div>
+            <div class="g1-pipe-num">STAGE 03 · 原始动力学保留</div>
+            <div class="g1-pipe-title">零足底压地钳制 &amp; SLERP 50Hz</div>
+            <div class="g1-pipe-body">严格保留原始 50Hz 起跳高度与腾空抛物线（零逐帧足底压地、零角速度削峰），仅对 7 机群舞做水平防碰撞编队锚定。</div>
           </div>
           <div class="g1-pipe-step">
-            <div class="g1-pipe-num">STAGE 04 · 世界模型微调</div>
-            <div class="g1-pipe-title">11 项物理扰动 + 32 步想象 BPTT</div>
-            <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断滑窗拟合接触动力学，冻结权重展开 32 步想象轨迹，叠加亚分米级精细位姿核与防倾覆铰链惩罚向 8.89M 策略反传梯度（单卡 A100 训练 4 小时）。</div>
+            <div class="g1-pipe-num">STAGE 04 · 纯净世界模型微调</div>
+            <div class="g1-pipe-title">原版 Table A.2 奖励 + 温和 DR</div>
+            <div class="g1-pipe-body">从官方 260k 干净底座热启动，100% 原版 8 项奖励（零手工倾角/高度惩罚）+ 1:1 学习率 + 温和 DR，展开 32 步想象轨迹 BPTT（单卡 A100 训练 4 小时）。</div>
           </div>
           <div class="g1-pipe-step">
-            <div class="g1-pipe-num">STAGE 05 · 双栈闭环直录</div>
-            <div class="g1-pipe-title">MuJoCo 3.16 原生双栈双编码直出</div>
-            <div class="g1-pipe-body">SuperMimic (200Hz, kp≈40) 与 SONIC v1.1 (500Hz, kp≈99.1) 按各自原生栈闭环运行，骨盆前向矢量锁定正面机位，EGL 实时输出 VP9 + H.264 成片。</div>
+            <div class="g1-pipe-num">STAGE 05 · 双栈闭环直录与导出</div>
+            <div class="g1-pipe-title">MuJoCo 3.16 双栈直录 &amp; MP4 导出</div>
+            <div class="g1-pipe-body">SuperMimic (200Hz, kp≈40) 与 SONIC v1.1 (500Hz, kp≈99.1) 原生闭环运行，正面机位无漂移锁定，直出 H.264 MP4 + VP9 双编码并支持一键导出。</div>
           </div>
         </div>
       </div>
@@ -2065,102 +2065,78 @@
       <div class="brief-grid" style="margin-top:20px;">
         <div class="brief-col">
           <div class="brief-idx" style="color:var(--a100)">01 · 腰/踝 4 杆并联连杆怎么处理</div>
-          <h3>关节空间解耦输出 + 双 5020 电枢惯量 [0.72, 1.35] 缩放</h3>
-          <p>宇树 G1 的<strong>腰部（<code>waist_roll/pitch</code>）与双踝（<code>ankle_pitch/roll</code>）各由 2 颗 <code>5020</code> 电机经 4 杆并联推杆驱动</strong>。策略动作直接输出虚拟关节角 <code>roll/pitch</code>，部署时由底层 MCU 按雅可比 $J(\theta)$ 映射至双电机转角；MJCF 开链模型按 1:1 标称叠加双电机转子惯量 <code>2×ARMATURE_5020 ≈ 0.00722 kg·m²</code>，训练启动时对这 6 个并联轴单独施加 <strong><code>[0.72, 1.35]</code> 宽域电枢惯量缩放</strong>（其余 23 串联轴为 <code>[0.90, 1.12]</code>），覆盖深蹲、原子弹跳落地与瘫坐时的雅可比非线性惯量漂移。</p>
+          <h3>关节空间解耦输出 + 双 5020 电枢惯量 [0.82, 1.22] 温和缩放</h3>
+          <p>宇树 G1 的<strong>腰部（<code>waist_roll/pitch</code>）与双踝（<code>ankle_pitch/roll</code>）各由 2 颗 <code>5020</code> 电机经 4 杆并联推杆驱动</strong>。策略动作直接输出虚拟关节角 <code>roll/pitch</code>，部署时由底层 MCU 按雅可比 $J(\theta)$ 映射至双电机转角；MJCF 开链模型按 1:1 标称叠加双电机转子惯量 <code>2×ARMATURE_5020 ≈ 0.00722 kg·m²</code>，训练启动时对这 6 个并联轴施加 <strong><code>[0.82, 1.22]</code> 温和电枢惯量缩放</strong>，既覆盖起跳落地雅可比惯量漂移，又不抑制爆发蹬地功率。</p>
         </div>
 
         <div class="brief-col">
-          <div class="brief-idx" style="color:var(--agx)">02 · 动作库与 Dyn / Syn 数据怎么喂</div>
-          <h3>0.5s 细粒度难例分桶 + 世界模型在线合成 32 步轨迹</h3>
-          <p><code>SuperMimic</code> 仓库零自带动作：通用底座预训练自 <code>LAFAN1</code> 与 <code>BONES-SEED</code>（12.99 万条）；<code>Dyn</code> 基于社区泡沫垫高动态清洗子集并开启 9 维全局特权锚点（<code>anchor_obs=True</code>，无外力推搡）；<code>Syn</code> 为每轮由世界模型从回放池状态<strong>在线合成 H=32 步可导虚拟轨迹供 BPTT 求导</strong>。本次微调将 B 站提取热舞与 <strong>CMU 光学动捕库</strong>（<code>90_28</code> 旋风瘫坐、<code>90_17</code> 香蕉皮滑倒、<code>75_12</code> 原子弹跳、<code>88_09</code> 展臂侧手翻、<code>90_14</code> 鱼跃前手翻）统一混编为 50Hz <code>.npz</code>，分桶收紧至 <code>0.5s</code>（<code>bin_frames=25</code>）自适应过采样易摔落地帧。</p>
+          <div class="brief-idx" style="color:var(--agx)">02 · 为什么纯净原版配方能真正跳出 1.02m 滞空</div>
+          <h3>零手工倾角惩罚 · 零足底压地 · 100% 回报难例分桶</h3>
+          <p>人为添加躯干倾角/高度惩罚或过低冰面摩擦（如 <code>μ=0.22</code>）会诱使策略贴地滑行拒跳；逐帧足底压地校准也会抹平真实腾空高度。从官方干净底座 <code>training_state_ckpt_0260000.pt</code> 出发，<strong>完全恢复原版 Table A.2 八项解析奖励与原始未压地 <code>.npz</code> 轨迹</strong>，关闭训练期随机外力推搡（<code>push_interval_s=None</code>）让 <code>0.5s</code> 分桶 <code>bin_return</code> 100% 聚焦起跳蹬地帧，一举解锁 <strong><code>101.7 cm</code> 真滞空翻转</strong>与 <code>47 cm</code> 腾空旋风飞踢。</p>
         </div>
 
         <div class="brief-col">
-          <div class="brief-idx" style="color:var(--ok)">03 · 热启动、延迟与侧推切断怎么做</div>
-          <h3>三件套存档热启动 · 回放动作同步与窗口切断保护</h3>
-          <p>微调加载含 <code>wm + policy + critic</code> 的完整训练存档热启动（严禁仅加载单文件 <code>policy.pt</code> 导致未收敛世界模型冲毁策略），保持 <code>wm_lr : policy_lr = 4 : 1</code> 余弦退火；以 15%~25% 概率触发 <code>20ms</code> 帧延迟时，向回放池同步写入实际送达电机的延迟后指令以维持马尔可夫一致性；注入随机侧推脉冲时自动标记 <code>pending_cut</code> 切断滑窗防污染。累计运行 <code>2.13 亿</code> 闭环物理步，<strong>单卡 NVIDIA A100 80GB 训练 <code>4.0 小时</code></strong>，将 19 项平均跟踪误差压至 <code>60.3 mm</code>。</p>
+          <div class="brief-idx" style="color:var(--ok)">03 · 官方 1:1 学习率与温和 DR 泛化表现</div>
+          <h3>完整三件套热启动 · 1.49 亿步收敛 · 越界抗冰面强侧推</h3>
+          <p>微调加载官方 <code>wm + policy + critic</code> 完整存档与优化器二阶矩，严格遵循官方 <code>wm_lr : policy_lr = 1 : 1</code>（<code>9.0e-5 → 1.44e-5</code> 余弦退火），配合温和地面摩擦 <code>[0.40, 1.20]</code>、SPD 正定伪惯量 <code>α∈±0.035</code> 与编码器零偏 <code>±0.015 rad</code>。<strong>单卡 NVIDIA A100 80GB 训练 <code>4.0 小时</code>（<code>1.49 亿</code>物理步）</strong>，不仅实现 18/19 完赛（平均 <code>66.0 mm</code>），在训练未见过的 <code>μ=0.24</code> 冰面 + <code>2.55 m/s</code> 强侧推测试中仍唯一站稳完赛（<code>125.1 mm UP</code>）。</p>
         </div>
       </div>
 
-      <!-- 11-Term Sim2Real Configuration Table -->
+      <!-- Moderate Sim2Real Configuration Table -->
       <div style="margin-top:22px;">
-        <div class="card-kicker" style="margin-bottom:8px;">11-Term Physics &amp; Actuator Perturbation Config · 训练代码（train_supermimic_dr_cmu.py）实际注入的 11 项参数配置表</div>
+        <div class="card-kicker" style="margin-bottom:8px;">Pure Official Recipe &amp; Moderate Sim2Real DR Config · 训练脚本（train_supermimic_pure_official_4h.py）实际参数配置表</div>
         <div class="tbl-wrap">
           <table style="min-width:780px;">
             <thead>
               <tr>
-                <th style="width:18%">配置项</th>
-                <th style="width:22%">作用关节 / 代码挂载点</th>
-                <th style="width:22%">采样区间与触发时机</th>
-                <th style="width:38%">在宇树 G1 训练中的具体实现方式与作用</th>
+                <th style="width:20%">配置项</th>
+                <th style="width:22%">作用对象 / 代码挂载点</th>
+                <th style="width:22%">实际采样区间与设定</th>
+                <th style="width:36%">在宇树 G1 真滞空与稳落地训练中的具体作用</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>01. 腰/踝并联杆电枢惯量</strong></td>
+                <td><strong>01. 原版 Table A.2 解析奖励</strong></td>
+                <td><code>wm.heads.reward</code> (8 项未改动)</td>
+                <td class="mono">零手工倾角/高度惩罚 · 原生核</td>
+                <td>完全保持上游局部位置/朝向/速度与动作平滑 8 项解析梯度，彻底消除手工防倾覆惩罚对腾空俯仰翻转的压制。</td>
+              </tr>
+              <tr>
+                <td><strong>02. 原始未压地 50Hz 轨迹库</strong></td>
+                <td>64 条混编动作库 (<code>bin_frames=25</code>)</td>
+                <td class="mono">零逐帧贴地钳制 · 0.5s 分桶</td>
+                <td>完整保留起跳蓄力与最高 1.02m 空中抛物线轨迹；关闭训练期 <code>push</code> 与 <code>immune</code> 使 <code>bin_return</code> 100% 过采样起跳落地难例桶。</td>
+              </tr>
+              <tr>
+                <td><strong>03. 腰/踝并联杆电枢惯量</strong></td>
                 <td><code>waist_roll/pitch</code> + 双侧 <code>ankle_pitch/roll</code> (6 轴)</td>
-                <td class="mono">scale ~ U(0.72, 1.35) · Startup</td>
-                <td>补偿双 <code>5020</code> 电机 4 杆并联差动机构在大跨度深蹲、起跳与瘫坐时雅可比 $J(\theta)$ 非线性变化引起的有效反射转子惯量漂移。</td>
+                <td class="mono">scale ~ U(0.82, 1.22) · Startup</td>
+                <td>补偿双 <code>5020</code> 电机 4 杆并联差动机构在深蹲起跳与大冲击落地时雅可比 $J(\theta)$ 非线性引起的有效转子惯量变化。</td>
               </tr>
               <tr>
-                <td><strong>02. 串联关节反射转子惯量</strong></td>
-                <td>髋 / 膝 / 腰偏航 / 肩 / 肘 / 腕 (23 轴)</td>
-                <td class="mono">scale ~ U(0.90, 1.12) · Startup</td>
-                <td>覆盖 <code>7520-22</code>、<code>7520-14</code>、<code>5020</code>、<code>4010</code> 行星减速器转子惯量批次公差。</td>
-              </tr>
-              <tr>
-                <td><strong>03. SPD 正定伪惯量矩阵</strong></td>
-                <td>全身 30 个刚体连杆 (<code>dr.pseudo_inertia</code>)</td>
-                <td class="mono">α∈[-0.055,0.055], t∈±2cm · Startup</td>
-                <td>基于 Rucker-Wensing Cholesky 分解联合扰动连杆质量 (±11%)、质心与 3×3 转动惯量张量，严格满足正定性与三角不等式。</td>
-              </tr>
-              <tr>
-                <td><strong>04. 躯干偏心负载质心偏移</strong></td>
-                <td><code>torso_link</code> 躯干主刚体</td>
-                <td class="mono">Δx±4cm, Δy/z±5cm · Startup</td>
-                <td>抵抗电池仓锁扣间隙、机载边缘计算盒与外壳线束改装带来的静态重心偏移。</td>
-              </tr>
-              <tr>
-                <td><strong>05. 电机 PD 刚度与阻尼增益</strong></td>
-                <td>全部 29 路底层执行器 (<code>dr.pd_gains</code>)</td>
-                <td class="mono">Kp, Kd × U(0.85, 1.15) · Startup</td>
-                <td>覆盖并联推杆力臂比变化、FOC 电流环采样误差及连续高动态运行电机绕组温升导致的有效刚度衰减。</td>
-              </tr>
-              <tr>
-                <td><strong>06. 电机峰值扭矩上限缩放</strong></td>
-                <td>全部 29 路执行器 (<code>dr.effort_limits</code>)</td>
-                <td class="mono">τ_max × U(0.88, 1.12) · Startup</td>
-                <td>模拟“原子弹跳”与空翻瞬间双腿大功率爆发放电引起的锂电池母线电压跌落。</td>
-              </tr>
-              <tr>
-                <td><strong>07. 关节库仑干摩擦与粘滞阻尼</strong></td>
-                <td>全部 29 轴铰链 (<code>dof_frictionloss / damping</code>)</td>
-                <td class="mono">干摩擦 U(0, 0.12) N·m · Startup</td>
-                <td>模拟并联连杆球头轴承静摩擦死区与行星齿轮箱润滑脂粘滞损耗。</td>
-              </tr>
-              <tr>
-                <td><strong>08. 关节编码器零点标定误差</strong></td>
-                <td>全部 29 轴关节角观测 (<code>dr.encoder_bias</code>)</td>
-                <td class="mono">U(-0.025, +0.025) rad · 每回合重置</td>
-                <td>抵抗 ±1.43° 真机上电机械归零偏置与腰/踝推杆微回差，防止静止站立持续偏航。</td>
-              </tr>
-              <tr>
-                <td><strong>09. 宽域足底-地面接触摩擦</strong></td>
+                <td><strong>04. 常规地面足底接触摩擦</strong></td>
                 <td>双脚 14 个碰撞块 (<code>dr.geom_friction</code>)</td>
-                <td class="mono">μ ~ U(0.28, 1.35) · 每回合重置</td>
-                <td>覆盖光滑舞台地胶 / 湿滑环氧地坪（防滑倒劈叉）至高摩擦橡胶防摔垫（防拌脚倾覆）。</td>
+                <td class="mono">μ ~ U(0.40, 1.20) · 每回合重置</td>
+                <td>覆盖常规舞台地胶至橡胶地面，避免训练期超低冰面摩擦诱发保守贴地步态，同时在测试期对 <code>μ=0.24</code> 冰面强侧推保持越界稳姿泛化。</td>
               </tr>
               <tr>
-                <td><strong>10. 随机通信与执行帧延迟</strong></td>
-                <td>动作下发通道 (<code>NoisyJointPositionAction</code>)</td>
-                <td class="mono">p = 0.25 触发 20ms 延迟 + σ=0.08</td>
-                <td>模拟计算板至电机 MCU 的 DDS/CAN-FD 通信抖动；回放池记录真实执行动作，确保世界模型拟合零失真。</td>
+                <td><strong>05. SPD 正定伪惯量与躯干质心</strong></td>
+                <td>全身 30 连杆 (<code>dr.pseudo_inertia</code> + <code>base_com</code>)</td>
+                <td class="mono">α∈±0.035, d∈±0.018, t∈±1.5cm</td>
+                <td>基于 Rucker-Wensing Cholesky 分解温和扰动连杆质量、质心与转动惯量张量，严格保持正定性与空中角动量守恒可预测性。</td>
               </tr>
               <tr>
-                <td><strong>11. 随机外力速度冲击 + 传感器噪声</strong></td>
-                <td>骨盆 6D 速度脉冲 + IMU/角速度白噪声</td>
-                <td class="mono">0.45~1.15 m/s 每 5~9s · pending_cut</td>
-                <td>训练落地偏航与突发侧推后的跨步稳姿能力，并自动切断回放窗口防止外部冲量污染世界模型物理回归。</td>
+                <td><strong>06. 电机 PD 增益与编码器零偏</strong></td>
+                <td>29 路执行器 (<code>dr.pd_gains</code> + <code>encoder_bias</code>)</td>
+                <td class="mono">Kp,Kd × U(0.90,1.10) · 零偏 ±0.015rad</td>
+                <td>覆盖行星减速器与并联推杆刚度温漂及 ±0.86° 上电零点标定误差，兼顾空中收腿爆发力与落地脚踝柔顺缓冲。</td>
+              </tr>
+              <tr>
+                <td><strong>07. 官方 1:1 同频余弦学习率</strong></td>
+                <td><code>wm_opt / policy_opt / critic_opt</code></td>
+                <td class="mono">9.0e-5 → 1.44e-5 (80步预热)</td>
+                <td>从官方 <code>260k</code> 完整三件套存档热启动，先采集 150 步新轨迹预充回放池，世界模型与策略按 1:1 同步跟踪高动态腾空接触分布。</td>
               </tr>
             </tbody>
           </table>
@@ -3910,6 +3886,6 @@ document.getElementById("btn-export").addEventListener("click", () => {
 
 renderMainTable();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=4"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=5"></script>
 </body>
 </html>
