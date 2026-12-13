@@ -293,6 +293,17 @@
   color: #ffffff;
   border-color: var(--a100);
 }
+.g1-spd-btn.is-mp4-dl {
+  background: var(--a100-soft);
+  color: var(--a100);
+  border-color: var(--a100-bdr);
+  font-weight: 700;
+}
+.g1-spd-btn.is-mp4-dl:hover {
+  background: var(--a100);
+  color: #ffffff;
+  border-color: var(--a100);
+}
 
 .g1-telem-box {
   display: flex;
@@ -493,29 +504,82 @@
   margin-top: 1px;
   white-space: nowrap;
 }
+.g1-gallery-toolbar-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.g1-batch-mp4-btn {
+  border: 1px solid var(--a100-bdr);
+  background: var(--a100-soft);
+  color: var(--a100);
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+.g1-batch-mp4-btn:hover {
+  background: var(--a100);
+  color: #ffffff;
+  border-color: var(--a100);
+}
 .g1-vcard-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   padding-top: 4px;
 }
 .g1-stage-btn {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   border: 1px solid var(--hairline-strong);
   background: transparent;
   color: var(--fg-sec);
-  font-size: 11.3px;
+  font-size: 11.1px;
   font-weight: 650;
-  padding: 5px 10px;
+  padding: 5px 8px;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: all .15s ease;
 }
 .g1-stage-btn:hover {
   background: var(--a100-soft);
   color: var(--a100);
   border-color: var(--a100-bdr);
+}
+.g1-dl-mp4-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--a100-bdr);
+  background: var(--a100-soft);
+  color: var(--a100);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: all .15s ease;
+}
+.g1-dl-mp4-btn:hover {
+  background: var(--a100);
+  color: #ffffff;
+  border-color: var(--a100);
+  text-decoration: none !important;
 }
 
 /* Pipeline 5-Stage Horizontal Flow */

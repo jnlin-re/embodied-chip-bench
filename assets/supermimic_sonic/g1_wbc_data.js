@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const MEDIA_VER = "?v=3";
+  const MEDIA_VER = "?v=4";
 
   // Probe actual browser / Electron WebView codec decoders synchronously
   const _probe = document.createElement("video");
@@ -27,12 +27,14 @@
     return url.includes("?") ? url : (url + MEDIA_VER);
   }
 
+  // Prefer H.264 MP4 first whenever supported so native "Save video as..." also saves .mp4,
+  // while automatically falling back to VP9 WebM on Linux/Electron builds without H.264.
   function primaryVideoUrl(mp4Path) {
     const webmPath = withVer(toWebmPath(mp4Path));
     const mp4Ver = withVer(mp4Path);
-    if (CAN_VP9) return webmPath;
     if (CAN_H264) return mp4Ver;
-    return webmPath;
+    if (CAN_VP9) return webmPath;
+    return mp4Ver;
   }
 
   function alternateVideoUrl(mp4Path, currentUrl) {
@@ -44,16 +46,78 @@
   function buildVideoSourcesHtml(mp4Path) {
     const webmPath = withVer(toWebmPath(mp4Path));
     const mp4Ver = withVer(mp4Path);
-    if (CAN_VP9) {
+    if (CAN_H264) {
       return (
-        `<source src="${webmPath}" type='video/webm; codecs="vp9"' />` +
-        `<source src="${mp4Ver}" type='video/mp4; codecs="avc1.4D401F"' />`
+        `<source src="${mp4Ver}" type='video/mp4; codecs="avc1.4D401F"' />` +
+        `<source src="${webmPath}" type='video/webm; codecs="vp9"' />`
       );
     }
     return (
-      `<source src="${mp4Ver}" type='video/mp4; codecs="avc1.4D401F"' />` +
-      `<source src="${webmPath}" type='video/webm; codecs="vp9"' />`
+      `<source src="${webmPath}" type='video/webm; codecs="vp9"' />` +
+      `<source src="${mp4Ver}" type='video/mp4; codecs="avc1.4D401F"' />`
     );
+  }
+
+  function buildMp4ExportName(item, idx) {
+    const num = String(idx + 1).padStart(2, "0");
+    const cleanTitle = String(item.title || item.id)
+      .replace(/[《》【】()（）·•:：/\\?*"<>|]+/g, "_")
+      .replace(/\s+/g, "_")
+      .replace(/_+/g, "_")
+      .replace(/^_|_$/g, "");
+    return `G1_${num}_${cleanTitle}.mp4`;
+  }
+
+  async function downloadMp4File(mp4Path, exportName, btnEl) {
+    const mp4Url = withVer(mp4Path);
+    const origText = btnEl ? btnEl.textContent : "";
+    try {
+      if (btnEl) {
+        btnEl.textContent = "导出中...";
+        btnEl.style.pointerEvents = "none";
+      }
+      if (window.location.protocol === "file:") {
+        const a = document.createElement("a");
+        a.href = mp4Path;
+        a.download = exportName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } else {
+        const resp = await fetch(mp4Url, { credentials: "same-origin" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const buf = await resp.arrayBuffer();
+        const blob = new Blob([buf], { type: "video/mp4" });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = exportName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+      }
+      if (btnEl) {
+        btnEl.textContent = "已导出 ✓";
+        setTimeout(() => {
+          btnEl.textContent = origText;
+          btnEl.style.pointerEvents = "";
+        }, 1600);
+      }
+    } catch (_) {
+      if (btnEl) {
+        btnEl.textContent = origText;
+        btnEl.style.pointerEvents = "";
+      }
+      const fallback = document.createElement("a");
+      fallback.href = mp4Url;
+      fallback.download = exportName;
+      fallback.target = "_blank";
+      fallback.rel = "noopener";
+      document.body.appendChild(fallback);
+      fallback.click();
+      fallback.remove();
+    }
   }
 
   const G1_VIDEOS = [
@@ -557,6 +621,9 @@
     const subEl = document.getElementById("g1-cinema-sub");
     const telemEl = document.getElementById("g1-cinema-telem");
     const directLinkEl = document.getElementById("g1-direct-video-link");
+    const exportMp4Btn = document.getElementById("g1-export-mp4-btn");
+    const itemIdx = Math.max(0, G1_VIDEOS.findIndex(v => v.id === item.id));
+    const exportName = buildMp4ExportName(item, itemIdx);
 
     if (vid.getAttribute("data-vid-id") !== item.id || (!vid.currentSrc && !vid.getAttribute("src") && vid.children.length === 0)) {
       vid.pause();
@@ -575,7 +642,12 @@
     }
 
     if (directLinkEl) {
-      directLinkEl.href = primaryVideoUrl(item.video);
+      directLinkEl.href = withVer(item.video);
+    }
+    if (exportMp4Btn) {
+      exportMp4Btn.href = withVer(item.video);
+      exportMp4Btn.setAttribute("download", exportName);
+      exportMp4Btn.setAttribute("data-dl-id", item.id);
     }
 
     if (autoPlay) {
@@ -620,11 +692,8 @@
     });
   }
 
-  function renderGalleryGrid() {
-    const grid = document.getElementById("g1-video-grid");
-    if (!grid) return;
-
-    const list = G1_VIDEOS.filter(v => {
+  function getFilteredVideos() {
+    return G1_VIDEOS.filter(v => {
       if (activeCat !== "all" && v.cat !== activeCat) return false;
       if (queryText) {
         const hay = `${v.title} ${v.catBadge} ${v.source} ${v.desc} ${v.ours.text} ${v.sonic.text}`.toLowerCase();
@@ -632,8 +701,21 @@
       }
       return true;
     });
+  }
+
+  function renderGalleryGrid() {
+    const grid = document.getElementById("g1-video-grid");
+    if (!grid) return;
+
+    const list = getFilteredVideos();
+    const batchBtn = document.getElementById("g1-batch-export-mp4");
+    if (batchBtn && !batchBtn.hasAttribute("data-busy")) {
+      batchBtn.textContent = `⬇ 批量导出当前 MP4 (${list.length} 支)`;
+    }
 
     grid.innerHTML = list.map(v => {
+      const globalIdx = Math.max(0, G1_VIDEOS.findIndex(x => x.id === v.id));
+      const dlName = buildMp4ExportName(v, globalIdx);
       const oCol = v.ours.up ? "var(--ok)" : "var(--err)";
       const dCol = v.dyn.up ? "var(--fg-sec)" : "var(--err)";
       const sCol = v.sonic.up ? "var(--fg-sec)" : "var(--err)";
@@ -674,7 +756,8 @@
               </div>
             </div>
             <div class="g1-vcard-foot">
-              <button type="button" class="g1-stage-btn" data-promote-id="${v.id}">载入顶部大屏慢放检视 (0.5× / 1.0×) ↗</button>
+              <button type="button" class="g1-stage-btn" data-promote-id="${v.id}">大屏慢放检视 (0.5×) ↗</button>
+              <a class="g1-dl-mp4-btn" href="${withVer(v.video)}" download="${dlName}" data-dl-id="${v.id}" title="直接导出 MP4 视频 (${dlName})">⬇ 导出 MP4</a>
             </div>
           </div>
         </article>
@@ -694,6 +777,16 @@
         loadIntoCinema(id, true);
         const anchor = document.getElementById("g1-cinema-anchor");
         if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    grid.querySelectorAll("[data-dl-id]").forEach(dlBtn => {
+      dlBtn.addEventListener("click", e => {
+        e.preventDefault();
+        const id = dlBtn.getAttribute("data-dl-id");
+        const idx = Math.max(0, G1_VIDEOS.findIndex(x => x.id === id));
+        const item = G1_VIDEOS[idx] || G1_VIDEOS[0];
+        downloadMp4File(item.video, buildMp4ExportName(item, idx), dlBtn);
       });
     });
   }
@@ -774,15 +867,65 @@
     }
 
     const speedBtnsWrap = document.getElementById("g1-speed-btns");
+    if (speedBtnsWrap && !document.getElementById("g1-export-mp4-btn")) {
+      const dlA = document.createElement("a");
+      dlA.id = "g1-export-mp4-btn";
+      dlA.className = "g1-spd-btn is-mp4-dl";
+      dlA.href = withVer(G1_VIDEOS[0].video);
+      dlA.download = buildMp4ExportName(G1_VIDEOS[0], 0);
+      dlA.textContent = "⬇ 导出 MP4";
+      dlA.title = "将当前大屏视频导出为 H.264 MP4 文件";
+      dlA.addEventListener("click", e => {
+        e.preventDefault();
+        const idx = Math.max(0, G1_VIDEOS.findIndex(x => x.id === currentCinemaId));
+        const item = G1_VIDEOS[idx] || G1_VIDEOS[0];
+        downloadMp4File(item.video, buildMp4ExportName(item, idx), dlA);
+      });
+      speedBtnsWrap.appendChild(dlA);
+    }
     if (speedBtnsWrap && !document.getElementById("g1-direct-video-link")) {
       const a = document.createElement("a");
       a.id = "g1-direct-video-link";
       a.className = "g1-spd-btn";
       a.target = "_blank";
       a.rel = "noopener";
-      a.textContent = "新窗口直链 ↗";
-      a.href = primaryVideoUrl(G1_VIDEOS[0].video);
+      a.textContent = "MP4 直链 ↗";
+      a.href = withVer(G1_VIDEOS[0].video);
       speedBtnsWrap.appendChild(a);
+    }
+
+    const searchElForToolbar = document.getElementById("g1-video-search");
+    if (searchElForToolbar && !document.getElementById("g1-batch-export-mp4")) {
+      const parentBar = searchElForToolbar.parentElement;
+      const rightWrap = document.createElement("div");
+      rightWrap.className = "g1-gallery-toolbar-right";
+      parentBar.insertBefore(rightWrap, searchElForToolbar);
+      rightWrap.appendChild(searchElForToolbar);
+
+      const batchBtn = document.createElement("button");
+      batchBtn.type = "button";
+      batchBtn.id = "g1-batch-export-mp4";
+      batchBtn.className = "g1-batch-mp4-btn";
+      batchBtn.textContent = `⬇ 批量导出当前 MP4 (${G1_VIDEOS.length} 支)`;
+      batchBtn.addEventListener("click", async () => {
+        if (batchBtn.hasAttribute("data-busy")) return;
+        const items = getFilteredVideos();
+        if (!items.length) return;
+        batchBtn.setAttribute("data-busy", "1");
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          const gIdx = Math.max(0, G1_VIDEOS.findIndex(x => x.id === it.id));
+          batchBtn.textContent = `导出中 (${i + 1}/${items.length})...`;
+          await downloadMp4File(it.video, buildMp4ExportName(it, gIdx), null);
+          await new Promise(r => setTimeout(r, 320));
+        }
+        batchBtn.textContent = `已导出 ${items.length} 支 MP4 ✓`;
+        setTimeout(() => {
+          batchBtn.removeAttribute("data-busy");
+          batchBtn.textContent = `⬇ 批量导出当前 MP4 (${getFilteredVideos().length} 支)`;
+        }, 2200);
+      });
+      rightWrap.appendChild(batchBtn);
     }
 
     wireVideoElement(cinemaVid, G1_VIDEOS[0].video, cinemaOverlay);
