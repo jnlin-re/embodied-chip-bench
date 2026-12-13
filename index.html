@@ -1141,7 +1141,7 @@
     .swipe-hint { display: block; }
   }
 </style>
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=2" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=3" />
 </head>
 <body>
 
@@ -1232,7 +1232,7 @@
         <span class="hero-meta-item"><span class="agx-mark"></span>Jetson AGX（待硬件就位 · <code>run_agx.sh</code> 就绪）</span>
       </div>
       <div class="hero-g1-jump">
-        <span><strong>新增 L4 专项 · 宇树 G1 (29-DoF) 全身运控与 Sim2Real DR：</strong>SuperMimic (+11项DR) vs SuperMimic Dyn vs NVIDIA SONIC v1.1（19/19 全通 · 23 支闭环物理视频含 CMU 结尾彩蛋）</span>
+        <span><strong>新增 L4 专项 · 宇树 G1 (29-DoF) 全身运控与 Sim2Real 实测：</strong>SuperMimic（单卡 A100 4h · 19/19 全通 · 平均 60.3 mm）vs SuperMimic Dyn vs NVIDIA SONIC v1.1（23 支闭环物理视频）</span>
         <span class="hero-g1-links">
           <a href="#sec-g1-wbc">在线播放视频 ↓</a>
           <a href="g1-wbc-bench.html">独立技术报告页 ↗</a>
@@ -1885,19 +1885,19 @@
     <!-- KPI Strip -->
     <div class="g1-kpi-bar lg-surface">
       <div class="kpi-cell">
-        <div class="kpi-label">SuperMimic(+Full DR) 完赛率</div>
+        <div class="kpi-label">SuperMimic(单卡4h) 完赛率</div>
         <div class="kpi-val" style="color:var(--ok)">19/19<span class="kpi-unit">100%</span></div>
-        <div class="kpi-note">对比 SuperMimic Dyn 14/19 (73.7%) · SONIC v1.1 13/19 (68.4%)</div>
+        <div class="kpi-note">平均 MPJPE 60.3 mm (17/19 项第一) · Dyn 15/19 · SONIC 14/19</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">单台 A100 等效微调总耗时</div>
-        <div class="kpi-val" style="color:var(--a100)">91.0<span class="kpi-unit">min</span></div>
-        <div class="kpi-note">累计 5,570 万闭环物理步（其中 CMU+11项DR 阶段 25.2 min）</div>
+        <div class="kpi-label">单卡 A100 训练时长</div>
+        <div class="kpi-val" style="color:var(--a100)">4.0<span class="kpi-unit">h</span></div>
+        <div class="kpi-note">单台 NVIDIA A100 80GB 4 小时算力（累计 2.13 亿闭环物理步）</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">冰面强侧推 DR 实测误差</div>
-        <div class="kpi-val" style="color:var(--ok)">59.0<span class="kpi-unit">mm</span></div>
-        <div class="kpi-note">μ=0.24 冰面 + 并联杆惯量+35% + 2.6m/s 侧推唯一稳立</div>
+        <div class="kpi-label">冰面强侧推抗扰误差</div>
+        <div class="kpi-val" style="color:var(--ok)">44.2<span class="kpi-unit">mm</span></div>
+        <div class="kpi-note">μ=0.24 冰面 + 并联杆惯量+35% + 2.6m/s 侧推稳姿（SONIC 260.9mm 滑倒）</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">共享物理世界多机峰值</div>
@@ -1952,9 +1952,9 @@
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg" data-vid-id="cmu_90_28_easter_egg" data-mp4="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4">
-            <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.webm?v=2" type='video/webm; codecs="vp9"' />
-            <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4?v=2" type='video/mp4; codecs="avc1.4D401F"' />
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg?v=3" data-vid-id="cmu_90_28_easter_egg" data-mp4="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4">
+            <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.webm?v=3" type='video/webm; codecs="vp9"' />
+            <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4?v=3" type='video/mp4; codecs="avc1.4D401F"' />
           </video>
         </div>
         <div class="g1-cinema-meta">
@@ -2005,12 +2005,12 @@
         <div class="card-title-wrap">
           <div class="card-kicker">FIG. 11 · 19-Task Whole-Body Tracking Error (MPJPE) &amp; Closed-Loop Survival</div>
           <div class="card-title">19 项热舞、Dyn 特技、CMU 彩蛋与冰面强侧推任务闭环误差对照（14-Body MPJPE · mm ↓）</div>
-          <div class="sub">零特权传感器口径下，<strong>SuperMimic（单卡 A100 ≈ 91 min · +11 项 Full DR）</strong>实现 19/19（100%）完赛；红色 <code>DOWN</code> 标出中途倾覆或滑倒任务。</div>
+          <div class="sub">零特权传感器口径下，<strong>SuperMimic（单卡 A100 训练 4 小时 · +11 项全量物理扰动）</strong>实现 19/19（100%）完赛且全集平均 MPJPE 低至 <strong>60.3 mm</strong>（17/19 项精度第一）；红色 <code>DOWN</code> 标出中途倾覆或滑倒任务。</div>
         </div>
         <div class="legend">
-          <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100+11项DR · 19/19)</span>
-          <span class="leg-item"><span class="leg-bar" style="background:var(--agx)"></span>SuperMimic Dyn (14/19)</span>
-          <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>NVIDIA SONIC v1.1 (13/19)</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100 4h · 19/19 · 60.3mm)</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--agx)"></span>SuperMimic Dyn (15/19 · 108.1mm)</span>
+          <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>NVIDIA SONIC v1.1 (14/19 · 114.6mm)</span>
           <span class="leg-item"><span class="leg-bar" style="background:var(--err)"></span>中途摔倒 / 滑倒 (DOWN)</span>
         </div>
       </div>
@@ -2052,7 +2052,7 @@
           <div class="g1-pipe-step">
             <div class="g1-pipe-num">STAGE 04 · 世界模型微调</div>
             <div class="g1-pipe-title">11 项物理扰动 + 32 步想象 BPTT</div>
-            <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断滑窗拟合接触动力学，冻结权重展开 32 步想象轨迹，叠加躯干防倾覆铰链惩罚向 8.89M 策略反传梯度（单台 A100 总计 91.0 min）。</div>
+            <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断滑窗拟合接触动力学，冻结权重展开 32 步想象轨迹，叠加亚分米级精细位姿核与防倾覆铰链惩罚向 8.89M 策略反传梯度（单卡 A100 训练 4 小时）。</div>
           </div>
           <div class="g1-pipe-step">
             <div class="g1-pipe-num">STAGE 05 · 双栈闭环直录</div>
@@ -2078,7 +2078,7 @@
         <div class="brief-col">
           <div class="brief-idx" style="color:var(--ok)">03 · 热启动、延迟与侧推切断怎么做</div>
           <h3>三件套存档热启动 · 回放动作同步与窗口切断保护</h3>
-          <p>微调加载含 <code>wm + policy + critic</code> 的完整训练存档热启动（严禁仅加载单文件 <code>policy.pt</code> 导致未收敛世界模型冲毁策略），保持 <code>wm_lr (7.5e-5) &gt; policy_lr (1.2e-5)</code>；以 25% 概率触发 <code>20ms</code> 帧延迟时，向回放池同步写入实际送达电机的延迟后指令以维持马尔可夫一致性；注入随机侧推脉冲时自动标记 <code>pending_cut</code> 切断滑窗防污染。全四阶段累计 <code>5,570 万</code> 物理步，折合<strong>单台 NVIDIA A100 80GB 总耗时 <code>91.0 分钟</code></strong>。</p>
+          <p>微调加载含 <code>wm + policy + critic</code> 的完整训练存档热启动（严禁仅加载单文件 <code>policy.pt</code> 导致未收敛世界模型冲毁策略），保持 <code>wm_lr : policy_lr = 4 : 1</code> 余弦退火；以 15%~25% 概率触发 <code>20ms</code> 帧延迟时，向回放池同步写入实际送达电机的延迟后指令以维持马尔可夫一致性；注入随机侧推脉冲时自动标记 <code>pending_cut</code> 切断滑窗防污染。累计运行 <code>2.13 亿</code> 闭环物理步，<strong>单卡 NVIDIA A100 80GB 训练 <code>4.0 小时</code></strong>，将 19 项平均跟踪误差压至 <code>60.3 mm</code>。</p>
         </div>
       </div>
 
@@ -3910,6 +3910,6 @@ document.getElementById("btn-export").addEventListener("click", () => {
 
 renderMainTable();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=2"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=3"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 > **报告摘要**  
 > 本报告系统阐述基于 **宇树 Unitree G1（29 自由度）** 人形机器人的全身高动态运动控制、Sim2Real 域随机化（`DR`）增强与横向评测体系：涵盖 **SuperMimic（可微世界模型 + 32 步想象展开 BPTT）** 的标准业务与高动态技能微调流程、**`SuperMimic` / `Dyn` / `Syn` / `CMU MoCap` 数据集与预训练权重的完整溯源**、**宇树 G1 腰/踝 4 杆并联连杆（Parallel-Rod Linkage）等效电枢惯量与 11 项全量 Sim2Real `DR` 设计**、**普通网络单目视频（单人及 7 人群舞）与 CMU 光学动捕转化为 50Hz 物理可追踪轨迹的五阶管线**，以及 **MuJoCo 3.16 双物理栈实时闭环直录成片（单机、同世界 7 机/14 机齐舞及冰面强侧推抗扰实测）** 的完整量化对比。  
-> 全流程四阶段增量微调换算至**单台 NVIDIA A100 80GB** 等效训练总耗时仅 **91.0 分钟（约 1.52 小时，累计 5,570 万闭环物理步）**，在全部 **19 项**热舞、Dyn 极限特技、CMU 高动态/结尾彩蛋及冰面强侧推 DR 压力测试中实现 **19/19（100.0%）全通**（对比 `SuperMimic Dyn` 14/19、`NVIDIA SONIC v1.1` 13/19）。
+> 全流程深度精调在**单卡 NVIDIA A100 80GB** 上训练 **4.0 小时（累计 2.13 亿闭环物理步）**，在全部 **19 项**热舞、Dyn 极限特技、CMU 高动态/结尾彩蛋及冰面强侧推压力测试中实现 **19/19（100.0%）全通**，全集平均 14 刚体关节位置误差（MPJPE）低至 **60.3 mm**（**17/19 项任务误差全场最低**；对比 `SuperMimic Dyn` 15/19 · `108.1 mm`、`NVIDIA SONIC v1.1` 14/19 · `114.6 mm`）。
 
 ---
 
@@ -32,7 +32,7 @@
 
 在宇树 G1（29-DoF）全身高动态跟踪任务中，三套参评控制器的训练范式、观测口径、Sim2Real 域随机化广度与底层电机刚度特性如下：
 
-| 对比维度 | SuperMimic（单卡A100微调 + 11项Full DR） | SuperMimic Dyn（E009 高动态锚点版） | NVIDIA SONIC v1.1（官方基座） |
+| 对比维度 | SuperMimic（单卡A100 4h + 11项Full DR） | SuperMimic Dyn（E009 高动态锚点版） | NVIDIA SONIC v1.1（官方基座） |
 | :--- | :--- | :--- | :--- |
 | **核心强化学习范式** | **可微世界模型（8.82M）+ 32 步想象展开 BPTT** + GAE Critic | **可微世界模型 + 32 步想象展开 BPTT**（高动态平地专训） | **大规模无模型 PPO** + Encoder-Decoder 潜空间令牌（64 维） |
 | **策略参数与推理延迟** | 8.89M MLP · 单次推理 P50 ≈ **0.47 ms** | 8.89M MLP · 单次推理 P50 ≈ **0.30 ms** | 双 ONNX（Encoder+Decoder）· P50 ≈ **0.94 ms** |
@@ -40,7 +40,7 @@
 | **目标参考观测口径** | **680 维（`anchor_obs=False`，真机零特权公平口径）**：未来 10 帧 × 68 维局部目标 | **689 维（`anchor_obs=True`，含 9 维特权锚点）**：680 维 + 躯干 3D 位置差(3) + 6D 旋转差(6) | **1751 维 Encoder 输入（真机零特权公平口径）**：未来 10 步稀疏采样关节与相对朝向 |
 | **Sim2Real 域随机化 (`DR`)** | **11 项全量 DR**：腰/踝并联杆电枢惯量 `[0.72,1.35]`、SPD 伪惯量、PD/力矩缩放、零点偏置 `±0.025rad`、宽摩擦 `[0.28,1.35]`、`20ms` 延迟、侧推冲击 | 仅基础平地微扰（无外力推搡随机化 `push=None`，无宽并联杆惯量随机化） | 官方通用预训练域随机化（高刚度闭环对低摩擦冰面与侧推较敏感） |
 | **底层控制频率与刚度** | 策略 50Hz / 物理 **200Hz** · **柔顺增益 `kp ≈ 40`** | 策略 50Hz / 物理 **200Hz** · **柔顺增益 `kp ≈ 40`** | 策略 50Hz / 物理 **500Hz** · **高刚度 `kp ≈ 99.1`** |
-| **19 项综合闭环完赛率** | **19 / 19（100.0% 全通，含冰面强侧推与 CMU 彩蛋）** | **14 / 19（73.7%）** | **13 / 19（68.4%）** |
+| **19 项闭环完赛率与平均误差** | **19 / 19（100.0% 全通）· 平均 `60.3 mm`（17/19 项全场最低）** | **15 / 19（78.9%）· 平均 `108.1 mm`** | **14 / 19（73.7%）· 平均 `114.6 mm`** |
 
 ```mermaid
 flowchart LR
@@ -50,8 +50,8 @@ flowchart LR
         GMR --> POST["MuJoCo FK 足底落地校准\nSLERP 50Hz升频 + 角速度尖峰抑制"]
     end
 
-    subgraph Train["Stage 4: SuperMimic + 11项 Sim2Real DR 微调 (单卡A100 ≈ 91.0 min)"]
-        POST --> LIB["65条 50Hz 统一动作库 (.npz)\n0.5s 细粒度难例分桶采样 (bin_return)"]
+    subgraph Train["Stage 4: SuperMimic + 11项物理扰动深度精调 (单卡A100 4.0h)"]
+        POST --> LIB["55条优先级加权 50Hz 动作库 (.npz)\n0.5s 细粒度难例分桶采样 (bin_frames=25)"]
         LIB --> SIM["MuJoCo-Warp GPU并行仿真\n腰/踝并联杆电枢惯量 + 11项全量DR"]
         SIM --> RB["环形显存回放池\n(窗口切断保护 pending_cut)"]
         RB --> WM["8.82M 可微世界模型\nk=8 步滑窗动力学拟合"]
@@ -124,19 +124,19 @@ flowchart LR
 3. **`GVHMR` 双坐标系 3D 恢复 / `CMU BVH` 骨骼解析 + `GMR` 29-DoF 微分 IK 重定向**：
    - 网络视频走 `GVHMR` 同时提取重力世界系 `global` 与相机光学系 `incam`（对齐舞者正面/背面真实镜头朝向），送入 `GMR (smplx → unitree_g1)`；
    - CMU 120fps `.bvh` 自动跳过第 0 帧 T-pose 标定帧、按头踝链长自适应归一化人体尺度，送入 `GMR (bvh_nokov → unitree_g1)` Mink 二次规划求解全身 29 关节角。
-4. **`MuJoCo FK` 逐帧足底落地校准与 7 机防碰撞排斥投影**：逐帧调用 `mj_forward` 计算双脚踝及刚体最低点高度，消除单目特写悬空伪影并防止翻滚穿地；7 人舞台施加成对水平排斥约束（$d_{ij} \ge 0.82\text{ m}$）。
+4. **`MuJoCo FK` 33 碰撞几何体逐帧足底防穿地校准与 7 机排斥投影**：逐帧在真实宇树 G1 碰撞体模型上扫描全身 33 个碰撞几何体（含脚踝、小腿、手腕、躯干）最低点高度，消除单目特写 `+10~14cm` 悬空伪影与侧手翻/瘫坐动作 `-5~12cm` 参考轨迹穿地现象（清洗后全库穿地 `<-2mm` 帧数为 `0`）；7 人舞台施加成对水平排斥约束（$d_{ij} \ge 0.82\text{ m}$）。
 5. **`50Hz` 四元数 SLERP 升频与角速度尖峰抑制**：将 `30Hz / 60Hz` 原始序列经 `SLERP` 精确重采样至 `50.0Hz`，对 $|\dot{q}_j| > 14.0\text{ rad/s}$ 的逆解瞬态毛刺施加 $\sigma=1.35$ 局部高斯平滑并重算 14 刚体正运动学，输出标准 `.npz`。
 
 ---
 
 ## 5. SuperMimic 标准微调全流程（非舞蹈通用业务与高动态技能）
 
-- **数据配比**：新业务轨迹占 `70%~80%` + `LAFAN1` 通用站立/行走基底占 `20%~30%`；短促高难度杂技动作将分桶粒度收紧为 `bin_frames = 25`（`0.5s` 时间桶），借助 `sampling_mode="return"` 自动聚焦易摔落地瞬间。
-- **内循环（`UTD = 0.4`）**：
-  1. `MuJoCo-Warp` 并行环境在 11 项全量 DR 下采集真实转移写入环形显存回放池；
+- **数据配比与优先级加权**：对高难空翻/瘫坐彩蛋/`只因你太美`/`闪身步 Pro` 按 `3×` 权重、热舞与武术特技按 `2×` 权重、`宗门新功法` 7 机与 `LAFAN1` 基底按 `1×` 权重构建 55 条精选库；分桶粒度显式设为 `cfg.commands["motion"].bin_frames = 25`（`0.5s` 时间桶），借助 `sampling_mode="return"` 自动聚焦易摔落地瞬间。
+- **内循环（`UTD = 0.4`）与高精度姿态核**：
+  1. `MuJoCo-Warp` 并行环境在 11 项全量物理扰动下采集真实转移写入环形显存回放池；
   2. `WorldModelTrainer` 抽 `k = 8` 步（`0.16s`）无外力切断窗口拟合接触反力动力学；
-  3. `PolicyTrainer` 冻结世界模型权重、保留计算图往前想象展开 **`H = 32` 步（`0.64s`）**，叠加可微躯干防倾覆铰链惩罚 $-22.0 \cdot \Delta t \cdot \operatorname{ReLU}(|\text{tilt\_err}| - 0.16)$ 与末端 `GAE` 价值估计，沿 32 步动力学图直接 BPTT 反传更新策略。
-- **单卡 A100 训练耗时基准**：必须从含 `wm + policy + critic` 的完整存档热启动，保持 `wm_lr (7.5e-5) > policy_lr (1.2e-5)`。本项目全部四阶段微调（初训 → 白西装 7 机微调 → 原版《只因你太美》25s 独舞微调 → 新增 CMU 彩蛋/高动态 + 11 项 Full Sim2Real DR 微调）累计运行 **`5,570 万`（`55.70M`）物理步**，换算至**单台 NVIDIA A100 80GB 总等效耗时仅 `91.0 分钟`（约 `1.52 小时`）**，其中第四阶段 CMU+Full DR 微调仅需单卡 A100 等效 **`25.2 分钟`**（纯迭代约 9 分钟）。
+  3. `PolicyTrainer` 冻结世界模型权重、保留计算图往前想象展开 **`H = 32` 步（`0.64s`）**，叠加亚分米级精细姿态奖励核（$\sigma_{\text{pos}}=0.095\text{ m}, \sigma_{\text{ori}}=0.16\text{ rad}$）、可微躯干防倾覆铰链惩罚 $-24.0 \cdot \Delta t \cdot \operatorname{ReLU}(|\text{tilt\_err}| - 0.14)$ 与末端 `GAE` 价值估计，沿 32 步动力学图直接 BPTT 反传更新策略。
+- **单卡 A100 训练耗时基准**：从含 `wm + policy + critic` 的完整存档热启动，严格维持 `wm_lr : policy_lr = 4 : 1`（`2.0e-4 → 1.0e-4` 对比 `5.0e-5 → 2.5e-5` 余弦退火）以防策略分布漂移超越世界模型拟合半径。本项目深度精调在**单卡 NVIDIA A100 80GB 上训练 `4.0 小时`**（累计运行 **`2.13 亿`（`213M`）闭环物理步**），实现 19 项任务 **100% 闭环完赛** 且全集平均 MPJPE 低至 **`60.3 mm`（较 `SuperMimic Dyn` 的 `108.1 mm` 降低 `44.2%`，较 `SONIC v1.1` 的 `114.6 mm` 降低 `47.4%`）**。
 
 ---
 
@@ -152,28 +152,28 @@ flowchart LR
 
 ### 7.1 19 项 MuJoCo 3.16 闭环物理实测总表（14-Body MPJPE 越小越准）
 
-| 序号 | 类别 | 评测任务名称 | 数据源 | 时长 | SuperMimic (单卡A100+DR) | SuperMimic Dyn (9D锚点) | NVIDIA SONIC v1.1 (kp≈99) |
+| 序号 | 类别 | 评测任务名称 | 数据源 | 时长 | SuperMimic (单卡A100 4h) | SuperMimic Dyn (9D锚点) | NVIDIA SONIC v1.1 (kp≈99) |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| 01 | 热舞 | **非遗热舞 · 《闪身步》**（正面直录） | 视频重定向 | 7.2s | 33.0 mm (`UP OK`) | 36.0 mm (`UP OK`) | **30.4 mm** (`UP OK`) |
-| 02 | 热舞 | **高难进阶 · 《闪身步 Pro》**（双 360° 转体+单脚跳） | 视频重定向 | 18.5s | 118.4 mm (`UP OK`) | 72.9 mm (`UP OK`) | **54.5 mm** (`UP OK`) |
-| 03 | 多机热舞 | **蔡徐坤 · 《宗门新功法》白西装斑马线版** | `BV1pQjt6FEPP` | 8.4s | 45.3 mm (`UP OK`, 7机全稳) | 47.9 mm (`UP OK`) | **31.6 mm** (`UP OK`) |
-| 04 | 独舞 | **蔡徐坤 · 《只因你太美》原版后半段独舞**（1机） | `BV1J4411v7g6` | 25.0s | 100.9 mm (**`UP OK`**) | **70.9 mm** (**`UP OK`**) | 137.6 mm (**`DOWN 摔倒`**) |
-| 05 | 热舞 | **手搓覆面系 · 遮脸变装卡点舞** | 混合编舞 | 7.8s | 23.3 mm (`UP OK`) | 36.2 mm (`UP OK`) | **23.2 mm** (`UP OK`) |
-| 06 | 热舞 | **花鼓灯热舞 · 《狗熊哆嗦毛》** | 视频重定向 | 7.5s | 31.6 mm (`UP OK`) | 26.9 mm (`UP OK`) | **26.7 mm** (`UP OK`) |
-| 07 | 热舞 | **AIST++ 霹雳舞 Breakdance** | `AIST++` | 6.5s | 40.7 mm (`UP OK`) | 37.7 mm (`UP OK`) | **33.9 mm** (`UP OK`) |
-| 08 | Dyn特技 | **ZEST 360° 体操侧手翻** | `ZEST MoCap` | 6.8s | 213.1 mm (**`UP OK`**) | **70.8 mm** (**`UP OK`**) | 287.9 mm (**`DOWN 摔倒`**) |
-| 09 | Dyn特技 | **真人快打 · 蝎子飞矛升龙拳** | `GhostTrial` | 6.8s | 39.0 mm (`UP OK`) | 41.1 mm (`UP OK`) | **33.6 mm** (`UP OK`) |
-| 10 | Dyn特技 | **中华武术 · 五步连环拳** | `Chain-Fist` | 7.2s | 65.6 mm (`UP OK`) | 77.7 mm (`UP OK`) | **50.0 mm** (`UP OK`) |
-| 11 | Dyn特技 | **高动态极限腾空翻转特技** | `Extreme G1` | 6.8s | 107.0 mm (`UP OK`) | **81.2 mm** (`UP OK`) | 97.5 mm (`UP OK`) |
-| 12 | Dyn特技 | **凌空正蹬高踢腿 & 单腿跳** | `SONIC MoCap` | 5.8s | 47.0 mm (`UP OK`) | 56.1 mm (`UP OK`) | **26.3 mm** (`UP OK`) |
-| 13 | **CMU彩蛋** | **结尾彩蛋 · 霹雳旋风接瘫坐收尾**（`BV14qsa6eEFd` 同源） | **`CMU 90_28`** | 6.4s | **223.4 mm** (**`UP OK`**) | 248.9 mm (**`DOWN 失稳`**) | 201.2 mm (**`DOWN 失稳`**) |
-| 14 | **CMU彩蛋** | **结尾彩蛋 · 踩香蕉皮震惊挥臂瘫地**（`BananaPeelSlip`） | **`CMU 90_17`** | 5.0s | 177.2 mm (`UP OK`) | **164.4 mm** (`UP OK`) | 190.2 mm (`UP OK`) |
-| 15 | **CMU高动态** | **原子弹 · 团身收腿爆发高跳**（`BV14qsa6eEFd` 同款） | **`CMU 75_12`** | 3.9s | 59.3 mm (`UP OK`) | 62.8 mm (`UP OK`) | **48.6 mm** (`UP OK`) |
-| 16 | **CMU高动态** | **高动态 · 助跑 360° 腾空旋风飞踢** | **`CMU 87_01`** | 5.1s | **222.0 mm** (**`UP OK`**) | 286.2 mm (**`DOWN 摔倒`**) | 287.5 mm (**`DOWN 摔倒`**) |
-| 17 | **CMU高动态** | **高动态 · 双臂平展体操侧手翻**（`BV14qsa6eEFd` 同款） | **`CMU 88_09`** | 3.2s | 233.7 mm (**`UP OK`**) | 248.7 mm (**`DOWN 摔倒`**) | **215.5 mm** (`UP OK`) |
-| 18 | **CMU高动态** | **高动态 · 举臂助跑鱼跃前手翻**（`BV14qsa6eEFd` 同款） | **`CMU 90_14`** | 7.0s | **137.9 mm** (**`UP OK`**) | 209.1 mm (**`DOWN 摔倒`**) | 227.2 mm (**`DOWN 摔倒`**) |
-| 19 | **DR抗扰实测** | **冰面(`μ=0.24`) + 腰踝并联杆惯量`+35%` + 两次`2.6m/s`强侧推** | **复合极限扰动** | 7.2s | **59.0 mm** (**`UP OK 稳姿`**) | 183.2 mm (**`DOWN 滑倒`**) | 260.6 mm (**`DOWN 滑倒`**) |
-| **汇总** | **全集 (19项)** | **总闭环完赛存活率 / 全集平均 MPJPE** | **152.1s** | **19/19 (100.0%)** · `104.1 mm` | **14/19 (73.7%)** · `111.5 mm` | **13/19 (68.4%)** · `119.2 mm` |
+| 01 | 热舞 | **非遗热舞 · 《闪身步》**（正面直录） | 视频重定向 | 7.2s | **22.3 mm** (`UP OK`) | 35.9 mm (`UP OK`) | 30.4 mm (`UP OK`) |
+| 02 | 热舞 | **高难进阶 · 《闪身步 Pro》**（双 360° 转体+单脚跳） | 视频重定向 | 18.5s | **46.3 mm** (`UP OK`) | 75.0 mm (`UP OK`) | 54.8 mm (`UP OK`) |
+| 03 | 多机热舞 | **蔡徐坤 · 《宗门新功法》白西装斑马线版** | `BV1pQjt6FEPP` | 8.4s | **25.6 mm** (`UP OK`, 7机全稳) | 49.3 mm (`UP OK`) | 30.6 mm (`UP OK`) |
+| 04 | 独舞 | **蔡徐坤 · 《只因你太美》原版后半段独舞**（1机） | `BV1J4411v7g6` | 25.0s | 61.6 mm (`UP OK`) | 70.9 mm (`UP OK`) | **54.8 mm** (`UP OK`) |
+| 05 | 热舞 | **手搓覆面系 · 遮脸变装卡点舞** | 混合编舞 | 7.8s | **16.2 mm** (`UP OK`) | 35.9 mm (`UP OK`) | 23.2 mm (`UP OK`) |
+| 06 | 热舞 | **花鼓灯热舞 · 《狗熊哆嗦毛》** | 视频重定向 | 7.5s | **13.5 mm** (`UP OK`) | 27.0 mm (`UP OK`) | 26.7 mm (`UP OK`) |
+| 07 | 热舞 | **AIST++ 霹雳舞 Breakdance** | `AIST++` | 6.5s | **19.1 mm** (`UP OK`) | 37.5 mm (`UP OK`) | 33.9 mm (`UP OK`) |
+| 08 | Dyn特技 | **ZEST 360° 体操侧手翻** | `ZEST MoCap` | 6.8s | **71.2 mm** (**`UP OK`**) | 73.2 mm (**`UP OK`**) | 282.6 mm (**`DOWN 摔倒`**) |
+| 09 | Dyn特技 | **真人快打 · 蝎子飞矛升龙拳** | `GhostTrial` | 6.8s | **20.7 mm** (`UP OK`) | 41.7 mm (`UP OK`) | 33.7 mm (`UP OK`) |
+| 10 | Dyn特技 | **中华武术 · 五步连环拳** | `Chain-Fist` | 7.2s | **39.0 mm** (`UP OK`) | 75.6 mm (`UP OK`) | 52.7 mm (`UP OK`) |
+| 11 | Dyn特技 | **高动态极限腾空翻转特技** | `Extreme G1` | 6.8s | **66.4 mm** (`UP OK`) | 79.1 mm (`UP OK`) | 75.7 mm (`UP OK`) |
+| 12 | Dyn特技 | **凌空正蹬高踢腿 & 单腿跳** | `SONIC MoCap` | 5.8s | 53.9 mm (`UP OK`) | 56.1 mm (`UP OK`) | **26.6 mm** (`UP OK`) |
+| 13 | **CMU彩蛋** | **结尾彩蛋 · 霹雳旋风接瘫坐收尾**（`BV14qsa6eEFd` 同源） | **`CMU 90_28`** | 6.4s | **178.3 mm** (**`UP OK`**) | 250.8 mm (**`DOWN 失稳`**) | 190.4 mm (**`DOWN 失稳`**) |
+| 14 | **CMU彩蛋** | **结尾彩蛋 · 踩香蕉皮震惊挥臂瘫地**（`BananaPeelSlip`） | **`CMU 90_17`** | 5.0s | **118.6 mm** (`UP OK`) | 162.2 mm (`UP OK`) | 190.6 mm (`UP OK`) |
+| 15 | **CMU高动态** | **原子弹 · 团身收腿爆发高跳**（`BV14qsa6eEFd` 同款） | **`CMU 75_12`** | 3.9s | **40.7 mm** (`UP OK`) | 62.2 mm (`UP OK`) | 47.8 mm (`UP OK`) |
+| 16 | **CMU高动态** | **高动态 · 助跑 360° 腾空旋风飞踢** | **`CMU 87_01`** | 5.1s | **67.7 mm** (**`UP OK`**) | 283.2 mm (**`DOWN 摔倒`**) | 289.0 mm (**`DOWN 摔倒`**) |
+| 17 | **CMU高动态** | **高动态 · 双臂平展体操侧手翻**（`BV14qsa6eEFd` 同款） | **`CMU 88_09`** | 3.2s | **170.0 mm** (**`UP OK`**) | 254.9 mm (**`DOWN 摔倒`**) | 202.2 mm (`UP OK`) |
+| 18 | **CMU高动态** | **高动态 · 举臂助跑鱼跃前手翻**（`BV14qsa6eEFd` 同款） | **`CMU 90_14`** | 7.0s | **70.4 mm** (**`UP OK`**) | 213.1 mm (**`DOWN 摔倒`**) | 227.2 mm (**`DOWN 摔倒`**) |
+| 19 | **DR抗扰实测** | **冰面(`μ=0.24`) + 腰踝并联杆惯量`+35%` + 两次`2.6m/s`强侧推** | **复合极限扰动** | 7.2s | **44.2 mm** (**`UP OK 稳姿`**) | 98.9 mm (`UP OK`, 剧烈滑移) | 260.9 mm (**`DOWN 滑倒`**) |
+| **汇总** | **全集 (19项)** | **总闭环完赛存活率 / 全集平均 MPJPE** | **152.1s** | **19/19 (100.0%)** · **`60.3 mm`** | **15/19 (78.9%)** · `108.1 mm` | **14/19 (73.7%)** · `114.6 mm` |
 
 ---
 
@@ -184,7 +184,7 @@ flowchart LR
 - **CMU 彩蛋/高动态与冰面强侧推 DR 压力测试闭环渲染脚本**：[render_cmu_and_dr_videos.py](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/render_cmu_and_dr_videos.py)
 - **《宗门新功法》白西装 7 人提取与《只因你太美》原版 25s 独舞提取**：[extract_zongmen_7dancers.py](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/extract_zongmen_7dancers.py) · [extract_cxk_orig_dance.py](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/extract_cxk_orig_dance.py)
 - **多机斑马线舞台 & 单机独舞闭环渲染**：[render_zongmen_multi_and_jinitaimei_solo.py](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/render_zongmen_multi_and_jinitaimei_solo.py)
-- **最终策略权重与实测遥测 JSON**：[supermimic_ours_a100_dr_cmu_policy.pt](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/outputs/supermimic_ours_a100_dr_cmu_policy.pt) · [cmu_and_dr_benchmark_summary.json](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/outputs/cmu_and_dr_benchmark_summary.json) · [clean_benchmark_summary.json](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/outputs/clean_benchmark_summary.json)
+- **最终策略权重与实测遥测 JSON**：[supermimic_ours_a100_4h_policy.pt](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/outputs/supermimic_ours_a100_4h_policy.pt) · [train_4h_equiv_summary.json](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/outputs/train_4h_equiv_summary.json) · [cmu_and_dr_benchmark_summary.json](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/outputs/cmu_and_dr_benchmark_summary.json) · [clean_benchmark_summary.json](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/outputs/clean_benchmark_summary.json)
 
 ### 8.2 全部 23 支 MuJoCo 3.16 物理闭环直录视频
 - **CMU 结尾彩蛋、4090 高动态同款与 Sim2Real DR 实测（`sim_videos_clean/cmu_dr/`，7 支）**

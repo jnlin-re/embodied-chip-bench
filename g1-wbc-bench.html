@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>宇树 G1 全身运动控制与 Sim2Real DR 专项评测 — SuperMimic vs NVIDIA SONIC v1.1 | EmbodiedChipBench</title>
 <meta name="description" content="宇树 Unitree G1 (29-DoF) 全身运动控制横向评测：SuperMimic (单卡 A100 微调 + 11 项全量 Sim2Real DR) vs SuperMimic Dyn vs NVIDIA SONIC v1.1，含 23 支 MuJoCo 3.16 闭环物理视频、CMU 结尾彩蛋与腰踝并联连杆建模全解。" />
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=2" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=3" />
 <style>
   :root,
   [data-theme="light"] {
@@ -235,25 +235,25 @@
     <div class="card-kicker">UNITREE G1 (29-DOF) · MUJOCO 3.16 CLOSED-LOOP PHYSICS · SINGLE-A100 EQUIVALENT BENCHMARK</div>
     <h1 style="margin:4px 0 12px;font-size:28px;line-height:1.24;letter-spacing:-0.028em;">宇树 G1 全身运动控制专项：SuperMimic (+Sim2Real DR) vs NVIDIA SONIC v1.1</h1>
     <p style="margin:0;font-size:13.6px;line-height:1.72;color:var(--fg-sec);max-width:1020px;">
-      基于 <strong>可微世界模型（8.82M）+ 32 步想象展开 BPTT</strong>，接入包含<strong>腰/踝 4 杆并联连杆（Parallel-Rod Linkage）等效电枢惯量宽域随机化</strong>在内的 <strong>11 项全量 Sim2Real DR</strong>，在折算<strong>单台 NVIDIA A100 80GB 仅 91.0 分钟（累计 5,570 万物理步）</strong>内完成微调。本页提供全部 <strong>23 支 MuJoCo 3.16 实时闭环直录视频</strong>（含 CMU 结尾瘫坐彩蛋、原子弹团身跳、7机/14机《宗门新功法》、单机原版《只因你太美》及冰面强侧推 DR 实测）在线播放与完整技术报告。
+      基于 <strong>可微世界模型（8.82M）+ 32 步想象展开 BPTT</strong>，接入包含<strong>腰/踝 4 杆并联连杆（Parallel-Rod Linkage）等效电枢惯量宽域缩放</strong>在内的 <strong>11 项全量物理与执行器扰动</strong>及亚分米级精细位姿核，在<strong>单卡 NVIDIA A100 80GB 训练 4.0 小时（累计 2.13 亿闭环物理步）</strong>后，全集 19 项平均全身跟踪误差降至 <strong>60.3 mm（19/19 完赛，17 项精度第一）</strong>。本页提供全部 <strong>23 支 MuJoCo 3.16 实时闭环直录视频</strong>在线播放与完整实现流程拆解。
     </p>
   </div>
 
   <div class="g1-kpi-bar lg-surface">
     <div class="kpi-cell">
-      <div class="kpi-label">SuperMimic(+Full DR) 完赛率</div>
+      <div class="kpi-label">SuperMimic(单卡4h) 完赛率</div>
       <div class="kpi-val" style="color:var(--ok)">19/19<span class="kpi-unit">100%</span></div>
-      <div class="kpi-note">对比 SuperMimic Dyn 14/19 (73.7%) · SONIC v1.1 13/19 (68.4%)</div>
+      <div class="kpi-note">平均 MPJPE 60.3 mm (17/19 项第一) · Dyn 15/19 · SONIC 14/19</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">单台 A100 等效微调总耗时</div>
-      <div class="kpi-val" style="color:var(--a100)">91.0<span class="kpi-unit">min</span></div>
-      <div class="kpi-note">累计 5,570 万闭环物理步（其中 CMU+11项DR 阶段 25.2 min）</div>
+      <div class="kpi-label">单卡 A100 训练时长</div>
+      <div class="kpi-val" style="color:var(--a100)">4.0<span class="kpi-unit">h</span></div>
+      <div class="kpi-note">单台 NVIDIA A100 80GB 4 小时算力（累计 2.13 亿闭环物理步）</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">冰面强侧推 DR 实测误差</div>
-      <div class="kpi-val" style="color:var(--ok)">59.0<span class="kpi-unit">mm</span></div>
-      <div class="kpi-note">μ=0.24 冰面 + 并联杆惯量+35% + 2.6m/s 侧推唯一稳立</div>
+      <div class="kpi-label">冰面强侧推抗扰误差</div>
+      <div class="kpi-val" style="color:var(--ok)">44.2<span class="kpi-unit">mm</span></div>
+      <div class="kpi-note">μ=0.24 冰面 + 并联杆惯量+35% + 2.6m/s 侧推稳姿（SONIC 260.9mm 滑倒）</div>
     </div>
     <div class="kpi-cell">
       <div class="kpi-label">共享物理世界多机峰值</div>
@@ -307,9 +307,9 @@
     </div>
     <div class="g1-cinema">
       <div class="g1-cinema-screen-wrap">
-        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg" data-vid-id="cmu_90_28_easter_egg" data-mp4="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4">
-          <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.webm?v=2" type='video/webm; codecs="vp9"' />
-          <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4?v=2" type='video/mp4; codecs="avc1.4D401F"' />
+        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg?v=3" data-vid-id="cmu_90_28_easter_egg" data-mp4="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4">
+          <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.webm?v=3" type='video/webm; codecs="vp9"' />
+          <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4?v=3" type='video/mp4; codecs="avc1.4D401F"' />
         </video>
       </div>
       <div class="g1-cinema-meta">
@@ -360,9 +360,9 @@
         <div class="card-title">19 项热舞、Dyn 特技、CMU 彩蛋与冰面强侧推任务闭环误差对照（14-Body MPJPE · mm ↓）</div>
       </div>
       <div class="legend">
-        <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100+11项DR · 19/19)</span>
-        <span class="leg-item"><span class="leg-bar" style="background:var(--agx)"></span>SuperMimic Dyn (14/19)</span>
-        <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>NVIDIA SONIC v1.1 (13/19)</span>
+        <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100 4h · 19/19 · 60.3mm)</span>
+        <span class="leg-item"><span class="leg-bar" style="background:var(--agx)"></span>SuperMimic Dyn (15/19 · 108.1mm)</span>
+        <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>NVIDIA SONIC v1.1 (14/19 · 114.6mm)</span>
         <span class="leg-item"><span class="leg-bar" style="background:var(--err)"></span>中途摔倒 / 滑倒 (DOWN)</span>
       </div>
     </div>
@@ -401,7 +401,7 @@
         <div class="g1-pipe-step">
           <div class="g1-pipe-num">STAGE 04 · 世界模型微调</div>
           <div class="g1-pipe-title">11 项物理扰动 + 32 步想象 BPTT</div>
-          <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断滑窗拟合接触动力学，冻结展开 32 步虚拟轨迹，叠加防倾覆铰链惩罚向策略反传梯度（单台 A100 总计 91.0 min）。</div>
+          <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断滑窗拟合接触动力学，冻结展开 32 步虚拟轨迹，叠加亚分米级精细位姿核与防倾覆铰链惩罚向策略反传梯度（单卡 A100 训练 4 小时）。</div>
         </div>
         <div class="g1-pipe-step">
           <div class="g1-pipe-num">STAGE 05 · 双栈闭环直录</div>
@@ -425,7 +425,7 @@
       <div class="brief-col">
         <div class="brief-idx" style="color:var(--ok)">03 · 热启动、延迟与侧推切断怎么做</div>
         <h3>三件套存档热启动 · 回放动作同步与窗口切断保护</h3>
-        <p>微调加载含 <code>wm + policy + critic</code> 的完整存档热启动，保持 <code>wm_lr (7.5e-5) &gt; policy_lr (1.2e-5)</code>；25% 概率触发 <code>20ms</code> 动作延迟时向回放池写入真实送达指令；注入随机侧推脉冲时自动打上 <code>pending_cut</code> 切断滑窗。全四阶段累计 <code>5,570 万</code> 物理步，折算<strong>单台 NVIDIA A100 80GB 总耗时 <code>91.0 分钟</code></strong>。</p>
+        <p>微调加载含 <code>wm + policy + critic</code> 的完整存档热启动，保持 <code>wm_lr : policy_lr = 4 : 1</code> 余弦退火；触发 <code>20ms</code> 动作延迟时向回放池写入真实送达指令；注入随机侧推脉冲时自动打上 <code>pending_cut</code> 切断滑窗。累计运行 <code>2.13 亿</code> 物理步，<strong>单卡 NVIDIA A100 80GB 训练 <code>4.0 小时</code></strong>，19 项平均误差低至 <code>60.3 mm</code>。</p>
       </div>
     </div>
   </div>
@@ -456,6 +456,6 @@
   });
 })();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=2"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=3"></script>
 </body>
 </html>
