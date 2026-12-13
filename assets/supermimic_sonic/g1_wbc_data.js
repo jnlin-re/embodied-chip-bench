@@ -1,0 +1,619 @@
+/* =========================================================================
+   UNITREE G1 (29-DoF) SUPERMIMIC (+SIM2REAL DR) VS SUPERMIMIC DYN VS SONIC V1.1
+   Interactive 23-Video Playable Gallery, 19-Task SVG Chart & DR Inspector
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  const G1_VIDEOS = [
+    // --- 1. CMU Easter-Egg & BV14qsa6eEFd High-Dynamic Series + Sim2Real DR Stress Test (7) ---
+    {
+      id: "cmu_90_28_easter_egg",
+      cat: "cmu",
+      catBadge: "CMU 结尾彩蛋",
+      catCls: "cat-easter",
+      title: "结尾彩蛋 · 霹雳旋风接瘫坐收尾",
+      source: "CMU 90_28",
+      dur: "6.4s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg",
+      desc: "对标 BV14qsa6eEFd 结尾彩蛋同源 CMU 原始动捕：站立走位 → 大回环旋风扫腿 → 顺势屈膝戏剧化瘫坐在地（终点骨盆 Z=0.09m 直立坐姿），仅 SuperMimic(+DR) 稳住坐姿收尾。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 223.4, up: true, text: "223.4 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 248.9, up: false, text: "248.9 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 201.2, up: false, text: "201.2 mm · DOWN" },
+      inChart: true, shortLabel: "CMU彩蛋·旋风瘫坐"
+    },
+    {
+      id: "cmu_90_17_banana_slip",
+      cat: "cmu",
+      catBadge: "CMU 结尾彩蛋",
+      catCls: "cat-easter",
+      title: "结尾彩蛋 · 踩香蕉皮震惊挥臂瘫地",
+      source: "CMU 90_17",
+      dur: "5.0s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/02_cmu_90_17_banana_slip_shock_sit_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/02_cmu_90_17_banana_slip_shock_sit_sim.jpg",
+      desc: "CMU 经典戏剧化彩蛋 (BananaPeelSlip)：正常迈步途中突发脚底打滑 → 双手夸张高举过头顶 (+0.56m) 震惊失衡 → 柔顺缓冲瘫倒在地。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 177.2, up: true, text: "177.2 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 164.4, up: true, text: "164.4 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 190.2, up: true, text: "190.2 mm · UP OK" },
+      inChart: true, shortLabel: "CMU彩蛋·震惊瘫地"
+    },
+    {
+      id: "cmu_75_12_atomic_jump",
+      cat: "cmu",
+      catBadge: "CMU 高动态同款",
+      catCls: "cat-easter",
+      title: "原子弹 · 团身收腿爆发高跳",
+      source: "CMU 75_12",
+      dur: "3.9s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.jpg",
+      desc: "对应 BV14qsa6eEFd “震惊瘫坐原子弹”中的团身收腿高跳：极限深蹲蓄力 → 双腿同步爆发腾空收膝 → 双踝 4 杆并联连杆大冲击柔顺落地回正。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 59.3, up: true, text: "59.3 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 62.8, up: true, text: "62.8 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 48.6, up: true, text: "48.6 mm · UP OK" },
+      inChart: true, shortLabel: "CMU·原子弹团身跳"
+    },
+    {
+      id: "cmu_87_01_jump_spin_kick",
+      cat: "cmu",
+      catBadge: "CMU 高动态同款",
+      catCls: "cat-easter",
+      title: "高动态 · 助跑 360° 腾空旋风飞踢",
+      source: "CMU 87_01",
+      dur: "5.1s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.jpg",
+      desc: "CMU Subject #87 杂技高难动作：助跑起跳双脚完全腾空 360° 旋转飞踢，SuperMimic(+DR) 落地单腿缓冲稳住，Dyn 与 SONIC v1.1 均在落地瞬间失衡摔倒。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 222.0, up: true, text: "222.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 286.2, up: false, text: "286.2 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 287.5, up: false, text: "287.5 mm · DOWN" },
+      inChart: true, shortLabel: "CMU·360°旋风飞踢"
+    },
+    {
+      id: "cmu_88_09_stretch_cartwheel",
+      cat: "cmu",
+      catBadge: "CMU 高动态同款",
+      catCls: "cat-easter",
+      title: "高动态 · 双臂平展体操大回环侧手翻",
+      source: "CMU 88_09",
+      dur: "3.2s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/05_cmu_88_09_stretch_cartwheel_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/05_cmu_88_09_stretch_cartwheel_sim.jpg",
+      desc: "对应 BV14qsa6eEFd 12s~16.5s 双臂平展体操起势接 360° 倒立大回环侧手翻：检验手足四点接触快速切换与横向大角动量回正。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 233.7, up: true, text: "233.7 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 248.7, up: false, text: "248.7 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 215.5, up: true, text: "215.5 mm · UP OK" },
+      inChart: true, shortLabel: "CMU·展臂侧手翻"
+    },
+    {
+      id: "cmu_90_14_front_hand_flip",
+      cat: "cmu",
+      catBadge: "CMU 高动态同款",
+      catCls: "cat-easter",
+      title: "高动态 · 举臂助跑鱼跃前手翻",
+      source: "CMU 90_14",
+      dur: "7.0s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/06_cmu_90_14_front_hand_flip_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/06_cmu_90_14_front_hand_flip_sim.jpg",
+      desc: "对应 BV14qsa6eEFd 29s~33s 高举双臂俯冲撑地鱼跃前手翻：过顶砸地瞬间冲击力极大，SuperMimic(+DR) 唯一成功稳姿站起亮相 (137.9 mm)。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 137.9, up: true, text: "137.9 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 209.1, up: false, text: "209.1 mm · DOWN" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 227.2, up: false, text: "227.2 mm · DOWN" },
+      inChart: true, shortLabel: "CMU·鱼跃前手翻"
+    },
+    {
+      id: "sim2real_dr_ice_push",
+      cat: "dr",
+      catBadge: "Sim2Real DR 实测",
+      catCls: "cat-dr",
+      title: "Sim2Real DR · 冰面(μ=0.24)+并联杆失配+强侧推",
+      source: "11项DR压力测试",
+      dur: "7.2s",
+      video: "assets/supermimic_sonic/videos/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.jpg",
+      desc: "同时注入湿滑冰面 (μ=0.24)、腰踝并联杆电枢惯量 +35% 失配、编码器零点偏置 ±0.032rad、躯干偏载 +12% 及 t=2.2s/4.6s 两次 2.55m/s 强侧推：仅 Full DR 全程稳立 (59.0 mm)。",
+      ours: { name: "SuperMimic (+11项Full DR)", mm: 59.0, up: true, text: "59.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn (无推搡DR)", mm: 183.2, up: false, text: "183.2 mm · DOWN" },
+      sonic:{ name: "SONIC v1.1 (冰面+强侧推)", mm: 260.6, up: false, text: "260.6 mm · DOWN" },
+      inChart: true, shortLabel: "DR实测·冰面强侧推"
+    },
+
+    // --- 2. Viral Dances & Multi-Robot Shared-World Formations (11) ---
+    {
+      id: "zongmen_7robot_mv",
+      cat: "dance",
+      catBadge: "多机斑马线齐舞",
+      catCls: "",
+      title: "《宗门新功法》· 7机白西装斑马线 MV 1:1 复刻",
+      source: "BV1pQjt6FEPP · 7机",
+      dur: "8.4s",
+      video: "assets/supermimic_sonic/videos/dances/03a_zongmen_7robot_whitesuit_mv_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/03a_zongmen_7robot_whitesuit_mv_sim.jpg",
+      desc: "同一 MuJoCo 物理世界挂载 7 台 29-DoF 宇树 G1（203 个电机闭环：1 台白西装宗主 + 6 台深色护法伴舞），复刻夜景斑马线滑步群舞，右上角附原片帧同步画中画。",
+      ours: { name: "SuperMimic 7机阵列", mm: 45.3, up: true, text: "7/7 稳立 · 45.3 mm" },
+      dyn:  { name: "物理世界规模", mm: null, up: true, text: "203 电机 / 252 DoF" },
+      sonic:{ name: "防碰撞约束", mm: null, up: true, text: "间距 ≥0.82m 零穿模" },
+      inChart: false
+    },
+    {
+      id: "zongmen_14robot_7v7",
+      cat: "dance",
+      catBadge: "14机同台对决",
+      catCls: "",
+      title: "《宗门新功法》· 14机 (7v7) 同台群舞对决",
+      source: "BV1pQjt6FEPP · 14机",
+      dur: "8.4s",
+      video: "assets/supermimic_sonic/videos/dances/03b_zongmen_14robot_7v7_battle_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/03b_zongmen_14robot_7v7_battle_sim.jpg",
+      desc: "左阵 7 台 SuperMimic（单卡 A100 微调）对阵右阵 7 台 NVIDIA SONIC v1.1，共 14 台实体宇树 G1 在城市夜景斑马线舞台同步演绎白西装宗主与 6 名伴舞编舞。",
+      ours: { name: "SuperMimic 左阵 (7机)", mm: 45.3, up: true, text: "7/7 全员稳立" },
+      dyn:  { name: "同场仿真总电机", mm: null, up: true, text: "14×29 = 406 电机" },
+      sonic:{ name: "SONIC v1.1 右阵 (7机)", mm: 31.6, up: true, text: "7/7 全员稳立" },
+      inChart: false
+    },
+    {
+      id: "zongmen_5robot_squad",
+      cat: "dance",
+      catBadge: "5机V阵齐舞",
+      catCls: "",
+      title: "《宗门新功法》· 5机 V 字方阵全员同步齐练",
+      source: "BV1pQjt6FEPP · 5机",
+      dur: "8.4s",
+      video: "assets/supermimic_sonic/videos/dances/03c_zongmen_5robot_sync_squad_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/03c_zongmen_5robot_sync_squad_sim.jpg",
+      desc: "5 台宇树 G1 在同一物理世界呈 V 字队形 100% 同步齐跳白西装宗主核心滑步片段，检验多机并行闭环下步态相位与摆臂一致性。",
+      ours: { name: "SuperMimic 5机 V阵", mm: 45.3, up: true, text: "5/5 同步零掉队" },
+      dyn:  { name: "单步并行推理", mm: null, up: true, text: "Batch=5 < 0.6 ms" },
+      sonic:{ name: "原片画中画同步", mm: null, up: true, text: "11.4s~19.8s" },
+      inChart: false
+    },
+    {
+      id: "zongmen_1v1_front",
+      cat: "dance",
+      catBadge: "爆火热舞",
+      catCls: "",
+      title: "蔡徐坤 · 《宗门新功法》白西装单机三方对比",
+      source: "BV1pQjt6FEPP · 1机",
+      dur: "8.4s",
+      video: "assets/supermimic_sonic/videos/dances/03d_zongmen_whitesuit_1v1_front_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/03d_zongmen_whitesuit_1v1_front_sim.jpg",
+      desc: "B站白西装斑马线片段 C 位宗主 GVHMR+GMR 提取：正面机位直录对比三套控制器的复古滑步与耸肩摇摆精度。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 45.3, up: true, text: "45.3 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 47.9, up: true, text: "47.9 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 31.6, up: true, text: "31.6 mm · UP OK" },
+      inChart: true, shortLabel: "《宗门新功法》白西装"
+    },
+    {
+      id: "jinitaimei_1robot_front",
+      cat: "dance",
+      catBadge: "25s长程独舞",
+      catCls: "",
+      title: "蔡徐坤 · 《只因你太美》原版 25s 单机独舞对比",
+      source: "BV1J4411v7g6 · 1机",
+      dur: "25.0s",
+      video: "assets/supermimic_sonic/videos/dances/04a_jinitaimei_orig_1robot_front_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/04a_jinitaimei_orig_1robot_front_sim.jpg",
+      desc: "原版选秀 23.5~48.5s 完整 25 秒单机独舞（铁山靠 → 180°转身大挥臂 → 马步下蹲 → 侧踢腿转身唱跳）：SuperMimic 全程站稳，SONIC v1.1 在后段高动态侧踢下蹲处倾覆摔倒。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 100.9, up: true, text: "100.9 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 70.9, up: true, text: "70.9 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 137.6, up: false, text: "137.6 mm · DOWN" },
+      inChart: true, shortLabel: "《只因你太美》25s独舞"
+    },
+    {
+      id: "jinitaimei_ref_vs_sim",
+      cat: "dance",
+      catBadge: "原片vs仿真同框",
+      catCls: "",
+      title: "《只因你太美》原版 25s 原片 vs 单机仿真同框",
+      source: "BV1J4411v7g6 · 同框",
+      dur: "25.0s",
+      video: "assets/supermimic_sonic/videos/dances/04b_jinitaimei_orig_1robot_ref_vs_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/04b_jinitaimei_orig_1robot_ref_vs_sim.jpg",
+      desc: "左侧原版视频（经 MuJoCo FK 足底落地校准消除 36s 后半身特写悬空伪影）与右侧单台宇树 G1 50Hz 物理闭环逐帧同框对照。",
+      ours: { name: "SuperMimic 单机闭环", mm: 100.9, up: true, text: "25.0s 全程 UP OK" },
+      dyn:  { name: "FK足底落地修正", mm: null, up: true, text: "Z: 1.21m→0.52~0.86m" },
+      sonic:{ name: "SONIC v1.1 单机闭环", mm: 137.6, up: false, text: "后段侧踢 DOWN" },
+      inChart: false
+    },
+    {
+      id: "shanshenbu_front",
+      cat: "dance",
+      catBadge: "爆火热舞",
+      catCls: "",
+      title: "非遗热舞 · 《闪身步》正面机位直录",
+      source: "正面锁定 · 1机",
+      dur: "7.2s",
+      video: "assets/supermimic_sonic/videos/dances/01_shanshenbu_front_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/01_shanshenbu_front_sim.jpg",
+      desc: "真实人类舞者视频提取：相机正对胸口锁定零环绕漂移，清晰呈现腰胯快速拧转横向急闪与脚掌抓地急停定格。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 33.0, up: true, text: "33.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 36.0, up: true, text: "36.0 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 30.4, up: true, text: "30.4 mm · UP OK" },
+      inChart: true, shortLabel: "非遗热舞·《闪身步》"
+    },
+    {
+      id: "shanshenbu_pro_front",
+      cat: "dance",
+      catBadge: "高难进阶热舞",
+      catCls: "",
+      title: "高难进阶 · 《闪身步 Pro》正面机位直录",
+      source: "双360°转体 · 1机",
+      dur: "18.5s",
+      video: "assets/supermimic_sonic/videos/dances/02_shanshenbu_pro_front_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/02_shanshenbu_pro_front_sim.jpg",
+      desc: "18.5 秒长序列高难测试：包含两次高速 360° 旋转接单脚腾空跳跃落地平衡，全程锁定机器人初始正面方位不漂移。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 118.4, up: true, text: "118.4 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 72.9, up: true, text: "72.9 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 54.5, up: true, text: "54.5 mm · UP OK" },
+      inChart: true, shortLabel: "进阶·《闪身步 Pro》"
+    },
+    {
+      id: "fumianxi_front",
+      cat: "dance",
+      catBadge: "爆火热舞",
+      catCls: "",
+      title: "手搓覆面系 · 遮脸变装卡点舞",
+      source: "正面锁定 · 1机",
+      dur: "7.8s",
+      video: "assets/supermimic_sonic/videos/dances/05_fumianxi_front_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/05_fumianxi_front_sim.jpg",
+      desc: "爆火覆面系单手遮脸出场 → 撤手胸震卡点转场：精细检验上肢肩肘腕 14 自由度与下肢重心律动的协调精度（MPJPE 仅 23.3 mm）。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 23.3, up: true, text: "23.3 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 36.2, up: true, text: "36.2 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 23.2, up: true, text: "23.2 mm · UP OK" },
+      inChart: true, shortLabel: "手搓覆面系·卡点舞"
+    },
+    {
+      id: "huagudeng_gouxiong",
+      cat: "dance",
+      catBadge: "民间热舞",
+      catCls: "",
+      title: "花鼓灯热舞 · 《狗熊哆嗦毛》",
+      source: "正面锁定 · 1机",
+      dur: "7.5s",
+      video: "assets/supermimic_sonic/videos/dances/06_huagudeng_gouxiong_front_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/06_huagudeng_gouxiong_front_sim.jpg",
+      desc: "民间花鼓灯视频重定向舞蹈：连续高频碎步小跳与抖肩屈膝控制，经关节角速度尖峰抑制后三套模型均稳定跟踪。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 31.6, up: true, text: "31.6 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 26.9, up: true, text: "26.9 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 26.7, up: true, text: "26.7 mm · UP OK" },
+      inChart: true, shortLabel: "花鼓灯·《狗熊哆嗦毛》"
+    },
+    {
+      id: "aist_breakdance",
+      cat: "dance",
+      catBadge: "街头热舞",
+      catCls: "",
+      title: "AIST++ 霹雳舞 Breakdance",
+      source: "AIST++ · 1机",
+      dur: "6.5s",
+      video: "assets/supermimic_sonic/videos/dances/07_aist_breakdance_front_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/dances/07_aist_breakdance_front_sim.jpg",
+      desc: "AIST++ 专业街舞动捕库：快速交叉步法与大幅度重心下潜扫腿，检验高速步态切换响应。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 40.7, up: true, text: "40.7 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 37.7, up: true, text: "37.7 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 33.9, up: true, text: "33.9 mm · UP OK" },
+      inChart: true, shortLabel: "AIST++ 霹雳舞"
+    },
+
+    // --- 3. Extreme Dyn Stunts (5) ---
+    {
+      id: "dyn_zest_cartwheel",
+      cat: "stunt",
+      catBadge: "Dyn 极限特技",
+      catCls: "",
+      title: "ZEST 360° 体操侧手翻",
+      source: "ZEST MoCap",
+      dur: "6.8s",
+      video: "assets/supermimic_sonic/videos/stunts/01_dyn_zest_360_cartwheel_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/stunts/01_dyn_zest_360_cartwheel_sim.jpg",
+      desc: "双手撑地倒立翻转 360° 接推地恢复站立：SuperMimic 与 Dyn 均成功翻转起身，高刚度 SONIC v1.1 (kp≈99) 触地后无法起身倒地 (287.9 mm)。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 213.1, up: true, text: "213.1 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 70.8, up: true, text: "70.8 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 287.9, up: false, text: "287.9 mm · DOWN" },
+      inChart: true, shortLabel: "ZEST 360°体操侧手翻"
+    },
+    {
+      id: "dyn_scorpion_uppercut",
+      cat: "stunt",
+      catBadge: "Dyn 极限特技",
+      catCls: "",
+      title: "真人快打 · 蝎子飞矛升龙拳",
+      source: "GhostTrial G1",
+      dur: "6.8s",
+      video: "assets/supermimic_sonic/videos/stunts/02_dyn_scorpion_spear_uppercut_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/stunts/02_dyn_scorpion_spear_uppercut_sim.jpg",
+      desc: "甩矛后撤 → 极低深蹲蓄力 → 爆发跃起上勾升龙拳，检验全关节大幅度快速伸展。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 39.0, up: true, text: "39.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 41.1, up: true, text: "41.1 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 33.6, up: true, text: "33.6 mm · UP OK" },
+      inChart: true, shortLabel: "蝎子飞矛升龙拳"
+    },
+    {
+      id: "dyn_kungfu_chain_fist",
+      cat: "stunt",
+      catBadge: "Dyn 极限特技",
+      catCls: "",
+      title: "中华武术 · 五步连环拳",
+      source: "Chain-Fist G1",
+      dur: "7.2s",
+      video: "assets/supermimic_sonic/videos/stunts/03_dyn_kungfu_five_step_fist_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/stunts/03_dyn_kungfu_five_step_fist_sim.jpg",
+      desc: "高速弓步冲拳 → 弹踢冲拳 → 低马步架打，SuperMimic (65.6 mm) 优于带特权锚点的 Dyn (77.7 mm)。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 65.6, up: true, text: "65.6 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 77.7, up: true, text: "77.7 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 50.0, up: true, text: "50.0 mm · UP OK" },
+      inChart: true, shortLabel: "武术·五步连环拳"
+    },
+    {
+      id: "dyn_airborne_flip",
+      cat: "stunt",
+      catBadge: "Dyn 极限特技",
+      catCls: "",
+      title: "高动态极限腾空翻转特技",
+      source: "Extreme MoCap",
+      dur: "6.8s",
+      video: "assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/stunts/04_dyn_extreme_airborne_flip_sim.jpg",
+      desc: "大幅度全身腾空翻转与高冲击着陆，检验可微世界模型学习的空中角动量与膝踝缓冲控制。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 107.0, up: true, text: "107.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 81.2, up: true, text: "81.2 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 97.5, up: true, text: "97.5 mm · UP OK" },
+      inChart: true, shortLabel: "高动态腾空翻转"
+    },
+    {
+      id: "dyn_high_kick",
+      cat: "stunt",
+      catBadge: "Dyn 极限特技",
+      catCls: "",
+      title: "凌空正蹬高踢腿 & 单腿跳",
+      source: "SONIC MoCap",
+      dur: "5.8s",
+      video: "assets/supermimic_sonic/videos/stunts/05_dyn_high_kick_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/stunts/05_dyn_high_kick_sim.jpg",
+      desc: "单腿独立支撑过腰正蹬高踢腿与快速回收，检验单脚支撑抗倾覆力矩与平衡恢复。",
+      ours: { name: "SuperMimic (单卡A100+DR)", mm: 47.0, up: true, text: "47.0 mm · UP OK" },
+      dyn:  { name: "SuperMimic Dyn", mm: 56.1, up: true, text: "56.1 mm · UP OK" },
+      sonic:{ name: "NVIDIA SONIC v1.1", mm: 26.3, up: true, text: "26.3 mm · UP OK" },
+      inChart: true, shortLabel: "凌空正蹬高踢腿"
+    }
+  ];
+
+  let activeCat = "all";
+  let queryText = "";
+  let currentCinemaId = G1_VIDEOS[0].id;
+  let currentPlaybackRate = 1.0;
+
+  function pauseOtherVideos(exceptEl) {
+    document.querySelectorAll("video.g1-managed-video").forEach(v => {
+      if (v !== exceptEl && !v.paused) {
+        v.pause();
+      }
+    });
+  }
+
+  function loadIntoCinema(id, autoPlay) {
+    const item = G1_VIDEOS.find(v => v.id === id) || G1_VIDEOS[0];
+    currentCinemaId = item.id;
+    const vid = document.getElementById("g1-cinema-video");
+    if (!vid) return;
+
+    const badgesEl = document.getElementById("g1-cinema-badges");
+    const titleEl = document.getElementById("g1-cinema-title");
+    const subEl = document.getElementById("g1-cinema-sub");
+    const telemEl = document.getElementById("g1-cinema-telem");
+
+    if (vid.getAttribute("data-vid-id") !== item.id) {
+      vid.pause();
+      vid.setAttribute("data-vid-id", item.id);
+      vid.poster = item.poster;
+      vid.src = item.video;
+      vid.load();
+      vid.playbackRate = currentPlaybackRate;
+    }
+    if (autoPlay) {
+      pauseOtherVideos(vid);
+      vid.play().catch(() => {});
+    }
+
+    if (badgesEl) {
+      badgesEl.innerHTML = `
+        <span class="status-pill st-a100">${item.catBadge}</span>
+        <span class="tier-tag">${item.source}</span>
+        <span class="tier-tag">50Hz MuJoCo 3.16 · ${item.dur}</span>
+      `;
+    }
+    if (titleEl) titleEl.textContent = item.title;
+    if (subEl) subEl.textContent = item.desc;
+
+    if (telemEl) {
+      const rows = [
+        { m: item.ours, color: "var(--a100)" },
+        { m: item.dyn, color: "var(--agx)" },
+        { m: item.sonic, color: "var(--k3)" }
+      ];
+      const maxMm = Math.max(260, ...rows.map(r => r.m.mm || 60));
+      telemEl.innerHTML = rows.map(r => {
+        const pct = r.m.mm !== null ? Math.min(100, Math.max(8, (r.m.mm / maxMm) * 100)) : 100;
+        const barCol = r.m.up ? r.color : "var(--err)";
+        const stCls = r.m.up ? "st-ok" : "st-err";
+        return `
+          <div class="g1-telem-row">
+            <div class="g1-telem-name">${r.m.name}</div>
+            <div class="g1-telem-bar-track">
+              <div class="g1-telem-bar-fill" style="width:${pct.toFixed(1)}%;background:${barCol};"></div>
+            </div>
+            <div class="g1-telem-val"><span class="status-pill ${stCls}">${r.m.text}</span></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".g1-vcard").forEach(c => {
+      c.classList.toggle("is-active", c.getAttribute("data-card-id") === item.id);
+    });
+  }
+
+  function renderGalleryGrid() {
+    const grid = document.getElementById("g1-video-grid");
+    if (!grid) return;
+
+    const list = G1_VIDEOS.filter(v => {
+      if (activeCat !== "all" && v.cat !== activeCat) return false;
+      if (queryText) {
+        const hay = `${v.title} ${v.catBadge} ${v.source} ${v.desc} ${v.ours.text} ${v.sonic.text}`.toLowerCase();
+        if (!hay.includes(queryText)) return false;
+      }
+      return true;
+    });
+
+    grid.innerHTML = list.map(v => {
+      const oCol = v.ours.up ? "var(--ok)" : "var(--err)";
+      const dCol = v.dyn.up ? "var(--fg-sec)" : "var(--err)";
+      const sCol = v.sonic.up ? "var(--fg-sec)" : "var(--err)";
+      return `
+        <article class="g1-vcard${v.id === currentCinemaId ? " is-active" : ""}" data-card-id="${v.id}">
+          <div class="g1-vcard-player">
+            <video class="g1-managed-video" controls playsinline preload="metadata" poster="${v.poster}" src="${v.video}"></video>
+            <span class="g1-vcard-cat ${v.catCls}">${v.catBadge}</span>
+            <span class="g1-vcard-dur">${v.dur}</span>
+          </div>
+          <div class="g1-vcard-body">
+            <div class="g1-vcard-head">
+              <h3 class="g1-vcard-title">${v.title}</h3>
+              <span class="g1-vcard-src">${v.source}</span>
+            </div>
+            <p class="g1-vcard-desc">${v.desc}</p>
+            <div class="g1-vcard-metrics">
+              <div class="g1-vm-cell">
+                <div class="g1-vm-k">SuperMimic(+DR)</div>
+                <div class="g1-vm-v" style="color:${oCol}">${v.ours.mm !== null ? v.ours.mm.toFixed(1) + "mm " + (v.ours.up ? "UP" : "DN") : v.ours.text}</div>
+              </div>
+              <div class="g1-vm-cell">
+                <div class="g1-vm-k">${v.dyn.mm !== null ? "SuperMimic Dyn" : v.dyn.name}</div>
+                <div class="g1-vm-v" style="color:${dCol}">${v.dyn.mm !== null ? v.dyn.mm.toFixed(1) + "mm " + (v.dyn.up ? "UP" : "DN") : v.dyn.text}</div>
+              </div>
+              <div class="g1-vm-cell">
+                <div class="g1-vm-k">${v.sonic.mm !== null ? "SONIC v1.1" : v.sonic.name}</div>
+                <div class="g1-vm-v" style="color:${sCol}">${v.sonic.mm !== null ? v.sonic.mm.toFixed(1) + "mm " + (v.sonic.up ? "UP" : "DN") : v.sonic.text}</div>
+              </div>
+            </div>
+            <div class="g1-vcard-foot">
+              <button type="button" class="g1-stage-btn" data-promote-id="${v.id}">载入顶部大屏慢放检视 (0.5× / 1.0×) ↗</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("video.g1-managed-video").forEach(vidEl => {
+      vidEl.addEventListener("play", () => pauseOtherVideos(vidEl));
+    });
+    grid.querySelectorAll("[data-promote-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-promote-id");
+        loadIntoCinema(id, true);
+        const anchor = document.getElementById("g1-cinema-anchor");
+        if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  }
+
+  function renderG1MpjpeChart() {
+    const svg = document.getElementById("chart-g1-mpjpe");
+    if (!svg) return;
+    const tasks = G1_VIDEOS.filter(v => v.inChart);
+    const W = 1040;
+    const rowH = 25;
+    const topPad = 36;
+    const botPad = 30;
+    const H = topPad + tasks.length * rowH + botPad;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const leftX = 166;
+    const rightPad = 120;
+    const plotW = W - leftX - rightPad;
+    const maxVal = 310;
+    const xOf = mm => leftX + Math.min(1, Math.max(0, mm / maxVal)) * plotW;
+
+    let out = "";
+    [0, 50, 100, 150, 200, 250, 300].forEach(tk => {
+      const x = xOf(tk);
+      out += `<line x1="${x.toFixed(1)}" y1="${topPad - 10}" x2="${x.toFixed(1)}" y2="${H - botPad + 4}" stroke="var(--grid)" stroke-width="1" />`;
+      out += `<text x="${x.toFixed(1)}" y="${topPad - 15}" text-anchor="middle" fill="var(--fg-muted)" font-family="var(--mono)" font-size="10">${tk} mm</text>`;
+    });
+
+    tasks.forEach((t, idx) => {
+      const y0 = topPad + idx * rowH;
+      if (idx % 2 === 1) {
+        out += `<rect x="8" y="${y0 - 2}" width="${W - 16}" height="${rowH}" rx="4" fill="var(--surface-tint)" opacity="0.55" />`;
+      }
+      const labelColor = (t.cat === "cmu" || t.cat === "dr") ? "var(--a100)" : "var(--fg)";
+      out += `<text x="${leftX - 10}" y="${y0 + 15}" text-anchor="end" fill="${labelColor}" font-size="11.2" font-weight="${t.cat === 'cmu' || t.cat === 'dr' ? '700' : '600'}">${t.shortLabel}</text>`;
+
+      const bars = [
+        { val: t.ours.mm, up: t.ours.up, y: y0 + 2.5, col: "var(--a100)", tag: "SuperMimic(+DR)" },
+        { val: t.dyn.mm,  up: t.dyn.up,  y: y0 + 9.0, col: "var(--agx)",  tag: "SuperMimic Dyn" },
+        { val: t.sonic.mm,up: t.sonic.up,y: y0 + 15.5,col: "var(--k3)",   tag: "SONIC v1.1" }
+      ];
+      bars.forEach(b => {
+        const bw = Math.max(3, xOf(b.val) - leftX);
+        const fill = b.up ? b.col : "var(--err)";
+        const op = b.up ? "0.92" : "0.42";
+        out += `<rect x="${leftX}" y="${b.y.toFixed(1)}" width="${bw.toFixed(1)}" height="5.2" rx="2" fill="${fill}" opacity="${op}" />`;
+        if (!b.up) {
+          out += `<text x="${(leftX + bw + 5).toFixed(1)}" y="${(b.y + 4.8).toFixed(1)}" fill="var(--err)" font-family="var(--mono)" font-size="8.6" font-weight="700">DOWN (${b.val.toFixed(0)})</text>`;
+        }
+      });
+
+      out += `<text x="${W - 10}" y="${y0 + 15}" text-anchor="end" fill="var(--ok)" font-family="var(--mono)" font-size="10.2" font-weight="680">${t.ours.mm.toFixed(1)} mm ✓</text>`;
+    });
+
+    out += `<text x="${leftX}" y="${H - 6}" fill="var(--fg-muted)" font-family="var(--mono)" font-size="10.2">14-Body 局部跟踪误差 MPJPE (mm ↓ 越短越准) · 红色 DOWN 标注中途失衡倾覆/滑倒 · 右侧列出 SuperMimic(单卡A100+11项DR) 19/19 全通实测值</text>`;
+    svg.innerHTML = out;
+  }
+
+  function initG1Showcase() {
+    const cinemaVid = document.getElementById("g1-cinema-video");
+    if (!cinemaVid) return;
+    cinemaVid.addEventListener("play", () => pauseOtherVideos(cinemaVid));
+
+    document.querySelectorAll("#g1-speed-btns .g1-spd-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#g1-speed-btns .g1-spd-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPlaybackRate = parseFloat(btn.getAttribute("data-spd") || "1.0");
+        cinemaVid.playbackRate = currentPlaybackRate;
+      });
+    });
+
+    document.querySelectorAll("#g1-cat-seg .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#g1-cat-seg .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.getAttribute("data-g1cat") || "all";
+        renderGalleryGrid();
+      });
+    });
+
+    const searchEl = document.getElementById("g1-video-search");
+    if (searchEl) {
+      searchEl.addEventListener("input", e => {
+        queryText = e.target.value.trim().toLowerCase();
+        renderGalleryGrid();
+      });
+    }
+
+    loadIntoCinema(G1_VIDEOS[0].id, false);
+    renderGalleryGrid();
+    renderG1MpjpeChart();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initG1Showcase);
+  } else {
+    initG1Showcase();
+  }
+})();

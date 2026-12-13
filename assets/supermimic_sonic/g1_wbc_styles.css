@@ -1,0 +1,468 @@
+/* =========================================================================
+   SECTION 06: UNITREE G1 WHOLE-BODY CONTROL & SIM2REAL DR VIDEO SHOWCASE
+   Inherits EmbodiedChipBench Warm-Porcelain & Translucent Liquid Glass Tokens
+   ========================================================================= */
+
+.hero-g1-jump {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--a100-soft);
+  border: 1px solid var(--a100-bdr);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: 12.2px;
+  color: var(--fg);
+}
+.hero-g1-jump strong {
+  color: var(--a100);
+  font-weight: 700;
+}
+.hero-g1-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hero-g1-links a {
+  font-family: var(--mono);
+  font-size: 11.2px;
+  font-weight: 650;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid var(--a100-bdr);
+  color: var(--a100);
+  text-decoration: none;
+  transition: all .16s ease;
+}
+.hero-g1-links a:hover {
+  background: var(--a100);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Reference Video & Dataset Citation Strip */
+.g1-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.g1-ref-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--rad-xl);
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline-strong);
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  text-decoration: none !important;
+  color: var(--fg);
+}
+.g1-ref-card:hover {
+  border-color: var(--a100);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-pop);
+}
+.g1-ref-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.g1-ref-bvid {
+  font-family: var(--mono);
+  font-size: 10.6px;
+  font-weight: 680;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--a100-soft);
+  color: var(--a100);
+  border: 1px solid var(--a100-bdr);
+}
+.g1-ref-ext {
+  font-family: var(--mono);
+  font-size: 10.8px;
+  color: var(--fg-muted);
+}
+.g1-ref-title {
+  font-size: 13.4px;
+  font-weight: 690;
+  line-height: 1.44;
+  color: var(--fg);
+}
+.g1-ref-desc {
+  font-size: 11.8px;
+  line-height: 1.54;
+  color: var(--fg-sec);
+}
+
+/* KPI Strip inside G1 Section */
+.g1-kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.g1-kpi-bar .kpi-cell {
+  padding: 15px 16px;
+}
+
+/* Featured Cinema Spotlight Stage */
+.g1-cinema {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.g1-cinema-screen-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b101a;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 12px 30px -12px rgba(15, 20, 30, 0.28);
+}
+.g1-cinema-screen-wrap video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #0b101a;
+}
+.g1-cinema-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.g1-cinema-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.g1-cinema-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 730;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  color: var(--fg);
+}
+.g1-cinema-sub {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.62;
+  color: var(--fg-sec);
+}
+.g1-speed-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+  border: 1px solid var(--hairline);
+}
+.g1-speed-label {
+  font-family: var(--mono);
+  font-size: 10.8px;
+  font-weight: 650;
+  color: var(--fg-muted);
+}
+.g1-speed-btns {
+  display: inline-flex;
+  gap: 4px;
+}
+.g1-spd-btn {
+  border: 1px solid var(--hairline);
+  background: var(--surface-solid);
+  color: var(--fg-sec);
+  font-family: var(--mono);
+  font-size: 10.8px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .14s ease;
+}
+.g1-spd-btn:hover {
+  color: var(--fg);
+  border-color: var(--hairline-strong);
+}
+.g1-spd-btn.active {
+  background: var(--a100);
+  color: #ffffff;
+  border-color: var(--a100);
+}
+
+.g1-telem-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline);
+}
+.g1-telem-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 11.6px;
+}
+.g1-telem-name {
+  font-weight: 660;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g1-telem-bar-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--surface-tint);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+.g1-telem-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .25s ease;
+}
+.g1-telem-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 660;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Filterable 23-Video Inline Playable Grid */
+.g1-gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+}
+.g1-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.g1-vcard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.g1-vcard:hover {
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-pop);
+}
+.g1-vcard.is-active {
+  border-color: var(--a100);
+  box-shadow: 0 0 0 1px var(--a100-bdr), var(--shadow-pop);
+}
+.g1-vcard-player {
+  position: relative;
+  background: #0c111b;
+  border-bottom: 1px solid var(--hairline);
+}
+.g1-vcard-player video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #0c111b;
+}
+.g1-vcard-dur {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 680;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(12, 17, 27, 0.78);
+  color: #f2f5fa;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+.g1-vcard-cat {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 680;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(12, 17, 27, 0.80);
+  color: #93d5eb;
+  border: 1px solid rgba(147, 213, 235, 0.30);
+  backdrop-filter: blur(8px);
+}
+.g1-vcard-cat.cat-easter {
+  color: #ffd089;
+  border-color: rgba(255, 208, 137, 0.38);
+}
+.g1-vcard-cat.cat-dr {
+  color: #8ce6b8;
+  border-color: rgba(140, 230, 184, 0.38);
+}
+
+.g1-vcard-body {
+  padding: 13px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.g1-vcard-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.g1-vcard-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--fg);
+}
+.g1-vcard-src {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 650;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  border: 1px solid var(--tag-bdr);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.g1-vcard-desc {
+  margin: 0;
+  font-size: 11.8px;
+  line-height: 1.52;
+  color: var(--fg-sec);
+}
+.g1-vcard-metrics {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.2px;
+}
+.g1-vm-cell {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--surface-tint);
+  min-width: 0;
+}
+.g1-vm-k {
+  font-size: 9.5px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g1-vm-v {
+  font-weight: 680;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+.g1-vcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+.g1-stage-btn {
+  width: 100%;
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--fg-sec);
+  font-size: 11.3px;
+  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.g1-stage-btn:hover {
+  background: var(--a100-soft);
+  color: var(--a100);
+  border-color: var(--a100-bdr);
+}
+
+/* Pipeline 5-Stage Horizontal Flow */
+.g1-pipe-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.g1-pipe-step {
+  padding: 14px 14px;
+  border-radius: 12px;
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.g1-pipe-num {
+  font-family: var(--mono);
+  font-size: 10.4px;
+  font-weight: 700;
+  color: var(--a100);
+  letter-spacing: 0.06em;
+}
+.g1-pipe-title {
+  font-size: 13.2px;
+  font-weight: 690;
+  color: var(--fg);
+  line-height: 1.36;
+}
+.g1-pipe-body {
+  font-size: 11.7px;
+  line-height: 1.56;
+  color: var(--fg-sec);
+}
+
+@media (max-width: 1080px) {
+  .g1-ref-grid { grid-template-columns: minmax(0, 1fr); }
+  .g1-kpi-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g1-cinema { grid-template-columns: minmax(0, 1fr); }
+  .g1-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g1-pipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .g1-kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g1-video-grid { grid-template-columns: minmax(0, 1fr); }
+  .g1-pipe-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>宇树 G1 全身运动控制与 Sim2Real DR 专项评测 — SuperMimic vs NVIDIA SONIC v1.1 | EmbodiedChipBench</title>
+<meta name="description" content="宇树 Unitree G1 (29-DoF) 全身运动控制横向评测：SuperMimic (单卡 A100 微调 + 11 项全量 Sim2Real DR) vs SuperMimic Dyn vs NVIDIA SONIC v1.1，含 23 支 MuJoCo 3.16 闭环物理视频、CMU 结尾彩蛋与腰踝并联连杆建模全解。" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css" />
+<style>
+  :root,
+  [data-theme="light"] {
+    --bg-canvas: #f3f0e9;
+    --bg-canvas-2: #ece8df;
+    --glass-card: rgba(255, 255, 255, 0.72);
+    --glass-nav: rgba(255, 255, 255, 0.42);
+    --glass-nav-pill: rgba(255, 255, 255, 0.80);
+    --glass-seg: rgba(240, 237, 229, 0.76);
+    --glass-hover: rgba(255, 255, 255, 0.90);
+    --surface-solid: #faf8f4;
+    --surface-tint: #ede9e0;
+    --glass-rim: rgba(255, 255, 255, 0.78);
+    --glass-nav-rim: rgba(255, 255, 255, 0.66);
+    --hairline: rgba(28, 32, 38, 0.085);
+    --hairline-strong: rgba(28, 32, 38, 0.155);
+    --grid: rgba(28, 32, 38, 0.08);
+    --fg: #181a1f;
+    --fg-sec: #4a505c;
+    --fg-muted: #767d8a;
+    --a100: #1d5c6e;
+    --a100-soft: rgba(29, 92, 110, 0.10);
+    --a100-bdr: rgba(29, 92, 110, 0.25);
+    --k3: #b5583b;
+    --k3-soft: rgba(181, 88, 59, 0.10);
+    --k3-bdr: rgba(181, 88, 59, 0.25);
+    --agx: #54634c;
+    --agx-soft: rgba(84, 99, 76, 0.11);
+    --agx-bdr: rgba(84, 99, 76, 0.26);
+    --ok: #2d6a54;
+    --ok-soft: rgba(45, 106, 84, 0.10);
+    --ok-bdr: rgba(45, 106, 84, 0.24);
+    --warn: #8f6829;
+    --warn-soft: rgba(143, 104, 41, 0.11);
+    --warn-bdr: rgba(143, 104, 41, 0.25);
+    --err: #a43d47;
+    --err-soft: rgba(164, 61, 71, 0.10);
+    --err-bdr: rgba(164, 61, 71, 0.24);
+    --tag-bg: rgba(28, 32, 38, 0.055);
+    --tag-fg: #343a44;
+    --tag-bdr: rgba(28, 32, 38, 0.11);
+    --glass-shadow: 0 22px 48px -26px rgba(24, 26, 31, 0.13), 0 2px 8px -2px rgba(24, 26, 31, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    --glass-shadow-nav: 0 14px 36px -14px rgba(24, 26, 31, 0.12), 0 2px 8px -2px rgba(24, 26, 31, 0.04), inset 0 1.2px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(24, 26, 31, 0.04);
+    --shadow-pop: 0 18px 40px -12px rgba(24, 26, 31, 0.18), 0 2px 8px rgba(24, 26, 31, 0.06);
+    --rad-2xl: 20px;
+    --rad-xl: 14px;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg-canvas: #101217;
+    --bg-canvas-2: #151820;
+    --glass-card: rgba(24, 28, 35, 0.74);
+    --glass-nav: rgba(20, 24, 31, 0.46);
+    --glass-nav-pill: rgba(48, 56, 70, 0.76);
+    --glass-seg: rgba(31, 36, 45, 0.80);
+    --glass-hover: rgba(38, 44, 55, 0.92);
+    --surface-solid: #1a1e26;
+    --surface-tint: #222731;
+    --glass-rim: rgba(255, 255, 255, 0.095);
+    --glass-nav-rim: rgba(255, 255, 255, 0.14);
+    --hairline: rgba(255, 255, 255, 0.075);
+    --hairline-strong: rgba(255, 255, 255, 0.145);
+    --grid: rgba(255, 255, 255, 0.075);
+    --fg: #eceef2;
+    --fg-sec: #a6aeba;
+    --fg-muted: #767f8e;
+    --a100: #63adc2;
+    --a100-soft: rgba(99, 173, 194, 0.13);
+    --a100-bdr: rgba(99, 173, 194, 0.28);
+    --k3: #df886c;
+    --k3-soft: rgba(223, 136, 108, 0.13);
+    --k3-bdr: rgba(223, 136, 108, 0.28);
+    --agx: #97ad8c;
+    --agx-soft: rgba(151, 173, 140, 0.13);
+    --agx-bdr: rgba(151, 173, 140, 0.28);
+    --ok: #5fb094;
+    --ok-soft: rgba(95, 176, 148, 0.13);
+    --ok-bdr: rgba(95, 176, 148, 0.28);
+    --warn: #d4a65a;
+    --warn-soft: rgba(212, 166, 90, 0.13);
+    --warn-bdr: rgba(212, 166, 90, 0.28);
+    --err: #d9757f;
+    --err-soft: rgba(217, 117, 127, 0.13);
+    --err-bdr: rgba(217, 117, 127, 0.28);
+    --tag-bg: rgba(255, 255, 255, 0.07);
+    --tag-fg: #cfd5df;
+    --tag-bdr: rgba(255, 255, 255, 0.13);
+    --glass-shadow: 0 24px 52px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --glass-shadow-nav: 0 16px 38px -12px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --shadow-pop: 0 20px 44px -10px rgba(0, 0, 0, 0.72);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--fg);
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(960px 540px at 8% -6%, rgba(29, 92, 110, 0.065), transparent 62%),
+      radial-gradient(880px 520px at 94% 2%, rgba(181, 88, 59, 0.055), transparent 60%),
+      linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-canvas-2) 100%);
+    background-attachment: fixed;
+    line-height: 1.62;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--a100); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .lg-surface {
+    position: relative;
+    background: var(--glass-card);
+    backdrop-filter: blur(26px) saturate(175%);
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    border: 1px solid var(--glass-rim);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--rad-2xl);
+  }
+  .topbar-wrap {
+    position: sticky; top: 12px; z-index: 60;
+    max-width: 1240px; margin: 12px auto 0; padding: 0 22px;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--glass-nav);
+    backdrop-filter: blur(22px) saturate(210%);
+    -webkit-backdrop-filter: blur(22px) saturate(210%);
+    border: 1px solid var(--glass-nav-rim);
+    box-shadow: var(--glass-shadow-nav);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--fg); color: var(--bg-canvas);
+    display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 700; font-size: 11px;
+  }
+  .brand-title { font-weight: 700; font-size: 13.5px; }
+  .brand-sub { font-size: 11px; color: var(--fg-muted); }
+  .nav-links { display: flex; gap: 4px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+  .nav-link { font-size: 12px; font-weight: 600; color: var(--fg-sec); padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+  .nav-link:hover { color: var(--fg); background: var(--glass-hover); text-decoration: none; }
+  .top-actions { display: flex; gap: 6px; align-items: center; }
+  .btn-sm {
+    border: 1px solid var(--hairline-strong); background: var(--surface-solid); color: var(--fg-sec);
+    padding: 6px 12px; border-radius: 999px; font-size: 11.8px; font-weight: 600; cursor: pointer;
+    text-decoration: none !important;
+  }
+  .btn-sm:hover { color: var(--fg); }
+  .container { max-width: 1240px; margin: 0 auto; padding: 26px 22px 72px; }
+  .card { padding: 24px 26px 22px; margin-bottom: 18px; }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+  .card-title-wrap { flex: 1 1 300px; }
+  .card-kicker { font-family: var(--mono); font-size: 10.4px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 4px; }
+  .card-title { font-size: 15.6px; font-weight: 700; color: var(--fg); }
+  .sub { font-size: 12.2px; color: var(--fg-sec); margin-top: 4px; line-height: 1.54; }
+  .kpi-cell { padding: 16px 16px; border-right: 1px solid var(--hairline); }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--fg-muted); margin-bottom: 4px; }
+  .kpi-val { font-family: var(--mono); font-size: 21px; font-weight: 740; color: var(--fg); }
+  .kpi-unit { font-family: var(--sans); font-size: 0.56em; font-weight: 600; margin-left: 3px; color: var(--fg-sec); }
+  .kpi-note { margin-top: 5px; font-size: 10.9px; color: var(--fg-muted); line-height: 1.44; }
+  .glass-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 999px; background: var(--glass-seg); border: 1px solid var(--hairline); }
+  .seg-btn { border: none; background: transparent; color: var(--fg-sec); padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .seg-btn.active { background: var(--surface-solid); color: var(--fg); box-shadow: 0 1px 4px rgba(24, 26, 31, 0.09); }
+  .search-input { border: 1px solid var(--hairline); background: var(--surface-solid); color: var(--fg); padding: 7px 14px; border-radius: 999px; font-size: 12.2px; min-width: 240px; outline: none; }
+  .tier-tag { display: inline-block; font-family: var(--mono); font-size: 10.4px; font-weight: 650; padding: 1.5px 6px; border-radius: 4px; background: var(--tag-bg); color: var(--tag-fg); border: 1px solid var(--tag-bdr); }
+  .status-pill { display: inline-flex; align-items: center; padding: 2.5px 7px; border-radius: 5px; font-size: 10.8px; font-weight: 630; font-family: var(--mono); border: 1px solid transparent; white-space: nowrap; }
+  .st-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-bdr); }
+  .st-err { background: var(--err-soft); color: var(--err); border-color: var(--err-bdr); }
+  .st-a100 { background: var(--a100-soft); color: var(--a100); border-color: var(--a100-bdr); }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.4px; color: var(--fg-sec); align-items: center; }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-bar { width: 12px; height: 4px; border-radius: 2px; display: inline-block; }
+  .chart-plane { width: 100%; overflow-x: auto; }
+  svg.vchart { width: 100%; height: auto; display: block; }
+  svg.vchart.wide { min-width: 780px; }
+  .brief-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hairline-strong); border-bottom: 1px solid var(--hairline-strong); }
+  .brief-col { padding: 18px 22px 18px 0; border-right: 1px solid var(--hairline); }
+  .brief-col:nth-child(2) { padding-left: 22px; }
+  .brief-col:last-child { padding-left: 22px; padding-right: 0; border-right: none; }
+  .brief-idx { font-family: var(--mono); font-size: 11px; font-weight: 650; margin-bottom: 6px; }
+  .brief-col h3 { margin: 0 0 8px; font-size: 14.5px; font-weight: 680; }
+  .brief-col p { margin: 0; font-size: 12.8px; line-height: 1.66; color: var(--fg-sec); }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+  th { text-align: left; padding: 10px 9px; font-size: 11px; font-weight: 650; color: var(--fg-muted); border-bottom: 1.5px solid var(--hairline-strong); }
+  td { padding: 11px 9px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  .footer { max-width: 1240px; margin: 24px auto 40px; padding: 18px 22px 0; border-top: 1px solid var(--hairline-strong); color: var(--fg-muted); font-size: 11.6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  @media (max-width: 1080px) {
+    .brief-grid { grid-template-columns: 1fr; }
+    .brief-col, .brief-col:nth-child(2), .brief-col:last-child { padding: 14px 0; border-right: none; border-bottom: 1px solid var(--hairline); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar-wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">G1</div>
+      <div>
+        <div class="brand-title">Unitree G1 全身运动控制与 Sim2Real DR 专项</div>
+        <div class="brand-sub">SuperMimic (+11项DR) · SuperMimic Dyn · NVIDIA SONIC v1.1</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link" href="#g1-cinema-anchor">大屏检视</a>
+      <a class="nav-link" href="#sec-videos">23支视频库</a>
+      <a class="nav-link" href="#sec-chart">19项误差对照</a>
+      <a class="nav-link" href="#sec-dr-report">DR与并联杆全解</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn-sm" href="index.html">← 返回主基准</a>
+      <a class="btn-sm" href="SuperMimic_vs_SONIC_Technical_Report.md" target="_blank" rel="noopener">MD 报告</a>
+      <button class="btn-sm" id="btn-theme">深色</button>
+    </div>
+  </header>
+</div>
+
+<main class="container">
+
+  <div class="card lg-surface" style="padding:28px 30px 24px;">
+    <div class="card-kicker">UNITREE G1 (29-DOF) · MUJOCO 3.16 CLOSED-LOOP PHYSICS · SINGLE-A100 EQUIVALENT BENCHMARK</div>
+    <h1 style="margin:4px 0 12px;font-size:28px;line-height:1.24;letter-spacing:-0.028em;">宇树 G1 全身运动控制专项：SuperMimic (+Sim2Real DR) vs NVIDIA SONIC v1.1</h1>
+    <p style="margin:0;font-size:13.6px;line-height:1.72;color:var(--fg-sec);max-width:1020px;">
+      基于 <strong>可微世界模型（8.82M）+ 32 步想象展开 BPTT</strong>，接入包含<strong>腰/踝 4 杆并联连杆（Parallel-Rod Linkage）等效电枢惯量宽域随机化</strong>在内的 <strong>11 项全量 Sim2Real DR</strong>，在折算<strong>单台 NVIDIA A100 80GB 仅 91.0 分钟（累计 5,570 万物理步）</strong>内完成微调。本页提供全部 <strong>23 支 MuJoCo 3.16 实时闭环直录视频</strong>（含 CMU 结尾瘫坐彩蛋、原子弹团身跳、7机/14机《宗门新功法》、单机原版《只因你太美》及冰面强侧推 DR 实测）在线播放与完整技术报告。
+    </p>
+  </div>
+
+  <div class="g1-kpi-bar lg-surface">
+    <div class="kpi-cell">
+      <div class="kpi-label">SuperMimic(+Full DR) 完赛率</div>
+      <div class="kpi-val" style="color:var(--ok)">19/19<span class="kpi-unit">100%</span></div>
+      <div class="kpi-note">对比 SuperMimic Dyn 14/19 (73.7%) · SONIC v1.1 13/19 (68.4%)</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">单台 A100 等效微调总耗时</div>
+      <div class="kpi-val" style="color:var(--a100)">91.0<span class="kpi-unit">min</span></div>
+      <div class="kpi-note">累计 5,570 万闭环物理步（其中 CMU+11项DR 阶段 25.2 min）</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">冰面强侧推 DR 实测误差</div>
+      <div class="kpi-val" style="color:var(--ok)">59.0<span class="kpi-unit">mm</span></div>
+      <div class="kpi-note">μ=0.24 冰面 + 并联杆惯量+35% + 2.6m/s 侧推唯一稳立</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">共享物理世界多机峰值</div>
+      <div class="kpi-val">14<span class="kpi-unit">台 G1</span></div>
+      <div class="kpi-note">《宗门新功法》7机斑马线复刻 (203电机) 与 14机 7v7 同台对决</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">在线可播物理直录成片</div>
+      <div class="kpi-val" style="color:var(--k3)">23<span class="kpi-unit">支 HD</span></div>
+      <div class="kpi-note">零 AI 视频生成 · MuJoCo 3.16 EGL 实时光栅化直录</div>
+    </div>
+  </div>
+
+  <div class="g1-ref-grid">
+    <a class="g1-ref-card" href="https://www.bilibili.com/video/BV1fgycz8EE3/?spm_id_from=333.337.search-card.all.click&amp;vd_source=eeef72c014058ad653151547b7797fb7" target="_blank" rel="noopener">
+      <div class="g1-ref-top">
+        <span class="g1-ref-bvid">Bilibili · BV1fgycz8EE3</span>
+        <span class="g1-ref-ext">UP主：盒子桥 ↗</span>
+      </div>
+      <div class="g1-ref-title">【测评】20项遥操作任务，横向对比Supermimic和Sonic</div>
+      <div class="g1-ref-desc">遥操作全身数据输入小脑模型横向评测基准：对比 SuperMimic (kp≈40 柔顺恢复) 与 NVIDIA SONIC 系列 (kp≈99 高刚度跟踪) 的闭环特性。</div>
+    </a>
+
+    <a class="g1-ref-card" href="https://www.bilibili.com/video/BV14qsa6eEFd/?share_source=copy_web&amp;vd_source=a77acffa1281fc38c30ad96fbfe34dc2" target="_blank" rel="noopener">
+      <div class="g1-ref-top">
+        <span class="g1-ref-bvid">Bilibili · BV14qsa6eEFd</span>
+        <span class="g1-ref-ext">UP主：求索小沈 ↗</span>
+      </div>
+      <div class="g1-ref-title">【单张4090，4h数据1.5h训完，真机高动态效果来咯，结尾有彩蛋】</div>
+      <div class="g1-ref-desc">高动态翻转、原子弹团身跳、Sim2Real DR 并联杆经验与结尾 CMU 瘫坐彩蛋（“震惊瘫坐原子弹”）同源对标视频。</div>
+    </a>
+
+    <a class="g1-ref-card" href="https://mocap.cs.cmu.edu/" target="_blank" rel="noopener">
+      <div class="g1-ref-top">
+        <span class="g1-ref-bvid">CMU MoCap Database</span>
+        <span class="g1-ref-ext">mocap.cs.cmu.edu ↗</span>
+      </div>
+      <div class="g1-ref-title">卡内基梅隆大学光学动捕数据库（Subjects #75 / #87 / #88 / #90）</div>
+      <div class="g1-ref-desc">提供 <code>90_28</code> 旋风瘫坐收尾、<code>90_17</code> 踩香蕉皮震惊滑倒、<code>75_12</code> 原子弹团身跳、<code>88_09</code> 展臂侧手翻与 <code>90_14</code> 鱼跃前手翻原始 120fps BVH。</div>
+    </a>
+  </div>
+
+  <!-- Cinema Stage -->
+  <div class="card lg-surface" id="g1-cinema-anchor">
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-kicker">Featured Physics Simulation Cinema · MuJoCo 3.16 Closed-Loop</div>
+        <div class="card-title">大屏物理仿真检视台（支持 0.5× 慢动作逐拍观察脚踝落地缓冲与多机编队）</div>
+        <div class="sub">左侧蓝色参考骨架为 50Hz 输入目标；右侧并列对比 <strong>SuperMimic（单卡 A100 微调 + 11 项 Full DR）</strong>、<strong>SuperMimic Dyn</strong> 与 <strong>NVIDIA SONIC v1.1</strong>。</div>
+      </div>
+    </div>
+    <div class="g1-cinema">
+      <div class="g1-cinema-screen-wrap">
+        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="g1-cinema-meta">
+        <div class="g1-cinema-badges" id="g1-cinema-badges"></div>
+        <h2 class="g1-cinema-title" id="g1-cinema-title">加载中...</h2>
+        <p class="g1-cinema-sub" id="g1-cinema-sub"></p>
+        <div class="g1-speed-row">
+          <span class="g1-speed-label">PLAYBACK RATE · 播放倍速</span>
+          <div class="g1-speed-btns" id="g1-speed-btns">
+            <button type="button" class="g1-spd-btn" data-spd="0.5">0.5× 慢放</button>
+            <button type="button" class="g1-spd-btn" data-spd="0.75">0.75×</button>
+            <button type="button" class="g1-spd-btn active" data-spd="1.0">1.0× 原速</button>
+            <button type="button" class="g1-spd-btn" data-spd="1.25">1.25×</button>
+          </div>
+        </div>
+        <div class="g1-telem-box" id="g1-cinema-telem"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 23-Video Grid -->
+  <div class="card lg-surface" id="sec-videos">
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-kicker">23 Closed-Loop MuJoCo 3.16 Videos · Click Any Card to Play Inline</div>
+        <div class="card-title">全集 23 支仿真成片分类展厅（清晰显示动作名称、数据溯源与三方闭环指标）</div>
+        <div class="sub">任意卡片内均可直接点击播放，系统会自动暂停其余视频以保证流畅度。</div>
+      </div>
+    </div>
+    <div class="g1-gallery-toolbar">
+      <div class="glass-seg" id="g1-cat-seg">
+        <button type="button" class="seg-btn active" data-g1cat="all">全部视频 (23)</button>
+        <button type="button" class="seg-btn" data-g1cat="cmu">CMU 彩蛋 &amp; 高动态同款 (6)</button>
+        <button type="button" class="seg-btn" data-g1cat="dr">Sim2Real DR 抗扰实测 (1)</button>
+        <button type="button" class="seg-btn" data-g1cat="dance">爆火热舞 &amp; 多机齐舞 (11)</button>
+        <button type="button" class="seg-btn" data-g1cat="stunt">Dyn 极限特技 (5)</button>
+      </div>
+      <input class="search-input" id="g1-video-search" type="search" placeholder="搜索动作名称、CMU 编号、瘫坐彩蛋、斑马线..." />
+    </div>
+    <div class="g1-video-grid" id="g1-video-grid"></div>
+  </div>
+
+  <!-- Quantitative Chart -->
+  <div class="card lg-surface" id="sec-chart">
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-kicker">19-Task Whole-Body Tracking Error (MPJPE) &amp; Closed-Loop Survival</div>
+        <div class="card-title">19 项热舞、Dyn 特技、CMU 彩蛋与冰面强侧推任务闭环误差对照（14-Body MPJPE · mm ↓）</div>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100+11项DR · 19/19)</span>
+        <span class="leg-item"><span class="leg-bar" style="background:var(--agx)"></span>SuperMimic Dyn (14/19)</span>
+        <span class="leg-item"><span class="leg-bar" style="background:var(--k3)"></span>NVIDIA SONIC v1.1 (13/19)</span>
+        <span class="leg-item"><span class="leg-bar" style="background:var(--err)"></span>中途摔倒 / 滑倒 (DOWN)</span>
+      </div>
+    </div>
+    <div class="chart-plane">
+      <svg id="chart-g1-mpjpe" class="vchart wide" viewBox="0 0 1040 540" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </div>
+
+  <!-- Technical Report Breakdown -->
+  <div class="card lg-surface" id="sec-dr-report">
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-kicker">Technical Report · Domain Randomization, Parallel-Rod Linkage &amp; Video-to-NPZ Pipeline</div>
+        <div class="card-title">技术报告核心章节：Sim2Real DR 并联杆建模、Dyn/Syn 数据集溯源与五阶数据管线</div>
+      </div>
+    </div>
+
+    <div class="brief-grid">
+      <div class="brief-col">
+        <div class="brief-idx" style="color:var(--a100)">01 · 什么是 DR 与腰/踝并联杆建模</div>
+        <h3>双 5020 四连杆闭链构型惯量漂移与 11 项全量 DR</h3>
+        <p><strong>DR（Domain Randomization，域随机化）</strong>在并行仿真中随机扰动摩擦、惯量、PD 增益、零点与延迟，使策略借助 10 帧本体历史实现在线动力学自适应。宇树 G1 的腰部 <code>roll/pitch</code> 与双踝 <code>pitch/roll</code> 各由 2 颗 <code>5020</code> 电机经 4 杆并联推杆驱动：策略输出关节空间角，底层固件按雅可比 $J(\theta)$ 解算电机角；仿真标称电枢惯量为 <code>2×ARMATURE_5020</code>，通过注入 <strong><code>[0.72, 1.35]</code> 并联杆电枢惯量随机化</strong>覆盖大角度雅可比畸变。</p>
+      </div>
+      <div class="brief-col">
+        <div class="brief-idx" style="color:var(--agx)">02 · 数据集溯源：Dyn / Syn 与 CMU 彩蛋</div>
+        <h3>代码仓零自带动作；CMU #75/#87/#88/#90 还原彩蛋</h3>
+        <p><code>SuperMimic</code> 通用底座基于 <code>LAFAN1</code> 与 <code>BONES-SEED</code>（12.99 万条）预训练；<code>Dyn</code> 基于社区泡沫垫高动态清洗库且开启 9 维全局锚点（<code>anchor_obs=True</code>）；<code>Syn</code> 指世界模型在线合成 32 步想象轨迹供 BPTT 求导。结尾彩蛋与高动态同款动作源自 <strong>CMU 动捕库</strong>（<code>90_28</code> 旋风瘫坐、<code>90_17</code> 香蕉皮滑倒瘫地、<code>75_12</code> 原子弹跳、<code>88_09</code> 展臂侧手翻、<code>90_14</code> 鱼跃前手翻）。</p>
+      </div>
+      <div class="brief-col">
+        <div class="brief-idx" style="color:var(--ok)">03 · 微调铁律与单台 A100 耗时基准</div>
+        <h3>完整三件套存档热启动 · 单卡 A100 91 分钟训完</h3>
+        <p>必须加载含 <code>wm + policy + critic</code> 的完整存档热启动，保持 <code>wm_lr (7.5e-5) &gt; policy_lr (1.2e-5)</code>，分桶收紧至 <code>0.5s</code> 自适应采样易摔片段，并在 32 步想象奖励头叠加防倾覆铰链惩罚。全四阶段累计 <code>5,570 万</code> 物理步，折算<strong>单台 NVIDIA A100 80GB 总耗时仅 <code>91.0 分钟</code></strong>。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="card-kicker">End-to-End 5-Stage Pipeline · 从网络单目视频 / CMU 动捕到 MuJoCo 3.16 闭环成片</div>
+      <div class="g1-pipe-grid">
+        <div class="g1-pipe-step">
+          <div class="g1-pipe-num">STAGE 01 · 视觉增强与追踪</div>
+          <div class="g1-pipe-title">暗光双流提亮 &amp; Viterbi 多人分槽</div>
+          <div class="g1-pipe-body">夜景 7 人采用 Gamma 1.72 提亮流检出伴舞 + 白西装亮度 Viterbi 锁死宗主；半身特写框自动向下外推 16% 防尺度坍缩。</div>
+        </div>
+        <div class="g1-pipe-step">
+          <div class="g1-pipe-num">STAGE 02 · 3D 恢复与重定向</div>
+          <div class="g1-pipe-title">GVHMR 双系 / CMU BVH → GMR</div>
+          <div class="g1-pipe-body">结合重力系与相机系还原真实朝向，或解析 CMU 120fps BVH（跳过首帧 T-pose），经 Mink 二次规划求解宇树 G1 29 关节最优逆解。</div>
+        </div>
+        <div class="g1-pipe-step">
+          <div class="g1-pipe-num">STAGE 03 · 物理可追踪后处理</div>
+          <div class="g1-pipe-title">MuJoCo FK 落地校准 &amp; SLERP 50Hz</div>
+          <div class="g1-pipe-body">逐帧正运动学消除 45cm 悬空伪影，施加 7 机 0.82m 防碰撞排斥，四元数 SLERP 升频至 50Hz 并抑制 &gt;14 rad/s 角速度毛刺。</div>
+        </div>
+        <div class="g1-pipe-step">
+          <div class="g1-pipe-num">STAGE 04 · 世界模型 + DR 微调</div>
+          <div class="g1-pipe-title">11 项全量 DR + 32 步想象 BPTT</div>
+          <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断窗口拟合接触反力，冻结后展开 32 步虚拟轨迹，叠加防倾覆铰链惩罚向策略反传动力学梯度。</div>
+        </div>
+        <div class="g1-pipe-step">
+          <div class="g1-pipe-num">STAGE 05 · 双栈闭环直录</div>
+          <div class="g1-pipe-title">MuJoCo 3.16 原生双栈 EGL 直出</div>
+          <div class="g1-pipe-body">SuperMimic (200Hz, kp≈40) 与 SONIC v1.1 (500Hz, kp≈99) 按各自原生栈闭环运行，正面机位无漂移锁定，EGL 实时编码成片。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div><strong>EmbodiedChipBench · Unitree G1 全身运控专项</strong> · <a href="index.html">返回三平台主基准首页</a> · <a href="SuperMimic_vs_SONIC_Technical_Report.md" target="_blank" rel="noopener">完整 Markdown 报告</a></div>
+  <div class="mono">MuJoCo 3.16 Closed-Loop · 23 Playable Videos · Single-A100 Equivalent Timing</div>
+</footer>
+
+<script>
+(function () {
+  const btn = document.getElementById("btn-theme");
+  function apply(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    btn.textContent = t === "light" ? "深色" : "浅色";
+  }
+  try {
+    const s = localStorage.getItem("ecb_theme");
+    if (s === "dark" || s === "light") apply(s);
+  } catch (_) {}
+  btn.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    const nxt = cur === "light" ? "dark" : "light";
+    apply(nxt);
+    try { localStorage.setItem("ecb_theme", nxt); } catch (_) {}
+  });
+})();
+</script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js"></script>
+</body>
+</html>
