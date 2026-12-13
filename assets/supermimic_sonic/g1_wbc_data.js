@@ -1,12 +1,66 @@
 /* =========================================================================
-   UNITREE G1 (29-DoF) SUPERMIMIC (+SIM2REAL DR) VS SUPERMIMIC DYN VS SONIC V1.1
-   Interactive 23-Video Playable Gallery, 19-Task SVG Chart & DR Inspector
+   UNITREE G1 (29-DoF) SUPERMIMIC (+SIM2REAL) VS SUPERMIMIC DYN VS SONIC V1.1
+   Dual-Codec (VP9 WebM + H.264 Main@3.1 MP4) Universal Playable Gallery
    ========================================================================= */
 (function () {
   "use strict";
 
+  // Probe actual browser / Electron WebView codec decoders synchronously
+  const _probe = document.createElement("video");
+  const CAN_VP9 = Boolean(
+    _probe && _probe.canPlayType && _probe.canPlayType('video/webm; codecs="vp9"') !== ""
+  );
+  const CAN_H264 = Boolean(
+    _probe && _probe.canPlayType && (
+      _probe.canPlayType('video/mp4; codecs="avc1.4D401F"') !== "" ||
+      _probe.canPlayType('video/mp4; codecs="avc1.42E01E"') !== ""
+    )
+  );
+
+  const MEDIA_VER = "?v=2";
+
+  function toWebmPath(mp4Path) {
+    return mp4Path.replace(/\.mp4(\?.*)?$/i, ".webm");
+  }
+
+  function withVer(url) {
+    return url.includes("?") ? url : (url + MEDIA_VER);
+  }
+
+  // Prefer VP9 WebM wherever natively supported (100% immune to Electron missing proprietary
+  // H.264 codecs and Windows Media Foundation H.264 driver issues); auto-fall back to
+  // universal 30fps H.264 Main@L3.1 MP4 for older Safari/iOS or vice-versa.
+  function primaryVideoUrl(mp4Path) {
+    const webmPath = withVer(toWebmPath(mp4Path));
+    const mp4Ver = withVer(mp4Path);
+    if (CAN_VP9) return webmPath;
+    if (CAN_H264) return mp4Ver;
+    return webmPath;
+  }
+
+  function alternateVideoUrl(mp4Path, currentUrl) {
+    const webmPath = withVer(toWebmPath(mp4Path));
+    const mp4Ver = withVer(mp4Path);
+    return /\.webm(\?|$)/i.test(currentUrl) ? mp4Ver : webmPath;
+  }
+
+  function buildVideoSourcesHtml(mp4Path) {
+    const webmPath = withVer(toWebmPath(mp4Path));
+    const mp4Ver = withVer(mp4Path);
+    if (CAN_VP9) {
+      return (
+        `<source src="${webmPath}" type='video/webm; codecs="vp9"' />` +
+        `<source src="${mp4Ver}" type='video/mp4; codecs="avc1.4D401F"' />`
+      );
+    }
+    return (
+      `<source src="${mp4Ver}" type='video/mp4; codecs="avc1.4D401F"' />` +
+      `<source src="${webmPath}" type='video/webm; codecs="vp9"' />`
+    );
+  }
+
   const G1_VIDEOS = [
-    // --- 1. CMU Easter-Egg & BV14qsa6eEFd High-Dynamic Series + Sim2Real DR Stress Test (7) ---
+    // --- 1. CMU Easter-Egg & BV14qsa6eEFd High-Dynamic Series + Sim2Real Stress Test (7) ---
     {
       id: "cmu_90_28_easter_egg",
       cat: "cmu",
@@ -106,10 +160,10 @@
     {
       id: "sim2real_dr_ice_push",
       cat: "dr",
-      catBadge: "Sim2Real DR 实测",
+      catBadge: "冰面强侧推实测",
       catCls: "cat-dr",
-      title: "Sim2Real DR · 冰面(μ=0.24)+并联杆失配+强侧推",
-      source: "11项DR压力测试",
+      title: "冰面(μ=0.24) + 腰踝并联杆失配 + 两次强侧推实测",
+      source: "11项扰动压力测试",
       dur: "7.2s",
       video: "assets/supermimic_sonic/videos/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.mp4",
       poster: "assets/supermimic_sonic/posters/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.jpg",
@@ -117,7 +171,7 @@
       ours: { name: "SuperMimic (+11项Full DR)", mm: 59.0, up: true, text: "59.0 mm · UP OK" },
       dyn:  { name: "SuperMimic Dyn (无推搡DR)", mm: 183.2, up: false, text: "183.2 mm · DOWN" },
       sonic:{ name: "SONIC v1.1 (冰面+强侧推)", mm: 260.6, up: false, text: "260.6 mm · DOWN" },
-      inChart: true, shortLabel: "DR实测·冰面强侧推"
+      inChart: true, shortLabel: "抗扰·冰面强侧推"
     },
 
     // --- 2. Viral Dances & Multi-Robot Shared-World Formations (11) ---
@@ -394,35 +448,150 @@
     });
   }
 
+  function ensureVideoLoadedAndPlay(vidEl, mp4Path) {
+    if (!vidEl) return;
+    pauseOtherVideos(vidEl);
+    const wrap = vidEl.parentElement;
+    if (wrap) wrap.classList.add("is-loading");
+
+    // Assign direct preferred src on first play if not yet active so preload="none" starts immediately
+    if (!vidEl.currentSrc && !vidEl.getAttribute("src")) {
+      vidEl.src = primaryVideoUrl(mp4Path);
+      vidEl.load();
+    }
+
+    const p = vidEl.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        // Automatic cross-codec retry (e.g. WebM <-> H.264 Main@L3.1 MP4)
+        if (vidEl.getAttribute("data-retried") !== "1") {
+          vidEl.setAttribute("data-retried", "1");
+          const cur = vidEl.currentSrc || vidEl.getAttribute("src") || primaryVideoUrl(mp4Path);
+          const alt = alternateVideoUrl(mp4Path, cur);
+          vidEl.innerHTML = "";
+          vidEl.src = alt;
+          vidEl.load();
+          vidEl.play().catch(() => {
+            if (wrap) wrap.classList.remove("is-loading");
+          });
+        } else if (wrap) {
+          wrap.classList.remove("is-loading");
+        }
+      });
+    }
+  }
+
+  function wireVideoElement(vidEl, mp4Path, overlayBtn) {
+    if (!vidEl || vidEl.getAttribute("data-wired") === "1") return;
+    vidEl.setAttribute("data-wired", "1");
+    const wrap = vidEl.parentElement;
+
+    vidEl.addEventListener("play", () => {
+      pauseOtherVideos(vidEl);
+      if (wrap && vidEl.readyState < 3) {
+        wrap.classList.add("is-loading");
+      }
+    });
+    vidEl.addEventListener("waiting", () => {
+      if (wrap) wrap.classList.add("is-loading");
+    });
+    vidEl.addEventListener("playing", () => {
+      if (wrap) {
+        wrap.classList.remove("is-loading");
+        wrap.classList.add("is-playing");
+      }
+    });
+    vidEl.addEventListener("canplay", () => {
+      if (wrap) wrap.classList.remove("is-loading");
+    });
+    vidEl.addEventListener("pause", () => {
+      if (wrap && !vidEl.seeking) {
+        wrap.classList.remove("is-playing");
+        wrap.classList.remove("is-loading");
+      }
+    });
+    vidEl.addEventListener("ended", () => {
+      if (wrap) {
+        wrap.classList.remove("is-playing");
+        wrap.classList.remove("is-loading");
+      }
+    });
+    vidEl.addEventListener("error", () => {
+      const mp4 = vidEl.getAttribute("data-mp4") || mp4Path;
+      if (!mp4 || vidEl.getAttribute("data-retried") === "1") {
+        if (wrap) wrap.classList.remove("is-loading");
+        return;
+      }
+      vidEl.setAttribute("data-retried", "1");
+      const cur = vidEl.currentSrc || vidEl.getAttribute("src") || primaryVideoUrl(mp4);
+      const alt = alternateVideoUrl(mp4, cur);
+      const wasTryingToPlay = wrap && (wrap.classList.contains("is-loading") || wrap.classList.contains("is-playing"));
+      vidEl.innerHTML = "";
+      vidEl.src = alt;
+      vidEl.load();
+      if (wasTryingToPlay) {
+        vidEl.play().catch(() => {
+          if (wrap) wrap.classList.remove("is-loading");
+        });
+      }
+    }, true);
+
+    if (overlayBtn) {
+      overlayBtn.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const mp4 = vidEl.getAttribute("data-mp4") || mp4Path;
+        if (vidEl.paused) {
+          ensureVideoLoadedAndPlay(vidEl, mp4);
+        } else {
+          vidEl.pause();
+        }
+      });
+    }
+  }
+
   function loadIntoCinema(id, autoPlay) {
     const item = G1_VIDEOS.find(v => v.id === id) || G1_VIDEOS[0];
     currentCinemaId = item.id;
     const vid = document.getElementById("g1-cinema-video");
     if (!vid) return;
 
+    const wrap = vid.parentElement;
     const badgesEl = document.getElementById("g1-cinema-badges");
     const titleEl = document.getElementById("g1-cinema-title");
     const subEl = document.getElementById("g1-cinema-sub");
     const telemEl = document.getElementById("g1-cinema-telem");
+    const directLinkEl = document.getElementById("g1-direct-video-link");
 
-    if (vid.getAttribute("data-vid-id") !== item.id) {
+    if (vid.getAttribute("data-vid-id") !== item.id || (!vid.currentSrc && !vid.getAttribute("src") && vid.children.length === 0)) {
       vid.pause();
+      if (wrap) {
+        wrap.classList.remove("is-playing");
+        wrap.classList.remove("is-loading");
+      }
       vid.setAttribute("data-vid-id", item.id);
+      vid.setAttribute("data-mp4", item.video);
+      vid.removeAttribute("data-retried");
       vid.poster = item.poster;
-      vid.src = item.video;
+      vid.removeAttribute("src");
+      vid.innerHTML = buildVideoSourcesHtml(item.video);
       vid.load();
       vid.playbackRate = currentPlaybackRate;
     }
+
+    if (directLinkEl) {
+      directLinkEl.href = primaryVideoUrl(item.video);
+    }
+
     if (autoPlay) {
-      pauseOtherVideos(vid);
-      vid.play().catch(() => {});
+      ensureVideoLoadedAndPlay(vid, item.video);
     }
 
     if (badgesEl) {
       badgesEl.innerHTML = `
         <span class="status-pill st-a100">${item.catBadge}</span>
         <span class="tier-tag">${item.source}</span>
-        <span class="tier-tag">50Hz MuJoCo 3.16 · ${item.dur}</span>
+        <span class="tier-tag">MuJoCo 3.16 · ${item.dur}</span>
       `;
     }
     if (titleEl) titleEl.textContent = item.title;
@@ -469,6 +638,7 @@
       return true;
     });
 
+    // Use preload="none" on all 23 grid cards so zero background HTTP range sockets starve active playback
     grid.innerHTML = list.map(v => {
       const oCol = v.ours.up ? "var(--ok)" : "var(--err)";
       const dCol = v.dyn.up ? "var(--fg-sec)" : "var(--err)";
@@ -476,7 +646,16 @@
       return `
         <article class="g1-vcard${v.id === currentCinemaId ? " is-active" : ""}" data-card-id="${v.id}">
           <div class="g1-vcard-player">
-            <video class="g1-managed-video" controls playsinline preload="metadata" poster="${v.poster}" src="${v.video}"></video>
+            <video class="g1-managed-video" controls playsinline preload="none" poster="${v.poster}" data-mp4="${v.video}">
+              ${buildVideoSourcesHtml(v.video)}
+            </video>
+            <button type="button" class="g1-play-overlay" aria-label="播放 ${v.title}">
+              <span class="g1-play-pill">
+                <span class="g1-play-tri"></span>
+                <span class="g1-spinner"></span>
+                <span>点击播放</span>
+              </span>
+            </button>
             <span class="g1-vcard-cat ${v.catCls}">${v.catBadge}</span>
             <span class="g1-vcard-dur">${v.dur}</span>
           </div>
@@ -508,9 +687,13 @@
       `;
     }).join("");
 
-    grid.querySelectorAll("video.g1-managed-video").forEach(vidEl => {
-      vidEl.addEventListener("play", () => pauseOtherVideos(vidEl));
+    grid.querySelectorAll(".g1-vcard-player").forEach(playerWrap => {
+      const vidEl = playerWrap.querySelector("video.g1-managed-video");
+      const overlayBtn = playerWrap.querySelector(".g1-play-overlay");
+      const mp4 = vidEl ? vidEl.getAttribute("data-mp4") : "";
+      wireVideoElement(vidEl, mp4, overlayBtn);
     });
+
     grid.querySelectorAll("[data-promote-id]").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-promote-id");
@@ -578,11 +761,42 @@
   function initG1Showcase() {
     const cinemaVid = document.getElementById("g1-cinema-video");
     if (!cinemaVid) return;
-    cinemaVid.addEventListener("play", () => pauseOtherVideos(cinemaVid));
 
-    document.querySelectorAll("#g1-speed-btns .g1-spd-btn").forEach(btn => {
+    const cinemaWrap = cinemaVid.parentElement;
+    let cinemaOverlay = cinemaWrap ? cinemaWrap.querySelector(".g1-play-overlay") : null;
+    if (cinemaWrap && !cinemaOverlay) {
+      cinemaOverlay = document.createElement("button");
+      cinemaOverlay.type = "button";
+      cinemaOverlay.className = "g1-play-overlay";
+      cinemaOverlay.setAttribute("aria-label", "播放大屏仿真视频");
+      cinemaOverlay.innerHTML = `
+        <span class="g1-play-pill">
+          <span class="g1-play-tri"></span>
+          <span class="g1-spinner"></span>
+          <span>点击播放仿真视频</span>
+        </span>
+      `;
+      cinemaWrap.appendChild(cinemaOverlay);
+    }
+
+    // Ensure a direct-open video link exists inside speed row as fallback
+    const speedBtnsWrap = document.getElementById("g1-speed-btns");
+    if (speedBtnsWrap && !document.getElementById("g1-direct-video-link")) {
+      const a = document.createElement("a");
+      a.id = "g1-direct-video-link";
+      a.className = "g1-spd-btn";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "新窗口直链 ↗";
+      a.href = primaryVideoUrl(G1_VIDEOS[0].video);
+      speedBtnsWrap.appendChild(a);
+    }
+
+    wireVideoElement(cinemaVid, G1_VIDEOS[0].video, cinemaOverlay);
+
+    document.querySelectorAll("#g1-speed-btns button.g1-spd-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#g1-speed-btns .g1-spd-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#g1-speed-btns button.g1-spd-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentPlaybackRate = parseFloat(btn.getAttribute("data-spd") || "1.0");
         cinemaVid.playbackRate = currentPlaybackRate;

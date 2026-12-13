@@ -1,4 +1,4 @@
-﻿# Unitree G1 (29-DoF) 全身运动控制技术报告：SuperMimic (+Sim2Real DR) 微调体系、数据集溯源与网络视频 / CMU 动捕到 MuJoCo 闭环成片全流程
+# Unitree G1 (29-DoF) 全身运动控制技术报告：SuperMimic (+Sim2Real DR) 微调体系、数据集溯源与网络视频 / CMU 动捕到 MuJoCo 闭环成片全流程
 
 > **报告摘要**  
 > 本报告系统阐述基于 **宇树 Unitree G1（29 自由度）** 人形机器人的全身高动态运动控制、Sim2Real 域随机化（`DR`）增强与横向评测体系：涵盖 **SuperMimic（可微世界模型 + 32 步想象展开 BPTT）** 的标准业务与高动态技能微调流程、**`SuperMimic` / `Dyn` / `Syn` / `CMU MoCap` 数据集与预训练权重的完整溯源**、**宇树 G1 腰/踝 4 杆并联连杆（Parallel-Rod Linkage）等效电枢惯量与 11 项全量 Sim2Real `DR` 设计**、**普通网络单目视频（单人及 7 人群舞）与 CMU 光学动捕转化为 50Hz 物理可追踪轨迹的五阶管线**，以及 **MuJoCo 3.16 双物理栈实时闭环直录成片（单机、同世界 7 机/14 机齐舞及冰面强侧推抗扰实测）** 的完整量化对比。  
@@ -19,7 +19,7 @@
 
 1. [技术路线总览：SuperMimic (+Full DR) vs SuperMimic Dyn vs NVIDIA SONIC v1.1](#1-技术路线总览supermimic-full-dr-vs-supermimic-dyn-vs-nvidia-sonic-v11)
 2. [数据集与权重深度溯源：`Dyn` / `Syn` 是自带数据集吗？CMU 彩蛋从哪来？](#2-数据集与权重深度溯源dyn--syn-是自带数据集吗cmu-彩蛋从哪来)
-3. [什么是 Sim2Real `DR`（域随机化）？宇树 G1 腰/踝 4 杆并联连杆建模全解](#3-什么是-sim2real-dr域随机化宇树-g1-腰踝-4-杆并联连杆建模全解)
+3. [宇树 G1 腰/踝 4 杆并联连杆建模与 11 项物理扰动具体实现](#3-宇树-g1-腰踝-4-杆并联连杆建模与-11-项物理扰动具体实现)
 4. [网络单目视频与 CMU BVH 转 50Hz 机器人动作库：五阶数据管线](#4-网络单目视频与-cmu-bvh-转-50hz-机器人动作库五阶数据管线)
 5. [SuperMimic 标准微调全流程（非舞蹈通用业务与高动态技能）](#5-supermimic-标准微调全流程非舞蹈通用业务与高动态技能)
 6. [从策略权重到最终成片：MuJoCo 3.16 实时闭环物理直录架构](#6-从策略权重到最终成片mujoco-316-实时闭环物理直录架构)
@@ -89,20 +89,17 @@ flowchart LR
 
 ---
 
-## 3. 什么是 Sim2Real `DR`（域随机化）？宇树 G1 腰/踝 4 杆并联连杆建模全解
+## 3. 宇树 G1 腰/踝 4 杆并联连杆建模与 11 项物理扰动具体实现
 
-### 3.1 为什么没有 `DR`（Domain Randomization）真机高动态必摔？
-**`DR`（Domain Randomization，域随机化）** 是强化学习从仿真器零样本迁移到真实机器人（Zero-Shot Sim2Real）的核心桥梁。纯粹在标称仿真参数下训出的策略会严重过拟合理想物理假设（固定地面摩擦系数 $\mu=1.0$、零编码器标定误差、零通信延迟、理想刚体惯量），一旦部署到宇树 G1 真机，遇到环氧地坪打滑、电池压降、脚踝推杆死区或 `15~20 ms` 总线抖动就会高频震荡甚至瞬间摔倒。通过在数千个 GPU 并行仿真环境中每轮随机采样物理偏差，迫使世界模型和策略学会利用 **10 帧本体历史观测（930 维）** 在线隐式辨识环境动力学并输出鲁棒柔顺控制。
-
-### 3.2 宇树 G1 核心机械痛点：腰部与脚踝 **4 杆并联机构（Parallel-Rod Linkage）**
-正如 `BeyondMimic / mjlab`（廖洽源 `g1_constants.py`）对宇树 G1 并联杆机构的经典剖析：
-1. **双电机四连杆闭链结构**：宇树 G1 的**腰部横滚/俯仰（`waist_roll_joint`, `waist_pitch_joint`）**与**双侧脚踝俯仰/横滚（`ankle_pitch_joint`, `ankle_roll_joint`）**并非单电机直驱，而是各自由 **2 颗 `5020` 行星减速电机通过球铰推杆组成空间 4 杆并联差动机构**协同驱动。
+### 3.1 宇树 G1 腰部与脚踝 **4 杆并联机构（Parallel-Rod Linkage）** 处理方式
+依照 `BeyondMimic / mjlab`（`g1_constants.py`）对宇树 G1 闭链并联杆结构的工程建模规范，我们在训练与评估中按以下三步实现：
+1. **双电机四连杆闭链结构**：宇树 G1 的**腰部横滚/俯仰（`waist_roll_joint`, `waist_pitch_joint`）**与**双侧脚踝俯仰/横滚（`ankle_pitch_joint`, `ankle_roll_joint`）**各由 **2 颗 `5020` 行星减速电机通过球铰推杆组成空间 4 杆并联差动机构**协同驱动。
 2. **动作空间与电机空间解耦**：强化学习策略的 Action 与 Observation 统一定义在正交的**虚拟关节空间（Joint Space: `roll` 与 `pitch` 角度）**；真机部署时，由宇树底层 MCU 固件通过并联机构运动学逆解与雅可比矩阵 $J(\theta_{\text{roll}}, \theta_{\text{pitch}})$ 实时映射为两颗实际并联电机的转角目标与扭矩指令 $(\tau_{m1}, \tau_{m2}) = J(\theta)^{-T} (\tau_{\text{pitch}}, \tau_{\text{roll}})^T$。
-3. **构型相关的非线性等效电枢惯量（Reflected Armature）**：
-   - 在轻量级强化学习仿真（MuJoCo MJCF 树状开链）中不直接求解闭链球铰约束，而是在标称直立构型下按 `1:1` 等效传动比，将两颗 `5020` 电机的反射转子惯量叠加：**`armature_nominal = 2 × ARMATURE_5020 ≈ 0.00722 kg·m²`**（对应刚度与扭矩上限亦翻倍为 `2 × STIFFNESS_5020`、`2 × 25 N·m`）。
-   - 然而在大跨度下蹲、原子弹跳落地、侧手翻及瘫坐等极端关节角下，并联连杆真实传动雅可比 $J(\theta)$ 发生显著非线性畸变，折算到关节空间的真实有效转子惯量 $I_{\text{eff}}(\theta) = J(\theta)^{-T} \operatorname{diag}(I_1, I_2) J(\theta)^{-1}$ 会围绕标称值剧烈波动 **`±25% ~ ±35%`**！若不在训练中加入**腰/踝并联杆电枢惯量专属宽域随机化**，真机落地瞬间极易出现脚踝拍地颤振（Ankle Chatter）或腰部回弹过冲。
+3. **并联轴专属宽域等效电枢惯量（Reflected Armature）缩放**：
+   - 在 MuJoCo MJCF 树状开链模型中不直接求解球铰闭链约束，而是在标称直立构型下按 `1:1` 等效传动比叠加两颗 `5020` 电机的反射转子惯量：**`armature_nominal = 2 × ARMATURE_5020 ≈ 0.00722 kg·m²`**（对应刚度与扭矩上限亦翻倍为 `2 × STIFFNESS_5020`、`2 × 25 N·m`）。
+   - 由于在大跨度下蹲、原子弹跳落地、侧手翻及瘫坐等极端关节角下，并联连杆真实传动雅可比 $J(\theta)$ 的非线性畸变会令有效反射转子惯量 $I_{\text{eff}}(\theta) = J(\theta)^{-T} \operatorname{diag}(I_1, I_2) J(\theta)^{-1}$ 波动 **`±25% ~ ±35%`**，我们在训练启动时通过 `dr.joint_armature` 对这 6 个腰/踝并联轴专门配置 **`[0.72, 1.35]`** 宽域缩放（其余 23 个串联关节为 `[0.90, 1.12]`），消除大冲击落地时的脚踝拍地颤振。
 
-### 3.3 本项目注入的 **11 项全量 Sim2Real `DR` 清单**（`train_supermimic_dr_cmu.py`）
+### 3.2 训练代码实际注入的 **11 项物理与执行器扰动配置清单**（`train_supermimic_dr_cmu.py`）
 
 | 序号 | DR 模块名称 | 作用对象 | 随机化分布与物理范围 | 解决的真实 Sim2Real 痛点 |
 | :---: | :--- | :--- | :--- | :--- |
@@ -191,28 +188,28 @@ flowchart LR
 
 ### 8.2 全部 23 支 MuJoCo 3.16 物理闭环直录视频
 - **CMU 结尾彩蛋、4090 高动态同款与 Sim2Real DR 实测（`sim_videos_clean/cmu_dr/`，7 支）**
-  1. 彩蛋 · 霹雳旋风接瘫坐收尾（`CMU 90_28`）：[01_cmu_90_28_easter_egg_sit_finale_sim.mp4](assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4)
-  2. 彩蛋 · 震惊挥臂滑倒瘫地（`CMU 90_17`）：[02_cmu_90_17_banana_slip_shock_sit_sim.mp4](assets/supermimic_sonic/videos/cmu_dr/02_cmu_90_17_banana_slip_shock_sit_sim.mp4)
-  3. 原子弹 · 团身收腿高跳（`CMU 75_12`）：[03_cmu_75_12_atomic_tuck_jump_sim.mp4](assets/supermimic_sonic/videos/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.mp4)
-  4. 高动态 · 助跑 360° 腾空旋风踢（`CMU 87_01`）：[04_cmu_87_01_jump_spin_kick_sim.mp4](assets/supermimic_sonic/videos/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.mp4)
-  5. 高动态 · 展臂体操侧手翻（`CMU 88_09`）：[05_cmu_88_09_stretch_cartwheel_sim.mp4](assets/supermimic_sonic/videos/cmu_dr/05_cmu_88_09_stretch_cartwheel_sim.mp4)
-  6. 高动态 · 举臂助跑鱼跃前手翻（`CMU 90_14`）：[06_cmu_90_14_front_hand_flip_sim.mp4](assets/supermimic_sonic/videos/cmu_dr/06_cmu_90_14_front_hand_flip_sim.mp4)
-  7. Sim2Real DR 极限抗扰实测（冰面 `μ=0.24` + 并联杆惯量 `+35%` + `2.6m/s` 强侧推）：[07_sim2real_dr_extreme_stress_test_sim.mp4](assets/supermimic_sonic/videos/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.mp4)
+  1. 彩蛋 · 霹雳旋风接瘫坐收尾（`CMU 90_28`）：[01_cmu_90_28_easter_egg_sit_finale_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4)
+  2. 彩蛋 · 震惊挥臂滑倒瘫地（`CMU 90_17`）：[02_cmu_90_17_banana_slip_shock_sit_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/cmu_dr/02_cmu_90_17_banana_slip_shock_sit_sim.mp4)
+  3. 原子弹 · 团身收腿高跳（`CMU 75_12`）：[03_cmu_75_12_atomic_tuck_jump_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/cmu_dr/03_cmu_75_12_atomic_tuck_jump_sim.mp4)
+  4. 高动态 · 助跑 360° 腾空旋风踢（`CMU 87_01`）：[04_cmu_87_01_jump_spin_kick_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/cmu_dr/04_cmu_87_01_jump_spin_kick_sim.mp4)
+  5. 高动态 · 展臂体操侧手翻（`CMU 88_09`）：[05_cmu_88_09_stretch_cartwheel_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/cmu_dr/05_cmu_88_09_stretch_cartwheel_sim.mp4)
+  6. 高动态 · 举臂助跑鱼跃前手翻（`CMU 90_14`）：[06_cmu_90_14_front_hand_flip_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/cmu_dr/06_cmu_90_14_front_hand_flip_sim.mp4)
+  7. Sim2Real DR 极限抗扰实测（冰面 `μ=0.24` + 并联杆惯量 `+35%` + `2.6m/s` 强侧推）：[07_sim2real_dr_extreme_stress_test_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/cmu_dr/07_sim2real_dr_extreme_stress_test_sim.mp4)
 - **爆火热舞与多机齐舞（`sim_videos_clean/dances/`，11 支）**
-  8. 《闪身步》正面直录：[01_shanshenbu_front_sim.mp4](assets/supermimic_sonic/videos/dances/01_shanshenbu_front_sim.mp4)
-  9. 《闪身步 Pro》正面直录：[02_shanshenbu_pro_front_sim.mp4](assets/supermimic_sonic/videos/dances/02_shanshenbu_pro_front_sim.mp4)
-  10. 《宗门新功法》7 机白西装斑马线 MV 复刻：[03a_zongmen_7robot_whitesuit_mv_sim.mp4](assets/supermimic_sonic/videos/dances/03a_zongmen_7robot_whitesuit_mv_sim.mp4)
-  11. 《宗门新功法》14 机（`7v7`）同台对决：[03b_zongmen_14robot_7v7_battle_sim.mp4](assets/supermimic_sonic/videos/dances/03b_zongmen_14robot_7v7_battle_sim.mp4)
-  12. 《宗门新功法》5 机 V 字方阵同步齐练：[03c_zongmen_5robot_sync_squad_sim.mp4](assets/supermimic_sonic/videos/dances/03c_zongmen_5robot_sync_squad_sim.mp4)
-  13. 《宗门新功法》宗主单机三方误差对比：[03d_zongmen_whitesuit_1v1_front_sim.mp4](assets/supermimic_sonic/videos/dances/03d_zongmen_whitesuit_1v1_front_sim.mp4)
-  14. 《只因你太美》原版 25s 单机独舞三方对比：[04a_jinitaimei_orig_1robot_front_sim.mp4](assets/supermimic_sonic/videos/dances/04a_jinitaimei_orig_1robot_front_sim.mp4)
-  15. 《只因你太美》原版 25s 原片 vs 单机仿真同框：[04b_jinitaimei_orig_1robot_ref_vs_sim.mp4](assets/supermimic_sonic/videos/dances/04b_jinitaimei_orig_1robot_ref_vs_sim.mp4)
-  16. 《手搓覆面系》遮脸变装卡点舞：[05_fumianxi_front_sim.mp4](assets/supermimic_sonic/videos/dances/05_fumianxi_front_sim.mp4)
-  17. 花鼓灯《狗熊哆嗦毛》：[06_huagudeng_gouxiong_front_sim.mp4](assets/supermimic_sonic/videos/dances/06_huagudeng_gouxiong_front_sim.mp4)
-  18. AIST++ 霹雳舞 Breakdance：[07_aist_breakdance_front_sim.mp4](assets/supermimic_sonic/videos/dances/07_aist_breakdance_front_sim.mp4)
+  8. 《闪身步》正面直录：[01_shanshenbu_front_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/01_shanshenbu_front_sim.mp4)
+  9. 《闪身步 Pro》正面直录：[02_shanshenbu_pro_front_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/02_shanshenbu_pro_front_sim.mp4)
+  10. 《宗门新功法》7 机白西装斑马线 MV 复刻：[03a_zongmen_7robot_whitesuit_mv_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/03a_zongmen_7robot_whitesuit_mv_sim.mp4)
+  11. 《宗门新功法》14 机（`7v7`）同台对决：[03b_zongmen_14robot_7v7_battle_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/03b_zongmen_14robot_7v7_battle_sim.mp4)
+  12. 《宗门新功法》5 机 V 字方阵同步齐练：[03c_zongmen_5robot_sync_squad_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/03c_zongmen_5robot_sync_squad_sim.mp4)
+  13. 《宗门新功法》宗主单机三方误差对比：[03d_zongmen_whitesuit_1v1_front_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/03d_zongmen_whitesuit_1v1_front_sim.mp4)
+  14. 《只因你太美》原版 25s 单机独舞三方对比：[04a_jinitaimei_orig_1robot_front_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/04a_jinitaimei_orig_1robot_front_sim.mp4)
+  15. 《只因你太美》原版 25s 原片 vs 单机仿真同框：[04b_jinitaimei_orig_1robot_ref_vs_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/04b_jinitaimei_orig_1robot_ref_vs_sim.mp4)
+  16. 《手搓覆面系》遮脸变装卡点舞：[05_fumianxi_front_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/05_fumianxi_front_sim.mp4)
+  17. 花鼓灯《狗熊哆嗦毛》：[06_huagudeng_gouxiong_front_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/06_huagudeng_gouxiong_front_sim.mp4)
+  18. AIST++ 霹雳舞 Breakdance：[07_aist_breakdance_front_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/dances/07_aist_breakdance_front_sim.mp4)
 - **Dyn 极限特技（`sim_videos_clean/stunts/`，5 支）**
-  19. ZEST 360° 体操侧手翻：[01_dyn_zest_360_cartwheel_sim.mp4](assets/supermimic_sonic/videos/stunts/01_dyn_zest_360_cartwheel_sim.mp4)
-  20. 真人快打 · 蝎子飞矛升龙拳：[02_dyn_scorpion_spear_uppercut_sim.mp4](assets/supermimic_sonic/videos/stunts/02_dyn_scorpion_spear_uppercut_sim.mp4)
-  21. 中华武术 · 五步连环拳：[03_dyn_kungfu_five_step_fist_sim.mp4](assets/supermimic_sonic/videos/stunts/03_dyn_kungfu_five_step_fist_sim.mp4)
-  22. 高动态极限腾空翻转特技：[04_dyn_extreme_airborne_flip_sim.mp4](assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4)
-  23. 凌空正蹬高踢腿 & 单腿跳：[05_dyn_high_kick_sim.mp4](assets/supermimic_sonic/videos/stunts/05_dyn_high_kick_sim.mp4)
+  19. ZEST 360° 体操侧手翻：[01_dyn_zest_360_cartwheel_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/stunts/01_dyn_zest_360_cartwheel_sim.mp4)
+  20. 真人快打 · 蝎子飞矛升龙拳：[02_dyn_scorpion_spear_uppercut_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/stunts/02_dyn_scorpion_spear_uppercut_sim.mp4)
+  21. 中华武术 · 五步连环拳：[03_dyn_kungfu_five_step_fist_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/stunts/03_dyn_kungfu_five_step_fist_sim.mp4)
+  22. 高动态极限腾空翻转特技：[04_dyn_extreme_airborne_flip_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/stunts/04_dyn_extreme_airborne_flip_sim.mp4)
+  23. 凌空正蹬高踢腿 & 单腿跳：[05_dyn_high_kick_sim.mp4](file:///C:/Users/dell/.t3/scratch/2026-12-08-ik-a100-a800-4090-agx-a154019e/supermimic_sonic_bench/sim_videos_clean/stunts/05_dyn_high_kick_sim.mp4)

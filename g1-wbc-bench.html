@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>宇树 G1 全身运动控制与 Sim2Real DR 专项评测 — SuperMimic vs NVIDIA SONIC v1.1 | EmbodiedChipBench</title>
 <meta name="description" content="宇树 Unitree G1 (29-DoF) 全身运动控制横向评测：SuperMimic (单卡 A100 微调 + 11 项全量 Sim2Real DR) vs SuperMimic Dyn vs NVIDIA SONIC v1.1，含 23 支 MuJoCo 3.16 闭环物理视频、CMU 结尾彩蛋与腰踝并联连杆建模全解。" />
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=2" />
 <style>
   :root,
   [data-theme="light"] {
@@ -219,7 +219,7 @@
       <a class="nav-link" href="#g1-cinema-anchor">大屏检视</a>
       <a class="nav-link" href="#sec-videos">23支视频库</a>
       <a class="nav-link" href="#sec-chart">19项误差对照</a>
-      <a class="nav-link" href="#sec-dr-report">DR与并联杆全解</a>
+      <a class="nav-link" href="#sec-dr-report">实现全流程</a>
     </nav>
     <div class="top-actions">
       <a class="btn-sm" href="index.html">← 返回主基准</a>
@@ -307,7 +307,10 @@
     </div>
     <div class="g1-cinema">
       <div class="g1-cinema-screen-wrap">
-        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata"></video>
+        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.jpg" data-vid-id="cmu_90_28_easter_egg" data-mp4="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4">
+          <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.webm?v=2" type='video/webm; codecs="vp9"' />
+          <source src="assets/supermimic_sonic/videos/cmu_dr/01_cmu_90_28_easter_egg_sit_finale_sim.mp4?v=2" type='video/mp4; codecs="avc1.4D401F"' />
+        </video>
       </div>
       <div class="g1-cinema-meta">
         <div class="g1-cinema-badges" id="g1-cinema-badges"></div>
@@ -372,57 +375,57 @@
   <div class="card lg-surface" id="sec-dr-report">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">Technical Report · Domain Randomization, Parallel-Rod Linkage &amp; Video-to-NPZ Pipeline</div>
-        <div class="card-title">技术报告核心章节：Sim2Real DR 并联杆建模、Dyn/Syn 数据集溯源与五阶数据管线</div>
+        <div class="card-kicker">End-to-End Implementation · Five-Stage Pipeline, Parallel-Rod Config &amp; Closed-Loop Recording</div>
+        <div class="card-title">全流程具体做法：五阶数据管线、腰/踝 4 杆并联连杆配置与双物理栈闭环直录</div>
       </div>
     </div>
 
-    <div class="brief-grid">
-      <div class="brief-col">
-        <div class="brief-idx" style="color:var(--a100)">01 · 什么是 DR 与腰/踝并联杆建模</div>
-        <h3>双 5020 四连杆闭链构型惯量漂移与 11 项全量 DR</h3>
-        <p><strong>DR（Domain Randomization，域随机化）</strong>在并行仿真中随机扰动摩擦、惯量、PD 增益、零点与延迟，使策略借助 10 帧本体历史实现在线动力学自适应。宇树 G1 的腰部 <code>roll/pitch</code> 与双踝 <code>pitch/roll</code> 各由 2 颗 <code>5020</code> 电机经 4 杆并联推杆驱动：策略输出关节空间角，底层固件按雅可比 $J(\theta)$ 解算电机角；仿真标称电枢惯量为 <code>2×ARMATURE_5020</code>，通过注入 <strong><code>[0.72, 1.35]</code> 并联杆电枢惯量随机化</strong>覆盖大角度雅可比畸变。</p>
-      </div>
-      <div class="brief-col">
-        <div class="brief-idx" style="color:var(--agx)">02 · 数据集溯源：Dyn / Syn 与 CMU 彩蛋</div>
-        <h3>代码仓零自带动作；CMU #75/#87/#88/#90 还原彩蛋</h3>
-        <p><code>SuperMimic</code> 通用底座基于 <code>LAFAN1</code> 与 <code>BONES-SEED</code>（12.99 万条）预训练；<code>Dyn</code> 基于社区泡沫垫高动态清洗库且开启 9 维全局锚点（<code>anchor_obs=True</code>）；<code>Syn</code> 指世界模型在线合成 32 步想象轨迹供 BPTT 求导。结尾彩蛋与高动态同款动作源自 <strong>CMU 动捕库</strong>（<code>90_28</code> 旋风瘫坐、<code>90_17</code> 香蕉皮滑倒瘫地、<code>75_12</code> 原子弹跳、<code>88_09</code> 展臂侧手翻、<code>90_14</code> 鱼跃前手翻）。</p>
-      </div>
-      <div class="brief-col">
-        <div class="brief-idx" style="color:var(--ok)">03 · 微调铁律与单台 A100 耗时基准</div>
-        <h3>完整三件套存档热启动 · 单卡 A100 91 分钟训完</h3>
-        <p>必须加载含 <code>wm + policy + critic</code> 的完整存档热启动，保持 <code>wm_lr (7.5e-5) &gt; policy_lr (1.2e-5)</code>，分桶收紧至 <code>0.5s</code> 自适应采样易摔片段，并在 32 步想象奖励头叠加防倾覆铰链惩罚。全四阶段累计 <code>5,570 万</code> 物理步，折算<strong>单台 NVIDIA A100 80GB 总耗时仅 <code>91.0 分钟</code></strong>。</p>
-      </div>
-    </div>
-
-    <div style="margin-top:20px;">
-      <div class="card-kicker">End-to-End 5-Stage Pipeline · 从网络单目视频 / CMU 动捕到 MuJoCo 3.16 闭环成片</div>
+    <div>
+      <div class="card-kicker">Step-by-Step 5-Stage Pipeline · 从网络单目视频 / CMU 动捕到最终闭环成片</div>
       <div class="g1-pipe-grid">
         <div class="g1-pipe-step">
           <div class="g1-pipe-num">STAGE 01 · 视觉增强与追踪</div>
           <div class="g1-pipe-title">暗光双流提亮 &amp; Viterbi 多人分槽</div>
-          <div class="g1-pipe-body">夜景 7 人采用 Gamma 1.72 提亮流检出伴舞 + 白西装亮度 Viterbi 锁死宗主；半身特写框自动向下外推 16% 防尺度坍缩。</div>
+          <div class="g1-pipe-body">夜景 7 人走 Gamma 1.72 提亮流检出伴舞 + 白西装亮度 Viterbi 全局锁死宗主；半身特写触底框自动向下外推 1.16× 防单目尺度坍缩。</div>
         </div>
         <div class="g1-pipe-step">
           <div class="g1-pipe-num">STAGE 02 · 3D 恢复与重定向</div>
           <div class="g1-pipe-title">GVHMR 双系 / CMU BVH → GMR</div>
-          <div class="g1-pipe-body">结合重力系与相机系还原真实朝向，或解析 CMU 120fps BVH（跳过首帧 T-pose），经 Mink 二次规划求解宇树 G1 29 关节最优逆解。</div>
+          <div class="g1-pipe-body">网络视频经 GVHMR 联合重力系与相机系还原真实朝向；CMU 120fps BVH 跳过首帧 T-pose 并自适应缩放，统一经 Mink QP 求解宇树 G1 29 关节逆解。</div>
         </div>
         <div class="g1-pipe-step">
           <div class="g1-pipe-num">STAGE 03 · 物理可追踪后处理</div>
           <div class="g1-pipe-title">MuJoCo FK 落地校准 &amp; SLERP 50Hz</div>
-          <div class="g1-pipe-body">逐帧正运动学消除 45cm 悬空伪影，施加 7 机 0.82m 防碰撞排斥，四元数 SLERP 升频至 50Hz 并抑制 &gt;14 rad/s 角速度毛刺。</div>
+          <div class="g1-pipe-body">逐帧运行 mj_forward 消除 45cm 悬空伪影，7 机施加 ≥0.82m 防碰撞排斥；四元数 SLERP 升频至 50Hz 并抑制 &gt;14 rad/s 角速度毛刺。</div>
         </div>
         <div class="g1-pipe-step">
-          <div class="g1-pipe-num">STAGE 04 · 世界模型 + DR 微调</div>
-          <div class="g1-pipe-title">11 项全量 DR + 32 步想象 BPTT</div>
-          <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断窗口拟合接触反力，冻结后展开 32 步虚拟轨迹，叠加防倾覆铰链惩罚向策略反传动力学梯度。</div>
+          <div class="g1-pipe-num">STAGE 04 · 世界模型微调</div>
+          <div class="g1-pipe-title">11 项物理扰动 + 32 步想象 BPTT</div>
+          <div class="g1-pipe-body">8.82M 世界模型在 8 步无切断滑窗拟合接触动力学，冻结展开 32 步虚拟轨迹，叠加防倾覆铰链惩罚向策略反传梯度（单台 A100 总计 91.0 min）。</div>
         </div>
         <div class="g1-pipe-step">
           <div class="g1-pipe-num">STAGE 05 · 双栈闭环直录</div>
-          <div class="g1-pipe-title">MuJoCo 3.16 原生双栈 EGL 直出</div>
-          <div class="g1-pipe-body">SuperMimic (200Hz, kp≈40) 与 SONIC v1.1 (500Hz, kp≈99) 按各自原生栈闭环运行，正面机位无漂移锁定，EGL 实时编码成片。</div>
+          <div class="g1-pipe-title">MuJoCo 3.16 原生双栈双编码直出</div>
+          <div class="g1-pipe-body">SuperMimic (200Hz, kp≈40) 与 SONIC v1.1 (500Hz, kp≈99.1) 按各自原生栈闭环运行，正面机位无漂移锁定，EGL 实时输出 VP9 + H.264 成片。</div>
         </div>
+      </div>
+    </div>
+
+    <div class="brief-grid" style="margin-top:20px;">
+      <div class="brief-col">
+        <div class="brief-idx" style="color:var(--a100)">01 · 腰/踝 4 杆并联连杆怎么处理</div>
+        <h3>关节空间解耦输出 + 双 5020 电枢惯量 [0.72, 1.35] 缩放</h3>
+        <p>宇树 G1 的腰部 <code>roll/pitch</code> 与双踝 <code>pitch/roll</code> 各由 2 颗 <code>5020</code> 电机经 4 杆并联推杆驱动：策略输出虚拟关节空间角，部署时底层 MCU 按雅可比 $J(\theta)$ 解算双电机转角；MJCF 开链模型按 1:1 标称叠加 <code>2×ARMATURE_5020 ≈ 0.00722 kg·m²</code>，训练启动时对这 6 轴单独注入 <strong><code>[0.72, 1.35]</code> 并联杆电枢惯量缩放</strong>（其余 23 串联轴为 <code>[0.90, 1.12]</code>），覆盖深蹲、原子弹跳落地与瘫坐时的雅可比畸变。</p>
+      </div>
+      <div class="brief-col">
+        <div class="brief-idx" style="color:var(--agx)">02 · 动作库与 Dyn / Syn 数据怎么喂</div>
+        <h3>0.5s 细粒度难例分桶 + 世界模型在线合成 32 步轨迹</h3>
+        <p><code>SuperMimic</code> 代码仓零自带动作，通用底座基于 <code>LAFAN1</code> 与 <code>BONES-SEED</code>（12.99 万条）预训练；<code>Dyn</code> 基于社区泡沫垫高动态清洗库且开启 9 维全局特权锚点（<code>anchor_obs=True</code>）；<code>Syn</code> 为世界模型在线合成 32 步可导想象轨迹供 BPTT 求导。本次微调将 B 站提取热舞与 <strong>CMU 动捕库</strong>（<code>90_28</code> 旋风瘫坐、<code>90_17</code> 香蕉皮滑倒、<code>75_12</code> 原子弹跳、<code>88_09</code> 展臂侧手翻、<code>90_14</code> 鱼跃前手翻）按 <code>0.5s</code> 分桶自适应采样。</p>
+      </div>
+      <div class="brief-col">
+        <div class="brief-idx" style="color:var(--ok)">03 · 热启动、延迟与侧推切断怎么做</div>
+        <h3>三件套存档热启动 · 回放动作同步与窗口切断保护</h3>
+        <p>微调加载含 <code>wm + policy + critic</code> 的完整存档热启动，保持 <code>wm_lr (7.5e-5) &gt; policy_lr (1.2e-5)</code>；25% 概率触发 <code>20ms</code> 动作延迟时向回放池写入真实送达指令；注入随机侧推脉冲时自动打上 <code>pending_cut</code> 切断滑窗。全四阶段累计 <code>5,570 万</code> 物理步，折算<strong>单台 NVIDIA A100 80GB 总耗时 <code>91.0 分钟</code></strong>。</p>
       </div>
     </div>
   </div>
@@ -453,6 +456,6 @@
   });
 })();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=2"></script>
 </body>
 </html>
