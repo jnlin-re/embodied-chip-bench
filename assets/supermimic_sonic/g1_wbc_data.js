@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const MEDIA_VER = "?v=5";
+  const MEDIA_VER = "?v=6";
 
   // Probe actual browser / Electron WebView codec decoders synchronously
   const _probe = document.createElement("video");
@@ -119,6 +119,117 @@
       fallback.remove();
     }
   }
+
+  // --- Dedicated SpacemiT K3 (RISC-V X100 + SpaceMIT EP) vs NVIDIA A100 Non-Dance Closed-Loop Suite (6) ---
+  const K3_SUPERMIMIC_VIDEOS = [
+    {
+      id: "k3_01_airborne_flip_1m",
+      cat: "k3",
+      catBadge: "K3 vs A100 · 1.00m 真滞空",
+      catCls: "cat-k3",
+      title: "SpacemiT K3 vs A100 · 高动态极限腾空翻转特技（1.00m 真滞空）",
+      source: "K3 实机 2.15ms · 466Hz",
+      dur: "7.5s",
+      video: "assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg",
+      desc: "同一份单卡 A100 4h 训练权重导出 FP32 ONNX（33.9 MiB）直接部署至 SpacemiT K3（8T X100 IME + MuJoCo 3.5.0）：K3 实机闭环腾空滞空达 99.9 cm（vs A100 101.1 cm）并以 36.1 mm（vs A100 34.7 mm）稳姿落地，单拍策略仅 2.15 ms（占 20ms 实时预算 10.7%）。",
+      ours: { name: "SpacemiT K3 (8T IME)", mm: 36.1, up: true, text: "36.1 mm · UP (2.15ms / 466Hz)" },
+      dyn:  { name: "NVIDIA A100 基线", mm: 34.7, up: true, text: "34.7 mm · UP (0.19ms)" },
+      sonic:{ name: "K3 真滞空 & 超时率", mm: null, up: true, text: "99.9 cm 滞空 · 0.0% 超时" },
+      k3Ms: 2.15, k3Hz: 465.9, k3AirCm: 99.9, a100AirCm: 101.1, shortLabel: "极限腾空翻转(1.0m)"
+    },
+    {
+      id: "k3_02_cmu_87_01_spin_kick",
+      cat: "k3",
+      catBadge: "K3 vs A100 · 73.5cm 滞空",
+      catCls: "cat-k3",
+      title: "SpacemiT K3 vs A100 · CMU 87_01 助跑 360° 腾空旋风飞踢",
+      source: "K3 实机 2.14ms · 467Hz",
+      dur: "5.1s",
+      video: "assets/supermimic_sonic/videos/k3/02_cmu_87_01_spin_kick_k3_vs_a100_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/k3/02_cmu_87_01_spin_kick_k3_vs_a100_sim.jpg",
+      desc: "CMU Subject #87 高难腾空飞踢：K3 板端闭环助跑跃起全机身离地滞空 73.5 cm（vs A100 72.0 cm）完成空中 360° 旋风飞踢并稳姿落地，K3 误差 66.2 mm 与 A100 的 65.3 mm 仅差 +0.9 mm。",
+      ours: { name: "SpacemiT K3 (8T IME)", mm: 66.2, up: true, text: "66.2 mm · UP (2.14ms / 467Hz)" },
+      dyn:  { name: "NVIDIA A100 基线", mm: 65.3, up: true, text: "65.3 mm · UP (0.19ms)" },
+      sonic:{ name: "K3 真滞空 & 误差差", mm: null, up: true, text: "73.5 cm 滞空 · Δ+0.9mm" },
+      k3Ms: 2.14, k3Hz: 467.2, k3AirCm: 73.5, a100AirCm: 72.0, shortLabel: "CMU·360°旋风飞踢"
+    },
+    {
+      id: "k3_03_cmu_90_14_front_flip",
+      cat: "k3",
+      catBadge: "K3 vs A100 · CMU 同款",
+      catCls: "cat-k3",
+      title: "SpacemiT K3 vs A100 · CMU 90_14 举臂助跑鱼跃前手翻",
+      source: "K3 实机 2.14ms · 467Hz",
+      dur: "7.0s",
+      video: "assets/supermimic_sonic/videos/k3/03_cmu_90_14_front_flip_k3_vs_a100_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/k3/03_cmu_90_14_front_flip_k3_vs_a100_sim.jpg",
+      desc: "对标 BV14qsa6eEFd 29s~33s 举臂俯冲撑地鱼跃前手翻：K3 实机滞空 12.4 cm（vs A100 12.5 cm）顺利翻越过顶亮相，K3 闭环误差 53.6 mm 与 A100（53.9 mm）高度重合（Δ=-0.3 mm）。",
+      ours: { name: "SpacemiT K3 (8T IME)", mm: 53.6, up: true, text: "53.6 mm · UP (2.14ms / 467Hz)" },
+      dyn:  { name: "NVIDIA A100 基线", mm: 53.9, up: true, text: "53.9 mm · UP (0.19ms)" },
+      sonic:{ name: "K3 物理+策略总耗时", mm: null, up: true, text: "3.22 ms/拍 (310 Hz)" },
+      k3Ms: 2.14, k3Hz: 466.7, k3AirCm: 12.4, a100AirCm: 12.5, shortLabel: "CMU·鱼跃前手翻"
+    },
+    {
+      id: "k3_04_cmu_75_12_atomic_jump",
+      cat: "k3",
+      catBadge: "K3 vs A100 · 原子弹跳",
+      catCls: "cat-k3",
+      title: "SpacemiT K3 vs A100 · CMU 75_12 原子弹团身收腿爆发高跳",
+      source: "K3 实机 2.14ms · 467Hz",
+      dur: "3.8s",
+      video: "assets/supermimic_sonic/videos/k3/04_cmu_75_12_atomic_jump_k3_vs_a100_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/k3/04_cmu_75_12_atomic_jump_k3_vs_a100_sim.jpg",
+      desc: "对标 BV14qsa6eEFd “原子弹”深蹲蓄力团身收腿跳：K3 实机以 42.2 mm（vs A100 42.7 mm）稳健落地缓冲，全过程 20ms 实时截止期超时率 0.00%。",
+      ours: { name: "SpacemiT K3 (8T IME)", mm: 42.2, up: true, text: "42.2 mm · UP (2.14ms / 467Hz)" },
+      dyn:  { name: "NVIDIA A100 基线", mm: 42.7, up: true, text: "42.7 mm · UP (0.19ms)" },
+      sonic:{ name: "跨芯差值 & 超时率", mm: null, up: true, text: "Δ-0.5mm · 0.0% 超时" },
+      k3Ms: 2.14, k3Hz: 467.0, k3AirCm: 4.1, a100AirCm: 4.4, shortLabel: "CMU·原子弹团身跳"
+    },
+    {
+      id: "k3_05_zest_360_cartwheel",
+      cat: "k3",
+      catBadge: "K3 vs A100 · 360° 侧手翻",
+      catCls: "cat-k3",
+      title: "SpacemiT K3 vs A100 · ZEST 360° 体操侧手翻",
+      source: "K3 实机 2.14ms · 468Hz",
+      dur: "6.8s",
+      video: "assets/supermimic_sonic/videos/k3/05_zest_360_cartwheel_k3_vs_a100_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/k3/05_zest_360_cartwheel_k3_vs_a100_sim.jpg",
+      desc: "双手撑地倒立翻转 360° 接推地起身：SpacemiT K3 板端 MuJoCo 3.5.0 闭环以 48.6 mm（vs A100 49.8 mm）丝滑完成手足多接触切换，单拍策略 P99 仅 2.22 ms。",
+      ours: { name: "SpacemiT K3 (8T IME)", mm: 48.6, up: true, text: "48.6 mm · UP (2.14ms / 468Hz)" },
+      dyn:  { name: "NVIDIA A100 基线", mm: 49.8, up: true, text: "49.8 mm · UP (0.19ms)" },
+      sonic:{ name: "同板快于 SONIC v1.1", mm: null, up: true, text: "快 7.9× (vs 16.94ms)" },
+      k3Ms: 2.14, k3Hz: 467.8, k3AirCm: 0.0, a100AirCm: 0.0, shortLabel: "ZEST 360°侧手翻"
+    },
+    {
+      id: "k3_06_cmu_90_28_sit_easter_egg",
+      cat: "k3",
+      catBadge: "K3 vs A100 · 结尾彩蛋",
+      catCls: "cat-k3",
+      title: "SpacemiT K3 vs A100 · CMU 90_28 霹雳旋风接瘫坐彩蛋",
+      source: "K3 实机 2.13ms · 469Hz",
+      dur: "6.4s",
+      video: "assets/supermimic_sonic/videos/k3/06_cmu_90_28_sit_easter_egg_k3_vs_a100_sim.mp4",
+      poster: "assets/supermimic_sonic/posters/k3/06_cmu_90_28_sit_easter_egg_k3_vs_a100_sim.jpg",
+      desc: "对标 BV14qsa6eEFd 经典结尾彩蛋：K3 实机完整复现站立走位 → 大回环旋风扫腿 → 屈膝戏剧化瘫坐收尾（175.1 mm vs A100 177.3 mm），与云端 A100 表现几乎 1:1 一致。",
+      ours: { name: "SpacemiT K3 (8T IME)", mm: 175.1, up: true, text: "175.1 mm · UP (2.13ms / 469Hz)" },
+      dyn:  { name: "NVIDIA A100 基线", mm: 177.3, up: true, text: "177.3 mm · UP (0.19ms)" },
+      sonic:{ name: "K3 进程内存 (RSS)", mm: null, up: true, text: "173.8 MiB (省 5.3×)" },
+      k3Ms: 2.13, k3Hz: 468.5, k3AirCm: 1.7, a100AirCm: 3.4, shortLabel: "CMU彩蛋·旋风瘫坐"
+    }
+  ];
+
+  const K3_SCALING_BENCH = [
+    { label: "K3 SpaceMIT EP · 8T X100", p50: 2.10, p99: 2.18, hz: 476.2, col: "var(--k3)", tag: "476 Hz · cos 0.9999999" },
+    { label: "K3 SpaceMIT EP · 4T X100", p50: 2.58, p99: 2.69, hz: 387.1, col: "var(--k3)", tag: "387 Hz · 较SONIC快6.6×" },
+    { label: "K3 CPU EP (RVV) · 8T X100", p50: 2.62, p99: 2.75, hz: 381.3, col: "var(--a100)", tag: "381 Hz · max_diff 1.5e-5" },
+    { label: "K3 CPU EP (RVV) · 4T X100", p50: 3.34, p99: 3.41, hz: 299.8, col: "var(--a100)", tag: "300 Hz · cos 1.0000000" },
+    { label: "K3 SpaceMIT EP · 2T X100", p50: 3.75, p99: 3.99, hz: 267.1, col: "var(--k3)", tag: "267 Hz · 双核5.3×余量" },
+    { label: "K3 SpaceMIT EP · 1T 单核", p50: 5.92, p99: 6.47, hz: 168.7, col: "var(--ok)", tag: "169 Hz · 单核3.4×实时" },
+    { label: "K3 CPU EP (RVV) · 1T 单核", p50: 8.12, p99: 8.37, hz: 122.9, col: "var(--agx)", tag: "123 Hz · 0% 超时" },
+    { label: "对照: SONIC v1.1 on K3 4T", p50: 16.94, p99: 20.07, hz: 59.0, col: "var(--err)", tag: "59 Hz · 贴近20ms红线" }
+  ];
 
   const G1_VIDEOS = [
     // --- 0. Featured Hero: Over-1-Meter (101.7 cm) True Airborne Spinning Flip ---
@@ -500,8 +611,30 @@
 
   let activeCat = "all";
   let queryText = "";
-  let currentCinemaId = G1_VIDEOS[0].id;
+  let currentCinemaId = K3_SUPERMIMIC_VIDEOS[0].id;
   let currentPlaybackRate = 1.0;
+
+  function findAnyVideoById(id) {
+    return K3_SUPERMIMIC_VIDEOS.find(v => v.id === id) || G1_VIDEOS.find(v => v.id === id) || K3_SUPERMIMIC_VIDEOS[0];
+  }
+
+  function findExportIndexAndPrefix(item) {
+    const k3Idx = K3_SUPERMIMIC_VIDEOS.findIndex(v => v.id === item.id);
+    if (k3Idx >= 0) return { idx: k3Idx, prefix: "K3_vs_A100" };
+    const g1Idx = Math.max(0, G1_VIDEOS.findIndex(v => v.id === item.id));
+    return { idx: g1Idx, prefix: "G1" };
+  }
+
+  function buildAnyMp4ExportName(item) {
+    const info = findExportIndexAndPrefix(item);
+    const num = String(info.idx + 1).padStart(2, "0");
+    const cleanTitle = String(item.title || item.id)
+      .replace(/[《》【】()（）·•:：/\\?*"<>|]+/g, "_")
+      .replace(/\s+/g, "_")
+      .replace(/_+/g, "_")
+      .replace(/^_|_$/g, "");
+    return `${info.prefix}_${num}_${cleanTitle}.mp4`;
+  }
 
   function pauseOtherVideos(exceptEl) {
     document.querySelectorAll("video.g1-managed-video").forEach(v => {
@@ -612,7 +745,7 @@
   }
 
   function loadIntoCinema(id, autoPlay) {
-    const item = G1_VIDEOS.find(v => v.id === id) || G1_VIDEOS[0];
+    const item = findAnyVideoById(id);
     currentCinemaId = item.id;
     const vid = document.getElementById("g1-cinema-video");
     if (!vid) return;
@@ -624,8 +757,7 @@
     const telemEl = document.getElementById("g1-cinema-telem");
     const directLinkEl = document.getElementById("g1-direct-video-link");
     const exportMp4Btn = document.getElementById("g1-export-mp4-btn");
-    const itemIdx = Math.max(0, G1_VIDEOS.findIndex(v => v.id === item.id));
-    const exportName = buildMp4ExportName(item, itemIdx);
+    const exportName = buildAnyMp4ExportName(item);
 
     if (vid.getAttribute("data-vid-id") !== item.id || (!vid.currentSrc && !vid.getAttribute("src") && vid.children.length === 0)) {
       vid.pause();
@@ -657,10 +789,13 @@
     }
 
     if (badgesEl) {
+      const chipTag = item.cat === "k3"
+        ? `SpacemiT K3 (RISC-V X100) vs A100 · ${item.dur}`
+        : `单卡 A100 4h · MuJoCo 3.16 · ${item.dur}`;
       badgesEl.innerHTML = `
-        <span class="status-pill st-a100">${item.catBadge}</span>
+        <span class="status-pill ${item.cat === "k3" ? "st-ok" : "st-a100"}">${item.catBadge}</span>
         <span class="tier-tag">${item.source}</span>
-        <span class="tier-tag">单卡 A100 4h · MuJoCo 3.16 · ${item.dur}</span>
+        <span class="tier-tag">${chipTag}</span>
       `;
     }
     if (titleEl) titleEl.textContent = item.title;
@@ -849,6 +984,166 @@
     svg.innerHTML = out;
   }
 
+  function renderK3SuperMimicSection() {
+    const grid = document.getElementById("k3-video-grid");
+    if (grid) {
+      grid.innerHTML = K3_SUPERMIMIC_VIDEOS.map((v, idx) => {
+        const dlName = buildAnyMp4ExportName(v);
+        return `
+          <article class="g1-vcard${v.id === currentCinemaId ? " is-active" : ""}" data-card-id="${v.id}">
+            <div class="g1-vcard-player">
+              <video class="g1-managed-video" controls playsinline preload="none" poster="${withVer(v.poster)}" data-mp4="${v.video}">
+                ${buildVideoSourcesHtml(v.video)}
+              </video>
+              <button type="button" class="g1-play-overlay" aria-label="播放 ${v.title}">
+                <span class="g1-play-pill">
+                  <span class="g1-play-tri"></span>
+                  <span class="g1-spinner"></span>
+                  <span>点击播放 K3 vs A100</span>
+                </span>
+              </button>
+              <span class="g1-vcard-cat ${v.catCls}">${v.catBadge}</span>
+              <span class="g1-vcard-dur">${v.dur}</span>
+            </div>
+            <div class="g1-vcard-body">
+              <div class="g1-vcard-head">
+                <h3 class="g1-vcard-title">${v.title}</h3>
+                <span class="g1-vcard-src">${v.source}</span>
+              </div>
+              <p class="g1-vcard-desc">${v.desc}</p>
+              <div class="g1-vcard-metrics">
+                <div class="g1-vm-cell">
+                  <div class="g1-vm-k">SpacemiT K3 (8T)</div>
+                  <div class="g1-vm-v" style="color:var(--k3)">${v.ours.mm.toFixed(1)}mm UP</div>
+                </div>
+                <div class="g1-vm-cell">
+                  <div class="g1-vm-k">NVIDIA A100 基线</div>
+                  <div class="g1-vm-v" style="color:var(--a100)">${v.dyn.mm.toFixed(1)}mm UP</div>
+                </div>
+                <div class="g1-vm-cell">
+                  <div class="g1-vm-k">${v.sonic.name}</div>
+                  <div class="g1-vm-v" style="color:var(--ok)">${v.sonic.text}</div>
+                </div>
+              </div>
+              <div class="g1-vcard-foot">
+                <button type="button" class="g1-stage-btn" data-k3-promote="${v.id}">大屏慢放检视 (0.5×) ↗</button>
+                <a class="g1-dl-mp4-btn" href="${withVer(v.video)}" download="${dlName}" data-k3-dl="${v.id}" title="导出 MP4 (${dlName})">⬇ 导出 MP4</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".g1-vcard-player").forEach(playerWrap => {
+        const vidEl = playerWrap.querySelector("video.g1-managed-video");
+        const overlayBtn = playerWrap.querySelector(".g1-play-overlay");
+        const mp4 = vidEl ? vidEl.getAttribute("data-mp4") : "";
+        wireVideoElement(vidEl, mp4, overlayBtn);
+      });
+
+      grid.querySelectorAll("[data-k3-promote]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-k3-promote");
+          loadIntoCinema(id, true);
+          const anchor = document.getElementById("g1-cinema-anchor");
+          if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      grid.querySelectorAll("[data-k3-dl]").forEach(dlBtn => {
+        dlBtn.addEventListener("click", e => {
+          e.preventDefault();
+          const item = findAnyVideoById(dlBtn.getAttribute("data-k3-dl"));
+          downloadMp4File(item.video, buildAnyMp4ExportName(item), dlBtn);
+        });
+      });
+    }
+
+    const k3BatchBtn = document.getElementById("k3-batch-export-mp4");
+    if (k3BatchBtn && !k3BatchBtn.hasAttribute("data-wired")) {
+      k3BatchBtn.setAttribute("data-wired", "1");
+      k3BatchBtn.addEventListener("click", async () => {
+        if (k3BatchBtn.hasAttribute("data-busy")) return;
+        k3BatchBtn.setAttribute("data-busy", "1");
+        for (let i = 0; i < K3_SUPERMIMIC_VIDEOS.length; i++) {
+          const it = K3_SUPERMIMIC_VIDEOS[i];
+          k3BatchBtn.textContent = `导出中 (${i + 1}/${K3_SUPERMIMIC_VIDEOS.length})...`;
+          await downloadMp4File(it.video, buildAnyMp4ExportName(it), null);
+          await new Promise(r => setTimeout(r, 320));
+        }
+        k3BatchBtn.textContent = `已导出 ${K3_SUPERMIMIC_VIDEOS.length} 支 K3 MP4 ✓`;
+        setTimeout(() => {
+          k3BatchBtn.removeAttribute("data-busy");
+          k3BatchBtn.textContent = `⬇ 批量导出 6 支 K3 vs A100 MP4`;
+        }, 2200);
+      });
+    }
+
+    const svg = document.getElementById("chart-k3-supermimic");
+    if (!svg) return;
+    const W = 1040;
+    const H = 310;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    let out = "";
+    // Panel A (Left): K3 Latency & Scaling vs 20ms Deadline & SONIC v1.1 on K3
+    const ax0 = 188, ax1 = 486, aw = ax1 - ax0;
+    const ay0 = 36, rowH = 29;
+    const maxMs = 21.0;
+    const xMs = ms => ax0 + Math.min(1, ms / maxMs) * aw;
+
+    out += `<text x="12" y="18" fill="var(--fg)" font-size="12.2" font-weight="700">A · SpacemiT K3 线程扩展延时 (ms ↓) vs 同板 SONIC v1.1</text>`;
+    [0, 5, 10, 15, 20].forEach(tk => {
+      const x = xMs(tk);
+      const isLine20 = tk === 20;
+      out += `<line x1="${x.toFixed(1)}" y1="${ay0 - 6}" x2="${x.toFixed(1)}" y2="${ay0 + K3_SCALING_BENCH.length * rowH}" stroke="${isLine20 ? "var(--err)" : "var(--grid)"}" stroke-width="${isLine20 ? "1.6" : "1"}" ${isLine20 ? 'stroke-dasharray="4 3"' : ""} />`;
+      out += `<text x="${x.toFixed(1)}" y="${ay0 - 11}" text-anchor="middle" fill="${isLine20 ? "var(--err)" : "var(--fg-muted)"}" font-family="var(--mono)" font-size="9.5" font-weight="${isLine20 ? "700" : "500"}">${isLine20 ? "20ms (50Hz)" : tk + "ms"}</text>`;
+    });
+
+    K3_SCALING_BENCH.forEach((r, idx) => {
+      const y = ay0 + idx * rowH;
+      const bw = Math.max(4, xMs(r.p50) - ax0);
+      out += `<text x="${ax0 - 8}" y="${y + 15}" text-anchor="end" fill="${idx === 0 ? "var(--k3)" : (idx === 7 ? "var(--err)" : "var(--fg)")}" font-size="10.6" font-weight="${idx === 0 || idx === 7 ? "700" : "600"}">${r.label}</text>`;
+      out += `<rect x="${ax0}" y="${y + 4}" width="${bw.toFixed(1)}" height="14" rx="3" fill="${r.col}" opacity="0.88" />`;
+      const tx = Math.min(ax1 - 4, ax0 + bw + 6);
+      const anchor = (ax0 + bw > ax1 - 115) ? "end" : "start";
+      const labelX = anchor === "end" ? (ax0 + bw - 5) : tx;
+      const labelFill = anchor === "end" ? "#ffffff" : "var(--fg-sec)";
+      out += `<text x="${labelX.toFixed(1)}" y="${y + 14.5}" text-anchor="${anchor}" fill="${labelFill}" font-family="var(--mono)" font-size="9.4" font-weight="680">${r.p50.toFixed(2)}ms (${r.hz.toFixed(0)}Hz)</text>`;
+    });
+
+    // Divider
+    out += `<line x1="518" y1="8" x2="518" y2="${H - 12}" stroke="var(--hairline-strong)" stroke-width="1" />`;
+
+    // Panel B (Right): 6 Non-Dance Closed-Loop MPJPE Parity (K3 vs A100)
+    const bx0 = 668, bx1 = 968, bwTot = bx1 - bx0;
+    const by0 = 42, rowHB = 38;
+    const maxMm = 200.0;
+    const xMm = mm => bx0 + Math.min(1, mm / maxMm) * bwTot;
+
+    out += `<text x="536" y="18" fill="var(--fg)" font-size="12.2" font-weight="700">B · 6 项非舞蹈同款动作闭环误差：K3 (70.3mm) vs A100 (70.6mm)</text>`;
+    [0, 50, 100, 150, 200].forEach(tk => {
+      const x = xMm(tk);
+      out += `<line x1="${x.toFixed(1)}" y1="${by0 - 6}" x2="${x.toFixed(1)}" y2="${by0 + K3_SUPERMIMIC_VIDEOS.length * rowHB - 4}" stroke="var(--grid)" stroke-width="1" />`;
+      out += `<text x="${x.toFixed(1)}" y="${by0 - 11}" text-anchor="middle" fill="var(--fg-muted)" font-family="var(--mono)" font-size="9.5">${tk} mm</text>`;
+    });
+
+    K3_SUPERMIMIC_VIDEOS.forEach((v, idx) => {
+      const y = by0 + idx * rowHB;
+      out += `<text x="${bx0 - 8}" y="${y + 19}" text-anchor="end" fill="var(--fg)" font-size="10.8" font-weight="650">${v.shortLabel}</text>`;
+      const wK3 = Math.max(4, xMm(v.ours.mm) - bx0);
+      const wA1 = Math.max(4, xMm(v.dyn.mm) - bx0);
+      out += `<rect x="${bx0}" y="${y + 4}" width="${wK3.toFixed(1)}" height="10" rx="2.5" fill="var(--k3)" opacity="0.92" />`;
+      out += `<rect x="${bx0}" y="${y + 17}" width="${wA1.toFixed(1)}" height="10" rx="2.5" fill="var(--a100)" opacity="0.88" />`;
+      const delta = (v.ours.mm - v.dyn.mm);
+      const dStr = (delta >= 0 ? "+" : "") + delta.toFixed(1);
+      out += `<text x="${W - 8}" y="${y + 19}" text-anchor="end" fill="var(--ok)" font-family="var(--mono)" font-size="9.8" font-weight="700">Δ${dStr}mm ✓</text>`;
+    });
+
+    out += `<text x="12" y="${H - 8}" fill="var(--fg-muted)" font-family="var(--mono)" font-size="9.8">SpacemiT K3 (8×X100 2.4GHz, ORT 1.24.2 SpaceMIT EP, MuJoCo 3.5.0) · 全程 0.00% 超时 · 橙条=K3实机  青条=A100基线</text>`;
+    svg.innerHTML = out;
+  }
+
   function initG1Showcase() {
     const cinemaVid = document.getElementById("g1-cinema-video");
     if (!cinemaVid) return;
@@ -875,15 +1170,14 @@
       const dlA = document.createElement("a");
       dlA.id = "g1-export-mp4-btn";
       dlA.className = "g1-spd-btn is-mp4-dl";
-      dlA.href = withVer(G1_VIDEOS[0].video);
-      dlA.download = buildMp4ExportName(G1_VIDEOS[0], 0);
+      dlA.href = withVer(K3_SUPERMIMIC_VIDEOS[0].video);
+      dlA.download = buildAnyMp4ExportName(K3_SUPERMIMIC_VIDEOS[0]);
       dlA.textContent = "⬇ 导出 MP4";
       dlA.title = "将当前大屏视频导出为 H.264 MP4 文件";
       dlA.addEventListener("click", e => {
         e.preventDefault();
-        const idx = Math.max(0, G1_VIDEOS.findIndex(x => x.id === currentCinemaId));
-        const item = G1_VIDEOS[idx] || G1_VIDEOS[0];
-        downloadMp4File(item.video, buildMp4ExportName(item, idx), dlA);
+        const item = findAnyVideoById(currentCinemaId);
+        downloadMp4File(item.video, buildAnyMp4ExportName(item), dlA);
       });
       speedBtnsWrap.appendChild(dlA);
     }
@@ -894,7 +1188,7 @@
       a.target = "_blank";
       a.rel = "noopener";
       a.textContent = "MP4 直链 ↗";
-      a.href = withVer(G1_VIDEOS[0].video);
+      a.href = withVer(K3_SUPERMIMIC_VIDEOS[0].video);
       speedBtnsWrap.appendChild(a);
     }
 
@@ -932,7 +1226,7 @@
       rightWrap.appendChild(batchBtn);
     }
 
-    wireVideoElement(cinemaVid, G1_VIDEOS[0].video, cinemaOverlay);
+    wireVideoElement(cinemaVid, K3_SUPERMIMIC_VIDEOS[0].video, cinemaOverlay);
 
     document.querySelectorAll("#g1-speed-btns button.g1-spd-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -960,9 +1254,10 @@
       });
     }
 
-    // Force fresh reload of v=3 sources into Cinema on init
+    // Force fresh reload of v=6 sources into Cinema on init (default to K3 vs A100 1.00m Airborne Flip)
     cinemaVid.removeAttribute("data-vid-id");
-    loadIntoCinema(G1_VIDEOS[0].id, false);
+    loadIntoCinema(K3_SUPERMIMIC_VIDEOS[0].id, false);
+    renderK3SuperMimicSection();
     renderGalleryGrid();
     renderG1MpjpeChart();
   }

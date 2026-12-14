@@ -1141,7 +1141,7 @@
     .swipe-hint { display: block; }
   }
 </style>
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=5" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=6" />
 </head>
 <body>
 
@@ -1232,8 +1232,9 @@
         <span class="hero-meta-item"><span class="agx-mark"></span>Jetson AGX（待硬件就位 · <code>run_agx.sh</code> 就绪）</span>
       </div>
       <div class="hero-g1-jump">
-        <span><strong>新增 L4 专项 · 宇树 G1 (29-DoF) 全身运控与真滞空特技实测：</strong>SuperMimic（单卡 A100 4h · 原版纯净奖励 + 温和 DR · 18/19 完赛 · 平均 66.0 mm · 最高真滞空 101.7 cm）vs SuperMimic Dyn vs NVIDIA SONIC v1.1（23 支闭环物理视频，支持一键导出 MP4）</span>
+        <span><strong>新增 L4 专项 · 宇树 G1 (29-DoF) 全身运控 &amp; SpacemiT K3 实机部署：</strong>SuperMimic 在 <strong>SpacemiT K3 (RISC-V)</strong> 跑出 <strong>2.10 ms (476.2 Hz · 较 SONIC 快 8.1×)</strong> 且 6 项非舞蹈高动态动作 <strong>6/6 全通（K3 70.3mm vs A100 70.6mm）</strong>，共 29 支闭环物理视频支持一键导出 MP4</span>
         <span class="hero-g1-links">
+          <a href="#sec-k3-supermimic">K3 vs A100 实测 ↓</a>
           <a href="#sec-g1-wbc">在线播放视频 ↓</a>
           <a href="g1-wbc-bench.html">独立技术报告页 ↗</a>
         </span>
@@ -1952,9 +1953,9 @@
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/stunts/04_dyn_extreme_airborne_flip_sim.jpg?v=5" data-vid-id="dyn_airborne_flip" data-mp4="assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4">
-            <source src="assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.mp4?v=5" type='video/mp4; codecs="avc1.4D401F"' />
-            <source src="assets/supermimic_sonic/videos/stunts/04_dyn_extreme_airborne_flip_sim.webm?v=5" type='video/webm; codecs="vp9"' />
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=6" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=6" type='video/mp4; codecs="avc1.4D401F"' />
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=6" type='video/webm; codecs="vp9"' />
           </video>
         </div>
         <div class="g1-cinema-meta">
@@ -1973,6 +1974,49 @@
           <div class="g1-telem-box" id="g1-cinema-telem"></div>
         </div>
       </div>
+    </div>
+
+    <!-- Dedicated SpacemiT K3 (RISC-V) vs NVIDIA A100 Non-Dance Closed-Loop Showcase -->
+    <div class="card lg-surface" id="sec-k3-supermimic">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-kicker">SpacemiT K3 (RISC-V X100 + IME/RVV 1.0) · Native MuJoCo 3.5.0 Closed-Loop Verification</div>
+          <div class="card-title">SpacemiT K3 实机端侧部署：SuperMimic（K3 实机闭环 vs A100 基线闭环 · 6 项非舞蹈高动态同款）</div>
+          <div class="sub">将本次训练产出的 <code>8.89M</code> SuperMimic 策略导出为单文件 FP32 ONNX（<code>33.9 MiB</code>，PyTorch vs ORT 误差 <code>2.86e-6</code>），直接部署至 <strong>SpacemiT K3 开发板</strong>（<code>ONNX Runtime 1.24.2 + SpaceMITExecutionProvider</code> + 板载 <code>MuJoCo 3.5.0</code> 物理求解器），在 6 项非舞蹈高动态/CMU/特技同款动作上原生跑完完整闭环仿真并与云端 NVIDIA A100 同屏逐帧对照。</div>
+        </div>
+        <button type="button" id="k3-batch-export-mp4" class="g1-batch-mp4-btn">⬇ 批量导出 6 支 K3 vs A100 MP4</button>
+      </div>
+
+      <div class="k3-kpi-strip">
+        <div class="k3-kpi-box">
+          <div class="kpi-label">K3 策略推理延时 (8T X100 IME)</div>
+          <div class="kpi-val" style="color:var(--k3)">2.10<span class="kpi-unit">ms</span></div>
+          <div class="kpi-note">476.2 Hz · P99 2.18 ms (抖动 0.08ms) · 较同板 SONIC v1.1 (16.94ms) <strong>快 8.1×</strong></div>
+        </div>
+        <div class="k3-kpi-box is-ok">
+          <div class="kpi-label">K3 单核 X100 实时能力 (1T)</div>
+          <div class="kpi-val" style="color:var(--ok)">5.92<span class="kpi-unit">ms</span></div>
+          <div class="kpi-note">168.7 Hz · 单核即可达到 50Hz (20ms) 预算 <strong>3.4× 余量</strong> · 全程 0.00% 超时</div>
+        </div>
+        <div class="k3-kpi-box is-a100">
+          <div class="kpi-label">K3 vs A100 跨芯闭环精度 (6/6)</div>
+          <div class="kpi-val" style="color:var(--a100)">70.3<span class="kpi-unit">mm</span></div>
+          <div class="kpi-note">对比 A100 70.6 mm (Δ = <strong>-0.3 mm</strong>) · 动作输出余弦相似度 <strong>0.9999999</strong></div>
+        </div>
+        <div class="k3-kpi-box">
+          <div class="kpi-label">K3 板端内存 &amp; 物理+策略总耗时</div>
+          <div class="kpi-val">173.8<span class="kpi-unit">MiB</span></div>
+          <div class="kpi-note">内存仅为 SONIC (922.6 MiB) 的 <strong>1/5.3</strong> · 含 200Hz MuJoCo 物理总计 3.24 ms/拍</div>
+        </div>
+      </div>
+
+      <div class="k3-chart-wrap">
+        <div class="chart-plane">
+          <svg id="chart-k3-supermimic" class="vchart wide" viewBox="0 0 1040 310" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+
+      <div class="g1-video-grid" id="k3-video-grid"></div>
     </div>
 
     <!-- 23-Video Inline Playable Gallery -->
@@ -3886,6 +3930,6 @@ document.getElementById("btn-export").addEventListener("click", () => {
 
 renderMainTable();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=5"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=6"></script>
 </body>
 </html>
