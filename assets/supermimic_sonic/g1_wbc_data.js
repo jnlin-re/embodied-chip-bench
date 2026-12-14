@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const MEDIA_VER = "?v=7";
+  const MEDIA_VER = "?v=8";
 
   // Probe actual browser / Electron WebView codec decoders synchronously
   const _probe = document.createElement("video");

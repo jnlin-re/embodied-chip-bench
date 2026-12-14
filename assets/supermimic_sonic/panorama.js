@@ -1,6 +1,6 @@
 /* =========================================================================
-   EMBODIEDCHIPBENCH · INTERACTIVE PANORAMA MAP & 13-MODEL MATRIX (v7)
-   3 Hardware Platforms × 4 Full-Stack Tiers × 13 Models × 6 Metric Axes
+   EMBODIEDCHIPBENCH · INTERACTIVE PANORAMA MAP & 12-MODEL MATRIX (v8)
+   3 Hardware Platforms × 4 Full-Stack Tiers × 12 Models (3 per Tier) × 6 Metrics
    ========================================================================= */
 (function () {
   "use strict";
@@ -102,7 +102,7 @@
       jumpHref: "#sec-official", jumpLabel: "看违约 ↓", jumpK3: false
     },
 
-    // L4 · Humanoid Whole-Body Control (4, including SuperMimic!)
+    // L4 · Humanoid Whole-Body Control (3: Heavy Foundation + Agile RL + Classical MPC)
     {
       id: "L4-1", tier: 4, tierLabel: "L4 · 全身运控",
       name: "NVIDIA GEAR-SONIC v1.1", params: "49.7M · Enc+Dec ONNX",
@@ -114,14 +114,14 @@
       jumpHref: "#sec-g1-wbc", jumpLabel: "看对比 ↓", jumpK3: false
     },
     {
-      id: "L4-2", tier: 4, tierLabel: "L4 · 全身运控",
-      name: "Unitree RL Gym G1", params: "0.036M · 12-DoF TorchScript",
-      dataset: "g1.yaml 60.0s 闭环行走",
-      metrics: ["60s 行走里程 (m)", "最小骨盆高度", "Roll/Pitch", "50Hz P99"],
-      a100Main: "0.141 ms (6,761 Hz)", a100Sub: "60s 稳走 25.2596 m · z_min 0.7626 m",
-      k3Status: "ok", k3Badge: "实时达标", k3Main: "0.409 ms (2,312 Hz)", k3Sub: "25.2596 m (Δ0.0000m 零差) · 0% 超期",
-      agxBadge: "TorchScript 就绪", agxSub: "预估 ~0.3 GiB · 全速",
-      jumpHref: "#sec-systems", jumpLabel: "看实时 ↓", jumpK3: false
+      id: "L4-2", tier: 4, tierLabel: "L4 · 全身运控", spotlight: true,
+      name: "SuperMimic (单卡A100 4h 微调)", params: "8.89M · 世界模型 BPTT ONNX",
+      dataset: "19 项热舞/特技/CMU + K3 6 项非舞蹈闭环",
+      metrics: ["14-Body MPJPE (mm)", "峰值真滞空 (cm)", "跨芯 cos", "50Hz 超时率"],
+      a100Main: "0.189 ms (5,288 Hz)", a100Sub: "18/19 完赛 (66.0mm) · 峰值真滞空 101.7cm",
+      k3Status: "ok", k3Badge: "476.2 Hz 强实时", k3Main: "2.10 ms (8T) · 5.92 ms (1T)", k3Sub: "6/6 通 (70.3 vs 70.6mm) · 滞空 99.9cm · 快SONIC 8.1×",
+      agxBadge: "TRT/ORT 就绪", agxSub: "33.9 MiB ONNX · 极速部署",
+      jumpHref: "#sec-k3-supermimic", jumpLabel: "看 K3 视频 ↓", jumpK3: true
     },
     {
       id: "L4-3", tier: 4, tierLabel: "L4 · 全身运控",
@@ -132,16 +132,6 @@
       k3Status: "ok", k3Badge: "MPC/QP 达标", k3Main: "QP 0.84ms · MPC 3.76ms", k3Sub: "15s 4.8784 m · Eigen 消融快 32.3×",
       agxBadge: "C++17 arm64", agxSub: "预估 ~0.35 GiB · 全速",
       jumpHref: "#sec-systems", jumpLabel: "看消融 ↓", jumpK3: false
-    },
-    {
-      id: "L4-4", tier: 4, tierLabel: "L4 · 全身运控", spotlight: true,
-      name: "SuperMimic (单卡A100 4h 微调)", params: "8.89M · 世界模型 BPTT ONNX",
-      dataset: "19 项热舞/特技/CMU + K3 6 项非舞蹈闭环",
-      metrics: ["14-Body MPJPE (mm)", "峰值真滞空 (cm)", "跨芯 cos", "50Hz 超时率"],
-      a100Main: "0.189 ms (5,288 Hz)", a100Sub: "18/19 完赛 (66.0mm) · 峰值真滞空 101.7cm",
-      k3Status: "ok", k3Badge: "476.2 Hz 强实时", k3Main: "2.10 ms (8T) · 5.92 ms (1T)", k3Sub: "6/6 通 (70.3 vs 70.6mm) · 滞空 99.9cm · 快SONIC 8.1×",
-      agxBadge: "TRT/ORT 就绪", agxSub: "33.9 MiB ONNX · 极速部署",
-      jumpHref: "#sec-k3-supermimic", jumpLabel: "看 K3 视频 ↓", jumpK3: true
     }
   ];
 
@@ -150,7 +140,7 @@
     if (!svg) return;
 
     const W = 1120;
-    const H = 378;
+    const H = 366;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
     const statusStyle = {
@@ -164,7 +154,7 @@
       { t: 1, title: "L1 · 3D 视觉重建", sub: "3 个模型 · ETH3D / HiRoom", col: "var(--a100)" },
       { t: 2, title: "L2 · VLA 具身大脑", sub: "3 个模型 · LIBERO / RoboTwin", col: "var(--a100)" },
       { t: 3, title: "L3 · 逆解与安全控制", sub: "3 个模型 · OpenArm / PyBullet", col: "var(--ok)" },
-      { t: 4, title: "L4 · 人形全身运控", sub: "4 个模型 · MuJoCo / 宇树 G1", col: "var(--k3)" }
+      { t: 4, title: "L4 · 人形全身运控", sub: "3 个模型 · MuJoCo / 宇树 G1", col: "var(--k3)" }
     ];
 
     let out = "";
@@ -175,27 +165,27 @@
 
     // Top Header Bar
     out += `<rect x="${colX.tier}" y="8" width="${colW.tier}" height="32" rx="8" fill="var(--surface-tint)" stroke="var(--hairline)" />`;
-    out += `<text x="${colX.tier + 12}" y="28" fill="var(--fg)" font-size="11.4" font-weight="700">4 层具身全栈 (13 模型)</text>`;
+    out += `<text x="${colX.tier + 12}" y="28" fill="var(--fg)" font-size="11.4" font-weight="700">4 层具身全栈 (12 模型)</text>`;
 
     out += `<rect x="${colX.a100}" y="8" width="${colW.a100}" height="32" rx="8" fill="var(--a100-soft)" stroke="var(--a100-bdr)" />`;
     out += `<circle cx="${colX.a100 + 16}" cy="24" r="4" fill="var(--a100)" />`;
-    out += `<text x="${colX.a100 + 27}" y="28" fill="var(--a100)" font-size="11.4" font-weight="700">NVIDIA A100 + EPYC · 13/13 实测全通</text>`;
+    out += `<text x="${colX.a100 + 27}" y="28" fill="var(--a100)" font-size="11.4" font-weight="700">NVIDIA A100 + EPYC · 12/12 实测全通</text>`;
 
     out += `<rect x="${colX.k3}" y="8" width="${colW.k3}" height="32" rx="8" fill="var(--k3-soft)" stroke="var(--k3-bdr)" />`;
     out += `<polygon points="${colX.k3 + 16},19 ${colX.k3 + 21},28 ${colX.k3 + 11},28" fill="var(--k3)" />`;
-    out += `<text x="${colX.k3 + 28}" y="28" fill="var(--k3)" font-size="11.4" font-weight="700">SpacemiT K3 · 6 实时 / 3 离线 / 4 受限</text>`;
+    out += `<text x="${colX.k3 + 28}" y="28" fill="var(--k3)" font-size="11.4" font-weight="700">SpacemiT K3 · 5 实时 / 3 离线 / 4 受限</text>`;
 
     out += `<rect x="${colX.agx}" y="8" width="${colW.agx}" height="32" rx="8" fill="var(--agx-soft)" stroke="var(--agx-bdr)" stroke-dasharray="4 2" />`;
-    out += `<text x="${colX.agx + 14}" y="28" fill="var(--agx)" font-size="11.4" font-weight="700">Jetson AGX · 13/13 套件就绪</text>`;
+    out += `<text x="${colX.agx + 14}" y="28" fill="var(--agx)" font-size="11.4" font-weight="700">Jetson AGX · 12/12 套件就绪</text>`;
 
     // Real-time boundary highlight box around K3 L3+L4
-    out += `<rect x="${colX.k3 - 5}" y="202" width="${colW.k3 + 10}" height="166" rx="12" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.72" />`;
+    out += `<rect x="${colX.k3 - 5}" y="202" width="${colW.k3 + 10}" height="156" rx="12" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.72" />`;
     out += `<rect x="${colX.k3 + colW.k3 - 134}" y="193" width="132" height="17" rx="8" fill="var(--ok)" />`;
     out += `<text x="${colX.k3 + colW.k3 - 68}" y="204.5" text-anchor="middle" fill="#ffffff" font-family="var(--mono)" font-size="9.2" font-weight="700">K3 端侧实时小脑优势区</text>`;
 
-    // Row positions (L1, L2, L3 have 3 items; L4 has 4 items)
+    // Row positions (symmetric 4 tiers × 3 models = 12)
     const rowY = [52, 128, 210, 286];
-    const rowH = [66, 66, 66, 76];
+    const rowH = [66, 66, 66, 66];
 
     tiers.forEach((tr, ti) => {
       const y = rowY[ti];
@@ -237,20 +227,18 @@
             .replace("PolicyIK (3 Seeds)", "PolicyIK")
             .replace("Stanford OSCBF", "OSCBF")
             .replace("NVIDIA GEAR-SONIC v1.1", "SONIC 49.7M")
-            .replace("Unitree RL Gym G1", "G1 Gym")
             .replace("OpenLoong MPC + QP-WBC", "OpenLoong")
             .replace("SuperMimic (单卡A100 4h 微调)", "SuperMimic ★");
 
           if (mode === "a100") {
             st = statusStyle.ok;
             line1 = shortTitle;
-            line2 = m.a100Main.split(" (")[0];
+            line2 = m.id === "L4-3" ? "0.54 / 0.89 ms" : m.a100Main.split(" (")[0];
           } else if (mode === "k3") {
             st = statusStyle[m.k3Status];
             line1 = shortTitle;
-            if (m.id === "L4-4") line2 = "2.10ms · 476Hz";
+            if (m.id === "L4-2") line2 = "2.10ms · 476Hz";
             else if (m.id === "L4-1") line2 = "11.98ms · 83Hz";
-            else if (m.id === "L4-2") line2 = "0.41ms · 2.3kHz";
             else if (m.id === "L4-3") line2 = "QP 0.84/MPC 3.8";
             else if (m.id === "L3-1") line2 = "0.59ms · 1.6kHz";
             else if (m.id === "L3-2") line2 = "0.64ms · 1.4kHz";
@@ -262,7 +250,7 @@
             line2 = m.agxBadge.replace(" 就绪", "");
           }
 
-          const isStar = m.id === "L4-4" && mode === "k3";
+          const isStar = m.id === "L4-2" && mode === "k3";
           out += `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="6" fill="${st.fill}" stroke="${isStar ? "var(--k3)" : st.stroke}" stroke-width="${isStar ? "1.6" : "1"}" />`;
           out += `<text x="${(cx + 6).toFixed(1)}" y="${(cy + (rows === 2 ? 12 : 20)).toFixed(1)}" fill="var(--fg)" font-size="${rows === 2 ? "9.5" : "9.8"}" font-weight="700">${line1}</text>`;
           out += `<text x="${(cx + 6).toFixed(1)}" y="${(cy + (rows === 2 ? 24 : 38)).toFixed(1)}" fill="${st.text}" font-family="var(--mono)" font-size="${rows === 2 ? "8.8" : "9.1"}" font-weight="680">${line2}</text>`;

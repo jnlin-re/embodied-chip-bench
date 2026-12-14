@@ -1141,8 +1141,8 @@
     .swipe-hint { display: block; }
   }
 </style>
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=7" />
-<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=7" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=8" />
+<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=8" />
 </head>
 <body>
 
@@ -1222,20 +1222,20 @@
   <!-- ==================== EDITORIAL HERO (v7 STREAMLINED) ==================== -->
   <section class="hero hero-v7 lg-surface" id="sec-overview" style="scroll-margin-top:88px;">
     <div>
-      <div class="hero-kicker">EMBODIEDCHIPBENCH · 3 PLATFORMS · 4 TIERS · 13 MODELS · 6 METRIC AXES</div>
+      <div class="hero-kicker">EMBODIEDCHIPBENCH · 3 PLATFORMS · 4 TIERS · 12 MODELS · 6 METRIC AXES</div>
       <h1>具身智能跨芯全栈评测全景<span>NVIDIA A100+EPYC · SpacemiT K3 (RISC-V) · Jetson AGX</span></h1>
       <p class="hero-lead">
-        基于未改动上游数据集、官方权重与单卡 A100 4h 微调 <strong>SuperMimic</strong>，对验云端服务器 <strong>NVIDIA A100 80GB + EPYC 9554</strong>、国产 RISC-V 芯片 <strong>SpacemiT K3</strong> 与端侧统一内存平台 <strong>Jetson AGX（Orin / Thor · 套件就绪）</strong>。实测定位三端真实边界：K3 端侧可独立扛起 L3/L4 <strong>6 大高频实时运控模型</strong>（其中 <code>SuperMimic</code> 实机达 <strong><code>2.10 ms / 476.2 Hz</code></strong>，较同板 SONIC 快 <code>8.1×</code>）；L1/L2 3D 视觉与十亿级 VLA 受 <code>21.23 GB/s</code> 带宽与 <code>15.6 GiB</code> 内存限制，需交由高带宽 GPU 或 Jetson AGX 协同承载。
+        基于未改动上游数据集、官方权重与单卡 A100 4h 微调 <strong>SuperMimic（L4-2）</strong>，对验云端服务器 <strong>NVIDIA A100 80GB + EPYC 9554</strong>、国产 RISC-V 芯片 <strong>SpacemiT K3</strong> 与端侧统一内存平台 <strong>Jetson AGX（Orin / Thor · 套件就绪）</strong>。全栈采用严格对称的 <strong>4 层 × 3 模型 = 12 项</strong> 架构，实测定位三端真实边界：K3 端侧可独立扛起 L3/L4 <strong>5 大高频实时运控模型</strong>（其中 <code>SuperMimic</code> 实机达 <strong><code>2.10 ms / 476.2 Hz</code></strong>，较同板 SONIC 快 <code>8.1×</code>）；L1/L2 3D 视觉与十亿级 VLA 受 <code>21.23 GB/s</code> 带宽与 <code>15.6 GiB</code> 内存限制，需交由高带宽 GPU 或 Jetson AGX 协同承载。
       </p>
       <div class="hero-cta-row">
-        <a class="hero-btn primary" href="#sec-panorama">浏览 3 平台 × 13 模型全景图 ↓</a>
+        <a class="hero-btn primary" href="#sec-panorama">浏览 3 平台 × 12 模型全景图 ↓</a>
         <a class="hero-btn k3-accent" href="#sec-k3-supermimic">看 K3 vs A100 实机对比视频 ↓</a>
         <a class="hero-btn ghost" href="g1-wbc-bench.html">独立 G1 技术报告专页 ↗</a>
       </div>
       <div class="hero-meta-row">
-        <span class="hero-meta-item"><span class="sq-mark"></span>Schema v2.0 校验 58/58 + K3 闭环遥测</span>
-        <span class="hero-meta-item"><span class="dot-mark" style="background:var(--a100)"></span>A100+EPYC：13/13 实测全通</span>
-        <span class="hero-meta-item"><span class="tri-mark"></span>SpacemiT K3：6 实时 · 3 离线 · 4 受限</span>
+        <span class="hero-meta-item"><span class="sq-mark"></span>Schema v2.0 校验 + K3 闭环遥测</span>
+        <span class="hero-meta-item"><span class="dot-mark" style="background:var(--a100)"></span>A100+EPYC：12/12 实测全通</span>
+        <span class="hero-meta-item"><span class="tri-mark"></span>SpacemiT K3：5 实时 · 3 离线 · 4 受限</span>
         <span class="hero-meta-item"><span class="agx-mark"></span>Jetson AGX：run_agx.sh 就绪</span>
       </div>
     </div>
@@ -1249,8 +1249,8 @@
         </div>
         <div class="hero-stat-card tone-ok">
           <div class="hs-k">Full-Stack Models</div>
-          <div class="hs-v" style="color:var(--ok)">13<small>个模型 / 4 层</small></div>
-          <div class="hs-s">L1 视觉 <strong>3</strong> · L2 VLA <strong>3</strong> · L3 逆解/安全 <strong>3</strong> · L4 人形运控 <strong>4</strong>（含 SuperMimic）</div>
+          <div class="hs-v" style="color:var(--ok)">12<small>个模型 / 4 层</small></div>
+          <div class="hs-s">L1 视觉 <strong>3</strong> · L2 VLA <strong>3</strong> · L3 逆解/安全 <strong>3</strong> · L4 人形运控 <strong>3</strong>（SONIC / SuperMimic / OpenLoong）</div>
         </div>
         <div class="hero-stat-card tone-k3">
           <div class="hs-k">Metric Taxonomy</div>
@@ -1264,7 +1264,7 @@
         </div>
       </div>
       <div class="hero-quick-callout">
-        <strong>一语看清核心结论：</strong>跨芯精度几乎零漂移（双目 ΔEPE <code>0.0001 px</code> · SuperMimic ΔMPJPE <code>-0.3 mm</code> · G1 60s 行走 <code>Δ0.0000 m</code>）；异构分工由 <strong><code>80.1×</code> 内存带宽差</strong>决定——<strong>A100 / AGX 做大脑与视觉，K3 独立扛下高频小脑</strong>。
+        <strong>一语看清核心结论：</strong>跨芯精度几乎零漂移（双目 ΔEPE <code>0.0001 px</code> · SuperMimic 6/6 闭环 ΔMPJPE <code>-0.3 mm</code>、真滞空 <code>99.9 cm</code>）；异构分工由 <strong><code>80.1×</code> 内存带宽差</strong>决定——<strong>A100 / AGX 做大脑与视觉，K3 独立扛下高频小脑</strong>。
       </div>
     </div>
   </section>
@@ -1276,7 +1276,7 @@
         <div class="card-title-wrap">
           <div class="card-kicker">Section 00 · Benchmark Panorama — Devices × Models × Metrics</div>
           <div class="card-title" style="font-size:18px;">具身智能跨芯评测全景图：多少设备、多少模型、用了什么指标</div>
-          <div class="sub">一屏总览全部 <strong>3 大异构设备</strong>、<strong>4 层全栈 13 个模型</strong>在各平台上的真实运行状态（实时达标 / 离线等价 / 物理或生态受限 / AGX 就绪）以及所采用的 <strong>6 大核心指标体系</strong>；点击表格任意行的跳转按钮可直达对应深度图表或实机视频。</div>
+          <div class="sub">一屏总览全部 <strong>3 大异构设备</strong>、<strong>4 层 × 3 模型 = 12 项全栈算法</strong>在各平台上的真实运行状态（实时达标 / 离线等价 / 物理或生态受限 / AGX 就绪）以及所采用的 <strong>6 大核心指标体系</strong>；点击表格任意行的跳转按钮可直达对应深度图表或实机视频。</div>
         </div>
       </div>
 
@@ -1288,20 +1288,20 @@
               <div class="pano-dev-name">01 · NVIDIA A100 80GB + EPYC 9554</div>
               <div class="pano-dev-role">云端全栈黄金基线 &amp; 训练底座</div>
             </div>
-            <span class="status-pill st-ok">已实测 · 13/13 全通</span>
+            <span class="status-pill st-ok">已实测 · 12/12 全通</span>
           </div>
           <div class="pano-dev-specs">
             <div class="pano-spec-pill"><b>实测带宽 / 算力</b>HBM 1,699.4 GB/s · 278 TF</div>
             <div class="pano-spec-pill"><b>主机内存 / 功耗</b>Host 118.8 GB/s · NVML W/J</div>
-            <div class="pano-spec-pill"><b>验证记录数</b>37 条 Schema v2 + G1 19 项</div>
+            <div class="pano-spec-pill"><b>验证记录数</b>Schema v2 全栈 + G1 19 项</div>
             <div class="pano-spec-pill"><b>核心角色</b>L1/L2 全速 + L3/L4 基线</div>
           </div>
           <div>
             <div class="pano-cov-bar">
-              <div class="pano-cov-seg" style="width:100%;background:var(--ok);" title="13/13 全部实测通过"></div>
+              <div class="pano-cov-seg" style="width:100%;background:var(--ok);" title="12/12 全部实测通过"></div>
             </div>
             <div class="pano-cov-meta" style="margin-top:5px;">
-              <span style="color:var(--ok);font-weight:700;">13/13 全部跑通</span>
+              <span style="color:var(--ok);font-weight:700;">12/12 全部跑通</span>
               <span>覆盖 15 项 NVML 实测功耗与能耗</span>
             </div>
           </div>
@@ -1313,22 +1313,22 @@
               <div class="pano-dev-name">02 · SpacemiT K3 Pico ITX (RISC-V)</div>
               <div class="pano-dev-role">国产 RVA23 端侧实时小脑实机</div>
             </div>
-            <span class="status-pill st-a100">已实测 · 9 可跑 / 4 诊断</span>
+            <span class="status-pill st-a100">已实测 · 8 可跑 / 4 诊断</span>
           </div>
           <div class="pano-dev-specs">
             <div class="pano-spec-pill"><b>异构核心架构</b>8×X100@2.4G + 8×A100@2.0G</div>
             <div class="pano-spec-pill"><b>实测带宽 / 内存</b>LPDDR5 21.23 GB/s · 15.6 GiB</div>
-            <div class="pano-spec-pill"><b>验证记录数</b>21 条 Schema v2 + SuperMimic 6项</div>
+            <div class="pano-spec-pill"><b>验证记录数</b>Schema v2 + SuperMimic 6 项闭环</div>
             <div class="pano-spec-pill"><b>旗舰实测</b>SuperMimic 2.10ms (476.2Hz)</div>
           </div>
           <div>
             <div class="pano-cov-bar">
-              <div class="pano-cov-seg" style="width:46.2%;background:var(--ok);" title="6 项实时达标"></div>
-              <div class="pano-cov-seg" style="width:23.1%;background:var(--warn);" title="3 项离线等价"></div>
-              <div class="pano-cov-seg" style="width:30.7%;background:var(--err);" title="4 项 OOM/算力/生态受限"></div>
+              <div class="pano-cov-seg" style="width:41.7%;background:var(--ok);" title="5 项实时达标"></div>
+              <div class="pano-cov-seg" style="width:25.0%;background:var(--warn);" title="3 项离线等价"></div>
+              <div class="pano-cov-seg" style="width:33.3%;background:var(--err);" title="4 项 OOM/算力/生态受限"></div>
             </div>
             <div class="pano-cov-meta" style="margin-top:5px;">
-              <span style="color:var(--ok);font-weight:700;">6 实时达标</span>
+              <span style="color:var(--ok);font-weight:700;">5 实时达标</span>
               <span style="color:var(--warn);font-weight:700;">3 离线等价</span>
               <span style="color:var(--err);font-weight:700;">4 物理/生态受限</span>
             </div>
@@ -1341,7 +1341,7 @@
               <div class="pano-dev-name">03 · NVIDIA Jetson AGX (Orin / Thor)</div>
               <div class="pano-dev-role">端侧统一内存大脑靶机（待硬件就位）</div>
             </div>
-            <span class="status-pill st-agx">套件就绪 · 13/13 规划</span>
+            <span class="status-pill st-agx">套件就绪 · 12/12 规划</span>
           </div>
           <div class="pano-dev-specs">
             <div class="pano-spec-pill"><b>统一内存池</b>Orin 32G(28G) / 64G · Thor 128G</div>
@@ -1351,10 +1351,10 @@
           </div>
           <div>
             <div class="pano-cov-bar">
-              <div class="pano-cov-seg" style="width:100%;background:var(--agx);opacity:0.75;" title="13/13 套件就绪"></div>
+              <div class="pano-cov-seg" style="width:100%;background:var(--agx);opacity:0.75;" title="12/12 套件就绪"></div>
             </div>
             <div class="pano-cov-meta" style="margin-top:5px;">
-              <span style="color:var(--agx);font-weight:700;">13/13 脚本与 Schema v2 就绪</span>
+              <span style="color:var(--agx);font-weight:700;">12/12 脚本与 Schema v2 就绪</span>
               <span>Orin 32G 可装 LingBot BF16 (26.5G)</span>
             </div>
           </div>
@@ -1364,7 +1364,7 @@
       <!-- B. Full-Width Visual Panorama Map SVG -->
       <div class="pano-svg-card">
         <div class="pano-svg-head">
-          <div class="pano-svg-title">FIG. 00 · 一图看懂：3 大平台 × 4 层全栈 × 13 模型能力边界全景图</div>
+          <div class="pano-svg-title">FIG. 00 · 一图看懂：3 大平台 × 4 层全栈 × 12 模型能力边界全景图</div>
           <div class="pano-legend-row">
             <span class="pano-leg-dot"><i style="background:var(--ok)"></i>实时达标 / 全通</span>
             <span class="pano-leg-dot"><i style="background:var(--warn)"></i>离线等价（精度一致、延时超实时）</span>
@@ -1373,22 +1373,22 @@
           </div>
         </div>
         <div class="chart-plane">
-          <svg id="svg-panorama-map" class="vchart wide" viewBox="0 0 1120 378" preserveAspectRatio="xMidYMid meet" aria-label="3大平台×4层×13模型能力边界全景图"></svg>
+          <svg id="svg-panorama-map" class="vchart wide" viewBox="0 0 1120 366" preserveAspectRatio="xMidYMid meet" aria-label="3大平台×4层×12模型能力边界全景图"></svg>
         </div>
       </div>
 
-      <!-- C. Interactive Filterable 13-Model × 3-Device × Metrics Matrix -->
+      <!-- C. Interactive Filterable 12-Model × 3-Device × Metrics Matrix -->
       <div class="pano-toolbar">
         <div class="glass-seg" id="pano-filter-seg">
-          <button type="button" class="seg-btn active" data-panofilter="all">全部 13 模型</button>
+          <button type="button" class="seg-btn active" data-panofilter="all">全部 12 模型</button>
           <button type="button" class="seg-btn" data-panofilter="1">L1 3D视觉 (3)</button>
           <button type="button" class="seg-btn" data-panofilter="2">L2 VLA大脑 (3)</button>
           <button type="button" class="seg-btn" data-panofilter="3">L3 逆解安全 (3)</button>
-          <button type="button" class="seg-btn" data-panofilter="4">L4 全身运控 (4)</button>
-          <button type="button" class="seg-btn" data-panofilter="k3_ok">仅看 K3 实时达标 (6)</button>
+          <button type="button" class="seg-btn" data-panofilter="4">L4 全身运控 (3)</button>
+          <button type="button" class="seg-btn" data-panofilter="k3_ok">仅看 K3 实时达标 (5)</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="mono" id="pano-match-count" style="font-size:11px;color:var(--fg-muted);">显示 13 / 13 个模型</span>
+          <span class="mono" id="pano-match-count" style="font-size:11px;color:var(--fg-muted);">显示 12 / 12 个模型</span>
           <input class="search-input" id="pano-search" type="search" placeholder="筛选模型、数据集、指标（如 MPJPE、LIBERO、SuperMimic）..." />
         </div>
       </div>
@@ -1397,7 +1397,7 @@
         <table class="pano-table">
           <thead>
             <tr>
-              <th style="width:21%">层级与模型 (13 项)</th>
+              <th style="width:21%">层级与模型 (12 项)</th>
               <th style="width:22%">官方数据集与核心评测指标</th>
               <th style="width:19%">NVIDIA A100 + EPYC 实测</th>
               <th style="width:22%">SpacemiT K3 (RISC-V) 实测</th>
@@ -1412,7 +1412,7 @@
       <!-- D. 6-Dimension Metrics Taxonomy ("用了什么指标") -->
       <div style="margin-top:22px;">
         <div class="card-kicker" style="margin-bottom:4px;">Evaluation Metrics Taxonomy · 全栈 6 大核心评测指标体系</div>
-        <div style="font-size:13.8px;font-weight:720;color:var(--fg);">全部 13 个模型统一按 6 维工程指标体系采集与校验（Schema v2.0 零代理、零静默替换）</div>
+        <div style="font-size:13.8px;font-weight:720;color:var(--fg);">全部 12 个模型统一按 6 维工程指标体系采集与校验（Schema v2.0 零代理、零静默替换）</div>
         <div class="pano-metrics-grid">
           <div class="pano-metric-card">
             <div class="pano-mc-head"><span class="pano-mc-idx">METRIC 01 · ACCURACY &amp; PHYSICS</span></div>
@@ -1451,7 +1451,7 @@
               <span class="pano-metric-chip">Cosine Sim (0.9999999)</span>
               <span class="pano-metric-chip">ΔEPE (0.0001 px)</span>
               <span class="pano-metric-chip">ΔMPJPE (-0.3 mm)</span>
-              <span class="pano-metric-chip">60s 行走 Δ0.0000m</span>
+              <span class="pano-metric-chip">6/6 高动态闭环稳落</span>
             </div>
           </div>
 
@@ -1813,8 +1813,8 @@
       <div class="brief-grid">
         <div class="brief-col">
           <div class="brief-idx" style="color:var(--ok)">01 · 运控与逆解实测边界</div>
-          <h3>K3 闭环精度对齐 A100，8T IME2 达 83.5 Hz</h3>
-          <p><code>Pink daqp</code>（<code>0.590 ms</code>，较 EPYC 慢 <code>5.67×</code>，<code>66.92%</code> 零失败）、<code>PolicyIK</code>（<code>0.637 ms</code>，12,360 回合差 <code>0.02 mm</code>）与 <code>Unitree G1</code>（<code>0.409 ms</code>，60s <code>25.2596 m</code> 零差）单核达标；<code>SONIC</code> 经 8T IME2 提至 <code>11.98 ms</code>（<code>83.5 Hz</code>，<code>MPJPE_pa 22.48 mm</code> 齐平）；<code>OpenLoong</code> 纯 QP（<code>0.843 ms</code>）与 200Hz MPC（<code>3.764 ms</code>）达标，完整 1kHz WBC 拍为 <code>2.276 ms</code>（<code>416 Hz</code>）。</p>
+          <h3>K3 闭环精度对齐 A100，SuperMimic 达 476.2 Hz</h3>
+          <p><code>Pink daqp</code>（<code>0.590 ms</code>，较 EPYC 慢 <code>5.67×</code>，<code>66.92%</code> 零失败）与 <code>PolicyIK</code>（<code>0.637 ms</code>，12,360 回合差 <code>0.02 mm</code>）单核千赫兹达标；L4 人形运控三档梯队全面跑通——<code>L4-2 SuperMimic (8.89M)</code> 8T IME 实测 <code>2.10 ms</code>（<code>476.2 Hz</code>，1T <code>5.92 ms</code>，6/6 非舞蹈闭环 <code>70.3 vs 70.6 mm</code>、滞空 <code>99.9 cm</code>），较同板重型 <code>L4-1 SONIC (49.7M)</code>（8T <code>11.98 ms / 83.5 Hz</code>、闭环 <code>16.94 ms</code>）快 <code>8.1×</code>；<code>L4-3 OpenLoong</code> 纯 QP（<code>0.843 ms</code>）与 200Hz MPC（<code>3.764 ms</code>）达标，完整 1kHz WBC 拍为 <code>2.276 ms</code>（<code>416 Hz</code>）。</p>
         </div>
 
         <div class="brief-col">
@@ -1845,9 +1845,9 @@
             <span class="finding-cat">01 · Cache Residency &amp; Active-Set QP</span>
             <span class="finding-toggle" aria-hidden="true"></span>
           </div>
-          <h4>百 KB 运控工作集常驻 L1/L2 缓存；DAQP 较 ProxQP 提升 7.99 个百分点且零求解失败</h4>
-          <p class="finding-lead">小矩阵逆解与轻量策略不触及外部内存总线，求解器选型直接决定关节限位附近的收敛率。</p>
-          <p class="finding-detail"><code>L4-2 Unitree G1</code>（145.7 KB，<code>0.409 ms</code> vs EPYC <code>0.141 ms</code> = <code>2.91×</code>）、<code>L3-2 PolicyIK</code>（327 KB，<code>0.637 ms</code> vs <code>0.118 ms</code> = <code>5.41×</code>）与 <code>L3-1 Pink</code> 7×7 QP 完全驻留 X100 64 KB L1 / 4 MiB L2 缓存。同在 4,120 道官方题上，有效集求解器 <code>daqp</code> 双芯同获 <code>66.92%</code> Strict 成功率且 <code>qp_failures = 0</code>（<code>0.1041</code> vs <code>0.590 ms</code>，<code>5.67×</code>），而增广拉格朗日求解器 <code>proxqp</code> 出现 <code>17,322</code> 次迭代未收敛，成功率跌至 <code>58.93%</code>。此外 <code>L3-3 OSCBF</code>（EPYC <code>0.272 ms</code>）将 PyBullet 2,400 步违约从名义控制的 <code>2,061</code> 步（<code>min_h = -0.331</code>）压至 <code>0</code> 步。</p>
+          <h4>L3/L4 缓存与中量级 IME 甜点区显著胜出；DAQP 较 ProxQP 提升 7.99 个百分点且零求解失败</h4>
+          <p class="finding-lead">百 KB 逆解常驻 L1/L2 缓存，8.89M SuperMimic 在 K3 仅占 173.8 MiB 内存即达 476.2 Hz，与 49.7M SONIC 拉开 8.1× 带宽剪刀差。</p>
+          <p class="finding-detail"><code>L3-2 PolicyIK</code>（327 KB，<code>0.637 ms</code> vs EPYC <code>0.118 ms</code> = <code>5.41×</code>）与 <code>L3-1 Pink</code> 7×7 QP 完全驻留 X100 64 KB L1 / 4 MiB L2 缓存；中量级 <code>L4-2 SuperMimic</code>（<code>8.89M / 33.93 MiB</code> FP32 ONNX）在 K3 8T SpaceMIT EP 下仅 <code>2.10 ms</code>（P99 <code>2.18 ms</code>，<code>476.2 Hz</code>，RSS <code>173.8 MiB</code>），1T 单核亦仅 <code>5.92 ms</code>（<code>168.7 Hz</code>），6/6 高动态特技闭环 100% 稳落（<code>70.3 vs 70.6 mm</code>）。同在 OpenArm 4,120 道官方题上，有效集求解器 <code>daqp</code> 双芯同获 <code>66.92%</code> Strict 成功率且 <code>qp_failures = 0</code>（<code>0.1041</code> vs <code>0.590 ms</code>，<code>5.67×</code>），而增广拉格朗日求解器 <code>proxqp</code> 出现 <code>17,322</code> 次迭代未收敛，成功率跌至 <code>58.93%</code>。此外 <code>L3-3 OSCBF</code>（EPYC <code>0.272 ms</code>）将 PyBullet 2,400 步违约从名义控制的 <code>2,061</code> 步（<code>min_h = -0.331</code>）压至 <code>0</code> 步。</p>
         </div>
 
         <div class="finding">
@@ -2126,9 +2126,9 @@
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=7" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
-            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=7" type='video/mp4; codecs="avc1.4D401F"' />
-            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=7" type='video/webm; codecs="vp9"' />
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=8" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=8" type='video/mp4; codecs="avc1.4D401F"' />
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=8" type='video/webm; codecs="vp9"' />
           </video>
         </div>
         <div class="g1-cinema-meta">
@@ -2640,27 +2640,27 @@ const BENCH_DATA = {
       detail: "A100 CUDA P50 = 0.823 ms（88.7 W，0.137 J/步，7.29 Hz/W），MPJPE = 159.03 / 29.01 / 22.48 mm；EPYC 1T P50 = 6.275 ms（P99 8.766 ms，超期 0.20%），而 EPYC 4T 因线程争用令 P99 恶化至 40.809 ms（超期率 21.65%，放大 110×）。K3 SpaceMIT IME2 在 8T 下达 P50 = 11.98 ms / P99 = 12.19 ms（83.46 Hz，0% 超期），4T 13 条动捕闭环 P50 = 14.90 ms（0% 超期，MPJPE = 208.04 / 28.99 / 22.48 mm）；K3 FP32 CPU EP 测得 MPJPE = 160.55 / 28.97 / 22.33 mm，证明 +47.49 mm 全局漂移来自 IME2 FP16 舍入累积。"
     },
     {
-      id: "L4-2", tier: 4, shortName: "Unitree RL Gym G1", name: "Unitree RL Gym G1 (Official 60s)",
-      arch: "12-DoF TorchScript RL Policy", budgetMs: 20.0, targetHz: 50.0, budgetLabel: "50 Hz (20.0 ms)",
-      repo: "unitreerobotics/unitree_rl_gym", commit: "276801e4",
-      weights: "deploy/pre_train/g1/motion.pt (145.7 KB)", sha: "cf668f75b90d1abf...",
-      dataset: "g1.yaml 默认 60.0 s（2,950 计时拍）",
-      paperMain: "g1.yaml 60.0 s @ 50 Hz 稳走",
-      paperSub: "deploy_mujoco.py 默认配置\nsim_dt=0.002 s · cmd_vx=0.5 m/s",
-      deltaBadge: "25.2596 m 零偏差", deltaCls: "st-ok", deltaSub: "60.0 s 行走 Δ = 0.0000 m",
-      a100Ms: 0.1407, a100P99: 0.1880, a100Jitter: 0.047, a100AltMs: 0.0981, a100NumHz: 6761.3,
-      a100PowerW: null, a100EnergyJ: null, a100HzPerW: null, a100VramGib: null,
-      a100Hz: "闭环拍: 6,761 Hz（P50 0.141 / P99 0.188 ms）\n纯策略 9,690 Hz（0.098 ms · GPU=null）",
-      a100Acc: "60.0 s 行走 25.2596 m（100% 存活）\nz_min 0.7626 m · Roll/Pitch 4.06° / 1.11°",
-      k3Ms: 0.4091, k3P99: 0.9809, k3Jitter: 0.572, k3NumHz: 2312.1, k3TempC: 58.0, k3MemGib: 0.86,
-      k3Hz: "闭环拍: 2,312 Hz（P50 0.409 / P99 0.981 ms）\n纯策略 2,877 Hz（0.328 ms · 58.0°C）",
-      k3Acc: "60.0 s 行走 25.2596 m（Δ 0.0000 m）\nz_min 0.7626 m · Roll/Pitch 4.06° / 1.11°",
-      k3Status: "ok", k3Label: "50 Hz 达标", ratio: "2.91×",
-      agxPlan: "TorchScript", agxNote: "全速就绪 · 预估 0.3G", agxCls: "st-ok",
-      paretoAcc: 100.0, paretoK3Acc: 100.0, paretoNote: "g1.yaml 60.0 s 闭环行走 25.2596 m（双芯四位小数完全一致）",
-      a100File: "results_real/unitree_g1_cpu.closed_loop.telemetry_v2.json",
-      k3File: "results_k3/unitree_g1_k3.closed_loop.telemetry_v2.json",
-      detail: "严格统一测量范围（含观测构建 + TorchScript 前向 + 目标力矩计算）：EPYC 单核（cpu 72）闭环拍 P50 = 0.1407 ms（P99 0.1880 ms，开环纯策略 0.0981 ms），K3 单核（cpu 0）闭环拍 P50 = 0.4091 ms（P99 0.9809 ms，开环纯策略 0.3281 ms，延迟比 2.91×，0.0% 超期），60.0 s 行走里程同为 25.2596 m、z_min 同为 0.7626 m。"
+      id: "L4-2", tier: 4, shortName: "SuperMimic (4h微调)", name: "SuperMimic G1 (8.89M · 单卡A100 4h)",
+      arch: "29-DoF 世界模型 BPTT PPO (ONNX FP32)", budgetMs: 20.0, targetHz: 50.0, budgetLabel: "50 Hz (20.0 ms)",
+      repo: "BONES-SEED / SuperMimic (G1 29-DoF)", commit: "260k + 4h A100",
+      weights: "supermimic_g1_4h_fp32.onnx (33.93 MiB)", sha: "8,891,197 params · FP32",
+      dataset: "19 项热舞/特技/CMU + K3 6 项非舞蹈闭环",
+      paperMain: "50 Hz 高动态全身跟踪 · 真滞空",
+      paperSub: "原版 Table A.2 奖励 + 温和 DR\n200Hz 物理 / 50Hz 策略 (kp≈40)",
+      deltaBadge: "ΔMPJPE -0.3 mm", deltaCls: "st-ok", deltaSub: "K3 6/6 稳落 · cos 0.9999999",
+      a100Ms: 0.1885, a100P99: 0.2013, a100Jitter: 0.013, a100AltMs: null, a100NumHz: 5288.1,
+      a100PowerW: null, a100EnergyJ: null, a100HzPerW: null, a100VramGib: 0.18,
+      a100Hz: "A100 CUDA: 5,288 Hz（P50 0.189 / P99 0.201 ms）\n19 项全集 18/19 完赛（峰值真滞空 101.7 cm）",
+      a100Acc: "19 项均值 66.0 mm（18/19）\n6 项非舞蹈对验 6/6 · 70.6 mm · 滞空 101.1 cm",
+      k3Ms: 2.1017, k3P99: 2.1823, k3Jitter: 0.081, k3NumHz: 476.2, k3TempC: 60.0, k3MemGib: 0.17,
+      k3Hz: "8T IME: 476.2 Hz（P50 2.10 / P99 2.18 ms · 0%超）\n1T 5.92 ms (168.7Hz) · 8T CPU EP 2.62 ms",
+      k3Acc: "6/6 非舞蹈闭环 100% 稳落 · 70.3 mm（Δ-0.3mm）\n峰值真滞空 99.9 cm · RSS 173.8 MiB · 快 SONIC 8.1×",
+      k3Status: "ok", k3Label: "476 Hz 强实时", ratio: "11.1× / 快SONIC 8.1×",
+      agxPlan: "TRT / ORT", agxNote: "33.9 MiB ONNX · 极速部署", agxCls: "st-ok",
+      paretoAcc: 94.7, paretoK3Acc: 100.0, paretoNote: "A100 19 项全集 18/19 (94.7%, 101.7cm 真滞空)；K3 6 项非舞蹈闭环 6/6 (100%, 70.3 vs 70.6mm, 99.9cm 真滞空)",
+      a100File: "supermimic_sonic_bench/outputs/k3/k3_supermimic_summary_enriched.json",
+      k3File: "supermimic_sonic_bench/outputs/k3/k3_supermimic_summary_enriched.json",
+      detail: "从官方干净底座 BONES-SEED 260k 出发，以 100% 原版 Table A.2 奖励 + 温和常规 Sim2Real DR 在单卡 A100 训练 4.0h 导出 33.93 MiB (8.89M) FP32 ONNX，直接部署 SpacemiT K3（SpaceMITExecutionProvider + MuJoCo 3.5.0）：K3 8T P50 = 2.1017 ms / P99 = 2.1823 ms（抖动 0.081 ms，476.2 Hz，20ms/10ms 均 0.0% 超期，RSS 173.8 MiB），1T 单核亦达 5.919 ms（168.7 Hz），较同板 49.7M SONIC v1.1（16.94 ms 闭环）快 8.1×；动作输出余弦相似度 0.9999999，6 项非舞蹈特技/CMU 闭环 6/6 稳落（70.3 vs 70.6 mm，Δ = -0.3 mm），极限腾空翻转实机滞空 99.9 cm（vs A100 101.1 cm）。"
     },
     {
       id: "L4-3", tier: 4, shortName: "OpenLoong MPC+WBC", name: "OpenLoong C++17 MPC + QP-WBC",
@@ -2744,12 +2744,12 @@ const BENCH_DATA = {
       k3: "SpaceMIT 8T: 11.98ms (83.5Hz · 0% 超)\n13 动捕 4T: 14.90ms · 208.04/28.99/22.48\nCPU EP 4T: 53.88ms · 160.55/28.97/22.33\n（隔离确认 +47.49 mm 来自 IME2 FP16）"
     },
     {
-      name: "Unitree G1 60s 闭环与 OpenLoong 15s 双环 + 2×2 编译消融", algos: ["L4-2", "L4-3"],
-      scale: "G1 完整 60.0 s（2,950 拍）；OpenLoong 9,800 步 speed_test + 15.0 s 双环 + 2×2 RVV×DNDEBUG 消融",
-      protocol: "满时长行走距离 (m)、各子环真实耗时（QP / MPC / 完整 WBC）与 perf IPC",
-      official: "G1: 60.0 s @ 50 Hz (20 ms)\nOpenLoong: 1 kHz WBC (<1 ms)\n+ 200 Hz 质心 MPC (<5 ms)",
-      a100: "G1: 25.2596 m（闭环 0.141 ms）\nOpenLoong: speed_test 0.386 ms\n闭环 WBC 0.535 · QP 0.203 · MPC 0.893 ms\n15.0 s 行走: 4.8660 m",
-      k3: "G1: 25.2596 m（0.409 ms · Δ 0.0 m）\nOpenLoong: QP 0.843ms · MPC 3.764ms 达标\n完整 WBC 2.276 ms (416 Hz) · 走 4.8784 m\n2×2 消融: Eigen 快 32.3× (IPC 0.068→2.28)"
+      name: "SuperMimic G1 闭环特技与 OpenLoong 15s 双环 + 2×2 编译消融", algos: ["L4-2", "L4-3"],
+      scale: "SuperMimic 19 项热舞/特技 + K3 6 项非舞蹈闭环；OpenLoong 9,800 步 speed_test + 15.0 s 双环 + 2×2 RVV×DNDEBUG 消融",
+      protocol: "14 刚体 MPJPE (mm)、峰值真滞空 (cm)、各子环耗时（QP / MPC / 完整 WBC）与 perf IPC",
+      official: "SuperMimic: 50 Hz (20 ms) 稳态跟踪\nOpenLoong: 1 kHz WBC (<1 ms)\n+ 200 Hz 质心 MPC (<5 ms)",
+      a100: "SuperMimic: 18/19 (66.0 mm · 101.7 cm 滞空 · 0.189 ms)\nOpenLoong: speed_test 0.386 ms\n闭环 WBC 0.535 · QP 0.203 · MPC 0.893 ms\n15.0 s 行走: 4.8660 m",
+      k3: "SuperMimic: 6/6 (70.3mm Δ-0.3 · 99.9cm · 2.10ms / 476Hz)\nOpenLoong: QP 0.843ms · MPC 3.764ms 达标\n完整 WBC 2.276 ms (416 Hz) · 走 4.8784 m\n2×2 消融: Eigen 快 32.3× (IPC 0.068→2.28)"
     }
   ]
 };
@@ -3093,10 +3093,10 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
   svg.appendChild(svgEl("text", { x: LB + WB + 9, y: yNom + 14, fill: "var(--err)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 660 }, "2,061/2,400 违约 (-0.331)"));
 
   svg.appendChild(svgEl("line", { x1: 540, y1: 202, x2: 1030, y2: 202, stroke: "var(--hairline)" }));
-  svg.appendChild(svgEl("text", { x: 540, y: 222, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B2. Unitree G1 (60 s) 与 OpenLoong (15 s) 满时长行走里程"));
+  svg.appendChild(svgEl("text", { x: 540, y: 222, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B2. SuperMimic 峰值真滞空高度与 OpenLoong (15 s) 行走里程双芯对照"));
   [
-    { lbl: "Unitree G1 (60.0 s)", a: 25.2596, k: 25.2596, max: 27, tag: "25.2596 m（Δ 0.0 mm）", sub: "闭环 0.141 / 0.409 ms" },
-    { lbl: "OpenLoong (15.0 s)", a: 4.8660, k: 4.8784, max: 27, tag: "4.866 / 4.878 m（+12.4 mm）", sub: "MPC 0.893 / 3.764 ms" }
+    { lbl: "SuperMimic 腾空翻转", a: 101.1, k: 99.9, max: 112, unit: "cm", tag: "101.1 / 99.9 cm（ΔMPJPE -0.3mm）", sub: "闭环 0.189 / 2.10 ms" },
+    { lbl: "OpenLoong (15.0 s)", a: 4.8660, k: 4.8784, max: 5.5, unit: "m", tag: "4.866 / 4.878 m（+12.4 mm）", sub: "MPC 0.893 / 3.764 ms" }
   ].forEach((r, i) => {
     const y = 238 + i * 52;
     svg.appendChild(svgEl("text", { x: LB - 10, y: y + 14, "text-anchor": "end", fill: "var(--fg-sec)", "font-size": 10.4, "font-weight": 600 }, r.lbl));
@@ -3105,7 +3105,7 @@ const fmtMs = ms => ms === null ? "不可行" : (ms < 1 ? `${ms.toFixed(3)} ms` 
     const g = svgEl("g");
     g.appendChild(svgEl("rect", { x: LB, y: y + 4, width: w1, height: 8, rx: 1.5, fill: "var(--a100)" }));
     g.appendChild(svgEl("rect", { x: LB, y: y + 15, width: w2, height: 8, rx: 1.5, fill: "var(--k3)" }));
-    attachTip(g, r.lbl, `EPYC 9554: ${r.a.toFixed(4)} m\nSpacemiT K3: ${r.k.toFixed(4)} m\n${r.sub}`);
+    attachTip(g, r.lbl, `A100 / EPYC: ${r.unit === "cm" ? r.a.toFixed(1) : r.a.toFixed(4)} ${r.unit}\nSpacemiT K3: ${r.unit === "cm" ? r.k.toFixed(1) : r.k.toFixed(4)} ${r.unit}\n${r.sub}`);
     svg.appendChild(g);
     svg.appendChild(svgEl("text", { x: LB + WB + 9, y: y + 18, fill: "var(--ok)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 640 }, r.tag));
   });
@@ -3176,7 +3176,7 @@ function renderDumbbell() {
       svg.appendChild(svgEl("text", { x: right + 14, y: cy + 3.8, fill: "var(--fg)", "font-size": 10.3, "font-family": "var(--mono)", "font-weight": 630 }, `${r.w.toFixed(1)} W · ${jTxt} (${r.hzw})`));
     });
     const ly = top + totalH + 22;
-    svg.appendChild(svgEl("text", { x: 10, y: ly, fill: "var(--fg-muted)", "font-size": 9.8, "font-family": "var(--mono)" }, "注：L3-1/L3-2/L3-3/L4-2/L4-3 为 EPYC NUMA1 纯 CPU 评测 (GPU=null)；SpacemiT K3 无板载电流传感器 (power_source=unavailable，温度 57–70°C 零降频)。"));
+    svg.appendChild(svgEl("text", { x: 10, y: ly, fill: "var(--fg-muted)", "font-size": 9.8, "font-family": "var(--mono)" }, "注：L3-1/L3-2/L3-3/L4-3 为 EPYC NUMA1 纯 CPU 评测 (GPU=null)；L4-2 SuperMimic 见 Section 06 与 K3 闭环遥测；K3 无板载电流传感器 (power_source=unavailable，57–70°C 零降频)。"));
     return;
   }
 
@@ -3371,8 +3371,8 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
   const svg = document.getElementById("chart-radar");
   const cx = 270, cy = 178, R = 106;
   const axes = [
-    { lbl: "L4 人形实时控制", off: 100, a100: 100, k3: 94, note: "SONIC 8T 83.5 Hz · G1 2.31 kHz · OpenLoong MPC 260 Hz 达标 (完整 WBC 416 Hz)" },
-    { lbl: "跨芯数值与轨迹等价", off: 100, a100: 99.9, k3: 99.8, note: "ETH3D ONNX Δ 0.0001 px · SONIC MPJPE_pa 22.48 mm · Pink 66.92% · G1 Δ 0.0 m" },
+    { lbl: "L4 人形实时控制", off: 100, a100: 100, k3: 95, note: "SONIC 8T 83.5 Hz · SuperMimic 8T 476.2 Hz (快 8.1×) · OpenLoong MPC 260 Hz 达标" },
+    { lbl: "跨芯数值与轨迹等价", off: 100, a100: 99.9, k3: 99.8, note: "ETH3D ONNX Δ 0.0001 px · SONIC MPJPE_pa 22.48 mm · Pink 66.92% · SuperMimic Δ -0.3 mm" },
     { lbl: "单核尾延迟确定性", off: 95, a100: 97, k3: 93, note: "单核绑核 P99 稳定可控（EPYC 4T 抢占令 SONIC 超期率放大 110×）" },
     { lbl: "L3 运动学逆解与护栏", off: 100, a100: 100, k3: 66.7, note: "EPYC 3/3 达标；K3 Pink daqp & PolicyIK 达标（OSCBF 缺 riscv64 jaxlib，AGX 支持）" },
     { lbl: "L1 三维视觉带宽吞吐", off: 85, a100: 88, k3: 11, note: "A100 1,699.4 GB/s HBM 对比 K3 21.23 GB/s LPDDR5（80.1× 实测带宽比）" },
@@ -3432,7 +3432,7 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
     { lbl: "L3-3 OSCBF (2,400 步)", sub: "2.0 ms (500 Hz)", eP50: 0.2723, eP99: 0.5273, kP50: null, kP99: null, budget: 2.0 },
     { lbl: "L4-1 SONIC (K3 8T)", sub: "20.0 ms (50 Hz)", eP50: 0.8228, eP99: 0.8746, kP50: 11.9811, kP99: 12.1932, budget: 20.0, tag: "83.5 Hz (0%超)" },
     { lbl: "L4-1 EPYC 1T vs 4T", sub: "20.0 ms (抢占抖动)", eP50: 6.2749, eP99: 8.7661, kP50: 5.7590, kP99: 40.8093, budget: 20.0, epycJitter: true },
-    { lbl: "L4-2 Unitree G1 (60 s)", sub: "20.0 ms (50 Hz)", eP50: 0.1407, eP99: 0.1880, kP50: 0.4091, kP99: 0.9809, budget: 20.0 },
+    { lbl: "L4-2 SuperMimic (8T)", sub: "20.0 ms (50 Hz)", eP50: 0.1885, eP99: 0.2013, kP50: 2.1017, kP99: 2.1823, budget: 20.0, tag: "476 Hz (0%超)" },
     { lbl: "L4-3 OpenLoong 纯 QP", sub: "1.0 ms (qpOASES)", eP50: 0.2035, eP99: 0.4422, kP50: 0.8427, kP99: 1.4978, budget: 1.0, p50OkTailOver: true },
     { lbl: "L4-3 OpenLoong MPC", sub: "5.0 ms (200 Hz)", eP50: 0.8925, eP99: 2.3198, kP50: 3.7642, kP99: 5.9652, budget: 5.0, p50OkTailOver: true },
     { lbl: "L4-3 wbc_1khz_tick", sub: "1.0 ms (完整 WBC)", eP50: 0.5349, eP99: 1.9818, kP50: 2.2760, kP99: 4.4156, budget: 1.0, over: true }
@@ -3488,7 +3488,7 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
         g2.appendChild(svgEl("circle", { cx: xk9, cy: y + 23.1, r: 2.4, fill: "var(--k3)" }));
         const rTxt = it.tag || `P99 ${kp99.toFixed(0)}% (0%超)`;
         svg.appendChild(svgEl("text", { x: right + 10, y: y + 25, fill: "var(--ok)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 650 }, rTxt));
-        attachTip(g2, `${it.lbl} · SpacemiT K3`, `P50: ${it.kP50.toFixed(3)} ms (${kp.toFixed(1)}%)\nP99: ${it.kP99.toFixed(3)} ms (${kp99.toFixed(1)}%)\n13 动捕 4T 闭环: P50 14.90 ms / P99 17.23 ms (0% 超期)`);
+        attachTip(g2, `${it.lbl} · SpacemiT K3`, `P50: ${it.kP50.toFixed(3)} ms (${kp.toFixed(1)}%)\nP99: ${it.kP99.toFixed(3)} ms (${kp99.toFixed(1)}%)\n实时预算: ${it.budget.toFixed(1)} ms (0% 超期)`);
       }
       svg.appendChild(g2);
     } else {
@@ -3515,7 +3515,7 @@ function renderMemoryWall() {
     { lbl: "DA3-BASE K3 8T 多视图", vram: 3.62, gib: 8.07, k3Gib: 8.07, baseCol: "var(--k3)", tag: "8.07G K3 VmHWM (A100 3.62G)", note: "K3 8T 多帧场景 VmHWM 8,263.9 MiB (8.07 GiB；1T 单帧 1.72 GiB)；A100 显存 3.62 GiB" },
     { lbl: "EASG K3 8T 原生 FP32", vram: 1.73, gib: 5.48, k3Gib: 5.48, baseCol: "var(--k3)", tag: "5.48G K3 VmHWM (A100 1.73G)", note: "K3 8T FP32 完整 100-token 解码 VmHWM 5,616.5 MiB (5.48 GiB)；A100 BF16 显存 1.73 GiB" },
     { lbl: "FFS K3 8T CPU EP 27 景", vram: 1.94, gib: 3.38, k3Gib: 3.38, baseCol: "var(--k3)", tag: "3.38G K3 VmHWM (PT16 1.94G)", note: "K3 8T ONNX CPU EP VmHWM 3,456.4 MiB (3.38 GiB)；A100 PT FP16 显存 1.94 GiB" },
-    { lbl: "SONIC / G1 / OpenLoong", vram: 0.77, gib: 1.05, k3Gib: 1.05, baseCol: "var(--ok)", tag: "1.05 / 0.86 / 0.68 GiB", note: "L3/L4 运控全栈在 K3 上均 ≤ 1.05 GiB（SONIC 1.05G · G1 0.86G · OpenLoong 0.68G · Pink 0.58G）" }
+    { lbl: "SONIC / SuperMimic / OL", vram: 0.77, gib: 1.05, k3Gib: 1.05, baseCol: "var(--ok)", tag: "1.05 / 0.17 / 0.68 GiB", note: "L3/L4 运控全栈在 K3 上均 ≤ 1.05 GiB（SONIC 1.05G · SuperMimic 173.8 MiB = 0.17G · OpenLoong 0.68G · Pink 0.58G）" }
   ];
   const left = 160, plotRight = 374, maxW = plotRight - left, maxG = 61.0, top = 40, rowH = 36.5;
   const xOf = g => left + (g / maxG) * maxW;
@@ -4103,7 +4103,7 @@ document.getElementById("btn-export").addEventListener("click", () => {
 
 renderMainTable();
 </script>
-<script src="assets/supermimic_sonic/panorama.js?v=7"></script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=7"></script>
+<script src="assets/supermimic_sonic/panorama.js?v=8"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=8"></script>
 </body>
 </html>
