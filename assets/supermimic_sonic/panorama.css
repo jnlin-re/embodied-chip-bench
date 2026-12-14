@@ -1,0 +1,491 @@
+/* =========================================================================
+   EMBODIEDCHIPBENCH · WHOLE-SITE UI POLISH & INTERACTIVE PANORAMA MAP (v7)
+   ========================================================================= */
+
+/* --- Global Editorial Rhythm & Polish --- */
+.container {
+  max-width: 1260px;
+}
+.topbar-wrap {
+  max-width: 1260px;
+}
+.chapter {
+  margin-top: 44px;
+  scroll-margin-top: 86px;
+}
+.chapter-head {
+  margin-bottom: 18px;
+}
+
+/* --- Upgraded Executive Hero --- */
+.hero.hero-v7 {
+  padding: 36px 40px 32px;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  gap: 34px;
+  align-items: stretch;
+}
+.hero-v7 h1 {
+  font-size: 35px;
+  margin-bottom: 14px;
+}
+.hero-v7 h1 span {
+  font-size: 17.5px;
+  margin-top: 9px;
+}
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 18px;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12.6px;
+  font-weight: 680;
+  text-decoration: none !important;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+}
+.hero-btn:hover {
+  transform: translateY(-1px);
+}
+.hero-btn.primary {
+  background: var(--a100);
+  color: #ffffff;
+  border: 1px solid var(--a100);
+  box-shadow: 0 8px 20px -10px rgba(29, 92, 110, 0.55);
+}
+.hero-btn.primary:hover {
+  background: var(--grad-a100-1);
+}
+.hero-btn.k3-accent {
+  background: var(--k3-soft);
+  color: var(--k3);
+  border: 1px solid var(--k3-bdr);
+}
+.hero-btn.k3-accent:hover {
+  background: var(--k3);
+  color: #ffffff;
+  border-color: var(--k3);
+}
+.hero-btn.ghost {
+  background: var(--surface-solid);
+  color: var(--fg);
+  border: 1px solid var(--hairline-strong);
+}
+.hero-btn.ghost:hover {
+  border-color: var(--a100);
+  color: var(--a100);
+}
+
+/* Right Executive 4-Counter Panel inside Hero */
+.hero-summary-panel {
+  padding-left: 28px;
+  border-left: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.hero-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.hero-stat-card {
+  padding: 15px 16px 14px;
+  border-radius: 14px;
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 4px 14px -8px rgba(24, 26, 31, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--a100);
+}
+.hero-stat-card.tone-k3::before { background: var(--k3); }
+.hero-stat-card.tone-ok::before { background: var(--ok); }
+.hero-stat-card.tone-agx::before { background: var(--agx); }
+.hs-k {
+  font-family: var(--mono);
+  font-size: 10.4px;
+  font-weight: 660;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.hs-v {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--fg);
+}
+.hs-v small {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--fg-sec);
+  margin-left: 4px;
+}
+.hs-s {
+  font-size: 11.4px;
+  line-height: 1.44;
+  color: var(--fg-sec);
+}
+.hero-quick-callout {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--hairline);
+  font-size: 11.8px;
+  line-height: 1.56;
+  color: var(--fg-sec);
+}
+.hero-quick-callout strong {
+  color: var(--fg);
+}
+
+/* =========================================================================
+   SECTION 00 · INTERACTIVE PANORAMA (DEVICES × MODELS × METRICS)
+   ========================================================================= */
+.pano-section {
+  margin-top: 26px;
+  scroll-margin-top: 86px;
+}
+.pano-block {
+  padding: 26px 28px 24px;
+  margin-bottom: 18px;
+}
+
+/* A. 3-Platform Hardware Cards */
+.pano-devices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.pano-dev-card {
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pano-dev-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-pop);
+}
+.pano-dev-card.dev-a100 { border-top: 3.5px solid var(--a100); }
+.pano-dev-card.dev-k3   { border-top: 3.5px solid var(--k3); }
+.pano-dev-card.dev-agx  { border-top: 3.5px solid var(--agx); border-style: dashed; border-top-style: solid; }
+
+.pano-dev-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pano-dev-name {
+  font-size: 15px;
+  font-weight: 740;
+  color: var(--fg);
+  line-height: 1.3;
+}
+.pano-dev-role {
+  font-size: 11.4px;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}
+.pano-dev-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 10.6px;
+}
+.pano-spec-pill {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--surface-tint);
+  border: 1px solid var(--hairline);
+  color: var(--fg-sec);
+  line-height: 1.35;
+}
+.pano-spec-pill b {
+  display: block;
+  font-size: 9.6px;
+  font-weight: 620;
+  color: var(--fg-muted);
+  margin-bottom: 1px;
+}
+.pano-cov-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-tint);
+  border: 1px solid var(--hairline);
+}
+.pano-cov-seg {
+  height: 100%;
+}
+.pano-cov-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--fg-sec);
+}
+
+/* B. Full-Width Visual Panorama Map */
+.pano-svg-card {
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline);
+  margin-bottom: 22px;
+}
+.pano-svg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pano-svg-title {
+  font-size: 13.6px;
+  font-weight: 720;
+  color: var(--fg);
+}
+.pano-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--fg-sec);
+}
+.pano-leg-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pano-leg-dot i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* C. Filterable 13-Model × 3-Device × Metrics Matrix */
+.pano-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+.pano-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-solid);
+}
+table.pano-table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.pano-table th {
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 10.8px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--fg-muted);
+  background: var(--surface-tint);
+  border-bottom: 1.5px solid var(--hairline-strong);
+  white-space: nowrap;
+}
+table.pano-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+  line-height: 1.46;
+}
+table.pano-table tbody tr:last-child td {
+  border-bottom: none;
+}
+table.pano-table tbody tr {
+  transition: background .14s ease;
+}
+table.pano-table tbody tr:hover {
+  background: var(--surface-tint);
+}
+table.pano-table tbody tr.is-spotlight {
+  background: rgba(181, 88, 59, 0.055);
+}
+.pano-model-name {
+  font-weight: 720;
+  color: var(--fg);
+  font-size: 12.6px;
+}
+.pano-model-sub {
+  font-family: var(--mono);
+  font-size: 10.4px;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}
+.pano-metric-chip {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 650;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  border: 1px solid var(--tag-bdr);
+  margin: 2px 3px 0 0;
+}
+.pano-cell-main {
+  font-family: var(--mono);
+  font-weight: 680;
+  font-size: 11.6px;
+  color: var(--fg);
+}
+.pano-cell-sub {
+  font-size: 10.8px;
+  color: var(--fg-sec);
+  margin-top: 2px;
+}
+.pano-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10.6px;
+  font-weight: 680;
+  background: var(--a100-soft);
+  color: var(--a100);
+  border: 1px solid var(--a100-bdr);
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+.pano-jump-btn:hover {
+  background: var(--a100);
+  color: #ffffff;
+}
+.pano-jump-btn.is-k3 {
+  background: var(--k3-soft);
+  color: var(--k3);
+  border-color: var(--k3-bdr);
+}
+.pano-jump-btn.is-k3:hover {
+  background: var(--k3);
+  color: #ffffff;
+}
+
+/* D. 6-Dimension Metrics Taxonomy Grid */
+.pano-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.pano-metric-card {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: var(--surface-solid);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pano-mc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pano-mc-idx {
+  font-family: var(--mono);
+  font-size: 10.4px;
+  font-weight: 720;
+  letter-spacing: 0.06em;
+  color: var(--a100);
+}
+.pano-mc-title {
+  font-size: 13.6px;
+  font-weight: 720;
+  color: var(--fg);
+}
+.pano-mc-desc {
+  font-size: 11.7px;
+  line-height: 1.56;
+  color: var(--fg-sec);
+  margin: 0;
+}
+.pano-mc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+@media (max-width: 1100px) {
+  .hero.hero-v7 {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 26px 26px;
+  }
+  .hero-summary-panel {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+  }
+  .pano-devices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pano-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .hero-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pano-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pano-block {
+    padding: 18px 16px;
+  }
+}
