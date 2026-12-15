@@ -9,11 +9,11 @@
     "L2-1": { short: "EASG 0.8B", metrics: ["闭环成功率 (%)", "语法合法率", "tok/s", "J/步"], href: "#sec-official", jmp: "图 1 ↓", k3Jmp: false },
     "L2-2": { short: "LingBot 6.4B", metrics: ["开环 MAE (°)", "16G NvMap墙", "AGX 同步", "J/块"], href: "#sec-systems", jmp: "图 9 ↓", k3Jmp: false },
     "L2-3": { short: "π₀.₅ 3.6B", metrics: ["闭环 91.25%", "n=5 100%", "P50 块延时", "58.2J vs 84J"], href: "#sec-official", jmp: "图 1 ↓", k3Jmp: false },
-    "L3-1": { short: "Pink QP", metrics: ["Strict 66.92%", "0 失败", "三芯一致", "1kHz P99"], href: "#sec-systems", jmp: "图 8 ↓", k3Jmp: false },
+    "L3-1": { short: "Pink QP", metrics: ["Strict 66.92%", "0 失败", "四芯一致", "1kHz P99"], href: "#sec-systems", jmp: "图 8 ↓", k3Jmp: false },
     "L3-2": { short: "PolicyIK", metrics: ["3 种子中位误差", "闭环 Hz", "mJ/步", "P99 抖动"], href: "#sec-systems", jmp: "图 8 ↓", k3Jmp: false },
     "L3-3": { short: "OSCBF", metrics: ["0/2,400 违约", "JAX aarch64", "min h(x)", "1kHz 断言"], href: "#sec-official", jmp: "图 4 ↓", k3Jmp: false },
-    "L4-1": { short: "SONIC 49.7M", metrics: ["MPJPE (g/l/pa)", "NX 233 Hz", "K3 83.5 Hz", "0.10 J/步"], href: "#sec-g1-wbc", jmp: "录像 ↓", k3Jmp: false },
-    "L4-2": { short: "SuperMimic", metrics: ["MPJPE (mm)", "滞空 101.7cm", "K3 476Hz", "NX G1 3.1kHz"], href: "#sec-k3-supermimic", jmp: "K3 录像 ↓", k3Jmp: true, spotlight: true },
+    "L4-1": { short: "SONIC 49.7M", metrics: ["MPJPE (g/l/pa)", "NX 233 Hz", "K3 83.5 Hz", "0.10 J/步"], href: "#sec-evidence", jmp: "台账 ↓", k3Jmp: false },
+    "L4-2": { short: "G1 RL Gym", metrics: ["100% 存活零摔倒", "A100 0.141ms", "AGX 0.550ms · 12.1W", "NX 0.296ms · K3 0.409ms"], href: "#sec-evidence", jmp: "台账 ↓", k3Jmp: false },
     "L4-3": { short: "OpenLoong", metrics: ["QP <1ms", "MPC <5ms", "15s 里程", "32.3× 消融"], href: "#sec-systems", jmp: "图 10 ↓", k3Jmp: false }
   };
 
@@ -29,7 +29,7 @@
         return { st: ok ? "ok" : "warn", line2: compactMs(a.agxMs) };
       }
       if (a.agxStatus === "err") return { st: "err", line2: a.agxLabel || "受限" };
-      return { st: "agx", line2: "待同步" };
+      return { st: "agx", line2: "无数据" };
     }
     if (mode === "nx") {
       if (isNum(a.nxMs)) {
@@ -38,7 +38,7 @@
       }
       if (a.nxStatus === "err") return { st: "err", line2: "16G OOM" };
       if (isNum(a.nxG1RefMs)) return { st: "ok", line2: "G1 0.30ms" };
-      return { st: "agx", line2: "待同步" };
+      return { st: "agx", line2: "无数据" };
     }
     if (isNum(a.k3Ms)) {
       return { st: a.k3Status === "ok" ? "ok" : "warn", line2: a.k3Status === "ok" ? compactMs(a.k3Ms) : "离线等价" };
@@ -143,7 +143,7 @@
           const meta = PANO_META[a.id] || { short: a.shortName };
           const cs = chipState(a, mode);
           const st = statusStyle[cs.st] || statusStyle.agx;
-          const isStar = a.id === "L4-2" && mode === "k3";
+          const isStar = false;
           const fillVal = isStar ? "url(#pano-grad-star)" : st.fill;
           const strokeVal = isStar ? "var(--k3)" : st.stroke;
           const textCol = isStar ? "var(--k3)" : st.text;
@@ -177,9 +177,9 @@
       const a = bench.algos.find(x => x.id === mid);
       if (!a) return;
       const tipDetail = () => {
-        if (mode === "a100") return `P50 ${fmtMs(a.a100Ms)} · ${a.a100Hz.split("\n")[0]}`;
-        if (mode === "agx") return isNum(a.agxMs) ? `P50 ${fmtMs(a.agxMs)} (${fmtHz(a.agxNumHz)})` : `实测进行中 / 待同步 (${a.agxPlan} · ${a.agxNote})`;
-        if (mode === "nx") return isNum(a.nxMs) ? `P50 ${fmtMs(a.nxMs)} · ${(a.nxHz || "").split("\n")[0]}` : (a.nxStatus === "err" ? `${a.nxLabel} (15.28 GiB 统一内存上限)` : (a.nxHz || "待同步"));
+        if (mode === "a100") return `P50 ${fmtMs(a.a100Ms)} · ${String(a.a100Hz || "").split("\n")[0]}`;
+        if (mode === "agx") return isNum(a.agxMs) ? `P50 ${fmtMs(a.agxMs)} (${fmtHz(a.agxNumHz)})` : `无数据 (${a.agxPlan || "—"} · ${a.agxNote || "—"})`;
+        if (mode === "nx") return isNum(a.nxMs) ? `P50 ${fmtMs(a.nxMs)} · ${(a.nxHz || "").split("\n")[0]}` : (a.nxStatus === "err" ? `${a.nxLabel} (15.28 GiB 统一内存上限)` : (a.nxHz || "无数据"));
         return isNum(a.k3Ms) ? `P50 ${fmtMs(a.k3Ms)} (${a.k3Label})` : `不可行 (${a.k3Label})`;
       };
       cell.addEventListener("mouseenter", e => {
@@ -201,11 +201,8 @@
       cell.addEventListener("mouseleave", () => { setPeer(mid, false); tipEl.classList.remove("show"); });
       cell.addEventListener("click", () => {
         tipEl.classList.remove("show");
-        if (mid === "L4-2" && mode === "k3") {
-          const el = document.getElementById("sec-k3-supermimic");
-          if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-        }
-        window.focusMasterAlgoRow(mid);
+        if (typeof window.focusMasterAlgoRow === "function") window.focusMasterAlgoRow(mid);
+        else { const el = document.getElementById("sec-evidence"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
       });
     });
   }
@@ -240,20 +237,20 @@
 
       const agxCol = isNum(a.agxMs)
         ? `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="status-pill st-ok">已测</span><span class="pano-cell-main" style="color:var(--agx)">${fmtMs(a.agxMs)}</span></div><div class="pano-cell-sub">${fmtHz(a.agxNumHz)}${isNum(a.agxPowerW) ? ` · ${a.agxPowerW.toFixed(1)}W` : ""}</div>`
-        : `<span class="status-pill st-agx">实测进行中 / 待同步</span><div class="pano-cell-sub">${a.agxPlan} · ${a.agxNote}</div>`;
+        : `<span class="status-pill st-agx">无数据</span><div class="pano-cell-sub">${a.agxPlan || "—"} · ${a.agxNote || "—"}</div>`;
 
       let nxCol;
       if (isNum(a.nxMs)) {
         const ok = a.nxMs <= a.budgetMs * 1.1;
         const pCls = ok ? "st-ok" : "st-nx";
         const pTxt = ok ? "实时达标" : "已测通过";
-        const sub1 = isNum(a.nxPowerW) ? `${a.nxPowerW.toFixed(1)}W · ${a.nxEnergyJ < 0.1 ? (a.nxEnergyJ * 1000).toFixed(1) + "mJ" : a.nxEnergyJ.toFixed(1) + "J"}` : "";
+        const sub1 = isNum(a.nxPowerW) ? `${a.nxPowerW.toFixed(1)}W${isNum(a.nxEnergyJ) ? ` · ${a.nxEnergyJ < 0.1 ? (a.nxEnergyJ * 1000).toFixed(1) + "mJ" : a.nxEnergyJ.toFixed(1) + "J"}` : ""}` : "";
         const sub2 = (a.nxAcc || "").split("\n")[0];
         nxCol = `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="status-pill ${pCls}">${pTxt}</span><span class="pano-cell-main" style="color:var(--nx)">${fmtMs(a.nxMs)}</span></div><div class="pano-cell-sub">${sub1}${sub2 ? ` · ${sub2}` : ""}</div>`;
       } else if (a.nxStatus === "err") {
         nxCol = `<span class="status-pill st-err">${a.nxLabel || "OOM (16GB NvMap)"}</span><div class="pano-cell-sub">6.38B 超出 15.28 GiB 统一内存</div>`;
       } else {
-        nxCol = `<span class="status-pill st-nx">Unitree G1 已测</span><div class="pano-cell-sub">G1 闭环 0.296ms (3.11kHz) · SuperMimic 待导</div>`;
+        nxCol = `<span class="status-pill st-nx">${a.nxLabel || "无数据"}</span><div class="pano-cell-sub">${String(a.nxHz || "").split("\n")[0]}</div>`;
       }
 
       const k3Cls = a.k3Status === "ok" ? "st-ok" : (a.k3Status === "warn" ? "st-warn" : "st-err");

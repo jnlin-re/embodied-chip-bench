@@ -50,6 +50,9 @@
     return node;
   }
 
+  // Null-safe numeric formatter (never throws on null/undefined/NaN)
+  const f2 = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d) : "—");
+
   // 100% Verified Hardware Register Readings (Schema v2.0 JSONs)
   const A100_NVML = [
     { id: "L4-1", key: "sonic_cuda", lbl: "L4-1 SONIC (CUDA)", ms: 0.8228, idleW: null, avgW: 88.70, peakW: 91.92, j: 0.1372, hzw: 7.2907, coreMeanC: 40.8, corePeakC: 41.0, hbmPeakC: 55.0, utilPct: 38.1, k3Ms: 11.9811, k3Lbl: "K3 8T IME2 (11.98 ms)" },
@@ -76,7 +79,8 @@
     { id: "L2-3", lbl: "π₀.₅",      ms: 1623.25, w: 15.06, peakW: 21.60, cpuGpuW: 6.23, socW: 3.78, j: 58.1788, tempC: 62.34 },
     { id: "L1-3", lbl: "DA3-BASE",  ms: 2900.68, w: 22.30, peakW: 24.36, cpuGpuW: 11.62, socW: 4.72, j: 78.0122, tempC: 70.09 },
     { id: "L2-1", lbl: "EASG B=1",  ms: 12017.13, w: 14.00, peakW: 20.09, cpuGpuW: 5.31, socW: 3.70, j: 168.2877, tempC: 60.66 },
-    { id: "L1-2", lbl: "VGGT-1B",   ms: 17722.64, w: 20.99, peakW: 25.01, cpuGpuW: 10.71, socW: 4.49, j: 471.7169, tempC: 70.69 }
+    { id: "L1-2", lbl: "VGGT-1B",   ms: 17722.64, w: 20.99, peakW: 25.01, cpuGpuW: 10.71, socW: 4.49, j: 471.7169, tempC: 70.69 },
+    { id: "L4-2", lbl: "Unitree G1", ms: 0.2963, w: 10.101, peakW: 10.217, cpuGpuW: null, socW: null, j: 0.01285838, tempC: 57.28 }
   ];
 
   // SpacemiT K3 7-Zone On-Die Silicon Thermal Telemetry (results_k3/*.telemetry_v2.json)
@@ -97,6 +101,7 @@
     { id: "L4-1", lbl: "SONIC (4T CPU EP)",    zones: [62, 59, 63, 65, 60, 63, 59], meanC: 63.65, peakC: 65.0, fanRpm: 3638, cpuPct: 398.9, hwmGib: 0.81 },
     { id: "L4-1", lbl: "SONIC (SpaceMIT IME2)",zones: [62, 59, 64, 64, 60, 64, 60], meanC: 62.95, peakC: 64.0, fanRpm: 2784, cpuPct: 392.5, hwmGib: 1.05 },
     { id: "L3-2", lbl: "PolicyIK (1T X100)",   zones: [58, 56, 59, 59, 56, 59, 56], meanC: 59.00, peakC: 59.0, fanRpm: 2775, cpuPct: 99.9,  hwmGib: 0.68 },
+    { id: "L4-2", lbl: "Unitree G1 (1T 闭环)", zones: [57, 54, 57, 58, 55, 57, 55], meanC: 57.85, peakC: 58.0, fanRpm: 2762, cpuPct: null,  hwmGib: 0.86 },
     { id: "L3-1", lbl: "Pink daqp (1T X100)",  zones: [58, 56, 58, 59, 56, 59, 56], meanC: 59.00, peakC: 59.0, fanRpm: 2775, cpuPct: 99.9,  hwmGib: 0.58 },
     { id: "L4-3", lbl: "OpenLoong (1T C++17)", zones: [57, 55, 58, 59, 56, 58, 55], meanC: 58.04, peakC: 59.0, fanRpm: 2767, cpuPct: 94.6,  hwmGib: 0.68 },
     { id: "IDLE", lbl: "K3 空载锁频基线",       zones: [57, 54, 57, 57, 55, 57, 55], meanC: 56.00, peakC: 57.0, fanRpm: 2762, cpuPct: 0.0,   hwmGib: 0.00 }
@@ -222,7 +227,7 @@
         x: xn - 3.3, y: yn - 3.3, width: 6.6, height: 6.6, rx: 1.4,
         fill: "var(--nx, #5b4b8a)", stroke: "var(--halo-bg)", "stroke-width": 1.2
       });
-      bindTip(sq, `${n.id} ${n.lbl} · Orin NX 16GB (INA3221 实测)`, `实测 P50 耗时: ${n.ms < 1000 ? n.ms.toFixed(2) + " ms" : (n.ms / 1000).toFixed(2) + " s"}\nINA3221 整板均功 VDD_IN: ${n.w.toFixed(2)} W (峰值 ${n.peakW.toFixed(2)} W)\n分轨: CPU/GPU/CV ${n.cpuGpuW.toFixed(2)} W · SoC ${n.socW.toFixed(2)} W\n单次推理实测焦耳: ${n.j < 1 ? n.j.toFixed(4) : n.j.toFixed(2)} J · 峰值温度 ${n.tempC.toFixed(1)}°C`);
+      bindTip(sq, `${n.id} ${n.lbl} · Orin NX 16GB (INA3221 实测)`, `实测 P50 耗时: ${n.ms < 1000 ? n.ms.toFixed(2) + " ms" : (n.ms / 1000).toFixed(2) + " s"}\nINA3221 全 SoC 模组均功 VDD_IN: ${f2(n.w)} W (峰值 ${f2(n.peakW)} W)\n${Number.isFinite(n.cpuGpuW) && Number.isFinite(n.socW) ? `分轨: CPU/GPU/CV ${f2(n.cpuGpuW)} W · SoC ${f2(n.socW)} W\n` : ""}单次推理实测焦耳: ${Number.isFinite(n.j) ? (n.j < 1 ? n.j.toFixed(4) : n.j.toFixed(2)) : "—"} J · 峰值温度 ${f2(n.tempC, 1)}°C`);
       svg.appendChild(sq);
       if (nxShowLbl[n.id]) {
         const [dx, dy, anchor, text] = nxShowLbl[n.id];
@@ -243,7 +248,7 @@
             points: `${xa},${ya - 4.2} ${xa + 4.2},${ya} ${xa},${ya + 4.2} ${xa - 4.2},${ya}`,
             fill: "var(--agx, #3b6e52)", stroke: "var(--halo-bg)", "stroke-width": 1.2
           });
-          bindTip(dm, `${a.id} ${a.shortName} · AGX Orin 64GB (INA3221 实测)`, `实测 P50: ${a.agxMs.toFixed(2)} ms\n实测均功: ${a.agxPowerW.toFixed(2)} W\n单次推理能耗: ${a.agxEnergyJ ? a.agxEnergyJ.toFixed(3) + " J" : "N/A"}`);
+          bindTip(dm, `${a.id} ${a.shortName} · AGX Orin 64GB (INA3221 实测)`, `实测 P50: ${f2(a.agxMs)} ms\nINA3221 全 SoC 实测均功: ${f2(a.agxPowerW)} W\n单次推理能耗: ${Number.isFinite(a.agxEnergyJ) ? a.agxEnergyJ.toFixed(3) + " J" : "N/A"}`);
           svg.appendChild(dm);
         }
       });
@@ -293,16 +298,16 @@
     svg.appendChild(el("text", { x: 4, y: 29, fill: "var(--fg-muted)", "font-size": 9.5 }, "浅色为待机功率，深色为动态增量，菱形为峰值。SONIC 缺待机记录，仅显示均功与峰值。"));
 
     const rows = [
-      { key: "sonic_cuda", lbl: "L4-1 SONIC (CUDA)", nxJ: 0.1001, nxW: 15.9, peq: "K3 Peq 11.45W" },
-      { key: "ffs_pt16",   lbl: "L1-1 FFS (PT FP16)", nxJ: 41.693, nxW: 22.7, peq: "K3 Peq 0.46W" },
+      { key: "sonic_cuda", agxId: "L4-1", lbl: "L4-1 SONIC (CUDA)", nxJ: 0.1001, nxW: 15.9, peq: "K3 Peq 11.45W" },
+      { key: "ffs_pt16",   agxId: "L1-1", lbl: "L1-1 FFS (PT FP16)", nxJ: 41.693, nxW: 22.7, peq: "K3 Peq 0.46W" },
       { key: "pi05_n5",    lbl: "L2-3 π₀.₅ (n=5)", nxJ: null,   nxW: null, peq: "省电 2.67×" },
-      { key: "ling_bf16",  lbl: "L2-2 LingBot (BF16)", nxJ: null,   nxW: null, peq: "省电 2.73×" },
-      { key: "da3_bf16",   lbl: "L1-3 DA3 (30 景)",    nxJ: 78.012, nxW: 22.3, peq: "K3 Peq 0.076W" },
-      { key: "pi05_n50",   lbl: "L2-3 π₀.₅ (n=50)",    nxJ: 58.179, nxW: 15.1, peq: "NX 省 30.7%" },
+      { key: "ling_bf16",  agxId: "L2-2", lbl: "L2-2 LingBot (BF16)", nxJ: null,   nxW: null, peq: "省电 2.73×" },
+      { key: "da3_bf16",   agxId: "L1-3", lbl: "L1-3 DA3 (30 景)",    nxJ: 78.012, nxW: 22.3, peq: "K3 Peq 0.076W" },
+      { key: "pi05_n50",   agxId: "L2-3", lbl: "L2-3 π₀.₅ (n=50)",    nxJ: 58.179, nxW: 15.1, peq: "NX 省 30.7%" },
       { key: "ffs_onnx",   lbl: "L1-1 FFS (ONNX)",     nxJ: null,   nxW: null, peq: "慢致高 5.75×J" },
       { key: "ling_fp32",  lbl: "L2-2 LingBot (FP32)", nxJ: null,   nxW: null, peq: "29.2G 显存" },
-      { key: "easg_b1",    lbl: "L2-1 EASG (独占 B=1)",nxJ: 168.29, nxW: 14.0, peq: "K3 Peq 0.21W" },
-      { key: "vggt_1b",    lbl: "L1-2 VGGT-1B (30景)", nxJ: 471.72, nxW: 21.0, peq: "NX 反高1.38×" }
+      { key: "easg_b1",    agxId: "L2-1", lbl: "L2-1 EASG (独占 B=1)",nxJ: 168.29, nxW: 14.0, peq: "K3 Peq 0.21W" },
+      { key: "vggt_1b",    agxId: "L1-2", lbl: "L1-2 VGGT-1B (30景)", nxJ: 471.72, nxW: 21.0, peq: "NX 反高1.38×" }
     ];
 
     const pLeft = 122, pRight = 276, pW = pRight - pLeft, maxWatt = 385;
@@ -353,6 +358,14 @@
         g.appendChild(el("rect", { x: pLeft, y: cy + 3.5, width: Math.max(3, xW(cfg.nxW) - pLeft), height: 3.8, rx: 1, fill: "var(--nx, #5b4b8a)" }));
       }
 
+      // Optional Jetson AGX Orin 64GB INA3221 sub-bar (measured, from BENCH_DATA)
+      const agxRow = cfg.agxId ? algos.find(x => x.id === cfg.agxId) : null;
+      const agxOk = !!agxRow && Number.isFinite(agxRow.agxPowerW) && agxRow.agxPowerW > 0 && Number.isFinite(agxRow.agxEnergyJ) && agxRow.agxEnergyJ > 0;
+      if (agxOk) {
+        g.appendChild(el("rect", { x: pLeft, y: cy + 7.6, width: Math.max(3, xW(agxRow.agxPowerW) - pLeft), height: 3.2, rx: 1, fill: "var(--agx, #3b6e52)" }));
+        g.appendChild(el("rect", { x: jLeft, y: cy + 7.6, width: Math.max(3, xJ(agxRow.agxEnergyJ) - jLeft), height: 3.2, rx: 1, fill: "var(--agx, #3b6e52)" }));
+      }
+
       // Track 2: Joule Bars (A100 vs Edge INA3221)
       const wJA = Math.max(3, xJ(r.j) - jLeft);
       g.appendChild(el("rect", { x: jLeft, y: cy - 5.5, width: wJA, height: 7.2, rx: 1.2, fill: r.j < 1 ? "var(--ok)" : (r.j > 110 ? "var(--k3)" : "var(--a100)") }));
@@ -364,7 +377,8 @@
 
       const deltaStr = r.idleW === null ? `平均 ${r.avgW.toFixed(1)} W` : `待机 ${r.idleW.toFixed(1)} W + 动态增量 ${(r.avgW - r.idleW).toFixed(1)} W = 平均 ${r.avgW.toFixed(1)} W`;
       const nxStr = cfg.nxJ !== null ? `\n边缘 INA3221 (Orin NX 实测): ${cfg.nxW.toFixed(1)} W → ${cfg.nxJ < 1 ? cfg.nxJ.toFixed(4) : cfg.nxJ.toFixed(2)} J (${cfg.nxJ > r.j ? "反高 " + (cfg.nxJ / r.j).toFixed(2) + "×" : "省电 " + (r.j / cfg.nxJ).toFixed(2) + "×"})` : "";
-      bindTip(g, `${r.id} · 硬件功率拆解与单次焦耳`, `A100 NVML: ${deltaStr}\n瞬态峰值功率: ${r.peakW.toFixed(1)} W · GPU 占空比 ${r.utilPct}%\nA100 单次推理能耗: ${r.j < 1 ? r.j.toFixed(4) : r.j.toFixed(2)} J (${r.hzw.toFixed(4)} Hz/W)${nxStr}\n跨芯标注: ${cfg.peq}`);
+      const agxStr = agxOk ? `\nJetson AGX Orin 64GB (INA3221 全 SoC 实测): ${f2(agxRow.agxPowerW, 1)} W → ${agxRow.agxEnergyJ < 1 ? agxRow.agxEnergyJ.toFixed(4) : agxRow.agxEnergyJ.toFixed(2)} J` : "";
+      bindTip(g, `${r.id} · 硬件功率拆解与单次焦耳`, `A100 NVML GPU 整卡: ${deltaStr}\n瞬态峰值功率: ${r.peakW.toFixed(1)} W · GPU 占空比 ${r.utilPct}%\nA100 单次推理能耗: ${r.j < 1 ? r.j.toFixed(4) : r.j.toFixed(2)} J (${r.hzw.toFixed(4)} Hz/W)${nxStr}${agxStr}\n跨芯标注: ${cfg.peq}`);
       svg.appendChild(g);
 
       const jTxt = r.j < 1 ? `${r.j.toFixed(2)}J` : `${r.j.toFixed(1)}J`;
@@ -380,7 +394,9 @@
     svg.appendChild(el("polygon", { points: `162,${ly - 7.5} 165.5,${ly - 4.2} 162,${ly - 1} 158.5,${ly - 4.2}`, fill: "var(--k3)" }));
     svg.appendChild(el("text", { x: 169, y: ly - 1.5, fill: "var(--fg-sec)", "font-size": 9.1 }, "瞬态峰值 W"));
     svg.appendChild(el("rect", { x: 238, y: ly - 6.5, width: 9, height: 4.2, rx: 1, fill: "var(--nx, #5b4b8a)" }));
-    svg.appendChild(el("text", { x: 251, y: ly - 1.5, fill: "var(--fg-sec)", "font-size": 9.1 }, "细条为 NX 功率与能耗，红色表示耗能高于 A100"));
+    svg.appendChild(el("text", { x: 251, y: ly - 1.5, fill: "var(--fg-sec)", "font-size": 9.1 }, "NX 细条（红色=耗能高于 A100）"));
+    svg.appendChild(el("rect", { x: 392, y: ly - 6.5, width: 9, height: 4.2, rx: 1, fill: "var(--agx, #3b6e52)" }));
+    svg.appendChild(el("text", { x: 405, y: ly - 1.5, fill: "var(--fg-sec)", "font-size": 9.1 }, "AGX 64G 底条"));
   }
 
   function tempHeatFill(c) {
@@ -400,7 +416,7 @@
     svg.appendChild(el("text", { x: 4, y: 15, fill: "var(--fg)", "font-size": 11.3, "font-weight": 700 }, "A. SpacemiT K3 片上 7 温区实测硅片热力图（tz0–tz6 · °C）与风扇转速"));
     svg.appendChild(el("text", { x: 4, y: 29, fill: "var(--fg-muted)", "font-size": 9.5 }, "63 个读数来自 thermal_zone0–6，满载时 X100 全程保持 2.20 GHz。"));
 
-    const left = 136, cellW = 39.5, cellH = 29.5, top = 60;
+    const left = 136, cellW = 39.5, cellH = 27.2, top = 60;
     K3_ZONES_META.forEach((z, zi) => {
       const cx = left + zi * cellW + cellW / 2;
       svg.appendChild(el("text", { x: cx, y: top - 16, "text-anchor": "middle", fill: "var(--fg-muted)", "font-size": 8.4, "font-family": "var(--mono)", "font-weight": 650 }, z.short));
@@ -427,12 +443,12 @@
           fill: tc >= 66 ? "var(--k3)" : "var(--fg)",
           "font-size": 9.5, "font-family": "var(--mono)", "font-weight": isRowMax ? 750 : 620
         }, `${tc}°`));
-        bindTip(g, `${r.lbl} · ${K3_ZONES_META[zi].short}:${K3_ZONES_META[zi].sub}`, `该温区实测峰值: ${tc.toFixed(1)} °C\n全片最高温区: ${r.peakC.toFixed(1)} °C (均温 ${r.meanC.toFixed(2)} °C)\nPWM 风扇最高转速: ${r.fanRpm} RPM\nCPU 占空比: ${r.cpuPct}% · X100 频率锁死 2,200 MHz (0% 降频)`);
+        bindTip(g, `${r.lbl} · ${K3_ZONES_META[zi].short}:${K3_ZONES_META[zi].sub}`, `该温区实测峰值: ${Number.isFinite(tc) ? tc.toFixed(1) : "—"} °C\n全片最高温区: ${f2(r.peakC, 1)} °C (均温 ${f2(r.meanC)} °C)\nPWM 风扇最高转速: ${r.fanRpm} RPM\nCPU 占空比: ${Number.isFinite(r.cpuPct) ? r.cpuPct + "%" : "—"} · ${r.id === "L4-2" ? "CPU 平均 2,000 MHz (1T 闭环)" : "X100 频率锁死 2,200 MHz (0% 降频)"}`);
         svg.appendChild(g);
       });
 
       const fanCol = r.fanRpm > 3200 ? "var(--k3)" : "var(--ok)";
-      const loadStr = r.id === "IDLE" ? "2.2G 待机" : `${r.cpuPct.toFixed(0)}% CPU`;
+      const loadStr = r.id === "IDLE" ? "2.2G 待机" : (Number.isFinite(r.cpuPct) ? `${r.cpuPct.toFixed(0)}% CPU` : "1T 闭环");
       svg.appendChild(el("text", {
         x: left + 7 * cellW + 8, y: y + 14.2,
         fill: fanCol, "font-size": 8.9, "font-family": "var(--mono)", "font-weight": 670
@@ -443,7 +459,7 @@
       }, loadStr));
     });
 
-    svg.appendChild(el("text", { x: 4, y: 356, fill: "var(--fg-muted)", "font-size": 8.9, "font-family": "var(--mono)" }, "8T 满载时 tz3 达 68–70 °C。SONIC 使用 IME2 时，tz3 与 tz5 均为 64 °C。"));
+    svg.appendChild(el("text", { x: 4, y: 366, fill: "var(--fg-muted)", "font-size": 8.9, "font-family": "var(--mono)" }, "8T 满载时 tz3 达 68–70 °C。SONIC 使用 IME2 时，tz3 与 tz5 均为 64 °C。"));
   }
 
   function renderCrossThermalComparison() {
@@ -464,6 +480,8 @@
       { lbl: "L4-1 GEAR-SONIC",  aCore: 41.0, aHbm: 55.0, k3: 64.0, nx: 59.2, isCpu: false },
       { lbl: "L3-1 Pink daqp",   aCore: 54.4, aHbm: null, k3: 59.0, nx: 55.5, isCpu: true },
       { lbl: "L3-2 PolicyIK",    aCore: 55.3, aHbm: null, k3: 59.0, nx: 55.8, isCpu: true },
+      { lbl: "L3-3 OSCBF",       aCore: 52.5, aHbm: null, k3: null, nx: 55.3, isCpu: true },
+      { lbl: "L4-2 Unitree G1",  aCore: 54.1, aHbm: null, k3: 58.0, nx: 57.3, isCpu: true },
       { lbl: "L4-3 OpenLoong",   aCore: 53.9, aHbm: null, k3: 59.0, nx: 56.7, isCpu: true }
     ];
 
@@ -527,15 +545,16 @@
         const x = xT(agx);
         g.appendChild(el("path", { d: `M ${x} ${cy - 10} l 4 4 -4 4 -4 -4 Z`, fill: "var(--agx)", stroke: "var(--halo-bg)" }));
       }
-      const aDesc = it.aCore === null ? "" : it.isCpu ? `EPYC 9554 CPU Tctl: ${it.aCore.toFixed(1)} °C` : `A100 GPU 核心: ${it.aCore.toFixed(1)} °C · HBM2e 显存: ${it.aHbm.toFixed(1)} °C`;
-      const kDesc = it.k3 !== null ? `SpacemiT K3 7温区峰值: ${it.k3.toFixed(1)} °C (零降频)` : "";
-      const nDesc = it.nx !== null ? `Orin NX 16GB 峰值: ${it.nx.toFixed(1)} °C` : "";
+      const aDesc = it.aCore === null ? "" : it.isCpu ? `EPYC 9554 CPU Tctl: ${f2(it.aCore, 1)} °C` : `A100 GPU 核心: ${f2(it.aCore, 1)} °C · HBM2e 显存: ${f2(it.aHbm, 1)} °C`;
+      const kDesc = it.k3 !== null ? `SpacemiT K3 7温区峰值: ${f2(it.k3, 1)} °C (零降频)` : "";
+      const nDesc = it.nx !== null ? `Orin NX 16GB 峰值: ${f2(it.nx, 1)} °C` : "";
       bindTip(g, `${it.lbl} · 跨平台实测温度`, [aDesc, kDesc, nDesc, agx === null ? "" : `AGX Orin 64GB: ${agx.toFixed(1)} °C`].filter(Boolean).join("\n"));
       svg.appendChild(g);
 
-      const summary = agx !== null ? `◆ AGX ${agx.toFixed(1)}°C` : it.k3 !== null
-        ? `${it.aHbm ? it.aHbm.toFixed(0) : it.aCore.toFixed(0)}° vs K3 ${it.k3.toFixed(0)}°C`
-        : `HBM ${it.aHbm.toFixed(0)}°C`;
+      const baseT = Number.isFinite(it.aHbm) ? it.aHbm : it.aCore;
+      const summary = agx !== null ? `◆ AGX ${f2(agx, 1)}°C` : Number.isFinite(it.k3)
+        ? `${f2(baseT, 0)}° vs K3 ${f2(it.k3, 0)}°C`
+        : (Number.isFinite(it.aHbm) ? `HBM ${f2(it.aHbm, 0)}°C` : `${f2(it.aCore, 0)}°C`);
       svg.appendChild(el("text", {
         x: right + 5, y: cy + 3.3,
         fill: agx !== null ? "var(--agx)" : it.k3 !== null ? "var(--fg-sec)" : "var(--fg-muted)",

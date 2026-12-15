@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>宇树 G1 全身运动控制与 Sim2Real DR 专项评测 — SuperMimic vs NVIDIA SONIC v1.1 | EmbodiedChipBench</title>
+<title>【归档侧研究·非 L4-2】宇树 G1 全身运动控制与 Sim2Real DR 专项评测 — SuperMimic vs NVIDIA SONIC v1.1 | EmbodiedChipBench</title>
 <meta name="description" content="宇树 Unitree G1 (29-DoF) 全身运动控制横向评测：SuperMimic (单卡 A100 4h 原版纯净奖励 + 温和 DR，最高 101.7 cm 真滞空翻转) vs SuperMimic Dyn vs NVIDIA SONIC v1.1，含 23 支 MuJoCo 3.16 闭环物理视频一键导出 MP4、CMU 结尾彩蛋与腰踝并联连杆建模全解。" />
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=11" />
-<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=11" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=12" />
+<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=12" />
 <style>
   :root,
   [data-theme="light"] {
@@ -237,7 +237,7 @@
 
   <div class="card lg-surface" style="padding:24px 26px 22px;">
     <div class="card-kicker">宇树 G1 (29-DoF) · MuJoCo 3.16 / 3.5.0 闭环物理测试</div>
-    <h1 style="margin:4px 0 12px;font-size:26px;line-height:1.26;letter-spacing:-0.024em;">宇树 G1 全身运动控制对比：SuperMimic vs NVIDIA SONIC v1.1</h1>
+    <h1 style="margin:4px 0 12px;font-size:26px;line-height:1.26;letter-spacing:-0.024em;">【归档社区复现侧研究，非 12 算法矩阵 L4-2；无官方权重】宇树 G1 全身运动控制对比：SuperMimic vs NVIDIA SONIC v1.1</h1>
     <p style="margin:0;font-size:13.6px;line-height:1.72;color:var(--fg-sec);max-width:1020px;">
       从官方权重 <code>BONES-SEED 260k</code> 出发，保留原版 Table A.2 八项解析奖励与原始未压地 50Hz 参考轨迹，对腰/踝 4 杆并联连杆施加 <code>[0.82, 1.22]</code> 电枢惯量随机化，在单卡 NVIDIA A100 80GB 上微调 4.0 小时（累计 1.49 亿物理步）。微调后策略在 19 项测试中完成 18 项（平均 MPJPE <code>66.0 mm</code>，最高双脚离地腾空 <code>101.7 cm</code>）；导出为 <code>33.9 MiB</code> FP32 ONNX 部署到 SpacemiT K3 开发板后，8 核单拍耗时 <code>2.10 ms</code>（<code>476.2 Hz</code>），6 项高动态闭环全部站稳。本页提供全部 29 段 MuJoCo 闭环直录视频在线播放与 H.264 <code>.mp4</code> 下载。
     </p>
@@ -311,9 +311,9 @@
     </div>
     <div class="g1-cinema">
       <div class="g1-cinema-screen-wrap">
-        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=11" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
-          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=11" type='video/mp4; codecs="avc1.4D401F"' />
-          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=11" type='video/webm; codecs="vp9"' />
+        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=12" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=12" type='video/mp4; codecs="avc1.4D401F"' />
+          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=12" type='video/webm; codecs="vp9"' />
         </video>
       </div>
       <div class="g1-cinema-meta">
@@ -480,7 +480,7 @@
 </main>
 
 <footer class="footer">
-  <div><strong>EmbodiedChipBench · Unitree G1 全身运控专项</strong> · <a href="index.html">返回双平台主基准首页</a> · <a href="SuperMimic_vs_SONIC_Technical_Report.md" target="_blank" rel="noopener">完整 Markdown 报告</a></div>
+  <div><strong>EmbodiedChipBench · Unitree G1 全身运控专项</strong> · <a href="index.html">返回四平台主基准首页</a> · <a href="SuperMimic_vs_SONIC_Technical_Report.md" target="_blank" rel="noopener">SuperMimic 归档侧研究报告 (Markdown)</a></div>
   <div class="mono">MuJoCo 3.16 Closed-Loop · 23 Playable Videos · Single-A100 Equivalent Timing</div>
 </footer>
 
@@ -547,6 +547,6 @@
   }
 })();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=11"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=12"></script>
 </body>
 </html>
