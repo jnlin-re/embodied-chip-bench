@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>宇树 G1 全身运动控制与 Sim2Real DR 专项评测 — SuperMimic vs NVIDIA SONIC v1.1 | EmbodiedChipBench</title>
 <meta name="description" content="宇树 Unitree G1 (29-DoF) 全身运动控制横向评测：SuperMimic (单卡 A100 4h 原版纯净奖励 + 温和 DR，最高 101.7 cm 真滞空翻转) vs SuperMimic Dyn vs NVIDIA SONIC v1.1，含 23 支 MuJoCo 3.16 闭环物理视频一键导出 MP4、CMU 结尾彩蛋与腰踝并联连杆建模全解。" />
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=8" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=9" />
+<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=9" />
 <style>
   :root,
   [data-theme="light"] {
@@ -211,19 +212,19 @@
     <div class="brand">
       <div class="brand-mark">G1</div>
       <div>
-        <div class="brand-title">Unitree G1 全身运动控制与 Sim2Real DR 专项</div>
-        <div class="brand-sub">SuperMimic (纯净奖励+温和DR) · SuperMimic Dyn · NVIDIA SONIC v1.1</div>
+        <div class="brand-title">宇树 G1 (29-DoF) 全身控制与板端部署实测</div>
+        <div class="brand-sub">SuperMimic · SuperMimic Dyn · NVIDIA SONIC v1.1</div>
       </div>
     </div>
     <nav class="nav-links">
-      <a class="nav-link" href="#g1-cinema-anchor">大屏检视</a>
-      <a class="nav-link" href="#sec-k3-supermimic">K3 vs A100 实测</a>
-      <a class="nav-link" href="#sec-videos">23支视频库</a>
-      <a class="nav-link" href="#sec-chart">19项误差对照</a>
-      <a class="nav-link" href="#sec-dr-report">实现全流程</a>
+      <a class="nav-link" href="#g1-cinema-anchor">录像检视</a>
+      <a class="nav-link" href="#sec-k3-supermimic">K3 vs A100</a>
+      <a class="nav-link" href="#sec-videos">23 段录像库</a>
+      <a class="nav-link" href="#sec-chart">19 项误差</a>
+      <a class="nav-link" href="#sec-dr-report">工程细节</a>
     </nav>
     <div class="top-actions">
-      <a class="btn-sm" href="index.html#sec-panorama">← 返回全景图</a>
+      <a class="btn-sm" href="index.html#sec-panorama">← 返回全景矩阵</a>
       <a class="btn-sm" href="SuperMimic_vs_SONIC_Technical_Report.md" target="_blank" rel="noopener">MD 报告</a>
       <button class="btn-sm" id="btn-theme">深色</button>
     </div>
@@ -232,11 +233,11 @@
 
 <main class="container">
 
-  <div class="card lg-surface" style="padding:28px 30px 24px;">
-    <div class="card-kicker">UNITREE G1 (29-DOF) · MUJOCO 3.16 CLOSED-LOOP PHYSICS · SINGLE-A100 EQUIVALENT BENCHMARK</div>
-    <h1 style="margin:4px 0 12px;font-size:28px;line-height:1.24;letter-spacing:-0.028em;">宇树 G1 全身运动控制专项：SuperMimic（101.7 cm 真滞空 · 纯净奖励 + 温和 DR）vs NVIDIA SONIC v1.1</h1>
+  <div class="card lg-surface" style="padding:24px 26px 22px;">
+    <div class="card-kicker">宇树 G1 (29-DoF) · MuJoCo 3.16 / 3.5.0 闭环物理测试</div>
+    <h1 style="margin:4px 0 12px;font-size:26px;line-height:1.26;letter-spacing:-0.024em;">宇树 G1 全身运动控制对比：SuperMimic vs NVIDIA SONIC v1.1</h1>
     <p style="margin:0;font-size:13.6px;line-height:1.72;color:var(--fg-sec);max-width:1020px;">
-      基于 <strong>可微世界模型（8.82M）+ 32 步想象展开 BPTT</strong>，从官方干净底座 <code>BONES-SEED 260k</code> 出发，严格采用 <strong>100% 原版 Table A.2 八项解析奖励（零手工躯干倾角/高度惩罚）+ 原始未压地 50Hz 轨迹 + 温和常规 Sim2Real DR（含腰/踝 4 杆并联连杆电枢惯量 <code>[0.82, 1.22]</code>）</strong>，在<strong>单卡 NVIDIA A100 80GB 训练 4.0 小时（累计 1.49 亿闭环物理步）</strong>后，不仅解锁最高 <strong>101.7 cm（持续 0.60s）双脚离地真滞空空翻稳落</strong>，全集 19 项闭环完赛率亦达 <strong>18/19（94.7%，平均误差 66.0 mm）</strong>。本页提供全部 <strong>23 支 MuJoCo 3.16 实时闭环直录视频</strong>在线播放与一键 H.264 <code>.mp4</code> 导出。
+      从官方权重 <code>BONES-SEED 260k</code> 出发，保留原版 Table A.2 八项解析奖励与原始未压地 50Hz 参考轨迹，对腰/踝 4 杆并联连杆施加 <code>[0.82, 1.22]</code> 电枢惯量随机化，在单卡 NVIDIA A100 80GB 上微调 4.0 小时（累计 1.49 亿物理步）。微调后策略在 19 项测试中完成 18 项（平均 MPJPE <code>66.0 mm</code>，最高双脚离地腾空 <code>101.7 cm</code>）；导出为 <code>33.9 MiB</code> FP32 ONNX 部署到 SpacemiT K3 开发板后，8 核单拍耗时 <code>2.10 ms</code>（<code>476.2 Hz</code>），6 项高动态闭环全部站稳。本页提供全部 29 段 MuJoCo 闭环直录视频在线播放与 H.264 <code>.mp4</code> 下载。
     </p>
   </div>
 
@@ -301,16 +302,16 @@
   <div class="card lg-surface" id="g1-cinema-anchor">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">Featured Physics Simulation Cinema · MuJoCo 3.16 Closed-Loop</div>
-        <div class="card-title">大屏物理仿真检视台（支持 0.5× 慢动作逐拍观察双脚腾空滞空、脚踝落地缓冲与多机编队，支持一键导出 MP4）</div>
-        <div class="sub">左侧蓝色参考骨架为 50Hz 原始未压地目标；右侧并列对比 <strong>SuperMimic（单卡 A100 4h · 原版纯净奖励 + 温和 DR）</strong>、<strong>SuperMimic Dyn</strong> 与 <strong>NVIDIA SONIC v1.1</strong>。</div>
+        <div class="card-kicker">MuJoCo 闭环录像检视</div>
+        <div class="card-title">主检视窗口（支持 0.5× 慢放观察起跳腾空与落地缓冲，可单支导出 MP4）</div>
+        <div class="sub">左侧蓝色骨架为 50Hz 原始参考动作；右侧对比 SuperMimic（单卡 A100 4h 微调）、SuperMimic Dyn 与 NVIDIA SONIC v1.1，或切换查看 SpacemiT K3 vs A100 同屏录像。</div>
       </div>
     </div>
     <div class="g1-cinema">
       <div class="g1-cinema-screen-wrap">
-        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=8" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
-          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=8" type='video/mp4; codecs="avc1.4D401F"' />
-          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=8" type='video/webm; codecs="vp9"' />
+        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=9" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=9" type='video/mp4; codecs="avc1.4D401F"' />
+          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=9" type='video/webm; codecs="vp9"' />
         </video>
       </div>
       <div class="g1-cinema-meta">
@@ -318,7 +319,7 @@
         <h2 class="g1-cinema-title" id="g1-cinema-title">加载中...</h2>
         <p class="g1-cinema-sub" id="g1-cinema-sub"></p>
         <div class="g1-speed-row">
-          <span class="g1-speed-label">PLAYBACK RATE · 播放倍速</span>
+          <span class="g1-speed-label">播放倍速</span>
           <div class="g1-speed-btns" id="g1-speed-btns">
             <button type="button" class="g1-spd-btn" data-spd="0.5">0.5× 慢放</button>
             <button type="button" class="g1-spd-btn" data-spd="0.75">0.75×</button>
@@ -335,11 +336,11 @@
   <div class="card lg-surface" id="sec-k3-supermimic">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">SpacemiT K3 (RISC-V X100 + IME/RVV 1.0) · Native MuJoCo 3.5.0 Closed-Loop Verification</div>
-        <div class="card-title">SpacemiT K3 实机端侧部署：SuperMimic（K3 实机闭环 vs A100 基线闭环 · 6 项非舞蹈高动态同款）</div>
-        <div class="sub">将本次训练产出的 <code>8.89M</code> SuperMimic 策略导出为单文件 FP32 ONNX（<code>33.9 MiB</code>，PyTorch vs ORT 误差 <code>2.86e-6</code>），直接部署至 <strong>SpacemiT K3 开发板</strong>（<code>ONNX Runtime 1.24.2 + SpaceMITExecutionProvider</code> + 板载 <code>MuJoCo 3.5.0</code> 物理求解器），在 6 项非舞蹈高动态/CMU/特技同款动作上原生跑完完整闭环仿真并与云端 NVIDIA A100 同屏逐帧对照。</div>
+        <div class="card-kicker">SpacemiT K3 板端部署 · ONNX Runtime 1.24.2 + MuJoCo 3.5.0</div>
+        <div class="card-title">SpacemiT K3 vs NVIDIA A100 闭环仿真同屏对比（6 项特技与 CMU 动捕）</div>
+        <div class="sub">将单卡 A100 4h 微调得到的 <code>8.89M</code> SuperMimic 导出为 FP32 ONNX（<code>33.9 MiB</code>，PyTorch 与 ORT 输出差 <code>2.86e-6</code>），直接在 SpacemiT K3 开发板上调用 <code>SpaceMITExecutionProvider</code> 与 <code>libmujoco 3.5.0</code> 跑完 6 项非舞蹈高动态闭环，与 A100 轨迹逐帧并排渲染。</div>
       </div>
-      <button type="button" id="k3-batch-export-mp4" class="g1-batch-mp4-btn">⬇ 批量导出 6 支 K3 vs A100 MP4</button>
+      <button type="button" id="k3-batch-export-mp4" class="g1-batch-mp4-btn">⬇ 批量导出 6 支 K3 MP4</button>
     </div>
 
     <div class="k3-kpi-strip">
@@ -378,20 +379,20 @@
   <div class="card lg-surface" id="sec-videos">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">23 Closed-Loop MuJoCo 3.16 Videos · Click Any Card to Play Inline</div>
-        <div class="card-title">全集 23 支仿真成片分类展厅（清晰显示动作名称、数据溯源与三方闭环指标）</div>
-        <div class="sub">任意卡片内均可直接点击播放，系统会自动暂停其余视频以保证流畅度。</div>
+        <div class="card-kicker">MuJoCo 3.16 闭环直录 · 共 23 段</div>
+        <div class="card-title">A100 三方横评闭环录像库（SuperMimic vs SuperMimic Dyn vs SONIC v1.1）</div>
+        <div class="sub">点击任意卡片原地播放（其余播放中视频会自动暂停），每张卡片均支持单支 MP4 下载。</div>
       </div>
     </div>
     <div class="g1-gallery-toolbar">
       <div class="glass-seg" id="g1-cat-seg">
-        <button type="button" class="seg-btn active" data-g1cat="all">全部视频 (23)</button>
-        <button type="button" class="seg-btn" data-g1cat="cmu">CMU 彩蛋 &amp; 高动态同款 (6)</button>
-        <button type="button" class="seg-btn" data-g1cat="dr">Sim2Real DR 抗扰实测 (1)</button>
-        <button type="button" class="seg-btn" data-g1cat="dance">爆火热舞 &amp; 多机齐舞 (11)</button>
-        <button type="button" class="seg-btn" data-g1cat="stunt">Dyn 极限特技 (5)</button>
+        <button type="button" class="seg-btn active" data-g1cat="all">全部 (23)</button>
+        <button type="button" class="seg-btn" data-g1cat="cmu">CMU 动捕与彩蛋 (6)</button>
+        <button type="button" class="seg-btn" data-g1cat="dr">冰面侧推抗扰 (1)</button>
+        <button type="button" class="seg-btn" data-g1cat="dance">单机与多机舞蹈 (11)</button>
+        <button type="button" class="seg-btn" data-g1cat="stunt">Dyn 特技动作 (5)</button>
       </div>
-      <input class="search-input" id="g1-video-search" type="search" placeholder="搜索动作名称、CMU 编号、瘫坐彩蛋、斑马线..." />
+      <input class="search-input" id="g1-video-search" type="search" placeholder="搜索动作名称、CMU 编号、斑马线..." />
     </div>
     <div class="g1-video-grid" id="g1-video-grid"></div>
   </div>
@@ -400,8 +401,8 @@
   <div class="card lg-surface" id="sec-chart">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">19-Task Whole-Body Tracking Error (MPJPE) &amp; Closed-Loop Survival</div>
-        <div class="card-title">19 项热舞、Dyn 特技、CMU 彩蛋与冰面强侧推任务闭环误差对照（14-Body MPJPE · mm ↓）</div>
+        <div class="card-kicker">19 项任务跟踪误差对比</div>
+        <div class="card-title">19 项舞蹈、特技、CMU 动捕与冰面侧推任务闭环误差（14-Body MPJPE · mm ↓）</div>
       </div>
       <div class="legend">
         <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>SuperMimic (单卡A100 4h · 18/19 · 66.0mm)</span>
@@ -419,13 +420,13 @@
   <div class="card lg-surface" id="sec-dr-report">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">End-to-End Implementation · Five-Stage Pipeline, Parallel-Rod Config &amp; Closed-Loop Recording</div>
-        <div class="card-title">全流程具体做法：五阶数据管线、腰/踝 4 杆并联连杆配置与双物理栈闭环直录</div>
+        <div class="card-kicker">工程实现细节</div>
+        <div class="card-title">数据处理管线、腰/踝 4 杆并联连杆建模与训练配置</div>
       </div>
     </div>
 
     <div>
-      <div class="card-kicker">Step-by-Step 5-Stage Pipeline · 从网络单目视频 / CMU 动捕到最终闭环成片</div>
+      <div class="card-kicker">五步处理流程</div>
       <div class="g1-pipe-grid">
         <div class="g1-pipe-step">
           <div class="g1-pipe-num">STAGE 01 · 视觉增强与追踪</div>
@@ -500,6 +501,6 @@
   });
 })();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=8"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=9"></script>
 </body>
 </html>
