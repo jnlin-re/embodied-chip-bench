@@ -1177,8 +1177,8 @@
     .swipe-hint { display: block; }
   }
 </style>
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=12" />
-<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=12" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=13" />
+<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=13" />
 <style>
   /* 4-Platform Responsive Upgrades overriding panorama.css v10 3-chip defaults */
   .tone-nx, .dev-nx, .status-pill.st-nx { --tone: var(--nx); }
@@ -1319,7 +1319,7 @@
       <h1>具身智能 12 项核心算法四平台跨芯片实测<span>NVIDIA A100 80GB + EPYC 9554 · Jetson AGX Orin 64GB · Jetson Orin NX 16GB · SpacemiT K3 (RISC-V)</span></h1>
       <div class="hero-lead">
         <p>按机器人软件栈选取三维视觉（L1）、VLA 决策（L2）、运动学逆解与安全滤波（L3）、人形全身控制（L4）每层 3 个代表算法，在云端服务器（<code>A100 + EPYC</code>）、旗舰 64GB 统一内存端侧大脑（<code>AGX Orin 64GB</code>）、紧凑型 25W 边缘模组（<code>Orin NX 16GB</code>）与国产 RVA23 控制板（<code>SpacemiT K3</code>）上进行同口径测试。</p>
-        <p>实测划出清晰的三级边缘边界：<strong>SpacemiT K3</strong>（<code>21.23 GB/s</code>）板端实时跑通 5 项高频控制（<code>L4-2 Unitree G1</code> 闭环拍 <code>0.409 ms / 2,312 Hz</code>）；<strong>Jetson Orin NX 16GB</strong>（<code>89.22 GB/s · MAXN 25W</code>）已封板 24/24 条遥测，在 <code>9.9–22.7 W</code> 下跑通含 <code>VGGT-1B</code>、<code>π₀.₅ (91.25%, 58.2 J)</code> 与原生 <code>JAX OSCBF</code> 在内的 11 项工作负载，仅在 <code>6.38B LingBot-VLA 2.0</code> 上触发真实 16GB <code>NvMap</code> OOM；<strong>Jetson AGX Orin 64GB</strong>（<code>145.01 GB/s · 61.35 GiB</code>）已封板 24/24 条遥测，12/12 项全量实测，含 <code>LingBot-VLA 2.0</code> FP32/BF16 均可运行（BF16 <code>14.6 GiB · 22.2 W</code>）。</p>
+        <p>实测划出清晰的三级边缘边界：<strong>SpacemiT K3</strong>（<code>21.23 GB/s</code>）板端可运行 5 项高频控制，其中 4 项 P50 达标（<code>L4-2 Unitree G1</code> 闭环拍 <code>0.409 ms / 2,312 Hz</code>）；<strong>Jetson Orin NX 16GB</strong>（<code>89.22 GB/s · MAXN 25W</code>）已封板 24/24 条遥测，在 <code>9.9–22.8 W</code> 下跑通含 <code>VGGT-1B</code>、<code>π₀.₅ (91.25%, 58.2 J)</code> 与原生 <code>JAX OSCBF</code> 在内的 11 项工作负载，仅在 <code>6.38B LingBot-VLA 2.0</code> 上受内存容量或分配限制；<strong>Jetson AGX Orin 64GB</strong>（<code>145.01 GB/s · 61.35 GiB</code>）已封板 24/24 条遥测，12/12 项全量实测，含 <code>LingBot-VLA 2.0</code> FP32/BF16 均可运行（BF16 <code>14.6 GiB · 19.6 W</code>）。</p>
       </div>
       <div class="hero-cta-row">
         <a class="hero-btn primary" href="#sec-panorama">查看四芯与算法矩阵 ↓</a>
@@ -1327,10 +1327,10 @@
         <a class="hero-btn ghost" href="g1-wbc-bench.html">宇树 G1 专项页 ↗</a>
       </div>
       <div class="hero-meta-row">
-        <span class="hero-meta-item"><span class="dot-mark" style="background:var(--a100)"></span>A100 + EPYC：37 条已测 (12/12)</span>
+        <span class="hero-meta-item"><span class="dot-mark" style="background:var(--a100)"></span>A100 + EPYC：36 条已测 (12/12)</span>
         <span class="hero-meta-item" id="hero-agx-meta"><span class="agx-mark"></span>AGX Orin 64GB：24/24 已测 · 全量封板</span>
-        <span class="hero-meta-item"><span class="nx-mark"></span>Orin NX 16GB：24/24 已测 (11通 · L2-2 16G OOM)</span>
-        <span class="hero-meta-item"><span class="tri-mark"></span>SpacemiT K3：21/21 已测 (5实时 · 3离线 · 4限)</span>
+        <span class="hero-meta-item"><span class="nx-mark"></span>Orin NX 16GB：24/24 已测 (11通 · L2-2 16GB 内存/分配限制)</span>
+        <span class="hero-meta-item"><span class="tri-mark"></span>SpacemiT K3：21/21 已测 (4实时 · 4超期 · 4限)</span>
       </div>
     </div>
 
@@ -1342,7 +1342,7 @@
             <span class="hb-pill pill-k3">TorchScript</span>
           </div>
           <div class="hb-big" style="color:var(--k3)">2,312<span class="hb-unit">Hz</span></div>
-          <div class="hb-note">闭环拍 P50 <code>0.409 ms</code>（A100 <code>0.141 ms</code> · Orin NX <code>0.296 ms</code> · AGX <code>0.550 ms</code>）</div>
+          <div class="hb-note">闭环拍 P50 <code>0.409 ms</code>（A100 <code>0.141 ms</code> · Orin NX <code>0.2910 ms</code> · AGX <code>0.5545 ms</code>）</div>
         </div>
         <div class="hb-card hb-featured tone-a100">
           <div class="hb-top">
@@ -1392,13 +1392,9 @@
       <div class="hb-k3-strip">
         <div class="hb-strip-head">
           <span>SpacemiT K3 全栈 12 项覆盖分布</span>
-          <span class="mono"><strong>5</strong> 实时 · <strong>3</strong> 离线 · <strong>4</strong> 受限</span>
+          <span class="mono"><strong>4</strong> 实时 · <strong>4</strong> 超期 · <strong>4</strong> 受限</span>
         </div>
-        <div class="seg12-bar" aria-label="SpacemiT K3 12模型状态分布：5实时、3离线、4受限">
-          <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
-          <i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 warn"></i>
-          <i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i>
-        </div>
+        <div class="seg12-bar" data-budget-chip="k3" aria-label="SpacemiT K3 12模型状态分布：4实时、4超期、4受限"></div>
       </div>
     </div>
   </section>
@@ -1427,17 +1423,14 @@
           <div class="pano-spec-grid">
             <div class="pano-spec-pill"><b>实测带宽 / 算力</b>HBM 1,699.4 GB/s · 278 TF</div>
             <div class="pano-spec-pill"><b>主机内存 / 功耗</b>Host 118.8 GB/s · NVML W/J</div>
-            <div class="pano-spec-pill"><b>测试记录</b>37 条 v2 + G1 19 项</div>
+            <div class="pano-spec-pill"><b>测试记录</b>36 条 v2 + G1 19 项</div>
             <div class="pano-spec-pill"><b>系统定位</b>L1/L2 全速 + L3/L4 基线</div>
           </div>
           <div class="pano-dev-foot">
-            <div class="seg12-bar">
-              <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
-              <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
-            </div>
+            <div class="seg12-bar" data-budget-chip="a100"></div>
             <div class="pano-cov-meta">
               <span style="color:var(--ok);font-weight:680;">12/12 实测通过</span>
-              <span>37 条 v2 遥测</span>
+              <span>36 条 v2 遥测</span>
             </div>
           </div>
         </div>
@@ -1457,13 +1450,10 @@
             <div class="pano-spec-pill"><b>功耗采集</b>tegrastats + INA3221</div>
           </div>
           <div class="pano-dev-foot">
-            <div class="seg12-bar" id="agx-dev-seg">
-              <i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i>
-              <i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i>
-            </div>
+            <div class="seg12-bar" data-budget-chip="agx" id="agx-dev-seg"></div>
             <div class="pano-cov-meta" id="agx-dev-meta">
-              <span style="color:var(--agx);font-weight:680;">实测进行中 · 自动同步激活</span>
-              <span>LingBot AGX 64GB：FP32 3001 ms / 131.5 J / 29.2 GiB；BF16 2191 ms / 50.1 J / 14.6 GiB（Orin NX OOM）</span>
+              <span style="color:var(--agx);font-weight:680;">12 项已实测</span>
+              <span>LingBot AGX 64GB：FP32 3426 ms / 112.6 J / 29.2 GiB；BF16 2194 ms / 44.1 J / 14.6 GiB（上游零补丁 transformers 5.22.2 + lerobot 0.7.0；Orin NX 内存/分配受限）</span>
             </div>
           </div>
         </div>
@@ -1479,17 +1469,14 @@
           <div class="pano-spec-grid">
             <div class="pano-spec-pill"><b>核心规格</b>1024 CUDA · 8×A78AE@1.98G</div>
             <div class="pano-spec-pill"><b>实测带宽 / 算力</b>GPU 89.22 GB/s · 6.44 TF</div>
-            <div class="pano-spec-pill"><b>统一内存 / 功耗</b>15.28 GiB · 9.9–22.7 W</div>
+            <div class="pano-spec-pill"><b>统一内存 / 功耗</b>15.28 GiB · 9.9–22.8 W</div>
             <div class="pano-spec-pill"><b>代表表现</b>π₀.₅ 91.25% · SONIC 233Hz</div>
           </div>
           <div class="pano-dev-foot">
-            <div class="seg12-bar">
-              <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
-              <i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 err"></i>
-            </div>
+            <div class="seg12-bar" data-budget-chip="nx"></div>
             <div class="pano-cov-meta">
               <span style="color:var(--nx);font-weight:680;">11 项通过 (22 ok)</span>
-              <span style="color:var(--err);font-weight:680;">L2-2 16G NvMap OOM</span>
+              <span style="color:var(--err);font-weight:680;">L2-2 16GB Mem/Alloc Limit</span>
             </div>
           </div>
         </div>
@@ -1509,14 +1496,10 @@
             <div class="pano-spec-pill"><b>代表表现</b>Unitree G1 0.409 ms (2,312Hz)</div>
           </div>
           <div class="pano-dev-foot">
-            <div class="seg12-bar">
-              <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
-              <i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 warn"></i>
-              <i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i>
-            </div>
+            <div class="seg12-bar" data-budget-chip="k3"></div>
             <div class="pano-cov-meta">
-              <span style="color:var(--ok);font-weight:680;">5 实时</span>
-              <span style="color:var(--warn);font-weight:680;">3 离线</span>
+              <span style="color:var(--ok);font-weight:680;">4 实时</span>
+              <span style="color:var(--warn);font-weight:680;">4 超期</span>
               <span style="color:var(--err);font-weight:680;">4 受限</span>
             </div>
           </div>
@@ -1531,7 +1514,7 @@
             <div class="pano-svg-hint">悬停任意芯片可跨四平台同步高亮同一模型；点击可展开第 05 节原始遥测抽屉或跳转闭环录像</div>
           </div>
           <div class="pano-legend-row">
-            <span class="pano-leg-dot"><i style="background:var(--ok)"></i>实时达标 / 实测通过</span>
+            <span class="pano-leg-dot"><i style="background:var(--ok)"></i>P50 不超过预算</span>
             <span class="pano-leg-dot"><i style="background:var(--warn)"></i>降频 / 离线等价</span>
             <span class="pano-leg-dot"><i style="background:var(--err)"></i>内存 OOM / 算力超限 / 缺库</span>
             <span class="pano-leg-dot"><i style="background:transparent;border:1.5px dashed var(--agx)"></i>暂无实测数据</span>
@@ -1551,11 +1534,11 @@
           <button type="button" class="seg-btn" data-panofilter="3">L3 逆解与护栏 (3)</button>
           <button type="button" class="seg-btn" data-panofilter="4">L4 全身运控 (3)</button>
           <button type="button" class="seg-btn" data-panofilter="nx_ok">Orin NX 已测通过</button>
-          <button type="button" class="seg-btn" data-panofilter="k3_ok">K3 实时可用 (5)</button>
+          <button type="button" class="seg-btn" data-panofilter="k3_ok">K3 实时可用 (4)</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span class="pano-count-pill mono" id="pano-match-count">12 / 12 项</span>
-          <input class="search-input" id="pano-search" type="search" placeholder="过滤模型、数据集、指标（如 NvMap、Orin NX、MPJPE、LIBERO）..." />
+          <input class="search-input" id="pano-search" type="search" placeholder="过滤模型、数据集、指标（如 内存、Orin NX、MPJPE、LIBERO）..." />
         </div>
       </div>
 
@@ -1683,7 +1666,7 @@
         <div class="card-title-wrap">
           <div class="card-kicker">图 1</div>
           <div class="card-title">百分率任务基准四平台对比（HiRoom、LIBERO、OpenArm daqp/proxqp 与 SONIC 动捕）</div>
-          <div class="sub">空心菱形为 Open3D TSDF F-score；Orin NX 16GB 在 VGGT-1B（87.98%）、DA3（83.21%）、π₀.₅（91.25%）、Pink daqp（66.92%）与 SONIC（100%）上全部对齐 A100；AGX Orin 64GB 数据写入后自动渲染第 4 柱。</div>
+          <div class="sub">空心菱形为 Open3D TSDF F-score；Orin NX 16GB 在 VGGT-1B（87.98%）、DA3（83.21%）、π₀.₅（91.25%）、Pink daqp（66.92%）与 SONIC（100%）上全部对齐 A100；π₀.₅ 的 91.25% 对齐 A100 160-ep 总体 146/160 (91.25%)，而在完全配对的 common-80 回合上为 A100 74/80 (92.50%)、AGX 64GB 71/80 (88.75%)、Orin NX 73/80 (91.25%)；AGX Orin 64GB 数据写入后自动渲染第 4 柱。</div>
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-bar" style="background:var(--off-bar)"></span>论文参考值</span>
@@ -1736,8 +1719,8 @@
       <div class="card-head">
         <div class="card-title-wrap">
           <div class="card-kicker">图 4</div>
-          <div class="card-title">物理误差与安全约束对照（SONIC 五后端 MPJPE、LingBot 16GB OOM 对照、OSCBF 违约步数与跨芯闭环）</div>
-          <div class="sub">Orin NX ORT CUDA（160.77 / 22.44 mm）与 K3 CPU EP（160.55 mm）共同锁定 IME2 FP16 +47.49 mm 漂移；Orin NX 16GB 在 6.38B LingBot 触发真实 NvMap OOM，而原生 ARM64 JAX 将 OSCBF 违约降至 0/2,400。</div>
+          <div class="card-title">物理误差与安全约束对照（SONIC 五后端 MPJPE、LingBot 16GB 内存/分配限制 对照、OSCBF 违约步数与跨芯闭环）</div>
+          <div class="sub">K3 SpaceMIT IME2 FP16（208.04 mm）与同机 K3 CPU EP FP32（160.55 mm）之差为 +47.49 mm；A100（159.03 mm）、AGX（160.39 mm）与 Orin NX ORT CUDA（160.77 / 22.44 mm）基线一致，共同将漂移锁定于 IME2 FP16；LingBot 在 Orin NX 16GB 上受内存容量或分配限制，而原生 ARM64 JAX 将 OSCBF 违约降至 0/2,400。</div>
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>A100 / EPYC</span>
@@ -1802,7 +1785,7 @@
         <div class="energy-kpi-tile tone-ok">
           <div class="ek-k">轻量运控端侧能效胜出</div>
           <div class="ek-v">SONIC 省 27%</div>
-          <div class="ek-s">Orin NX 0.100 J，A100 0.137 J。π₀.₅ 分别为 58.2 与 84.0 J，省 30.7%。K3 SONIC 8T 的 Peq = 11.45 W。</div>
+          <div class="ek-s">Orin NX 0.100 J，A100 0.137 J。π₀.₅ 分别为 58.2 与 84.0 J，省 30.7%。K3 SONIC 4T 的 Peq = 9.21 W。</div>
         </div>
         <div class="energy-kpi-tile tone-k3">
           <div class="ek-k">重感知低功耗 ≠ 低能耗</div>
@@ -1815,7 +1798,7 @@
           <div class="ek-s">nvml_ctypes 单任务待机实测 63.9–72.5 W，部分轻载任务静态占比 &gt;78%。VGGT-1B 与 DA3 瞬态峰值分别为 369.6 W 与 352.7 W。</div>
         </div>
         <div class="energy-kpi-tile tone-nx">
-          <div class="ek-k">SpacemiT K3 7 温区满载零降频</div>
+          <div class="ek-k">SpacemiT K3 7 温区满载温区平稳</div>
           <div class="ek-v">70.0 °C · 2.20 GHz</div>
           <div class="ek-s">63 组片上传感器读数中，tz3:X100-C0 最高，距 85 °C 降频线留 15 °C。PWM 风扇 2,762–3,674 RPM，全程锁频。整板功耗 N/A。</div>
         </div>
@@ -1837,7 +1820,7 @@
           <div class="card-title-wrap">
             <div class="card-kicker">图 6</div>
             <div class="card-title">目标频率倍数与任务精度四平台分布</div>
-            <div class="sub">横轴 ≥ 1× 表示达到实时周期。Orin NX 16GB 在 L3/L4 全部落入右上实时区（含 JAX OSCBF 与 ORT CUDA SONIC 233 Hz），在 L1/L2 填补了 A100 与 K3 之间的端侧 GPU 空白。</div>
+            <div class="sub">横轴 ≥ 1× 表示吞吐达到目标。仅绘制本平台实测百分比。EASG 为开环动作合法率，A100 多进程闭环 80%（24/30）仅供参考。LingBot MAE（°）不入图。PolicyIK 为 Pinocchio FK 实测，PhysX 93.5% 仅为论文参考。</div>
           </div>
         </div>
         <div class="swipe-hint">左右滑动可查看完整图表</div>
@@ -1881,7 +1864,7 @@
           <div class="card-title-wrap">
             <div class="card-kicker">图 8</div>
             <div class="card-title">L3/L4 控制环周期占用率（四平台 P50 与 P99）</div>
-            <div class="sub">Orin NX 16GB 上 SONIC CUDA（4.27 ms = 21.4%）、OSCBF JAX（1.03 ms = 51.3%）及 OpenLoong WBC/MPC（0.97 / 1.53 ms）P50 均在周期内；K3 跑通 5 项闭环。</div>
+            <div class="sub">Orin NX 16GB 上 SONIC CUDA（4.27 ms = 21.4%）、OSCBF JAX（1.03 ms = 51.3%）及 OpenLoong WBC/MPC（0.97 / 1.53 ms）P50 均在周期内；K3 跑通 5 项闭环，其中 4 项 P50 达标。OpenLoong 完整串行拍在 1 ms 下超期 100%。</div>
           </div>
           <div class="legend" style="padding-top:4px;">
             <span class="leg-item"><span class="leg-bar" style="background:var(--a100)"></span>A100 / EPYC</span>
@@ -1901,7 +1884,7 @@
           <div class="card-title-wrap">
             <div class="card-kicker">图 9</div>
             <div class="card-title">实测峰值显存、VmHWM 与物理内存墙</div>
-            <div class="sub">Orin NX 的 VGGT-1B 与 π₀.₅ 分别达到 14.42 与 13.51 GiB VmHWM。LingBot 两种精度均触发 NvMap OOM。K3 Spine 为编译失败前峰值，L4-2 Unitree G1 RSS 为 0.86 GiB。</div>
+            <div class="sub">Orin NX 的 VGGT-1B 与 π₀.₅ 分别达到 14.42 与 13.51 GiB VmHWM。LingBot FP32 容量预检未通过（不足 24 GiB），BF16 触发 CUDA 分配器断言。K3 Spine 为编译失败前峰值，L4-2 Unitree G1 RSS 为 0.86 GiB。</div>
           </div>
           <div class="glass-seg" id="mem-wall-seg">
             <button class="seg-btn active" data-mw="all">四芯实测对比</button>
@@ -1988,7 +1971,7 @@
     <div class="card lg-surface">
       <div class="card-kicker" style="margin-bottom:8px;">硬件分工与部署要点</div>
       <p class="brief-headline">
-        按实测内存带宽与延迟抖动划分：Orin NX 16GB 跑通 VGGT-1B 和 π₀.₅，LingBot 两种精度均触发 NvMap OOM。千赫兹逆解与中量级全身控制可常驻缓存或借助 IME 矩阵单元，适合由 SpacemiT K3 独立绑核承担。
+        按实测内存带宽与延迟抖动划分：Orin NX 16GB 跑通 VGGT-1B 和 π₀.₅，LingBot FP32 容量预检未通过（不足 24 GiB），BF16 触发 CUDA 分配器断言。千赫兹逆解与中量级全身控制可常驻缓存或借助 IME 矩阵单元，适合由 SpacemiT K3 独立绑核承担。
       </p>
 
       <!-- TIER 1: BRIEF & HUMAN -->
@@ -1996,7 +1979,7 @@
         <div class="brief-col">
           <div class="brief-idx" style="color:var(--ok)">01 · 端侧实时运控边界</div>
           <h3>K3 跑官方 Unitree G1 闭环达 2,312 Hz（P50 0.409 ms）</h3>
-          <p><code>Pink daqp</code>（<code>0.590 ms</code>，<code>66.92%</code> 零失败）与 <code>PolicyIK</code>（<code>0.637 ms</code>，跨芯差 <code>0.02 mm</code>）单核均超过 1.4 kHz；L4-2 官方 <code>Unitree G1</code>（<code>motion.pt</code> 12-DoF）单核闭环拍 <code>0.409 ms</code>（<code>2,312 Hz</code>，60 s 行走 <code>25.2596 m</code> 与 A100 四位小数一致；Orin NX <code>0.296 ms</code>、AGX <code>0.550 ms</code> 为 20 s 闭环，均 100% 存活零摔倒），而 <code>SONIC (49.7M)</code> 受限于权重访存带宽，8T 为 <code>11.98 ms</code>（闭环 <code>16.94 ms</code>）；<code>OpenLoong</code> 纯 QP <code>0.843 ms</code>、MPC <code>3.764 ms</code>，含动力学更新的完整拍为 <code>2.276 ms</code>（<code>416 Hz</code>）。</p>
+          <p><code>Pink daqp</code>（<code>0.590 ms</code>，<code>66.92%</code> 零失败）与 <code>PolicyIK</code>（<code>0.637 ms</code>，跨芯差 <code>0.02 mm</code>）单核均超过 1.4 kHz；L4-2 官方 <code>Unitree G1</code>（<code>motion.pt</code> 12-DoF）单核闭环拍 <code>0.409 ms</code>（<code>2,312 Hz</code>，60 s 行走 <code>25.2596 m</code> 与 A100 四位小数一致；Orin NX <code>0.2910 ms</code>、AGX <code>0.5545 ms</code> 同为 60.0 s 标准化闭环（2,950 计时拍），均 100% 存活零摔倒），而 <code>SONIC (49.7M)</code> 受限于权重访存带宽，4T 闭环为 <code>14.90 ms</code>（66.94 Hz）；<code>OpenLoong</code> 纯 QP <code>0.843 ms</code>、MPC <code>3.764 ms</code>，含动力学更新的完整拍为 <code>2.276 ms</code>（<code>416 Hz</code>）。</p>
         </div>
 
         <div class="brief-col">
@@ -2029,7 +2012,7 @@
           </div>
           <h4>小工作集逆解常驻 L1/L2 缓存；官方 Unitree G1（L4-2）在 K3 上占 0.86 GiB 达 2,312 Hz</h4>
           <p class="finding-lead">小矩阵 QP 与中轻量网络无需频繁访问外部总线；关节限位附近的收敛率主要取决于 QP 求解器算法。</p>
-          <p class="finding-detail"><code>L3-2 PolicyIK</code>（327 KB，<code>0.637 ms</code> vs EPYC <code>0.118 ms</code> = <code>5.41×</code>）与 <code>L3-1 Pink</code> 7×7 QP 完全驻留 X100 64 KB L1 / 4 MiB L2 缓存；<code>L4-2 Unitree G1</code>（官方 50 Hz 策略）在 K3 上闭环拍 <code>0.409 ms</code>（P99 <code>0.981 ms</code>，<code>2,312 Hz</code>，RSS <code>0.86 GiB</code>），60 s 行走 <code>25.2596 m</code> 与 A100 四位小数一致；Orin NX 同口径 <code>0.296 ms</code>（<code>3,110 Hz</code>，20 s 100% 存活）、AGX Orin 64GB <code>0.550 ms</code>（<code>1,645 Hz</code>，20 s 100% 存活零摔倒）。在 OpenArm 4,120 道题上，有效集求解器 <code>daqp</code> 双芯均为 <code>66.92%</code> Strict 成功率且 <code>qp_failures = 0</code>，而增广拉格朗日求解器 <code>proxqp</code> 出现 <code>17,322</code> 次迭代未收敛（<code>58.93%</code>）。此外 <code>L3-3 OSCBF</code>（EPYC <code>0.272 ms</code>）将 PyBullet 2,400 步违约从 <code>2,061</code> 步降至 <code>0</code> 步。</p>
+          <p class="finding-detail"><code>L3-2 PolicyIK</code>（327 KB，<code>0.637 ms</code> vs EPYC <code>0.118 ms</code> = <code>5.41×</code>）与 <code>L3-1 Pink</code> 7×7 QP 完全驻留 X100 64 KB L1 / 4 MiB L2 缓存；<code>L4-2 Unitree G1</code>（官方 50 Hz 策略）在 K3 上闭环拍 <code>0.409 ms</code>（P99 <code>0.981 ms</code>，<code>2,312 Hz</code>，RSS <code>0.86 GiB</code>），60 s 行走 <code>25.2596 m</code> 与 A100 四位小数一致；Orin NX 同口径 <code>0.2910 ms</code>（<code>3,136.8 Hz</code>，<code>10.15 W</code> · <code>11.81 mJ/拍</code>，60.0 s 标准化 100% 存活）、AGX Orin 64GB <code>0.5545 ms</code>（<code>1,642.6 Hz</code>，<code>11.22 W</code> · <code>15.72 mJ/拍</code>，60.0 s 标准化 100% 存活零摔倒）。在 OpenArm 4,120 道题上，有效集求解器 <code>daqp</code> 双芯均为 <code>66.92%</code> Strict 成功率且 <code>qp_failures = 0</code>，而增广拉格朗日求解器 <code>proxqp</code> 出现 <code>17,322</code> 次迭代未收敛（<code>58.93%</code>）。此外 <code>L3-3 OSCBF</code>（EPYC <code>0.272 ms</code>）将 PyBullet 2,400 步违约从 <code>2,061</code> 步降至 <code>0</code> 步。</p>
         </div>
 
         <div class="finding">
@@ -2037,9 +2020,9 @@
             <span class="finding-cat">02 · IME2 矩阵卸载与 FP16 航向漂移归因</span>
             <span class="finding-toggle" aria-hidden="true"></span>
           </div>
-          <h4>IME2 将 49.7M SONIC 提速至 83.5 Hz；FP32 对照实验定位 +47.49 mm 漂移源</h4>
+          <h4>IME2 将 49.7M SONIC 4T 闭环提速至 66.94 Hz；FP32 对照实验定位 +47.49 mm 漂移源</h4>
           <p class="finding-lead">在同一块 K3 和同一版本 MuJoCo 3.5.0 下切换 CPU EP，排除物理引擎差异，确认漂移来自 FP16 累加舍入。</p>
-          <p class="finding-detail">K3 <code>policy8</code>（<code>cpu 8–15</code>，<code>8×SpacemiT A100 @ 1.80 GHz</code>，<code>cpu-ai=true</code>）通过 <code>/dev/tcm + libspert.so.1</code> 执行 <code>SpaceMITExecutionProvider</code> 的 IME2 FP16 矩阵乘，将 <code>L4-1 GEAR-SONIC</code> 从纯 CPU EP 4T 的 <code>53.88 ms</code> 缩短至 4T <code>14.90 ms</code> 与 8T <code>11.98 ms</code>（<code>83.5 Hz</code>，P99 <code>12.19 ms</code>，0% 超期）。在同一 K3 上改用 FP32 <code>CPUExecutionProvider</code> 跑完 13 条动捕，<code>MPJPE_g = 160.55 mm</code>（与 A100 <code>159.03 mm</code>、EPYC <code>160.17 mm</code> 一致），说明 SpaceMIT EP 下 <code>208.04 mm</code> 的 <code>+47.49 mm</code> 差值源于单腿连续跳跃中 FP16 单步 <code>0.0625</code> 舍入差的开环航向累积，而局部姿态误差 <code>MPJPE_pa</code> 双芯同为 <code>22.48 mm</code>。</p>
+          <p class="finding-detail">K3 <code>policy8</code>（<code>cpu 8–15</code>，<code>8×SpacemiT A100 @ 1.80 GHz</code>，<code>cpu-ai=true</code>）通过 <code>/dev/tcm + libspert.so.1</code> 执行 <code>SpaceMITExecutionProvider</code> 的 IME2 FP16 矩阵乘，将 <code>L4-1 GEAR-SONIC</code> 从纯 CPU EP 4T 的 <code>53.88 ms</code> 缩短至 4T <code>14.90 ms</code> 与 8T <code>11.98 ms</code>（<code>83.46 Hz · 8T 辅助扩展</code>，P99 <code>12.19 ms</code>，0% 超期）。在同一 K3 上改用 FP32 <code>CPUExecutionProvider</code> 跑完 13 条动捕，<code>MPJPE_g = 160.55 mm</code>（与 A100 <code>159.03 mm</code>、EPYC <code>160.17 mm</code> 一致），说明 SpaceMIT EP 下 <code>208.04 mm</code> 的 <code>+47.49 mm</code> 差值源于单腿连续跳跃中 FP16 单步 <code>0.0625</code> 舍入差的开环航向累积，而局部姿态误差 <code>MPJPE_pa</code> 双芯同为 <code>22.48 mm</code>。</p>
         </div>
 
         <div class="finding">
@@ -2054,12 +2037,12 @@
 
         <div class="finding">
           <div class="finding-top">
-            <span class="finding-cat">04 · 四平台统一内存容量边界与 Orin NX 16GB NvMap OOM</span>
+            <span class="finding-cat">04 · 四平台统一内存容量边界与 Orin NX 16GB Mem/Alloc Limit</span>
             <span class="finding-toggle" aria-hidden="true"></span>
           </div>
-          <h4>Orin NX 16GB（15.28 GiB）压线跑通 VGGT-1B 与 π₀.₅，在 6.38B LingBot 触发真实 NvMap OOM</h4>
-          <p class="finding-lead">Orin NX 16GB 跑通 π₀.₅ 闭环，LingBot FP32 与 BF16 均在加载权重时触发 NvMap OOM。</p>
-          <p class="finding-detail">在物理总内存 <code>15.28 GiB</code> 的 <strong>Jetson Orin NX 16GB</strong> 上，<code>L1-2 VGGT-1B</code>（BF16 峰值显存 <code>9.82 GiB</code>、VmHWM <code>14.42 GiB</code>，AUC@30 <code>87.98%</code>）与 <code>L2-3 π₀.₅ (3.62B)</code>（BF16 峰值显存 <code>8.55 GiB</code>、VmHWM <code>13.51 GiB</code>，LIBERO 闭环 <code>91.25%</code>）均极限装入并完成全量评测；而 <code>6.38B</code> 稀疏 MoE 模型 <code>L2-2 LingBot-VLA 2.0</code>，A100 FP32 峰值显存 29.19 GiB（VmHWM 9.36 GiB，144.00 J/块），A100 BF16 峰值显存 14.59 GiB（VmHWM 11.91 GiB，52.73 J/块，省电 2.73×）。在 Orin NX 16GB 上无论 FP32 还是 BF16 均在权重上卡阶段触发真实 <code>CUDACachingAllocator / NvMap</code> 物理内存耗尽（<code>OOM (16GB NvMap)</code>）。Jetson AGX Orin 64GB FP32 峰值显存 29.2 GiB（3001 ms / 131.5 J/块）、BF16 14.6 GiB（2191 ms / 50.1 J/块）均可运行。</p>
+          <h4>Orin NX 16GB（15.28 GiB）压线跑通 VGGT-1B 与 π₀.₅，在 6.38B LingBot 受内存容量或分配限制</h4>
+          <p class="finding-lead">Orin NX 16GB 跑通 π₀.₅ 闭环；LingBot FP32（23.91 GiB 权重）被容量预检拦截，BF16（11.96 GiB 权重）触发 NvMap 分配失败与 CUDA 分配器断言。</p>
+          <p class="finding-detail">在物理总内存 <code>15.28 GiB</code> 的 <strong>Jetson Orin NX 16GB</strong> 上，<code>L1-2 VGGT-1B</code>（BF16 峰值显存 <code>9.82 GiB</code>、VmHWM <code>14.42 GiB</code>，AUC@30 <code>87.98%</code>）与 <code>L2-3 π₀.₅ (3.62B)</code>（BF16 峰值显存 <code>8.55 GiB</code>、VmHWM <code>13.51 GiB</code>，LIBERO 闭环 <code>91.25%</code>）均极限装入并完成全量评测；而 <code>6.38B</code> 稀疏 MoE 模型 <code>L2-2 LingBot-VLA 2.0</code>，A100 FP32 峰值显存 29.19 GiB（VmHWM 9.36 GiB，144.00 J/块），A100 BF16 峰值显存 14.59 GiB（VmHWM 11.91 GiB，52.73 J/块，省电 2.73×）。在 Orin NX 16GB（<code>15.28 GiB</code> 物理内存）上，FP32（<code>23.91 GiB</code> 权重）被容量预检拦截；BF16（<code>11.96 GiB</code> 权重）运行至 <code>tegrastats 15,018/15,643 MB</code>（<code>min MemAvailable 351 MiB</code>），触发 4× <code>NvMapMemAllocInternalTagged error 12</code> 与 <code>CUDACachingAllocator.cpp:838</code> 断言。Jetson AGX Orin 64GB 以 100% 未打补丁的上游 <code>lerobot==0.7.0</code> + <code>transformers==5.22.2</code> 跑通双精度：FP32 峰值显存 <code>29.21 GiB</code>（<code>3426.16 ms</code> / <code>32.05 W</code> / <code>112.59 J/块</code>）；BF16 峰值 CUDA <code>14.58 GiB</code> + <code>16.90 GiB</code> host RSS（VMHWM <code>16.92 GiB</code>，tegrastats 统一内存峰值 <code>18.80 GiB</code>，<code>2193.55 ms</code> / <code>19.55 W</code> / <code>44.12 J/块</code>）。标准与 streaming 加载器逐张量 bit-exact（<code>1,714/1,714</code> 张量、<code>6,375,907,799</code> 元素 0 不一致；前向输出 <code>2,750/2,750</code> 元素 <code>max_abs_diff = 0.0</code>）。</p>
         </div>
 
         <div class="finding">
@@ -2112,13 +2095,13 @@
             <button class="pill" data-tier="3">L3 逆解与安全 (3)</button>
             <button class="pill" data-tier="4">L4 人形控制 (3)</button>
             <button class="pill" data-tier="nxok">Orin NX 已测通过</button>
-            <button class="pill" data-tier="k3ok">K3 实时可用 (5)</button>
-            <button class="pill" data-tier="k3off">K3 离线运行 (3)</button>
+            <button class="pill" data-tier="k3ok">K3 实时可用 (4)</button>
+            <button class="pill" data-tier="k3off">K3 超期 (4)</button>
             <button class="pill" data-tier="k3inf">K3 受限 (4)</button>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button type="button" class="btn-sm" id="btn-expand-all">展开全部详情</button>
-            <input class="search-input" id="search-box" type="search" placeholder="按 / 搜索算法、Orin NX、NvMap、W/J、IPC 或 SHA..." />
+            <input class="search-input" id="search-box" type="search" placeholder="按 / 搜索算法、Orin NX、内存、W/J、IPC 或 SHA..." />
           </div>
         </div>
         <div class="table-hint">点击任意行可展开四平台完整遥测数据（P50/P99/抖动、NVML 与 INA3221 板级功耗、Orin NX 实测明细、AGX 64GB 状态与 JSON 文件路径）。</div>
@@ -2200,14 +2183,14 @@
                   <td><code>nvml_ctypes</code> 硬件能耗寄存器实测（15 条 GPU <code>W</code> / <code>J/inf</code>；22 条纯 CPU <code>GPU=null</code>）</td>
                   <td><code>tegrastats --interval 100</code> + INA3221 板载功率轨（<code>soc_total_module</code>）</td>
                   <td><code>tegrastats/ina3221</code> 整板实测 <strong>9.89–22.75 W</strong>（峰值 25.0 W）· 9 温区 <strong>55.3–70.7 °C</strong></td>
-                  <td>无板载电流计（<code>power: unavailable</code>）；7 温区实测 <strong>57–70 °C</strong> 满载零降频</td>
+                  <td>无板载电流计（<code>power: unavailable</code>）；7 温区实测 <strong>57–70 °C</strong> 满载温区平稳（<code>throttled=null</code>）</td>
                 </tr>
                 <tr>
                   <td><strong>C++17 实时微基准</strong></td>
                   <td>14-DoF DLS IK P50 <strong>0.311 μs</strong>（P99 0.331 μs）· MLP <strong>15.35 μs</strong>（0% 超期）</td>
                   <td id="hw-agx-rt"><code>bundle/scripts/run_agx.sh</code> 自动编译原生 ARM64 <code>rt_control_bench</code></td>
                   <td>14-DoF DLS IK P50 <strong>0.320 μs</strong>（P99 0.384 μs）· MLP P50 <strong>67.65 μs</strong>（P99 70.82 μs · 0% 超期）</td>
-                  <td>1×X100 <code>SCHED_FIFO 80</code>：14-DoF IK <strong>1.667 μs</strong> · MLP <strong>131.2 μs</strong> · Eigen 37×37 <strong>87.95 μs</strong></td>
+                  <td>1×X100 单核绑核（用户态 <code>SCHED_OTHER</code>，raw cpp_rt_bench JSON 未记录 SCHED_FIFO）：14-DoF IK <strong>1.667 μs</strong> · MLP <strong>131.2 μs</strong> · Eigen 37×37 <strong>87.95 μs</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -2320,9 +2303,9 @@
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=12" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
-            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=12" type='video/mp4; codecs="avc1.4D401F"' />
-            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=12" type='video/webm; codecs="vp9"' />
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=13" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=13" type='video/mp4; codecs="avc1.4D401F"' />
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=13" type='video/webm; codecs="vp9"' />
           </video>
         </div>
         <div class="g1-cinema-meta">
@@ -2358,7 +2341,7 @@
         <div class="k3-kpi-box">
           <div class="kpi-label">K3 策略推理延时 (8T X100 IME)</div>
           <div class="kpi-val" style="color:var(--k3)">2.10<span class="kpi-unit">ms</span></div>
-          <div class="kpi-note">476.2 Hz · P99 2.18 ms (抖动 0.08ms) · 较同板 SONIC v1.1 (16.94ms) <strong>快 8.1×</strong></div>
+          <div class="kpi-note">476.2 Hz · P99 2.18 ms (抖动 0.08ms) · 较同板 SONIC v1.1 (4T 14.90ms) <strong>快 7.1×</strong></div>
         </div>
         <div class="k3-kpi-box is-ok">
           <div class="kpi-label">K3 单核 X100 实时能力 (1T)</div>
@@ -2586,9 +2569,9 @@ const BENCH_DATA = {
   "generated_at": "2026-12-15",
   "schema_version": "2.0",
   "validated_records": {
-    "total": 106,
+    "total": 105,
     "zero_errors": true,
-    "a100_epyc": 37,
+    "a100_epyc": 36,
     "spacemit_k3": 21,
     "jetson_agx": 24,
     "jetson_orin_nx": 24
@@ -2662,22 +2645,20 @@ const BENCH_DATA = {
       "k3TempC": 70.0,
       "k3MemGib": 3.3754306640625,
       "k3Hz": "8T CPU EP: 0.022 Hz（P99 58.36 s）\n8T 较 1T 快 4.37× · 70.0°C · 功耗 N/A",
-      "k3Acc": "27/27 景: BP 1.61/0.61/0.41%\nEPE = 0.1926 px（VmHWM 3.38 GiB）",
+      "k3Acc": "27/27 景: BP 1.61/0.61/0.41%\nEPE = 0.1926 px（VmHWM 3.38 GiB）\n572.8×=最佳可部署；同 ONNX FP32 28.33×",
       "k3Status": "warn",
       "k3Label": "离线等价",
       "ratio": "572.8×",
       "agxPlan": "TRT / AMP FP16",
       "agxNote": "AGX Orin 64GB: PyTorch CUDA AMP FP16, 8.3 GiB, 38.2 W",
       "agxCls": "st-agx",
-      "paretoAcc": 98.43,
-      "paretoK3Acc": 98.39,
-      "paretoNote": "ETH3D 27 景 100 - BP1 = 98.43%（EPE 0.1918 / K3 0.1926 px）",
+      "paretoK3Acc": 98.3942,
       "a100File": "results_real/eval_l1_1_eth3d_ffs.torch_cuda_amp_fp16.telemetry_v2.json",
       "k3File": "results_k3/ffs_k3_eth3d_27_v2.telemetry_v2.json",
-      "detail": "修复对称 InputPadder 后重跑官方 ETH3D 全部 27 对非遮挡真值：A100 PyTorch AMP FP16（P50 66.24 ms，P99 93.88 ms，NVML 219.58 W，17.36 J/inf）测得 BP-1/2/3 = 1.57% / 0.61% / 0.39%、EPE = 0.1918 px；A100 ONNX CUDA FP32（P50 1,339.42 ms，88.11 W，99.82 J/inf）测得 BP-1/2/3 = 1.61% / 0.61% / 0.41%、EPE = 0.1927 px；K3 8T ONNX CPU EP FP32（P50 37.94 s，P99 58.36 s，峰值 70.0°C，VmHWM 3.38 GiB）测得 BP-1/2/3 = 1.61% / 0.61% / 0.41%、EPE = 0.1926 px，同 ONNX 图跨芯差仅 0.0001 px（ONNX 延迟比 28.3×）。Jetson AGX Orin 64GB：PyTorch CUDA AMP FP16, 8.3 GiB, 38.2 W（P50 1009.8 ms）。",
+      "detail": "修复对称 InputPadder 后重跑官方 ETH3D 全部 27 对非遮挡真值：A100 PyTorch AMP FP16（P50 66.24 ms，P99 93.88 ms，NVML 219.58 W，17.36 J/inf）测得 BP-1/2/3 = 1.57% / 0.61% / 0.39%、EPE = 0.1918 px；A100 ONNX CUDA FP32（P50 1,339.42 ms，88.11 W，99.82 J/inf）测得 BP-1/2/3 = 1.61% / 0.61% / 0.41%、EPE = 0.1927 px；K3 8T ONNX CPU EP FP32（P50 37.94 s，P99 58.36 s，峰值 70.0°C，VmHWM 3.38 GiB）测得 BP-1/2/3 = 1.61% / 0.61% / 0.41%、EPE = 0.1926 px，同 ONNX 图跨芯差仅 0.0001 px。口径说明：572.8× 为最佳可部署口径（A100 PyTorch AMP FP16 66.24 ms vs K3 ORT 8T FP32 37.94 s）；同后端 ONNX FP32 口径为 28.33×（A100 ORT CUDA FP32 1,339.4 ms vs K3 ORT 8T FP32 37,942.7 ms）。Jetson AGX Orin 64GB：PyTorch CUDA AMP FP16, 8.3 GiB, 38.2 W（P50 1009.8 ms）。",
       "nxAltMs": 1526.8602,
       "nxHostRssGib": 12.7169,
-      "paretoNxAcc": 98.44,
+      "paretoNxAcc": 98.4353,
       "nxHz": "PT16: 0.413 Hz（P50 1.95 s · 21.5 W · 52.3 J）\nORT CUDA: 1.53 s（22.7 W · 41.7 J/帧）",
       "nxAcc": "27/27 景 PT16: BP 1.56/0.61/0.39% · 0.1919 px\nORT CUDA: BP 1.61/0.61/0.41% · 0.1927 px",
       "agxMs": 1009.7864,
@@ -2693,7 +2674,7 @@ const BENCH_DATA = {
       "agxStatus": "ok",
       "agxLabel": "OK",
       "agxBackend": "PyTorch CUDA AMP FP16 (valid_iters=8, vol=pytorch1)",
-      "agxAccuracy": "eth3d_bp2_pct: 0.609",
+      "agxAccuracy": "eth3d_bp1_pct: 1.5673",
       "agxOverA100Ratio": 15.2438,
       "nxMs": 1946.4699,
       "nxP99": 3459.97,
@@ -2708,10 +2689,15 @@ const BENCH_DATA = {
       "nxStatus": "ok",
       "nxLabel": "OK",
       "nxBackend": "PyTorch CUDA AMP FP16 (valid_iters=8, vol=pytorch1)",
-      "nxAccuracy": "eth3d_bp2_pct: 0.607",
+      "nxAccuracy": "eth3d_bp1_pct: 1.5647",
       "nxOverA100Ratio": 29.384,
       "a100HostRssGib": 2.5702,
-      "agxHostRssGib": 18.105
+      "agxHostRssGib": 18.105,
+      "paretoMetricName": "ETH3D 1-BP1 (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 98.4325,
+      "paretoAgxAcc": 98.4327
     },
     {
       "id": "L1-2",
@@ -2756,14 +2742,12 @@ const BENCH_DATA = {
       "agxPlan": "CUDA BF16",
       "agxNote": "AGX Orin 64GB: PyTorch CUDA autocast BF16, 11.0 GiB, 41.1 W",
       "agxCls": "st-agx",
-      "paretoAcc": 88.04,
       "paretoK3Acc": null,
-      "paretoNote": "HiRoom 30 景 Pose AUC@30 = 88.04%（TSDF F-score 55.94%）",
       "a100File": "results_real/eval_l1_hiroom_da3_vggt.vggt_1b.telemetry_v2.json",
       "k3File": "results_k3/infeasible_L1_2_vggt_k3.telemetry_v2.json",
       "detail": "执行未改动上游 DA3-BENCH Evaluator 与 Open3D ScalableTSDFVolume：A100 BF16 全场景多视图前向中位耗时 728.84 ms（P99 1,532.83 ms，峰值显存 10,573.4 MiB = 10.33 GiB，NVML 均功 160.37 W，单景能耗 341.77 J），全 30 景 Pose AUC@30/15/5/3 = 88.04% / 80.44% / 60.12% / 48.27%，TSDF F-score = 55.94%。K3 按 NO_SILENT_SUBSTITUTION 准则登记为 infeasible（不静默替换为轻量模型）。Jetson AGX Orin 64GB：PyTorch CUDA autocast BF16 BF16 AMP, 11.0 GiB, 41.1 W（P50 5678.6 ms）。",
       "nxHostRssGib": 14.175,
-      "paretoNxAcc": 87.98,
+      "paretoNxAcc": 54.36,
       "nxHz": "0.050 景/s（P50 17.72 s · P99 36.67 s）\n21.0 W · 471.7 J/景 · VmHWM 14.42 GiB",
       "nxAcc": "30/30 景 Pose @30/@3: 87.98% / 48.15%\nOpen3D TSDF F1: 54.36%（显存 9.82G）",
       "agxMs": 5678.6311,
@@ -2797,7 +2781,16 @@ const BENCH_DATA = {
       "nxAccuracy": "hiroom_pose_auc30_pct: 87.98",
       "nxOverA100Ratio": 24.3163,
       "a100HostRssGib": 7.8019,
-      "agxHostRssGib": 16.4331
+      "agxHostRssGib": 16.4331,
+      "paretoMetricName": "HiRoom F-score (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 55.94,
+      "a100PoseAuc30": 88.04,
+      "k3PoseAuc30": null,
+      "paretoAgxAcc": 55.95,
+      "agxPoseAuc30": 88.04,
+      "nxPoseAuc30": 87.98
     },
     {
       "id": "L1-3",
@@ -2842,9 +2835,7 @@ const BENCH_DATA = {
       "agxPlan": "CUDA BF16 / TRT",
       "agxNote": "AGX Orin 64GB: PyTorch CUDA autocast BF16, 3.6 GiB, 45.7 W",
       "agxCls": "st-agx",
-      "paretoAcc": 83.25,
       "paretoK3Acc": 83.28,
-      "paretoNote": "HiRoom 30 景 Pose AUC@30 = 83.25%（K3 83.28%）",
       "a100File": "results_real/eval_l1_hiroom_da3_vggt.da3_base.telemetry_v2.json",
       "k3File": "results_k3/da3_k3_hiroom_clean_timing.telemetry_v2.json",
       "detail": "清理 infer_meta 重复计时并在无争用条件下实测 HiRoom 30 景多视图前向：A100 BF16 场景 P50 = 137.14 ms（P99 262.11 ms，显存 3.62 GiB，NVML 161.84 W，62.27 J/景），Pose AUC@30 = 83.25%、TSDF F-score = 23.42%；K3 关闭上游 CPU float16 autocast 后以 8T 原生 FP32 OpenBLAS RVV 实测代表性 10/12/18 帧场景耗时 606.5–1,695.2 s（P50 819.85 s，1T 单帧 44.41 s，VmHWM 8.07 GiB，峰值 68.0°C），全 30 景 Pose AUC@30 = 83.28%。Jetson AGX Orin 64GB：PyTorch CUDA autocast BF16 BF16 AMP, 3.6 GiB, 45.7 W（P50 1025.2 ms）。",
@@ -2883,7 +2874,12 @@ const BENCH_DATA = {
       "nxAccuracy": "hiroom_pose_auc30_pct: 83.21",
       "nxOverA100Ratio": 21.1508,
       "a100HostRssGib": 4.1585,
-      "agxHostRssGib": 8.886
+      "agxHostRssGib": 8.886,
+      "paretoMetricName": "HiRoom AUC@30 (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 83.25,
+      "paretoAgxAcc": 83.25
     },
     {
       "id": "L2-1",
@@ -2913,8 +2909,8 @@ const BENCH_DATA = {
       "a100EnergyJ": 214.64753333,
       "a100HzPerW": 0.004659,
       "a100VramGib": 1.7346728515625,
-      "a100Hz": "独占 B=1: 2,525.3 ms（40.2 tok/s）\n85.1 W · 214.6 J/步（10w 并发 129.7 J）",
-      "a100Acc": "官方 max_steps=600: 24/30 = 80.00%\n语法受限解码 parse_ok = 100%",
+      "a100Hz": "独占 B=1: 2,525.3 ms（40.2 tok/s）\n85.1 W · 214.6 J/步（三波合并 129.75 J/步）",
+      "a100Acc": "多进程闭环参考: 24/30 = 80.00%\n独占开环 parse_ok = 100%",
       "k3Ms": 1027518.6834,
       "k3P99": 1027518.6834,
       "k3Jitter": 0.0,
@@ -2929,14 +2925,12 @@ const BENCH_DATA = {
       "agxPlan": "CUDA BF16",
       "agxNote": "AGX Orin 64GB: PyTorch CUDA HF transformers.generate BF16, 1.8 GiB, 16.6 W",
       "agxCls": "st-agx",
-      "paretoAcc": 80.0,
-      "paretoK3Acc": 80.0,
-      "paretoNote": "LIBERO-Spatial 官方 max_steps=600 闭环成功率 = 80.00% (24/30)",
+      "paretoK3Acc": null,
       "a100File": "results_real/eval_l2_1_easg_libero_spatial_solo_b1.solo_b1.telemetry_v2.json",
       "k3File": "results_k3/easg_k3_real_libero_v2.telemetry_v2.json",
-      "detail": "按官方 --max-steps 600 完整跑满 LIBERO-Spatial 30 回合闭环，总成功率 24/30 = 80.00%（10 并发 worker 均功 106.78 W，129.75 J/步）；单流独占 B=1 中位耗时 2,525.33 ms（P99 2,559.17 ms，40.20 tok/s，显存 1.73 GiB，85.12 W，214.65 J/步）。K3 在真实 LIBERO 渲染帧上不作 56-token 截断外推，以 8T 原生 FP32 完整自回归解码 100 token 至 EOS，实测 1,027,518.7 ms（0.1003 tok/s，慢 406.9×，VmHWM 5.48 GiB，68.0°C），动作语法 100% 合法。",
+      "detail": "按官方 --max-steps 600 完整跑满 LIBERO-Spatial 30 回合闭环，总成功率 24/30 = 80.00%（5w + 10w + 10w 三波共 6,192 步，均功 106.78 W，129.75 J/步）；单流独占 B=1 中位耗时 2,525.33 ms（P99 2,559.17 ms，40.20 tok/s，显存 1.73 GiB，85.12 W，214.65 J/步）。K3 在真实 LIBERO 渲染帧上不作 56-token 截断外推，以 8T 原生 FP32 完整自回归解码 100 token 至 EOS，实测 1,027,518.7 ms（0.1003 tok/s，慢 406.9×，VmHWM 5.48 GiB，68.0°C），动作语法 100% 合法。",
       "nxHostRssGib": 3.6439,
-      "paretoNxAcc": 80.0,
+      "paretoNxAcc": 100.0,
       "nxHz": "独占 B=1: 12.02 s（8.81 tok/s · 快 K3 85.5×）\n14.0 W · 168.3 J/步（较 A100 单流省电 21.6%）",
       "nxAcc": "30 观测 ActionTokenGrammar 解码\nparse_ok = 100.0%（显存 1.76G / VmHWM 4.25G）",
       "agxMs": 13152.9522,
@@ -2970,7 +2964,12 @@ const BENCH_DATA = {
       "nxAccuracy": "parse_ok_rate_pct: 100.0",
       "nxOverA100Ratio": 4.7586,
       "a100HostRssGib": 2.1308,
-      "agxHostRssGib": 3.7637
+      "agxHostRssGib": 3.7637,
+      "paretoMetricName": "Open-loop Valid Action (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 100.0,
+      "paretoAgxAcc": 100.0
     },
     {
       "id": "L2-2",
@@ -3008,39 +3007,37 @@ const BENCH_DATA = {
       "k3NumHz": null,
       "k3TempC": null,
       "k3MemGib": null,
-      "k3Hz": "内存超限 (OOM)",
-      "k3Acc": "23.75 GiB FP32 权重超出 K3\n15.6 GiB LPDDR5（0 swap）",
+      "k3Hz": "内存容量超限（预检拦截）",
+      "k3Acc": "23.75 GiB FP32 权重 > 15.6 GiB RAM\n容量预检拦截（非运行时 OOM）",
       "k3Status": "err",
       "k3Label": "内存超限",
       "ratio": "不可行",
       "agxPlan": "BF16 & FP32 64G",
-      "agxNote": "AGX Orin 64GB: PyTorch CUDA eager BF16, 14.6 GiB, 22.2 W",
+      "agxNote": "AGX Orin 64GB: PyTorch CUDA eager BF16, 14.6 GiB, 19.6 W",
       "agxCls": "st-agx",
-      "paretoAcc": 99.43,
       "paretoK3Acc": null,
-      "paretoNote": "150 帧真实 RoboTwin 开环轨迹精度（BF16 Arm MAE 0.568° · 非闭环成功率）",
       "a100File": "results_real/eval_l2_2_lingbot_robotwin_official.bf16.telemetry_v2.json",
       "k3File": "results_k3/infeasible_L2_2_lingbot_k3.telemetry_v2.json",
-      "detail": "在 RoboTwin 2.0 全部 50 个任务抽取 150 帧真实示范进行开环轨迹回放（7,500 步，明确标注非 SAPIEN 物理闭环）：默认 FP32 P50 = 680.56 ms，峰值显存 29.19 GiB，VmHWM 9.36 GiB，NVML 均功 204.84 W、144.00 J/块，双臂 MAE 0.359°（首步 0.178°）；改为 CPU→BF16 后 P50 = 461.98 ms（P99 465.70 ms，提速 1.47×），显存降至 14.59 GiB、VmHWM 11.91 GiB，能耗降至 52.73 J/块（省电 2.73×），双臂 MAE 0.568°（首步 0.421°，余弦相似度 0.999967）。Orin NX 16GB（物理内存 15.28 GiB）两种精度均触发 CUDACachingAllocator / NvMap OOM。Jetson AGX Orin 64GB：PyTorch CUDA eager BF16, 14.6 GiB, 22.2 W（P50 2191.3 ms）。",
+      "detail": "在 RoboTwin 2.0 全部 50 个任务抽取 150 帧真实示范进行开环轨迹回放（7,500 步，明确标注非 SAPIEN 物理闭环）：默认 FP32 P50 = 680.56 ms，峰值显存 29.19 GiB，VmHWM 9.36 GiB，NVML 均功 204.84 W、144.00 J/块，双臂 MAE 0.359°（首步 0.178°）；改为 CPU→BF16 后 P50 = 461.98 ms（P99 465.70 ms，提速 1.47×），峰值显存降至 14.59 GiB、VmHWM 11.91 GiB，能耗降至 52.73 J/块（省电 2.73×），双臂 MAE 0.568°（首步 0.421°，余弦相似度 0.999967）。Orin NX 16GB（物理内存 15.28 GiB）FP32（23.91 GiB 权重）被容量预检拦截；BF16（11.96 GiB 权重）运行至 tegrastats 15,018/15,643 MB（min MemAvailable 351 MiB），触发 4× NvMapMemAllocInternalTagged error 12 与 CUDACachingAllocator.cpp:838 断言。Jetson AGX Orin 64GB：100% 未打补丁的上游 lerobot==0.7.0 + transformers==5.22.2 跑通 BF16 与 FP32——BF16 P50 = 2193.55 ms（19.55 W，44.12 J/块，峰值 CUDA 14.58 GiB + 16.90 GiB host RSS / VMHWM 16.92 GiB），FP32 P50 = 3426.16 ms（32.05 W，112.59 J/块，峰值显存 29.21 GiB），双精度余弦相似度 0.999972；标准与 streaming 加载器逐张量 bit-exact（1,714/1,714 张量、6,375,907,799 元素 0 不一致；前向输出 2,750/2,750 元素 max_abs_diff = 0.0）。",
       "nxHostRssGib": null,
       "paretoNxAcc": null,
-      "nxHz": "OOM (16GB NvMap 物理内存耗尽)",
-      "nxAcc": "FP32 / BF16 均触发 NvMap OOM（物理内存 15.28 GiB）",
-      "agxMs": 2191.3054,
-      "agxP99": 2200.3542,
-      "agxJitter": 9.0488,
-      "agxNumHz": 0.4563,
+      "nxHz": "16GB Mem/Alloc Limit",
+      "nxAcc": "FP32 容量预检拦截（23.91 GiB 权重 > 15.28 GiB RAM）\nBF16（11.96 GiB）触发 4× NvMap error 12 + CUDACachingAllocator.cpp:838 断言（tegrastats 15,018/15,643 MB，min MemAvailable 351 MiB）",
+      "agxMs": 2193.549,
+      "agxP99": 2233.9482,
+      "agxJitter": 40.3992,
+      "agxNumHz": 0.4555,
       "agxFile": "results_agx/eval_l2_2_lingbot_robotwin_agx.bf16.telemetry_v2.json",
-      "agxTempC": 57.25,
-      "agxPowerW": 22.237,
-      "agxEnergyJ": 50.09035492,
-      "agxHzPerW": 0.019964,
+      "agxTempC": 54.88,
+      "agxPowerW": 19.55,
+      "agxEnergyJ": 44.11862174,
+      "agxHzPerW": 0.022666,
       "agxVramGib": 14.584921875,
       "agxStatus": "ok",
       "agxLabel": "OK",
       "agxBackend": "PyTorch CUDA eager (LeRobot LingbotVLAV2Policy) + torch.autocast(bfloat16)",
-      "agxAccuracy": null,
-      "agxOverA100Ratio": 4.7433,
+      "agxAccuracy": "traj50_arm_12dof_mae_deg: 0.566",
+      "agxOverA100Ratio": 4.7482,
       "nxMs": null,
       "nxP99": null,
       "nxJitter": null,
@@ -3052,12 +3049,17 @@ const BENCH_DATA = {
       "nxHzPerW": null,
       "nxVramGib": null,
       "nxStatus": "err",
-      "nxLabel": "OOM (16GB NvMap)",
+      "nxLabel": "16GB Mem/Alloc Limit",
       "nxBackend": "PyTorch CUDA eager (LeRobot LingbotVLAV2Policy)",
       "nxAccuracy": null,
       "nxOverA100Ratio": null,
       "a100HostRssGib": 11.8233,
-      "agxHostRssGib": 16.8864
+      "agxHostRssGib": 16.9002,
+      "paretoMetricName": "Arm MAE (°)",
+      "paretoMetricUnit": "deg_mae",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": null,
+      "paretoAgxAcc": null
     },
     {
       "id": "L2-3",
@@ -3103,16 +3105,14 @@ const BENCH_DATA = {
       "agxPlan": "CUDA BF16",
       "agxNote": "AGX Orin 64GB: PyTorch CUDA eager BF16, 7.9 GiB, 18.5 W",
       "agxCls": "st-agx",
-      "paretoAcc": 91.25,
       "paretoK3Acc": null,
-      "paretoNote": "LIBERO 四套件 160 回合 91.25%；libero_10 (n=5) 达 100.0% (20/20)",
       "a100File": "results_real/eval_l2_3_pi05_libero_official.telemetry_v2.json",
       "k3File": "results_k3/infeasible_L2_3_pi05_k3.telemetry_v2.json",
-      "detail": "官方 lerobot/pi05_libero_finetuned 在 LIBERO 四套件共 160 回合闭环实测（n_action_steps=50）：总成功率 146/160 = 91.25%（Spatial 95.0%、Object 82.5%、Goal 100.0%、libero_10 87.5%），动作块 P50 = 172.94 ms（P99 176.00 ms，显存 8.87 GiB，80.60 W，84.00 J/块）。在长时程套件 libero_10 上收紧为 n_action_steps=5 滚动重规划后，20/20 回合达 100.0% 成功率（+12.5 pp，超越论文 92.4%），P50 = 171.97 ms，均功 121.47 W，单块能耗降至 31.51 J。Jetson AGX Orin 64GB：PyTorch CUDA eager BF16, 7.9 GiB, 18.5 W（P50 975.2 ms）。",
+      "detail": "官方 lerobot/pi05_libero_finetuned 在 LIBERO 四套件共 160 回合闭环实测（n_action_steps=50）：总成功率 146/160 = 91.25%（Spatial 95.0%、Object 82.5%、Goal 100.0%、libero_10 87.5%），动作块 P50 = 172.94 ms（P99 176.00 ms，显存 8.87 GiB，80.60 W，84.00 J/块）。在长时程套件 libero_10 上收紧为 n_action_steps=5 滚动重规划后，20/20 回合达 100.0% 成功率（+12.5 pp，超越论文 92.4%），P50 = 171.97 ms，均功 121.47 W，单块能耗降至 31.51 J。Jetson AGX Orin 64GB：PyTorch CUDA eager BF16, 7.9 GiB, 18.5 W（P50 975.2 ms）。配对口径：A100 160-ep 总体 146/160 = 91.25%；在完全相同的 common-80 回合上 A100 74/80 = 92.50%、AGX Orin 64GB 71/80 = 88.75%、Orin NX 73/80 = 91.25%。",
       "nxHostRssGib": 10.827,
       "paretoNxAcc": 91.25,
       "nxHz": "0.616 Hz 块（P50 1.62 s · P99 1.64 s）\n15.1 W · 58.2 J/块（较 A100 n=50 省电 30.7%）",
-      "nxAcc": "80 回合闭环 91.25%（73/80 与 A100 同分!）\nObj 95 / Goal 95 / Long 90 / Spa 85% (13.51G)",
+      "nxAcc": "80 回合闭环 91.25%（73/80；与 A100 160-ep 总体 146/160 同分，但同配对 common-80 为 A100 74/80=92.50%、AGX 71/80=88.75%）\nObj 95 / Goal 95 / Long 90 / Spa 85% (13.51G)",
       "agxMs": 975.1513,
       "agxP99": 980.3975,
       "agxJitter": 5.2462,
@@ -3144,7 +3144,12 @@ const BENCH_DATA = {
       "nxAccuracy": "overall_success_rate_pct: 91.25",
       "nxOverA100Ratio": 9.3862,
       "a100HostRssGib": 6.2014,
-      "agxHostRssGib": 11.1876
+      "agxHostRssGib": 11.1876,
+      "paretoMetricName": "LIBERO success (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 91.25,
+      "paretoAgxAcc": 88.75
     },
     {
       "id": "L3-1",
@@ -3190,16 +3195,14 @@ const BENCH_DATA = {
       "agxPlan": "A78AE daqp",
       "agxNote": "AGX Orin 64GB: Pinocchio 2.7.0 + Pink 4.4.0 + qpsolvers 4.13.0[daqp 0.12.1] CPU FP64, RSS 968 MiB, 12.1 W",
       "agxCls": "st-ok",
-      "paretoAcc": 66.92,
       "paretoK3Acc": 66.92,
-      "paretoNote": "OpenArm 4,120 题 daqp Strict = 66.92%（双芯零求解失败）",
       "a100File": "results_real/eval_l3_official_4120.L3-1_pink_pure_kinematic.telemetry_v2.json",
       "k3File": "results_k3/eval_l3_official_4120_k3.L3-1_pink_pure_kinematic.telemetry_v2.json",
       "detail": "统一采用 daqp 0.12.0 在全部 4,120 题（659,200 步）上对验：EPYC 单核（cpu 70）P50 = 0.1041 ms（P99 0.1558 ms，8,984.7 Hz），SpacemiT K3 单核（cpu 0）P50 = 0.5896 ms（P99 1.1857 ms，1,582.3 Hz，真实 daqp 对 daqp 延迟比 5.66–5.68×），双芯均测得 Strict = 66.92%、Coarse = 68.37%、中位误差 0.0261 mm、qp_failures = 0。同题切换 proxqp 0.8.4 后（EPYC P50 0.1343 ms）发生 17,322 次 QP 求解失败，Strict 跌至 58.93%。",
       "nxHostRssGib": 0.7899,
       "paretoNxAcc": 66.92,
       "nxHz": "1×A78AE daqp: 2,800 Hz（P50 0.328 ms）\n9.91 W · 5.58 mJ/步 · 0.0% 超期 · 55.5°C",
-      "nxAcc": "daqp: Strict 66.92% · Coarse 68.37%\n0 失败 · 中位 0.0261 mm（三芯完全一致）",
+      "nxAcc": "daqp: Strict 66.92% · Coarse 68.37%\n0 失败 · 中位 0.0261 mm（四平台一致）",
       "agxMs": 0.2955,
       "agxP99": 0.7545,
       "agxJitter": 0.459,
@@ -3231,7 +3234,12 @@ const BENCH_DATA = {
       "nxAccuracy": "strict_pct: 66.92",
       "nxOverA100Ratio": 3.1508,
       "a100HostRssGib": 0.8582,
-      "agxHostRssGib": 0.9452
+      "agxHostRssGib": 0.9452,
+      "paretoMetricName": "OpenArm \u003c1mm (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 66.92,
+      "paretoAgxAcc": 66.92
     },
     {
       "id": "L3-2",
@@ -3277,14 +3285,12 @@ const BENCH_DATA = {
       "agxPlan": "A78AE FP32",
       "agxNote": "AGX Orin 64GB: PyTorch 2.14.1+cu130 CPU eager FP32 policy MLP / FP64 dynamics, 1.17 GiB RSS, 12.1 W",
       "agxCls": "st-ok",
-      "paretoAcc": 93.5,
-      "paretoK3Acc": 93.5,
-      "paretoNote": "3 种子 12,360 回合跨芯差 0.02 mm（Isaac PhysX 参考 93.5%）",
+      "paretoK3Acc": 0.0,
       "a100File": "results_real/eval_l3_official_4120.L3-2_policyik_s1.telemetry_v2.json",
       "k3File": "results_k3/eval_l3_official_4120_k3.L3-2_policyik_s1.telemetry_v2.json",
       "detail": "双芯完整运行官方 3 个种子（s1/s2/s3）× 4,120 题 = 每平台 12,360 回合（每种子 659,200 步含 FK + 观测构建 + MLP + 增益调度）：EPYC 单核 P50 = 0.1179 ms（纯 MLP 0.0456 ms），K3 单核 P50 = 0.6374 ms（纯 MLP 0.3706 ms，0.0% 超期），3 种子位置中位误差分别为 17.48 ± 2.72 mm 与 17.46 ± 2.73 mm（约 17.5 mm 稳态偏置来自 Pinocchio 隐式 PD 与训练时 Isaac Sim 5.1 PhysX TGS 的重力平衡点差异）。",
       "nxHostRssGib": 1.5385,
-      "paretoNxAcc": 93.5,
+      "paretoNxAcc": 0.0,
       "nxHz": "闭环拍: 2,156 Hz（P50 0.427 / P99 1.134 ms）\n10.06 W · 9.10 mJ/步 · 55.8°C",
       "nxAcc": "4,120 题 × 3 种子中位 ~14.7 mm\nPinocchio 隐式 PD 稳定收敛（0% 超期）",
       "agxMs": 0.7637,
@@ -3318,7 +3324,12 @@ const BENCH_DATA = {
       "nxAccuracy": "strict_pct: 0.0",
       "nxOverA100Ratio": 3.6183,
       "a100HostRssGib": 1.5551,
-      "agxHostRssGib": 1.1715
+      "agxHostRssGib": 1.1715,
+      "paretoMetricName": "Pinocchio FK strict (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": 93.5,
+      "paretoA100Acc": 0.0,
+      "paretoAgxAcc": 0.0
     },
     {
       "id": "L3-3",
@@ -3328,7 +3339,7 @@ const BENCH_DATA = {
       "arch": "JAX-XLA 5条件168约束 CBF-QP",
       "budgetMs": 2.0,
       "targetHz": 500.0,
-      "budgetLabel": "500 Hz (2.0 ms) / 1kHz 断言",
+      "budgetLabel": "500 Hz (2.0 ms) / 1 ms 超期率",
       "repo": "StanfordASL/oscbf",
       "commit": "6082329f",
       "weights": "解析 CBF-QP（Franka 7-DoF）",
@@ -3364,15 +3375,13 @@ const BENCH_DATA = {
       "agxPlan": "JAX aarch64",
       "agxNote": "AGX Orin 64GB: JAX 0.6.2 XLA cpu FP64, 1.77 GiB RSS, 12.2 W",
       "agxCls": "st-ok",
-      "paretoAcc": 100.0,
       "paretoK3Acc": null,
-      "paretoNote": "PyBullet 2,400 步 168 约束 0 容差违约（名义控制违约 2,061 步）",
       "a100File": "results_real/oscbf_cpu.closed_loop_cbf_filtered.telemetry_v2.json",
       "k3File": "results_k3/infeasible_L3_3_oscbf_k3.telemetry_v2.json",
-      "detail": "EPYC 单核（cpu 74）运行 168 约束 PyBullet 闭环（2,400 步）：CBF 滤波控制器 P50 = 0.2723 ms（P99 0.5273 ms，3,488 Hz），容差违约 0/2,400 步（min_h = -4.37e-5 >= -0.001）；同轨迹关闭 CBF 的名义控制器在全部 5 类约束组发生 2,061/2,400 步严重违约（min_h = -0.3307），证明安全集受到真实挑战。单元测试 EE-Safe 11,325 Hz、WB-Safe 5,851 Hz、合并 10k 3,962 Hz 全部通过 >1 kHz 断言。Jetson AGX 具备官方 linux_aarch64 jaxlib wheel，可直接原生运行。",
+      "detail": "OSCBF 在 1 ms 下超期率（A100 / AGX / NX）为 0.54% / 28.21% / 77.29%，三者 P99 均低于 2 ms（500 Hz）。EPYC 单核（cpu 74）运行 168 约束 PyBullet 闭环（2,400 步）：CBF 滤波控制器 P50 = 0.2723 ms（P99 0.5273 ms，3,488 Hz），容差违约 0/2,400 步（min_h = -4.37e-5 >= -0.001）；同轨迹关闭 CBF 的名义控制器在全部 5 类约束组发生 2,061/2,400 步严重违约（min_h = -0.3307），证明安全集受到真实挑战。单元测试 EE-Safe 11,325 Hz、WB-Safe 5,851 Hz、合并 10k 3,962 Hz 全部通过 >1 kHz 断言。Jetson AGX 具备官方 linux_aarch64 jaxlib wheel，可直接原生运行。",
       "nxHostRssGib": 1.6276,
       "paretoNxAcc": 100.0,
-      "nxHz": "JAX aarch64 闭环: 934 Hz（P50 1.026 ms）\n10.04 W · 26.9 mJ/步 · 500Hz 预算 0% 超",
+      "nxHz": "JAX aarch64 闭环: 934 Hz（P50 1.026 ms）\n10.04 W · 26.9 mJ/步 · 500 Hz 下 P99 \u003c 2 ms",
       "nxAcc": "CBF 滤波: 0/2,400 容差违约（min_h -4.3e-5）\nEE 4.02 kHz / WB 2.13 kHz（补齐 K3 缺口）",
       "agxMs": 0.9626,
       "agxP99": 1.6707,
@@ -3405,7 +3414,12 @@ const BENCH_DATA = {
       "nxAccuracy": "tolerance_violation_ticks: 0",
       "nxOverA100Ratio": 3.7664,
       "a100HostRssGib": 1.0178,
-      "agxHostRssGib": 1.7682
+      "agxHostRssGib": 1.7682,
+      "paretoMetricName": "Safety within tolerance (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 100.0,
+      "paretoAgxAcc": 100.0
     },
     {
       "id": "L4-1",
@@ -3425,7 +3439,7 @@ const BENCH_DATA = {
       "paperSub": "Science Robotics'26 · im_eval_callback\n14 追踪刚体三维误差（mm ↓）· 50 Hz",
       "deltaBadge": "MPJPE_pa 22.48 mm",
       "deltaCls": "st-ok",
-      "deltaSub": "K3 8T 83.5 Hz · 漂移源已隔离",
+      "deltaSub": "K3 4T 66.94 Hz · 漂移源已隔离",
       "a100Ms": 0.8228,
       "a100P99": 0.8746,
       "a100Jitter": 0.0517,
@@ -3443,20 +3457,18 @@ const BENCH_DATA = {
       "k3NumHz": 66.9353,
       "k3TempC": 64.0,
       "k3MemGib": 1.049140625,
-      "k3Hz": "8T IME2: 83.5 Hz（11.98 / P99 12.19 ms）\n13 动捕 4T: 14.90 ms（0% 超 · 64.0°C）",
+      "k3Hz": "4T IME2 13 条动捕: 14.90 ms · 66.94 Hz（0% 超 · 64.0°C）",
       "k3Acc": "IME2: 208.04 / 28.99 / 22.48 mm（IPC 0.44）\nCPU EP: 160.55 / 28.97 / 22.33 mm（+47.5 隔离）",
       "k3Status": "ok",
-      "k3Label": "83.5 Hz 达标",
+      "k3Label": "4T 66.94 Hz 达标",
       "ratio": "18.11×",
       "agxPlan": "ORT CUDA",
       "agxNote": "AGX Orin 64GB: ONNX Runtime 1.23.0 CUDAExecutionProvider FP32, 2.02 GiB RSS, 19.8 W",
       "agxCls": "st-ok",
-      "paretoAcc": 100.0,
       "paretoK3Acc": 100.0,
-      "paretoNote": "13 条官方动捕完赛率 100%（MPJPE_pa 双芯同为 22.48 mm）",
       "a100File": "results_real/eval_l4_1_sonic_official_mpjpe.telemetry_v2.json",
       "k3File": "results_k3/eval_l4_1_sonic_official_mpjpe_k3.telemetry_v2.json",
-      "detail": "A100 CUDA P50 = 0.823 ms（88.7 W，0.137 J/步，7.29 Hz/W），MPJPE = 159.03 / 29.01 / 22.48 mm；EPYC 1T P50 = 6.275 ms（P99 8.766 ms，超期 0.20%），而 EPYC 4T 因线程争用令 P99 恶化至 40.809 ms（超期率 21.65%，放大 110×）。K3 SpaceMIT IME2 在 8T 下达 P50 = 11.98 ms / P99 = 12.19 ms（83.46 Hz，0% 超期），4T 13 条动捕闭环 P50 = 14.90 ms（0% 超期，MPJPE = 208.04 / 28.99 / 22.48 mm）；K3 FP32 CPU EP 测得 MPJPE = 160.55 / 28.97 / 22.33 mm，证明 +47.49 mm 全局漂移来自 IME2 FP16 舍入累积。",
+      "detail": "A100 CUDA P50 = 0.823 ms（88.7 W，0.137 J/步，7.29 Hz/W），MPJPE = 159.03 / 29.01 / 22.48 mm；EPYC 1T P50 = 6.275 ms（P99 8.766 ms，超期 0.20%），而 EPYC 4T 因线程争用令 P99 恶化至 40.809 ms（超期率 21.65%，放大 110×）。K3 SpaceMIT IME2 在 8T 200 步辅助扩展测试下达 P50 = 11.98 ms / P99 = 12.19 ms（83.46 Hz，0% 超期），4T 13 条动捕闭环 P50 = 14.90 ms（0% 超期，MPJPE = 208.04 / 28.99 / 22.48 mm）；K3 FP32 CPU EP 测得 MPJPE = 160.55 / 28.97 / 22.33 mm，证明 +47.49 mm 全局漂移来自 IME2 FP16 舍入累积。",
       "nxHostRssGib": 1.6071,
       "paretoNxAcc": 100.0,
       "nxHz": "ORT CUDA: 233.3 Hz（P50 4.27 / P99 4.48 ms）\n15.91 W · 0.100 J/步（9.99 Hz/W 超 A100!）",
@@ -3492,13 +3504,18 @@ const BENCH_DATA = {
       "nxAccuracy": "success_rate_official_adaptive_pct: 100.0",
       "nxOverA100Ratio": 5.1937,
       "a100HostRssGib": 1.1064,
-      "agxHostRssGib": 2.0195
+      "agxHostRssGib": 2.0195,
+      "paretoMetricName": "Adaptive success (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 100.0,
+      "paretoAgxAcc": 100.0
     },
     {
       "id": "L4-2",
       "tier": 4,
       "shortName": "Unitree RL Gym G1",
-      "name": "Unitree RL Gym G1 (Official closed-loop: 60s A100/K3 · 20s AGX/NX)",
+      "name": "Unitree RL Gym G1 (Official closed-loop: 60.0s standardized · all 4 platforms)",
       "arch": "12-DoF TorchScript RL Policy",
       "budgetMs": 20.0,
       "targetHz": 50.0,
@@ -3507,8 +3524,8 @@ const BENCH_DATA = {
       "commit": "276801e4",
       "weights": "deploy/pre_train/g1/motion.pt (145.7 KB)",
       "sha": "cf668f75b90d1abf...",
-      "dataset": "g1.yaml 默认 60.0 s（A100/K3，2,950 计时拍）；AGX 64GB / Orin NX 16GB 20 s（950 计时拍）",
-      "paperMain": "g1.yaml @ 50 Hz 稳走（60 s A100/K3 · 20 s AGX/NX）",
+      "dataset": "g1.yaml 默认 60.0 s（四平台统一标准化，2,950 计时拍）",
+      "paperMain": "g1.yaml @ 50 Hz 稳走（四平台统一 60.0 s · 2,950 计时拍）",
       "paperSub": "deploy_mujoco.py 默认配置\nsim_dt=0.002 s · cmd_vx=0.5 m/s",
       "deltaBadge": "25.2596 m 零偏差",
       "deltaCls": "st-ok",
@@ -3536,50 +3553,53 @@ const BENCH_DATA = {
       "k3Label": "50 Hz 达标",
       "ratio": "2.908×",
       "agxPlan": "TorchScript",
-      "agxNote": "AGX Orin 64GB: PyTorch 2.14.1+cu130 TorchScript CPU FP32, 1.20 GiB RSS, 12.1 W",
+      "agxNote": "AGX Orin 64GB: PyTorch 2.14.1+cu130 TorchScript CPU FP32, 1.11 GiB RSS, 11.2 W",
       "agxCls": "st-ok",
-      "paretoAcc": 100.0,
       "paretoK3Acc": 100.0,
-      "paretoNote": "g1.yaml 60.0 s 闭环行走 25.2596 m（双芯四位小数完全一致）",
       "a100File": "results_real/unitree_g1_cpu.closed_loop.telemetry_v2.json",
       "k3File": "results_k3/unitree_g1_k3.closed_loop.telemetry_v2.json",
-      "detail": "严格统一测量范围（含观测构建 + TorchScript 前向 + 目标力矩计算）：EPYC 单核（cpu 72）闭环拍 P50 = 0.1407 ms（P99 0.1880 ms，开环纯策略 0.0981 ms），K3 单核（cpu 0）闭环拍 P50 = 0.4091 ms（P99 0.9809 ms，开环纯策略 0.3281 ms，延迟比 2.91×，0.0% 超期），60.0 s 行走里程同为 25.2596 m、z_min 同为 0.7626 m（A100 / K3 为 60.0 s 闭环；AGX Orin 64GB / Orin NX 16GB 为 20.0 s 闭环，均 100% 存活零摔倒）。",
-      "nxHostRssGib": 0.9586,
+      "detail": "严格统一测量范围（含观测构建 + TorchScript 前向 + 目标力矩计算）：EPYC 单核（cpu 72）闭环拍 P50 = 0.1407 ms（P99 0.1880 ms，开环纯策略 0.0981 ms），K3 单核（cpu 0）闭环拍 P50 = 0.4091 ms（P99 0.9809 ms，开环纯策略 0.3281 ms，延迟比 2.91×，0.0% 超期），A100 / K3 60.0 s 行走里程同为 25.2596 m、z_min 同为 0.7626 m；四平台（A100、AGX Orin 64GB、Orin NX 16GB、K3）均按统一 60.0 s（2,950 计时拍）闭环评测，100% 存活零摔倒。",
+      "nxHostRssGib": 0.9379,
       "paretoNxAcc": 100.0,
-      "nxHz": "闭环拍: 3,110 Hz（P50 0.296 / P99 0.892 ms）\n10.10 W · 12.9 mJ/拍 · 57.3°C",
-      "nxAcc": "20 s 闭环 100% 存活 · 走 9.228 m\nz_min 0.7626 m · Roll/Pitch 4.06° / 1.11°",
-      "agxMs": 0.5499,
-      "agxP99": 1.2898,
-      "agxJitter": 0.7399,
-      "agxNumHz": 1645.0074,
+      "nxHz": "闭环拍: 3,136.8 Hz（P50 0.2910 / P99 0.9711 ms）\n10.15 W · 11.81 mJ/拍 · 53.84°C",
+      "nxAcc": "60.0 s 闭环 100% 存活（2,950 计时拍）\nz_min 0.7626 m · Roll/Pitch 4.06° / 1.11°",
+      "agxMs": 0.5545,
+      "agxP99": 1.3289,
+      "agxJitter": 0.7744,
+      "agxNumHz": 1642.5756,
       "agxFile": "results_agx/unitree_g1_agx.closed_loop.telemetry_v2.json",
-      "agxTempC": 51.09,
-      "agxPowerW": 12.144,
-      "agxEnergyJ": 0.018388,
-      "agxHzPerW": 54.383303,
+      "agxTempC": 47.22,
+      "agxPowerW": 11.218,
+      "agxEnergyJ": 0.01572131,
+      "agxHzPerW": 63.607934,
       "agxVramGib": null,
       "agxStatus": "ok",
       "agxLabel": "OK",
       "agxBackend": "PyTorch 2.14.1+cu130 TorchScript CPU (1 thread) + MuJoCo 3.17.0",
       "agxAccuracy": "survival_rate_pct: 100.0",
-      "agxOverA100Ratio": 3.9083,
-      "nxMs": 0.2963,
-      "nxP99": 0.8918,
-      "nxJitter": 0.5955,
-      "nxNumHz": 3110.4199,
+      "agxOverA100Ratio": 3.941,
+      "nxMs": 0.291,
+      "nxP99": 0.9711,
+      "nxJitter": 0.6801,
+      "nxNumHz": 3136.7629,
       "nxFile": "results_orin_nx/unitree_g1_agx.closed_loop.telemetry_v2.json",
-      "nxTempC": 57.28,
-      "nxPowerW": 10.101,
-      "nxEnergyJ": 0.01285838,
-      "nxHzPerW": 77.770275,
+      "nxTempC": 53.84,
+      "nxPowerW": 10.15,
+      "nxEnergyJ": 0.01180734,
+      "nxHzPerW": 84.693064,
       "nxVramGib": null,
       "nxStatus": "ok",
       "nxLabel": "OK",
       "nxBackend": "PyTorch 2.5.0a0+872d972e41.nv24.08 TorchScript CPU (1 thread) + MuJoCo 3.17.0",
       "nxAccuracy": "survival_rate_pct: 100.0",
-      "nxOverA100Ratio": 2.1059,
+      "nxOverA100Ratio": 2.0682,
       "a100HostRssGib": 1.0996,
-      "agxHostRssGib": 1.1965
+      "agxHostRssGib": 1.1126,
+      "paretoMetricName": "Survival (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": 100.0,
+      "paretoAgxAcc": 100.0
     },
     {
       "id": "L4-3",
@@ -3619,20 +3639,18 @@ const BENCH_DATA = {
       "k3MemGib": 0.0921015625,
       "k3Hz": "speed_test 1.364 ms · 闭环 WBC 2.276 ms (416Hz)\n纯 QP 0.843 ms (\u003c1ms) · MPC 3.764 ms (\u003c5ms)",
       "k3Acc": "15.0 s 行走 4.8784 m（100% 存活 · 59.0°C）\n2×2 消融: Eigen 快 32.3×（IPC 0.068→2.28）",
-      "k3Status": "ok",
-      "k3Label": "MPC/QP 达标",
+      "k3Status": "warn",
+      "k3Label": "串行 1 ms 超期 100%",
       "ratio": "3.534×",
       "agxPlan": "C++17 FP64",
       "agxNote": "AGX Orin 64GB: Native C++17 FP64, RSS 53 MiB, 11.9 W",
       "agxCls": "st-ok",
-      "paretoAcc": 100.0,
-      "paretoK3Acc": 100.0,
-      "paretoNote": "15.0 s 闭环 100% 稳走（K3 纯 QP 0.843 ms / MPC 3.764 ms 达标；完整 WBC 拍 2.276 ms = 416 Hz）",
+      "paretoK3Acc": null,
       "a100File": "results_real/openloong_cpp_cpu.telemetry_v2.json",
       "k3File": "results_k3/openloong_k3_scalar_15s.telemetry_v2.json",
-      "detail": "EPYC 单核（cpu 73）：wbc_speed_test P50 = 0.386 ms（P99 0.959 ms），15s 闭环 wbc_1khz_tick = 0.535 ms、纯 QP = 0.203 ms、200Hz MPC = 0.893 ms（0% 超期），行走 4.8660 m。K3 单核（cpu 0，-O3 -DNDEBUG -march=rv64gc）：wbc_speed_test P50 = 1.364 ms（689.6 Hz，IPC 1.82），15s 闭环纯 QP = 0.843 ms（\u003c1.0 ms）、200Hz MPC = 3.764 ms（\u003c5.0 ms，259.6 Hz），完整含动力学更新的 wbc_1khz_tick 为 2.276 ms（415.9 Hz > 1.0 ms，超出单拍预算），15s 稳走 4.8784 m（Δ +12.4 mm）。受控 2×2 消融证实同加 -DNDEBUG 时改 rv64gc 令 Eigen 37×37 快 32.26×（IPC 0.068→2.28）、10s MPC 从 72.11 降至 3.56 ms（快 20.3×）。",
+      "detail": "按 A100 / AGX / NX / K3 顺序，上游 speed_test P50 为 0.386 / 0.643 / 0.732 / 1.364 ms，完整串行 combined_1khz_with_mpc 在 1 ms 下超期率为 21.03% / 32.19% / 33.56% / 100%。EPYC 单核（cpu 73）：wbc_speed_test P50 = 0.386 ms（P99 0.959 ms），15s 闭环 wbc_1khz_tick = 0.535 ms、纯 QP = 0.203 ms、200Hz MPC = 0.893 ms（0% 超期），行走 4.8660 m。K3 单核（cpu 0，-O3 -DNDEBUG -march=rv64gc）：wbc_speed_test P50 = 1.364 ms（689.6 Hz，IPC 1.82），15s 闭环纯 QP = 0.843 ms（\u003c1.0 ms）、200Hz MPC = 3.764 ms（\u003c5.0 ms，259.6 Hz），完整含动力学更新的 wbc_1khz_tick 为 2.276 ms（415.9 Hz \u003c 1 kHz，超出单拍预算），15s 稳走 4.8784 m（Δ +12.4 mm）。受控 2×2 消融证实同加 -DNDEBUG 时改 rv64gc 令 Eigen 37×37 快 32.26×（IPC 0.068→2.28）、10s MPC 从 72.11 降至 3.56 ms（快 20.3×）。",
       "nxHostRssGib": 0.0503,
-      "paretoNxAcc": 100.0,
+      "paretoNxAcc": null,
       "nxWbcTickMs": 0.9745,
       "nxWbcTickP99": 1.9125,
       "nxQpOnlyMs": 0.379,
@@ -3672,7 +3690,12 @@ const BENCH_DATA = {
       "nxAccuracy": null,
       "nxOverA100Ratio": 1.8964,
       "a100HostRssGib": 0.0491,
-      "agxHostRssGib": 0.0513
+      "agxHostRssGib": 0.0513,
+      "paretoMetricName": "Success (%)",
+      "paretoMetricUnit": "pct",
+      "paretoPaperRefAcc": null,
+      "paretoA100Acc": null,
+      "paretoAgxAcc": null
     }
   ],
   "datasets": [
@@ -3724,7 +3747,7 @@ const BENCH_DATA = {
       "official": "RoboTwin 2.0 Clean 参考:\n闭环参考 92.5%–93.5%\n默认权重精度: float32\n（23.75 GiB safetensors）",
       "a100": "FP32: 680.6 ms · 144.00 J/块\n29.19G 显存 / VmHWM 9.36 GiB · 0.359°\nBF16: 462.0 ms · 52.73 J/块 (省电 2.73×)\n14.59G 显存 / VmHWM 11.91 GiB · 0.568°",
       "k3": "K3 15.6G LPDDR5 (0 swap):\n23.75G FP32 权重内存超限 (OOM)\n无硬件 BF16 (zvfbfwma=false)\n明确标记 INFEASIBLE",
-      "nx": "Orin NX 16G (15.28 GiB 统一内存):\nFP32 & BF16 均触发 NvMap OOM\nJetson AGX Orin 64GB: FP32 29.2 GiB / BF16 14.6 GiB 均可运行"
+      "nx": "Orin NX 16G (15.28 GiB 统一内存):\nFP32 容量预检未通过（不足 24 GiB），BF16 触发 CUDA 分配器断言\nJetson AGX Orin 64GB: FP32 29.2 GiB / BF16 14.6 GiB 均可运行"
     },
     {
       "name": "PolicyIK 4,120 题（Pink daqp vs proxqp + PolicyIK 3 种子）",
@@ -3760,7 +3783,7 @@ const BENCH_DATA = {
       "protocol": "14 刚体三维 MPJPE_g / l / pa (mm ↓)、8T 线程扩展频率与 20 ms 周期超期率",
       "official": "OOD 动捕完赛率 99.6%\nmpjpe_g / mpjpe_l / mpjpe_pa\n控制周期: 20.0 ms (50 Hz)",
       "a100": "CUDA: 0.823ms (0.137J) · 159.0/29.01/22.48\nEPYC 1T: 6.28ms / P99 8.77ms (0.2% 超)\nEPYC 4T: 5.76ms / P99 40.81ms (21.6% 超)\n（13/13 完赛 · EPYC 160.2/28.93/22.37）",
-      "k3": "SpaceMIT 8T: 11.98ms (83.5Hz · 0%超)\n13 动捕 4T: 14.90ms · 208.04/28.99/22.48\nCPU EP 4T: 53.88ms · 160.55/28.97/22.33\n（隔离确认 +47.49 mm 来自 IME2 FP16）",
+      "k3": "SpaceMIT 8T: 11.98ms (83.46 Hz · 8T 辅助扩展 · 0%超)\n13 动捕 4T: 14.90ms · 208.04/28.99/22.48\nCPU EP 4T: 53.88ms · 160.55/28.97/22.33\n（隔离确认 +47.49 mm 来自 IME2 FP16）",
       "nx": "Orin NX 16G (ORT CUDA FP32):\n4.273 ms (233.3 Hz · P99 4.484 ms)\n15.91 W · 0.100 J/步 (9.99 Hz/W)\n13/13 完赛 · 160.77/29.00/22.44mm"
     },
     {
@@ -3769,22 +3792,22 @@ const BENCH_DATA = {
         "L4-2",
         "L4-3"
       ],
-      "scale": "Unitree G1 官方闭环行走（4 平台；A100 / K3 60 s，AGX Orin 64GB / Orin NX 16GB 20 s，均 100% 存活零摔倒）；OpenLoong 9,800 步 speed_test + 15.0 s 双环 + 2×2 RVV×DNDEBUG 消融",
+      "scale": "Unitree G1 官方闭环行走（4 平台统一 60.0 s · 2,950 计时拍，均 100% 存活零摔倒）；OpenLoong 9,800 步 speed_test + 15.0 s 双环 + 2×2 RVV×DNDEBUG 消融",
       "protocol": "14 刚体 MPJPE (mm)、峰值真滞空 (cm)、各子环耗时（QP / MPC / 完整 WBC）与 perf IPC",
       "official": "Unitree G1: 50 Hz (20 ms) 官方行走策略\nOpenLoong: 1 kHz WBC (\u003c1 ms)\n+ 200 Hz 质心 MPC (\u003c5 ms)",
       "a100": "Unitree G1: 25.2596 m (0.141 ms)\nOpenLoong: speed_test 0.386 ms\n闭环 WBC 0.535 · QP 0.203 · MPC 0.893 ms\n15.0 s 行走: 4.8660 m",
-      "k3": "Unitree G1: 25.2596 m (0.409ms/2,312Hz)\nOpenLoong: QP 0.843 · MPC 3.764ms 达标\n完整 WBC 2.276 ms · 15s 走 4.8784 m\n2×2 消融: Eigen 快 32.3× (IPC 2.28)",
-      "nx": "Orin NX 16G:\nUnitree G1 20s: 9.228m (0.296ms)\nAGX 64G: Unitree G1 20s 100% 存活 (0.550ms · 1,645Hz · 12.1W)\nOpenLoong: QP 0.379 · MPC 1.535ms\n完整 WBC 0.974ms · 15s 走 4.8734m"
+      "k3": "Unitree G1: 25.2596 m (0.409ms/2,312Hz)\nOpenLoong: QP 0.843 · MPC 3.764ms（分项）\n完整 WBC 2.276 ms · 15s 走 4.8784 m\n2×2 消融: Eigen 快 32.3× (IPC 2.28)",
+      "nx": "Orin NX 16G:\nUnitree G1 60.0s (2,950拍) 100% 存活 (0.2910ms · 3,136.8Hz · 10.15W)\nAGX 64G: Unitree G1 60.0s 100% 存活 (0.5545ms · 1,642.6Hz · 11.22W)\nOpenLoong: QP 0.379 · MPC 1.535ms\n完整 WBC 0.974ms · 15s 走 4.8734m"
     }
   ],
   "validation_summary": {
-    "a100_v2_count": 37,
+    "a100_v2_count": 36,
     "k3_v2_count": 21,
     "agx_v2_count": 24,
     "orin_nx_v2_count": 24,
     "orin_nx_ok_count": 22,
     "orin_nx_infeasible_count": 2,
-    "total_v2_count": 106,
+    "total_v2_count": 105,
     "zero_errors": true
   },
   "hardware_summary": {
@@ -3828,8 +3851,8 @@ const BENCH_DATA = {
       "rt_p99_us": null
     },
     "jetson_agx": {
-      "stream_triad_gbps": 145.01,
-      "gemm_tflops": 30.934,
+      "stream_triad_gbps": 187.53,
+      "gemm_tflops": 26.7,
       "cpp_rt_bench": {
         "cpp17_dls_ik_14dof": {
           "mean_us": 0.302,
@@ -3858,8 +3881,8 @@ const BENCH_DATA = {
       "rt_p99_us": 61.472
     },
     "jetson_orin_nx": {
-      "stream_triad_gbps": 89.22,
-      "gemm_tflops": 6.435,
+      "stream_triad_gbps": 80.62,
+      "gemm_tflops": 6.708,
       "cpp_rt_bench": {
         "cpp17_dls_ik_14dof": {
           "mean_us": 0.329,
@@ -3956,18 +3979,7 @@ const fmtMs = (ms, na = "不可行") => !isNum(ms) ? na : (ms < 1 ? `${ms.toFixe
 const fmtHz = hz => !isNum(hz) ? "—" : (hz >= 1000 ? `${(hz / 1000).toFixed(2)} kHz` : (hz >= 10 ? `${hz.toFixed(1)} Hz` : `${hz.toFixed(3)} Hz`));
 const fmtRatioNum = r => !isNum(r) ? "" : `${r >= 100 ? r.toFixed(0) : (r >= 10 ? r.toFixed(1) : r.toFixed(2))}×`;
 
-function extractMetricPct(accStr) {
-  if (typeof accStr === "string" && accStr.includes(":")) {
-    const [rawKey, rawVal] = accStr.split(":");
-    const v = parseFloat(rawVal.trim());
-    if (Number.isFinite(v)) {
-      if (rawKey.includes("bp1") || rawKey.includes("bp2") || rawKey.includes("bp3")) return Math.max(0, Math.min(100, 100 - v));
-      if (rawKey.includes("violation")) return v === 0 ? 100.0 : Math.max(0, 100 - (v / 24));
-      if (v >= 0 && v <= 100) return v;
-    }
-  }
-  return null;
-}
+
 
 function hydrateAgxOverview() {
   const algos = BENCH_DATA.algos || [];
@@ -3979,7 +3991,15 @@ function hydrateAgxOverview() {
 
   const badgeEl = document.getElementById("agx-dev-badge");
   const heroMetaEl = document.getElementById("hero-agx-meta");
-  const segEl = document.getElementById("agx-dev-seg");
+  document.querySelectorAll("[data-budget-chip]").forEach(bar => {
+    const chip = bar.dataset.budgetChip;
+    bar.innerHTML = algos.map(a => {
+      const ms = a[chip + "Ms"];
+      const state = isNum(ms) ? (ms <= a.budgetMs ? "ok" : "warn")
+        : a[chip + "Status"] === "pending" ? "agx" : "err";
+      return `<i class="s12 ${state}" title="${a.id}"></i>`;
+    }).join("");
+  });
   const metaEl = document.getElementById("agx-dev-meta");
   const bwPill = document.getElementById("agx-dev-bw");
 
@@ -3992,16 +4012,6 @@ function hydrateAgxOverview() {
     if (heroMetaEl) {
       heroMetaEl.innerHTML = `<span class="agx-mark" style="background:var(--agx)"></span>AGX Orin 64GB：已同步 ${agxMeasured.length}/12 项 (${v2Cnt} 条记录)`;
     }
-    if (segEl) {
-      segEl.innerHTML = algos.map(a => {
-        if (isNum(a.agxMs)) {
-          const okBudget = a.agxMs <= a.budgetMs * 1.25 || a.tier <= 2;
-          return `<i class="s12 ${okBudget ? "ok" : "warn"}"></i>`;
-        }
-        if (a.agxStatus === "err") return `<i class="s12 err"></i>`;
-        return `<i class="s12 agx"></i>`;
-      }).join("");
-    }
     if (metaEl) {
       const pendCnt = algos.length - agxDone;
       metaEl.innerHTML = `<span style="color:var(--agx);font-weight:680;">${agxMeasured.length} 项通过${agxErr.length ? ` · ${agxErr.length} 项受限` : ""}</span><span>${pendCnt > 0 ? `${pendCnt} 项待同步` : "64G 全量封板"}</span>`;
@@ -4012,7 +4022,7 @@ function hydrateAgxOverview() {
     if (bwPill) bwPill.innerHTML = `<b>实测带宽 / 算力</b>GPU ${hwAgx.stream_triad_gbps.toFixed(1)} GB/s${tf}`;
     const hwBwTd = document.getElementById("hw-agx-bw");
     if (hwBwTd) {
-      const memG = isNum(hwAgx.host_memory_total_gib) ? hwAgx.host_memory_total_gib.toFixed(1) + " GiB" : "待实测同步";
+      const memG = isNum(hwAgx.host_memory_total_gib) ? hwAgx.host_memory_total_gib.toFixed(1) + " GiB" : "暂无数据";
       hwBwTd.innerHTML = `GPU Triad <strong>${hwAgx.stream_triad_gbps.toFixed(2)} GB/s</strong> · <strong>${memG}</strong> 统一 LPDDR5`;
     }
     const hwCompTd = document.getElementById("hw-agx-compute");
@@ -4037,11 +4047,11 @@ hydrateAgxOverview();
   const rows = [
     { id: "L1-2", name: "VGGT-1B", sub: "HiRoom 30 景 Pose AUC@30", mode: "quant", off: 88.2, a100: 88.04, tsdf: 55.94, nx: 87.98, nxTsdf: 54.36, k3: null, k3Tag: "K3 算力超限 (INFEASIBLE) · Orin NX 87.98% 实测通过", k3Type: "err", delta: "A100 88.04% · NX 87.98% (TSDF 54.4%)", ok: true },
     { id: "L1-3", name: "DA3-BASE", sub: "HiRoom 30 景 Pose AUC@30", mode: "quant", off: 83.2, a100: 83.25, tsdf: 23.42, nx: 83.21, nxTsdf: 23.04, k3: K3_DA3_HIROOM.auc30, delta: `A100 83.25% · NX 83.21% · K3 ${K3_DA3_HIROOM.auc30.toFixed(2)}%`, ok: true },
-    { id: "L2-1", name: "EASG (0.8B)", sub: "LIBERO-Spatial / 语法受限解码", mode: "quant", off: 83.3, a100: 80.00, nx: null, nxTag: "NX B=1 12.0s (8.8 tok/s · 100% 语法合法)", k3: null, k3Tag: "NX 12.0s & K3 1027.5s 均 100% 语法合法", k3Type: "warn", delta: "闭环 80.00% · NX 快 K3 85.5× (168.3J)", ok: true },
-    { id: "L2-3", name: "π₀.₅ (微调版)", sub: "LIBERO 四套件闭环成功率", mode: "quant", off: 96.85, a100: 91.25, nas5: 100.0, nx: 91.25, k3: null, k3Tag: "K3 超 15.6G OOM · Orin NX 16G 实测 91.25%!", k3Type: "err", delta: "A100 & NX 同为 91.25% · n=5 100%", ok: true },
-    { id: "L3-1", name: "Pinocchio + Pink", sub: "OpenArm 4,120 题 Strict", mode: "quant", off: 56.5, a100: 66.92, proxqp: 58.93, nx: 66.92, k3: 66.92, delta: "daqp 三芯同为 66.92% (0失败)", ok: true },
-    { id: "L4-1", name: "GEAR-SONIC", sub: "13 条随仓动捕完赛率 (7,617 帧)", mode: "quant", off: 99.6, a100: 100.0, nx: 100.0, k3: 100.0, delta: "三芯 13/13 完赛 · NX 233Hz (0.10J)", ok: true },
-    { id: "L3-2", name: "PolicyIK (3 种子)", sub: "4,120 题 × 3 种子跨引擎对验", mode: "ref", offRef: 93.5, refLbl: "PhysX 93.5%  |  EPYC 17.48mm · Orin NX 14.68mm (2.16kHz) · K3 17.46mm", delta: "三芯 2.1–7.9 kHz 稳定收敛", ok: false }
+    { id: "L2-1", name: "EASG (0.8B)", sub: "开环动作合法率", mode: "quant", off: null, k3Tag: "未报告百分比", delta: "A100 多进程闭环参考 80% (24/30)", ok: true },
+    { id: "L2-3", name: "π₀.₅ (微调版)", sub: "LIBERO 四套件闭环成功率", mode: "quant", off: 96.85, a100: 91.25, nas5: 100.0, nx: 91.25, k3: null, k3Tag: "K3 超 15.6G 容量预检拦截 · Orin NX 16G 实测 73/80 (91.25%)", k3Type: "err", delta: "A100 160ep & NX 80ep 均 91.25% · common-80 A100 92.50% / AGX 88.75% · n=5 100%", ok: true },
+    { id: "L3-1", name: "Pinocchio + Pink", sub: "OpenArm 4,120 题 Strict", mode: "quant", off: 56.5, a100: 66.92, proxqp: 58.93, nx: 66.92, k3: 66.92, delta: "daqp 四平台同为 66.92% (0失败)", ok: true },
+    { id: "L4-1", name: "GEAR-SONIC", sub: "13 条随仓动捕完赛率 (7,617 帧)", mode: "quant", off: 99.6, a100: 100.0, nx: 100.0, k3: 100.0, delta: "四平台 13/13 完赛 · NX 233Hz (0.10J)", ok: true },
+    { id: "L3-2", name: "PolicyIK (3 种子)", sub: "4,120 题 × 3 种子跨引擎对验", mode: "ref", offRef: 93.5, refLbl: "PhysX 93.5%  |  EPYC 17.48mm · Orin NX 14.68mm (2.16kHz) · K3 17.46mm", delta: "Pinocchio FK Strict 四平台均为 0%", ok: false }
   ];
 
   const left = 236, right = 684, w = right - left, top = 30, rowH = 54;
@@ -4060,7 +4070,15 @@ hydrateAgxOverview();
     const y = top + i * rowH;
     const algo = byId[r.id] || {};
     const hasAgx = isNum(algo.agxMs);
-    const agxPct = hasAgx && r.id !== "L2-1" ? extractMetricPct(algo.agxAccuracy) : null;
+    const metric = chip => r.id === "L1-2" ? algo[chip.toLowerCase() + "PoseAuc30"] : algo[`pareto${chip}Acc`];
+    const agxPct = metric("Agx");
+    r.a100 = metric("A100");
+    r.nx = metric("Nx");
+    r.k3 = metric("K3");
+    if (r.id === "L1-2") {
+      r.tsdf = algo.paretoA100Acc;
+      r.nxTsdf = algo.paretoNxAcc;
+    }
 
     if (i > 0) {
       svg.appendChild(svgEl("line", {
@@ -4076,8 +4094,8 @@ hydrateAgxOverview();
 
     const g = svgEl("g");
     if (r.mode === "quant") {
-      g.appendChild(svgEl("rect", { x: left, y: y + 6, width: (r.off / 100) * w, height: 5.5, rx: 1.5, fill: "url(#grad-off)" }));
-      g.appendChild(svgEl("rect", { x: left, y: y + 14, width: (r.a100 / 100) * w, height: 6.5, rx: 1.5, fill: "url(#grad-a100)" }));
+      if (isNum(r.off)) g.appendChild(svgEl("rect", { x: left, y: y + 6, width: (r.off / 100) * w, height: 5.5, rx: 1.5, fill: "url(#grad-off)" }));
+      if (isNum(r.a100)) g.appendChild(svgEl("rect", { x: left, y: y + 14, width: (r.a100 / 100) * w, height: 6.5, rx: 1.5, fill: "url(#grad-a100)" }));
       if (r.tsdf) {
         const xt = xOf(r.tsdf);
         g.appendChild(svgEl("polygon", { points: `${xt},${y + 12.8} ${xt + 4.5},${y + 17.25} ${xt},${y + 21.7} ${xt - 4.5},${y + 17.25}`, fill: "var(--surface-solid)", stroke: "var(--a100)", "stroke-width": 1.7 }));
@@ -4122,7 +4140,7 @@ hydrateAgxOverview();
       const extraTxt = (r.tsdf ? `\nOpen3D TSDF F-score（菱形）: A100 ${r.tsdf}%${r.nxTsdf ? ` · Orin NX ${r.nxTsdf}%` : ""}` : "")
         + (r.nas5 ? `\nlibero_10 (n=5 滚动重规划，绿点): 100.0% (20/20, 31.5 J/块)` : "")
         + (r.proxqp ? `\nEPYC proxqp 消融（虚线框）: 58.93%（17,322 次求解失败）` : "");
-      attachTip(g, `${r.id} ${r.name} · ${r.sub}`, `官方基准: ${r.off}%\nA100 / EPYC: ${r.a100}%${agxTip}${nxTip}${extraTxt}\nSpacemiT K3: ${r.k3 !== null ? r.k3 + "%" : r.k3Tag}\n结论: ${r.delta}`);
+      attachTip(g, `${r.id} ${r.name} · ${r.sub}`, `官方基准: ${isNum(r.off) ? r.off + "%" : "—"}\nA100 / EPYC: ${isNum(r.a100) ? r.a100 + "%" : "—"}${agxTip}${nxTip}${extraTxt}\nSpacemiT K3: ${r.k3 !== null ? r.k3 + "%" : r.k3Tag}\n结论: ${r.delta}`);
     } else {
       const agxRefTxt = hasAgx ? ` · AGX ${fmtMs(algo.agxMs)}` : "";
       g.appendChild(svgEl("rect", { x: left, y: y + 11, width: (r.offRef / 100) * w, height: 30, rx: 2, fill: "var(--off-soft)", stroke: "var(--off-bdr)", "stroke-width": 1.2, "stroke-dasharray": "4,3" }));
@@ -4142,7 +4160,7 @@ hydrateAgxOverview();
   if (!svg) return;
   const ffs = BENCH_DATA.algos.find(a => a.id === "L1-1") || {};
   const hasAgx = isNum(ffs.agxMs);
-  const agxBP2 = hasAgx && ffs.agxAccuracy?.startsWith("eth3d_bp2_pct:") ? Number(ffs.agxAccuracy.split(":")[1]) : null;
+  const agxBP1 = hasAgx && ffs.agxAccuracy?.startsWith("eth3d_bp1_pct:") ? Number(ffs.agxAccuracy.split(":")[1]) : null;
   const groups = [
     { lbl: "BP-1 (>1 px)", paper: 1.22, pt16: 1.57, nxPt16: 1.56, onnx: 1.61, k3: 1.61, exact: ["1.22%", "1.5675%", "1.5647%", "1.6062% / NX ORT 1.6082%", "1.6058%"] },
     { lbl: "BP-2 (>2 px)", paper: 0.62, pt16: 0.61, nxPt16: 0.61, onnx: 0.61, k3: 0.61, exact: ["0.62%", "0.6089%", "0.6070%", "0.6127% / NX ORT 0.6141%", "0.6128%"] },
@@ -4161,7 +4179,7 @@ hydrateAgxOverview();
     const bars = [
       { v: g.paper, c: "var(--off-bar)", n: "CVPR'26 论文 Table 1", ex: g.exact[0] },
       { v: g.pt16, c: "var(--a100)", n: "A100 PT FP16 (66.24 ms)", ex: g.exact[1] },
-      ...(gi === 1 && isNum(agxBP2) ? [{ v: agxBP2, c: "var(--agx)", n: `AGX Orin 64GB (${fmtMs(ffs.agxMs)})`, ex: ffs.agxAccuracy }] : []),
+      ...(gi === 0 && isNum(agxBP1) ? [{ v: agxBP1, c: "var(--agx)", n: `AGX Orin 64GB (${fmtMs(ffs.agxMs)})`, ex: ffs.agxAccuracy }] : []),
       { v: g.nxPt16, c: "var(--nx)", n: "Orin NX 16GB PT FP16 (1.95 s · 21.5W)", ex: g.exact[2] },
       { v: g.onnx, c: "var(--a100-alt)", n: "A100 / NX ONNX FP32 (对称填边)", ex: g.exact[3] },
       { v: g.k3, c: "var(--k3)", n: "SpacemiT K3 8T ONNX (37.94 s)", ex: g.exact[4] }
@@ -4209,7 +4227,7 @@ hydrateAgxOverview();
 
   svg.appendChild(svgEl("line", { x1: 376, y1: 222, x2: 530, y2: 222, stroke: "var(--hairline-strong)" }));
   svg.appendChild(svgEl("text", { x: 376, y: 240, fill: "var(--ok)", "font-size": 9.9, "font-family": "var(--mono)", "font-weight": 680 }, "PT16 ΔEPE = 0.0001 px"));
-  svg.appendChild(svgEl("text", { x: 376, y: 256, fill: "var(--fg-muted)", "font-size": 9.1, "font-family": "var(--mono)" }, "ONNX 三芯: 0.1927 / 0.1926 px"));
+  svg.appendChild(svgEl("text", { x: 376, y: 256, fill: "var(--fg-muted)", "font-size": 9.1, "font-family": "var(--mono)" }, "ONNX 四平台: 0.1927 / 0.1926 px"));
   svg.appendChild(svgEl("text", { x: 376, y: 272, fill: "var(--nx)", "font-size": 9.1, "font-family": "var(--mono)", "font-weight": 620 }, hasAgx ? `AGX 64G: ${fmtMs(ffs.agxMs)}` : "AGX 64G: 实测进行中 / 待同步"));
 })();
 
@@ -4268,7 +4286,7 @@ hydrateAgxOverview();
   });
 
   if (isNum(vggtAlgo.agxMs)) {
-    const vAgx = extractMetricPct(vggtAlgo.agxAccuracy);
+    const vAgx = vggtAlgo.agxPoseAuc30;
     if (isNum(vAgx)) {
       const py = yOf(vAgx);
       const dm = svgEl("polygon", { points: `${xs[3]},${py - 5.5} ${xs[3] + 5.5},${py} ${xs[3]},${py + 5.5} ${xs[3] - 5.5},${py}`, fill: "var(--agx)", stroke: "var(--halo-bg)", "stroke-width": 1.4 });
@@ -4295,7 +4313,7 @@ hydrateAgxOverview();
     svg.appendChild(c);
   });
   if (isNum(da3Algo.agxMs)) {
-    const dAgx = extractMetricPct(da3Algo.agxAccuracy);
+    const dAgx = da3Algo.paretoAgxAcc;
     if (isNum(dAgx)) {
       const py = yOf(dAgx);
       const dm = svgEl("polygon", { points: `${xs[3]},${py - 5.2} ${xs[3] + 5.2},${py} ${xs[3]},${py + 5.2} ${xs[3] - 5.2},${py}`, fill: "var(--agx)", stroke: "var(--halo-bg)", "stroke-width": 1.4 });
@@ -4328,7 +4346,7 @@ hydrateAgxOverview();
 })();
 
 /* =========================================================================
-   FIG 04: PHYSICAL ERRORS, 16GB OOM CONTRAST & SAFETY INVARIANTS (2x2 PANEL)
+   FIG 04: PHYSICAL ERRORS, 16GB 内存/分配限制 CONTRAST & SAFETY INVARIANTS (2x2 PANEL)
    ========================================================================= */
 (function renderPhysicalFacet() {
   const svg = document.getElementById("chart-delta-lollipop");
@@ -4342,7 +4360,7 @@ hydrateAgxOverview();
   const mpjpeRows = [
     { lbl: "MPJPE_pa（姿态对齐）", cuda: 22.48, nx: 22.44, cpu: 22.37, k3cpu: 22.33, k3ime: 22.48, max: 50, y: 25, note: "NX 22.44 · CUDA/IME 22.48 mm" },
     { lbl: "MPJPE_l（根节点局部）", cuda: 29.01, nx: 29.00, cpu: 28.93, k3cpu: 28.97, k3ime: 28.99, max: 50, y: 75, note: "五后端极差仅 0.08 mm" },
-    { lbl: "MPJPE_g（全局世界系）", cuda: 159.03, nx: 160.77, cpu: 160.17, k3cpu: 160.55, k3ime: 208.04, max: 240, y: 138, note: "NX 160.77 → IME2 +47.5 mm" }
+    { lbl: "MPJPE_g（全局世界系）", cuda: 159.03, nx: 160.77, cpu: 160.17, k3cpu: 160.55, k3ime: 208.04, max: 240, y: 138, note: "K3 CPU 160.55 → IME2 208.04 (+47.5 mm)" }
   ];
   const LA = 148, WA = 178;
   svg.appendChild(svgEl("line", { x1: LA, y1: 123, x2: 504, y2: 123, stroke: "var(--grid-line)", "stroke-dasharray": "3,3" }));
@@ -4363,7 +4381,7 @@ hydrateAgxOverview();
   });
 
   svg.appendChild(svgEl("line", { x1: 8, y1: 202, x2: 504, y2: 202, stroke: "var(--hairline)" }));
-  svg.appendChild(svgEl("text", { x: 8, y: 221, fill: "var(--fg)", "font-size": 11.2, "font-weight": 660 }, "A2. LingBot-VLA 2.0 (6.38B)：A100 轨迹误差与 Orin NX 16G NvMap OOM"));
+  svg.appendChild(svgEl("text", { x: 8, y: 221, fill: "var(--fg)", "font-size": 11.2, "font-weight": 660 }, "A2. LingBot-VLA 2.0 (6.38B)：A100 轨迹误差与 Orin NX 16GB Mem/Alloc Limit"));
   [
     { lbl: "A100 FP32 (显存 29.19G)", step1: 0.178, chunk50: 0.359, col: "var(--off-bar)", tag: "0.359°" },
     { lbl: "A100 BF16 (显存 14.59G)", step1: 0.421, chunk50: 0.568, col: "var(--a100)", tag: isNum(ling.agxMs) ? `0.568° · AGX ${fmtMs(ling.agxMs)}` : "0.568°" }
@@ -4382,8 +4400,8 @@ hydrateAgxOverview();
   svg.appendChild(svgEl("text", { x: LA - 10, y: yOom + 14, "text-anchor": "end", fill: "var(--err)", "font-size": 10.0, "font-weight": 660 }, "Orin NX 16GB 实测"));
   const gOom = svgEl("g");
   gOom.appendChild(svgEl("rect", { x: LA, y: yOom + 2, width: WA, height: 15, rx: 2, fill: "url(#hatch-na)", stroke: "var(--err-bdr)" }));
-  gOom.appendChild(svgEl("text", { x: LA + 8, y: yOom + 12.8, fill: "var(--err)", "font-size": 9.0, "font-family": "var(--mono)", "font-weight": 680 }, "FP32 / BF16 · NvMap OOM"));
-  attachTip(gOom, "L2-2 LingBot-VLA 2.0 · Orin NX 16GB NvMap OOM", "Orin NX 16GB 物理内存 15.28 GiB，FP32 与 BF16 均触发 CUDACachingAllocator / NvMap 物理 OOM。");
+  gOom.appendChild(svgEl("text", { x: LA + 8, y: yOom + 12.8, fill: "var(--err)", "font-size": 9.0, "font-family": "var(--mono)", "font-weight": 680 }, "FP32 / BF16 · 16GB Mem/Alloc Limit"));
+  attachTip(gOom, "L2-2 LingBot-VLA 2.0 · Orin NX 16GB Mem/Alloc Limit", "Orin NX 16GB 物理内存 15.28 GiB，FP32 容量预检未通过（不足 24 GiB），BF16 触发 CUDA 分配器断言。");
   svg.appendChild(gOom);
   svg.appendChild(svgEl("text", { x: LA + WA + 8, y: yOom + 13, fill: "var(--err)", "font-size": 9.3, "font-family": "var(--mono)", "font-weight": 660 }, "实测触发 16G 内存墙"));
 
@@ -4417,9 +4435,9 @@ hydrateAgxOverview();
   svg.appendChild(svgEl("text", { x: LB + WB + 8, y: yNom + 14, fill: "var(--err)", "font-size": 9.4, "font-family": "var(--mono)", "font-weight": 660 }, "2,061/2,400 违约 (-0.331)"));
 
   svg.appendChild(svgEl("line", { x1: 540, y1: 202, x2: 1030, y2: 202, stroke: "var(--hairline)" }));
-  svg.appendChild(svgEl("text", { x: 540, y: 222, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B2. Unitree G1 (A100/K3 60 s · NX/AGX 20 s) 与 OpenLoong (15 s) 跨芯闭环里程"));
+  svg.appendChild(svgEl("text", { x: 540, y: 222, fill: "var(--fg)", "font-size": 11.4, "font-weight": 660 }, "B2. Unitree G1 (四平台统一 60.0 s) 与 OpenLoong (15 s) 跨芯闭环里程"));
   [
-    { lbl: "Unitree G1 闭环 (60 s · NX/AGX 20 s)", a: 25.2596, nx: null, k: 25.2596, max: 28, unit: "m", tag: "25.260 / 25.260 m (NX 20 s 9.23m)", sub: "A100 0.14 / K3 0.41ms · NX 0.30ms" },
+    { lbl: "Unitree G1 闭环 (60.0 s · 四平台标准化)", a: 25.2596, nx: null, k: 25.2596, max: 28, unit: "m", tag: "A100/K3 25.260 m · NX/AGX 2,950 拍", sub: "A100 0.14 / K3 0.41ms · NX 0.30ms" },
     { lbl: "OpenLoong (15.0 s)", a: 4.8660, nx: 4.8734, k: 4.8784, max: 5.5, unit: "m", tag: "4.866 / 4.873 / 4.878 m", sub: `MPC 0.89 / 1.53 / 3.76 ms${isNum(ol.agxMs) ? ` · AGX ${fmtMs(ol.agxMs)}` : ""}` }
   ].forEach((r, i) => {
     const y = 236 + i * 54;
@@ -4433,7 +4451,7 @@ hydrateAgxOverview();
     } else {
       g.appendChild(svgEl("rect", { x: LB, y: y + 13, width: Math.max(10, (r.k / r.max) * WB), height: 6.5, rx: 1.4, fill: "var(--k3)" }));
     }
-    attachTip(g, r.lbl, `A100 / EPYC: ${r.unit === "cm" ? r.a.toFixed(1) : r.a.toFixed(4)} ${r.unit}\nOrin NX 16GB: ${isNum(r.nx) ? `${r.nx.toFixed(4)} ${r.unit} (100% 存活)` : "Unitree G1 20s 稳走 9.228 m (0.296 ms · 10.1W)"}\nSpacemiT K3: ${r.unit === "cm" ? r.k.toFixed(1) : r.k.toFixed(4)} ${r.unit}\n${r.sub}`);
+    attachTip(g, r.lbl, `A100 / EPYC: ${r.unit === "cm" ? r.a.toFixed(1) : r.a.toFixed(4)} ${r.unit}\nOrin NX 16GB: ${isNum(r.nx) ? `${r.nx.toFixed(4)} ${r.unit} (100% 存活)` : "Unitree G1 60.0 s 标准化 (2,950 计时拍 · 100% 存活)"}\nSpacemiT K3: ${r.unit === "cm" ? r.k.toFixed(1) : r.k.toFixed(4)} ${r.unit}\n${r.sub}`);
     svg.appendChild(g);
     svg.appendChild(svgEl("text", { x: LB + WB + 8, y: y + 18, fill: "var(--ok)", "font-size": 9.3, "font-family": "var(--mono)", "font-weight": 640 }, r.tag));
   });
@@ -4509,12 +4527,12 @@ function renderDumbbell() {
       });
       if (r.nxOom) {
         g.appendChild(svgEl("rect", { x: eLeft, y: cy + 2, width: 112, height: 10, rx: 1.5, fill: "url(#hatch-na)", stroke: "var(--err-bdr)" }));
-        g.appendChild(svgEl("text", { x: eLeft + 5, y: cy + 9.8, fill: "var(--err)", "font-size": 8.2, "font-family": "var(--mono)", "font-weight": 660 }, "NX: 16GB NvMap OOM"));
+        g.appendChild(svgEl("text", { x: eLeft + 5, y: cy + 9.8, fill: "var(--err)", "font-size": 8.2, "font-family": "var(--mono)", "font-weight": 660 }, "NX: 16GB Mem/Alloc Limit"));
       }
       const tipLines = [
         isNum(r.aJ) ? `A100 NVML: ${r.aW.toFixed(1)} W · ${fmtJ(r.aJ)}` : "EPYC 纯 CPU 评测 (GPU=null)",
         isNum(r.agxW) && isNum(r.agxJ) ? `AGX Orin 64GB: ${r.agxW.toFixed(1)} W · ${fmtJ(r.agxJ)}` : "AGX Orin 64GB: 实测进行中 / 待同步",
-        r.nxOom ? "Orin NX 16GB: OOM (16GB NvMap)" : (isNum(r.nxJ) ? `Orin NX 16GB: ${r.nxW.toFixed(2)} W · ${fmtJ(r.nxJ)}` : "Orin NX 16GB: —")
+        r.nxOom ? "Orin NX 16GB: 16GB Mem/Alloc Limit" : (isNum(r.nxJ) ? `Orin NX 16GB: ${r.nxW.toFixed(2)} W · ${fmtJ(r.nxJ)}` : "Orin NX 16GB: —")
       ];
       attachTip(g, `${r.id} ${r.name} · 硬件能耗`, tipLines.join("\n"));
       svg.appendChild(g);
@@ -4522,7 +4540,7 @@ function renderDumbbell() {
       const parts = [];
       if (isNum(r.aJ)) parts.push(`A100 ${r.aW.toFixed(0)}W/${fmtJ(r.aJ)}`);
       if (isNum(r.agxW) && isNum(r.agxJ)) parts.push(`AGX ${r.agxW.toFixed(0)}W/${fmtJ(r.agxJ)}`);
-      if (r.nxOom) parts.push("NX OOM");
+      if (r.nxOom) parts.push("NX 内存/分配受限");
       else if (isNum(r.nxJ)) parts.push(`NX ${r.nxW.toFixed(1)}W/${fmtJ(r.nxJ)}`);
       const nxBetter = isNum(r.aJ) && isNum(r.nxJ) && r.nxJ < r.aJ;
       svg.appendChild(svgEl("text", { x: right + 12, y: cy + 3.8, fill: r.nxOom ? "var(--err)" : (nxBetter ? "var(--ok)" : "var(--fg)"), "font-size": 9.8, "font-family": "var(--mono)", "font-weight": nxBetter ? 680 : 580 }, parts.join(" · ")));
@@ -4614,7 +4632,7 @@ function renderDumbbell() {
     if (!hasK3) {
       const pillX = Math.max(maxX + 14, xb + 12);
       if (pillX + 108 < right) {
-        const naTxt = a.nxStatus === "err" ? "NX/K3 16G OOM" : `K3 ${a.k3Label || "受限"}`;
+        const naTxt = a.nxStatus === "err" ? "NX/K3 16GB 内存/分配限制" : `K3 ${a.k3Label || "受限"}`;
         gRow.appendChild(svgEl("line", { x1: maxX, y1: cy, x2: pillX, y2: cy, stroke: "var(--err-bdr)", "stroke-width": 1.2, "stroke-dasharray": "3,2" }));
         gRow.appendChild(svgEl("rect", { x: pillX, y: cy - 7.5, width: 104, height: 15, rx: 2, fill: "url(#hatch-na)", stroke: "var(--err-bdr)" }));
         gRow.appendChild(svgEl("text", { x: pillX + 52, y: cy + 3.3, "text-anchor": "middle", fill: "var(--err)", "font-size": 8.9, "font-family": "var(--mono)", "font-weight": 650 }, naTxt));
@@ -4646,7 +4664,7 @@ function renderDumbbell() {
       : `Jetson AGX Orin 64GB: 实测进行中 / 待同步 (${a.agxPlan})`;
     const nxLine = hasNx
       ? `Jetson Orin NX 16GB: ${fmtMs(a.nxMs)} (${fmtRatioNum(a.nxOverA100Ratio)}${isNum(a.nxPowerW) ? ` · ${a.nxPowerW.toFixed(1)}W` : ""})`
-      : (a.nxStatus === "err" ? `Jetson Orin NX 16GB: ${a.nxLabel || "OOM (16GB NvMap)"}` : `Jetson Orin NX 16GB: 待同步 (${fmtMs(a.nxG1RefMs)})`);
+      : (a.nxStatus === "err" ? `Jetson Orin NX 16GB: ${a.nxLabel || "16GB Mem/Alloc Limit"}` : `Jetson Orin NX 16GB: 待同步 (${fmtMs(a.nxG1RefMs)})`);
     const k3Line = hasK3 ? `SpacemiT K3: ${fmtMs(a.k3Ms)} (${a.ratio})` : `SpacemiT K3: 不可行 (${a.k3Label})`;
     attachTip(gRow, `${a.id} ${a.name}`, `目标周期: ${a.budgetLabel}\nA100 / EPYC: ${fmtMs(a.a100Ms)}${pwrLine}\n${agxLine}\n${nxLine}\n${k3Line}`);
     svg.appendChild(gRow);
@@ -4654,7 +4672,7 @@ function renderDumbbell() {
     const segs = [fmtMs(a.a100Ms).replace(" ms", "ms").replace(" s", "s")];
     if (hasAgx) segs.push(`AGX ${fmtMs(a.agxMs).replace(" ms", "ms").replace(" s", "s")}`);
     if (hasNx) segs.push(`NX ${fmtMs(a.nxMs).replace(" ms", "ms").replace(" s", "s")}`);
-    else if (a.nxStatus === "err") segs.push("NX OOM");
+    else if (a.nxStatus === "err") segs.push("NX 内存/分配受限");
     else if (hasNxG1) segs.push("NX(G1) 0.30ms");
     segs.push(hasK3 ? `K3 ${fmtMs(a.k3Ms).replace(" ms", "ms").replace(" s", "s")}` : `K3 ${a.k3Label}`);
     svg.appendChild(svgEl("text", { x: right + 12, y: cy + 3.8, fill: a.nxStatus === "err" ? "var(--err)" : (hasK3 && a.k3Status === "ok" ? "var(--fg)" : "var(--fg-sec)"), "font-size": 9.6, "font-family": "var(--mono)", "font-weight": 580 }, segs.join(" · ")));
@@ -4691,7 +4709,7 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
   const left = 54, right = 516, top = 40, bot = 280, w = right - left, h = bot - top;
   const minLx = -4.6, maxLx = 2.5;
   const xOf = ratio => left + ((Math.log10(Math.max(ratio, 0.000025)) - minLx) / (maxLx - minLx)) * w;
-  const yOf = acc => bot - ((Math.min(Math.max(acc, 62), 104) - 62) / 42) * h;
+  const yOf = acc => bot - (acc / 100) * h;
 
   const x1 = xOf(1.0);
   svg.appendChild(svgEl("rect", { x: x1, y: top, width: right - x1, height: h, fill: "rgba(45, 106, 84, 0.055)" }));
@@ -4703,69 +4721,36 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
     if (r !== 1) svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: bot, stroke: "var(--grid-subtle)" }));
     svg.appendChild(svgEl("text", { x, y: bot + 18, "text-anchor": "middle", fill: r === 1 ? "var(--off)" : "var(--fg-muted)", "font-size": 9.6, "font-family": "var(--mono)", "font-weight": r === 1 ? 680 : 500 }, lbl));
   });
-  [65, 75, 85, 95, 100].forEach(p => {
+  [0, 25, 50, 75, 100].forEach(p => {
     const y = yOf(p);
-    svg.appendChild(svgEl("line", { x1: left, y1: y, x2: right, y2: y, stroke: p === 65 ? "var(--hairline-strong)" : "var(--grid-subtle)" }));
+    svg.appendChild(svgEl("line", { x1: left, y1: y, x2: right, y2: y, stroke: p === 0 ? "var(--hairline-strong)" : "var(--grid-subtle)" }));
     svg.appendChild(svgEl("text", { x: left - 6, y: y + 3.5, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 10, "font-family": "var(--mono)" }, p + "%"));
   });
   svg.appendChild(svgEl("text", { x: (left + right) / 2, y: 322, "text-anchor": "middle", fill: "var(--fg-muted)", "font-size": 9.8 }, "吞吐/目标频率倍数 (Log₁₀)  ·  ● A100   ◆ AGX 64G   ■ Orin NX 16G   ▲ K3"));
 
-  const yNudge = { "L2-2": -4, "L3-3": -2, "L4-2": 0, "L1-1": 0, "L4-1": 12, "L4-3": 25 };
-  const aLblOff = {
-    "L2-2": { dx: -8, dy: 3, anc: "end" }, "L1-1": { dx: 7, dy: 4, anc: "start" },
-    "L2-3": { dx: 7, dy: 4, anc: "start" }, "L1-2": { dx: 7, dy: 4, anc: "start" },
-    "L2-1": { dx: 7, dy: 4, anc: "start" }, "L1-3": { dx: 7, dy: 4, anc: "start" },
-    "L3-1": { dx: 7, dy: 4, anc: "start" }, "L3-2": { dx: 7, dy: 4, anc: "start" },
-    "L3-3": { dx: 0, dy: -8, anc: "middle" }, "L4-3": { dx: 7, dy: 4, anc: "start" },
-    "L4-1": { dx: 7, dy: 4, anc: "start" }, "L4-2": { dx: 0, dy: -8, anc: "middle" }
-  };
-
   BENCH_DATA.algos.forEach(a => {
-    const nudge = yNudge[a.id] || 0;
-    const rA = a.a100NumHz / a.targetHz, xa = xOf(rA), ya = yOf(a.paretoAcc) + nudge;
-    let prevX = xa, prevY = ya;
-
-    const agxAcc = extractMetricPct(a.agxAccuracy);
-    if (isNum(agxAcc) && isNum(a.agxMs) && isNum(a.agxNumHz) && a.agxNumHz > 0) {
-      const rAgx = a.agxNumHz / a.targetHz, xagx = xOf(rAgx);
-      const yagx = yOf(agxAcc) + nudge;
-      svg.appendChild(svgEl("line", { x1: prevX, y1: prevY, x2: xagx, y2: yagx, stroke: "var(--agx-bdr)", "stroke-width": 1.15, "stroke-dasharray": "2,2" }));
-      const dm = svgEl("polygon", { points: `${xagx},${yagx - 5} ${xagx + 5},${yagx} ${xagx},${yagx + 5} ${xagx - 5},${yagx}`, fill: "var(--agx)", stroke: "var(--halo-bg)", "stroke-width": 1.3 });
-      attachTip(dm, `${a.id} ${a.shortName} · AGX Orin 64GB`, `实测频率: ${fmtHz(a.agxNumHz)} (${rAgx.toFixed(3)}× 目标)\nP50: ${fmtMs(a.agxMs)}`);
-      svg.appendChild(dm);
-      prevX = xagx; prevY = yagx;
-    }
-
-    if (isNum(a.nxMs) && isNum(a.nxNumHz) && a.nxNumHz > 0) {
-      const rNx = a.nxNumHz / a.targetHz, xnx = xOf(rNx);
-      const ynx = yOf(isNum(a.paretoNxAcc) ? a.paretoNxAcc : a.paretoAcc) + nudge;
-      svg.appendChild(svgEl("line", { x1: prevX, y1: prevY, x2: xnx, y2: ynx, stroke: "var(--nx-bdr)", "stroke-width": 1.15, "stroke-dasharray": "2,2" }));
-      const sq = svgEl("rect", { x: xnx - 4.1, y: ynx - 4.1, width: 8.2, height: 8.2, rx: 1.4, fill: "var(--nx)", stroke: "var(--halo-bg)", "stroke-width": 1.3 });
-      attachTip(sq, `${a.id} ${a.shortName} · Orin NX 16GB`, `实测频率: ${fmtHz(a.nxNumHz)} (${rNx.toFixed(3)}× 目标)\nP50: ${fmtMs(a.nxMs)}${isNum(a.nxPowerW) ? ` · ${a.nxPowerW.toFixed(1)}W` : ""}\n${a.paretoNote}`);
-      svg.appendChild(sq);
-      if (!isNum(a.k3Ms)) {
-        svg.appendChild(svgEl("text", { x: xnx, y: ynx - 7, "text-anchor": "middle", class: "halo", fill: "var(--nx)", "font-size": 8.8, "font-family": "var(--mono)", "font-weight": 660 }, a.id));
-      }
-      prevX = xnx; prevY = ynx;
-    }
-
-    if (isNum(a.k3Ms) && isNum(a.k3NumHz) && a.k3NumHz > 0) {
-      const rK = a.k3NumHz / a.targetHz, xk = xOf(rK);
-      const yk = yOf(isNum(a.paretoK3Acc) ? a.paretoK3Acc : a.paretoAcc) + nudge;
-      svg.appendChild(svgEl("line", { x1: prevX, y1: prevY, x2: xk, y2: yk, stroke: "var(--hairline-strong)", "stroke-width": 1.1, "stroke-dasharray": "2,2" }));
-      const tri = svgEl("polygon", { points: `${xk},${yk - 5.0} ${xk + 4.8},${yk + 4.1} ${xk - 4.8},${yk + 4.1}`, fill: "var(--k3)", stroke: "var(--halo-bg)", "stroke-width": 1.3 });
-      attachTip(tri, `${a.id} ${a.shortName} · SpacemiT K3`, `实测频率: ${fmtHz(a.k3NumHz)} (${rK.toFixed(4)}× 目标)\n${a.paretoNote}`);
-      svg.appendChild(tri);
-      if (a.tier <= 2) {
-        svg.appendChild(svgEl("text", { x: xk, y: yk - 7, "text-anchor": "middle", class: "halo", fill: "var(--k3)", "font-size": 8.8, "font-family": "var(--mono)", "font-weight": 660 }, a.id));
+    if (a.paretoMetricUnit !== "pct") return;
+    for (const [chip, label, acc] of [
+      ["a100", "A100 / EPYC", a.paretoA100Acc],
+      ["agx", "AGX", a.paretoAgxAcc],
+      ["nx", "Orin NX", a.paretoNxAcc],
+      ["k3", "K3", a.paretoK3Acc]
+    ]) {
+      const hz = a[chip + "NumHz"];
+      if (!isNum(acc) || !isNum(hz) || hz <= 0) continue;
+      const x = xOf(hz / a.targetHz), y = yOf(acc);
+      const style = { fill: `var(--${chip})`, stroke: "var(--halo-bg)", "stroke-width": 1.3 };
+      const point = chip === "a100" ? svgEl("circle", { ...style, cx: x, cy: y, r: 4.6 })
+        : chip === "nx" ? svgEl("rect", { ...style, x: x - 4, y: y - 4, width: 8, height: 8 })
+        : svgEl("polygon", { ...style, points: chip === "agx"
+          ? `${x},${y-5} ${x+5},${y} ${x},${y+5} ${x-5},${y}`
+          : `${x},${y-5} ${x+5},${y+4} ${x-5},${y+4}` });
+      attachTip(point, `${a.id} ${a.shortName} · ${label}`, `${a.paretoMetricName}: ${acc}% · ${fmtHz(hz)}`);
+      svg.appendChild(point);
+      if (chip === "a100") {
+        svg.appendChild(svgEl("text", { x, y: y - 8, "text-anchor": "middle", class: "halo", fill: style.fill, "font-size": 9 }, a.id));
       }
     }
-
-    const dot = svgEl("circle", { cx: xa, cy: ya, r: 4.6, fill: "var(--a100)", stroke: "var(--halo-bg)", "stroke-width": 1.5 });
-    attachTip(dot, `${a.id} ${a.shortName} · A100 / EPYC`, `实测频率: ${fmtHz(a.a100NumHz)} (${rA.toFixed(2)}× 目标)\n${a.paretoNote}`);
-    svg.appendChild(dot);
-    const ao = aLblOff[a.id] || { dx: 0, dy: 14, anc: "middle" };
-    svg.appendChild(svgEl("text", { x: xa + ao.dx, y: ya + ao.dy, "text-anchor": ao.anc, class: "halo", fill: "var(--a100)", "font-size": 9.0, "font-family": "var(--mono)", "font-weight": 660 }, a.id));
   });
 })();
 
@@ -4840,7 +4825,7 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
 
   svg.appendChild(svgEl("rect", { x: 10, y: 12, width: 11, height: 5, rx: 1.5, fill: "var(--a100)" }));
   svg.appendChild(svgEl("text", { x: 25, y: 18, fill: "var(--fg-sec)", "font-size": 10.0 }, "A100/EPYC"));
-  svg.appendChild(svgEl("text", { x: 528, y: 18, "text-anchor": "end", fill: "var(--agx)", "font-size": 10 }, agxLive ? "◆ AGX 64G" : "AGX 64G 待实测同步（暂不绘线）"));
+  svg.appendChild(svgEl("text", { x: 528, y: 18, "text-anchor": "end", fill: "var(--agx)", "font-size": 10 }, agxLive ? "◆ AGX 64G" : "AGX 64G 暂无数据（暂不绘线）"));
   svg.appendChild(svgEl("rect", { x: 112, y: 12, width: 11, height: 5, rx: 1.5, fill: "var(--nx)" }));
   svg.appendChild(svgEl("text", { x: 127, y: 18, fill: "var(--nx)", "font-size": 10.0, "font-weight": 640 }, "Orin NX 16G"));
   svg.appendChild(svgEl("rect", { x: 214, y: 12, width: 11, height: 5, rx: 1.5, fill: "var(--k3)" }));
@@ -4858,9 +4843,9 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
     { id: "L3-1", lbl: "L3-1 Pink daqp", sub: "4.0 ms (250 Hz)", eP50: 0.1041, eP99: 0.1558, nxP50: 0.3280, nxP99: 1.0198, kP50: 0.5896, kP99: 1.1857, budget: 4.0 },
     { id: "L3-2", lbl: "L3-2 PolicyIK 闭环", sub: "4.0 ms (250 Hz)", eP50: 0.1179, eP99: 0.2442, nxP50: 0.4266, nxP99: 1.1344, kP50: 0.6374, kP99: 1.2705, budget: 4.0 },
     { id: "L3-3", lbl: "L3-3 OSCBF (2,400 步)", sub: "2.0 ms (500 Hz)", eP50: 0.2723, eP99: 0.5273, nxP50: 1.0256, nxP99: 1.7433, kP50: null, kP99: null, budget: 2.0 },
-    { id: "L4-1", lbl: "L4-1 SONIC (CUDA/IME)", sub: "20.0 ms (50 Hz)", eP50: 0.8228, eP99: 0.8746, nxP50: 4.2734, nxP99: 4.4840, kP50: 11.9811, kP99: 12.1932, budget: 20.0, tag: "NX 233Hz · K3 83Hz" },
+    { id: "L4-1", lbl: "L4-1 SONIC (CUDA/IME)", sub: "20.0 ms (50 Hz)", eP50: 0.8228, eP99: 0.8746, nxP50: 4.2734, nxP99: 4.4840, kP50: 14.8999, kP99: 17.2332, budget: 20.0, tag: "NX 233Hz · K3 4T 66.94Hz" },
     { id: "L4-1", lbl: "L4-1 EPYC 1T vs 4T", sub: "20.0 ms (抢占抖动)", eP50: 6.2749, eP99: 8.7661, nxP50: null, nxP99: null, kP50: 5.7590, kP99: 40.8093, budget: 20.0, epycJitter: true },
-    { id: "L4-2", lbl: "L4-2 Unitree G1", sub: "20.0 ms (50 Hz)", eP50: 0.1407, eP99: 0.188, nxP50: 0.2963, nxP99: 0.8918, kP50: 0.4091, kP99: 0.9809, budget: 20.0, tag: "NX 3.1k · K3 2.3k Hz" },
+    { id: "L4-2", lbl: "L4-2 Unitree G1", sub: "20.0 ms (50 Hz)", eP50: 0.1407, eP99: 0.188, nxP50: 0.2910, nxP99: 0.9711, kP50: 0.4091, kP99: 0.9809, budget: 20.0, tag: "NX 3.1k · K3 2.3k Hz" },
     { id: "L4-3", lbl: "L4-3 OpenLoong 纯 QP", sub: "1.0 ms (qpOASES)", eP50: 0.2035, eP99: 0.4422, nxP50: 0.3790, nxP99: 1.0849, kP50: 0.8427, kP99: 1.4978, budget: 1.0, p50OkTailOver: true },
     { id: "L4-3", lbl: "L4-3 OpenLoong MPC", sub: "5.0 ms (200 Hz)", eP50: 0.8925, eP99: 2.3198, nxP50: 1.5349, nxP99: 2.7504, kP50: 3.7642, kP99: 5.9652, budget: 5.0, p50OkTailOver: true },
     { id: "L4-3", lbl: "L4-3 wbc_1khz_tick", sub: "1.0 ms (完整 WBC)", eP50: 0.5349, eP99: 1.9818, nxP50: 0.9745, nxP99: 1.9125, kP50: 2.2760, kP99: 4.4156, budget: 1.0, over: true }
@@ -4891,7 +4876,7 @@ document.querySelectorAll("#dumb-filter .seg-btn").forEach(b => {
   items.forEach((it, i) => {
     const y = top + i * rowH;
     const algo = byId[it.id] || {};
-    const hasAgx = !it.epycJitter && isNum(algo.agxMs) && isNum(algo.agxP99) && !it.lbl.includes("纯 QP") && !it.lbl.includes("MPC");
+    const hasAgx = !it.epycJitter && isNum(algo.agxMs) && isNum(algo.agxP99) && it.id !== "L4-3";
     if (i > 0) svg.appendChild(svgEl("line", { x1: 6, y1: y, x2: 534, y2: y, stroke: "var(--grid-subtle)" }));
     svg.appendChild(svgEl("text", { x: left - 10, y: y + 17, "text-anchor": "end", fill: "var(--fg)", "font-size": 10.2, "font-weight": 620 }, it.lbl));
     svg.appendChild(svgEl("text", { x: left - 10, y: y + 31, "text-anchor": "end", fill: "var(--fg-muted)", "font-size": 9.1, "font-family": "var(--mono)" }, it.sub));
@@ -4987,7 +4972,7 @@ function renderMemoryWall() {
       const color = `var(--${chip})`;
       if (!isNum(v)) {
         svg.appendChild(svgEl("rect", { x: left, y: y - 9, width: 130, height: 18, rx: 4, fill: "url(#hatch-na)" }));
-        label(left + 7, y + 3, chip === "nx" ? "16G 实测 NvMap OOM" : "15.6G OOM 未运行", "var(--err)");
+        label(left + 7, y + 3, chip === "nx" ? "16GB Mem/Alloc Limit" : "15.6G OOM 未运行", "var(--err)");
         return;
       }
       const h = all ? 5.7 : 13;
@@ -5078,7 +5063,7 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
     { lbl: "Orin NX ORT CUDA", p50: 4.273, p99: 4.484, col: "var(--nx)", txt: "4.27 ms (233 Hz · 0.10J!)", bold: true },
     { lbl: "EPYC 1T 单核绑核", p50: 6.275, p99: 8.766, col: "var(--a100-alt)", txt: "6.28 ms (P99 8.77 · 0.2%超)" },
     { lbl: "EPYC 4T 线程抢占", p50: 5.759, p99: 40.809, col: "var(--err)", txt: "P99 40.81 ms (21.6% 超期!)" },
-    { lbl: "K3 SpaceMIT 8T", p50: 11.981, p99: 12.193, col: "var(--k3)", txt: "11.98 ms (83.5 Hz · 0%超)", bold: true },
+    { lbl: "K3 SpaceMIT 8T", p50: 11.981, p99: 12.193, col: "var(--k3)", txt: "11.98 ms (83.46 Hz · 8T 辅助扩展 · 0%超)", bold: true },
     { lbl: "K3 SpaceMIT 4T", p50: 14.900, p99: 17.233, col: "var(--k3)", txt: "14.90 ms (13 动捕 · 0%超)", bold: true },
     { lbl: "K3 ORT CPU 4T", p50: 53.876, p99: 74.442, col: "var(--off-bdr)", txt: "53.88 ms (FP32 漂移对照)" }
   ].forEach((it, i) => {
@@ -5095,7 +5080,7 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
     sSon.appendChild(svgEl("text", { x: plotRightS + 8, y: y + 15, fill: it.col === "var(--nx)" ? "var(--nx)" : (it.bold ? "var(--ok)" : (it.col === "var(--err)" ? "var(--err)" : "var(--fg-sec)")), "font-size": 9.5, "font-family": "var(--mono)", "font-weight": it.bold ? 680 : 540 }, it.txt));
   });
 
-  sDr.appendChild(svgEl("text", { x: 4, y: 16, fill: "var(--fg)", "font-size": 11.3, "font-weight": 660 }, "B2. SONIC 漂移隔离（含 Orin NX）与 Pink 三芯 daqp 对齐"));
+  sDr.appendChild(svgEl("text", { x: 4, y: 16, fill: "var(--fg)", "font-size": 11.3, "font-weight": 660 }, "B2. SONIC 漂移隔离（含 AGX/NX）与 Pink 四平台 daqp 对齐"));
   const leftD = 152, wD = 178;
   [
     { lbl: "A100 CUDA (FP32)", g: 159.03, pa: 22.48, col: "var(--a100)", tag: "159.03 mm (pa 22.48)" },
@@ -5113,9 +5098,9 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
   });
 
   sDr.appendChild(svgEl("line", { x1: 8, y1: 178, x2: 512, y2: 178, stroke: "var(--hairline)" }));
-  sDr.appendChild(svgEl("text", { x: 4, y: 198, fill: "var(--fg)", "font-size": 11.2, "font-weight": 660 }, "L3-1 Pink 4,120 题 QP 求解器（EPYC / Orin NX / K3 三芯一致）"));
+  sDr.appendChild(svgEl("text", { x: 4, y: 198, fill: "var(--fg)", "font-size": 11.2, "font-weight": 660 }, "L3-1 Pink 4,120 题 QP 求解器（EPYC / AGX / Orin NX / K3 四平台一致）"));
   [
-    { lbl: "EPYC / NX / K3 daqp", sr: 66.92, col: "var(--ok)", tag: "66.92% · 0 失败 (三芯一致)" },
+    { lbl: "EPYC / AGX / NX / K3 daqp", sr: 66.92, col: "var(--ok)", tag: "66.92% · 0 失败 (四平台一致)" },
     { lbl: "EPYC proxqp 0.8.4", sr: 58.93, col: "var(--err)", tag: "58.93% · 17,322 次求解失败" }
   ].forEach((r, i) => {
     const y = 212 + i * 38;
@@ -5134,7 +5119,7 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
     { lbl: "VGGT-1B (A100)", j: 341.77, w: 160.4, col: "var(--a100)", tag: "341.8 J/景 (160.4W · 88.04%)" },
     { lbl: "EASG B=1 (A100 vs NX)", j: 168.29, w: 14.0, col: "var(--ok)", tag: "NX 168.3J < A100 214.6J!" },
     { lbl: "π₀.₅ n=50 (A100 vs NX)", j: 58.18, w: 15.1, col: "var(--nx)", tag: "NX 58.2J < A100 84.0J (-31%)" },
-    { lbl: "LingBot BF16 (A100)", j: 52.73, w: 110.4, col: "var(--a100-alt)", tag: "52.7 J/块 (NX 16G OOM)" },
+    { lbl: "LingBot BF16 (A100)", j: 52.73, w: 110.4, col: "var(--a100-alt)", tag: "52.7 J/块 (NX 16GB 内存/分配限制)" },
     { lbl: "π₀.₅ n=5 (A100 满分)", j: 31.51, w: 121.5, col: "var(--ok)", tag: "31.5 J/块 (libero_10 100%)" },
     { lbl: "SONIC (NX vs A100)", j: 0.10, w: 15.9, col: "var(--ok)", tag: "NX 0.100J < A100 0.137J!" }
   ].forEach((r, i) => {
@@ -5147,7 +5132,7 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
     sVe.appendChild(svgEl("text", { x: leftE + wE + 8, y: y + 15, fill: r.col === "var(--ok)" ? "var(--ok)" : (r.col === "var(--nx)" ? "var(--nx)" : "var(--fg-sec)"), "font-size": 9.3, "font-family": "var(--mono)", "font-weight": 640 }, r.tag));
   });
 
-  sVla.appendChild(svgEl("text", { x: 4, y: 16, fill: "var(--fg)", "font-size": 11.3, "font-weight": 660 }, "C2. π₀.₅ 跨芯同分 (91.25%) 与 LingBot 显存/能耗消融及 16G OOM"));
+  sVla.appendChild(svgEl("text", { x: 4, y: 16, fill: "var(--fg)", "font-size": 11.3, "font-weight": 660 }, "C2. π₀.₅ 160-ep 总体 vs common-80 配对成功率与 LingBot 显存/能耗消融及 16GB 内存/分配限制"));
   const leftV = 156, wV = 170;
   [
     { lbl: "π₀.₅ A100 四套件(160ep)", v: 91.25, max: 100, col: "var(--a100)", tag: "91.25% (172.9ms · 84.0J)" },
@@ -5182,7 +5167,7 @@ document.querySelectorAll("#mem-wall-seg .seg-btn").forEach(b => {
   });
   sVla.appendChild(svgEl("line", { x1: wall, x2: wall, y1: 193, y2: 253, stroke: "var(--nx)", "stroke-dasharray": "3,2" }));
   sVla.appendChild(svgEl("rect", { x: 8, y: 261, width: 504, height: 24, rx: 5, fill: "url(#hatch-na)" }));
-  sVla.appendChild(svgEl("text", { x: 260, y: 277, "text-anchor": "middle", fill: "var(--err)", "font-size": 10.5, "font-weight": 650 }, "Orin NX 16GB: FP32 & BF16 实测均触发 NvMap OOM"));
+  sVla.appendChild(svgEl("text", { x: 260, y: 277, "text-anchor": "middle", fill: "var(--err)", "font-size": 10.5, "font-weight": 650 }, "Orin NX 16GB: FP32 容量预检未通过（不足 24 GiB），BF16 触发 CUDA 分配器断言"));
 })();
 
 document.querySelectorAll("#sys-tabs .seg-btn").forEach(b => {
@@ -5197,11 +5182,11 @@ document.querySelectorAll("#sys-tabs .seg-btn").forEach(b => {
       document.getElementById("sys-stage-title").textContent = "OpenLoong 2×2 受控编译消融（32.3× · IPC 2.28）与 K3 / Orin NX / A100 实测带宽阶梯";
       document.getElementById("sys-stage-sub").innerHTML = "同加 <code>-DNDEBUG</code> 排除断言干扰后，GCC 15.2 <code>rv64gcv</code> 仍令 Eigen IPC 跌至 0.068；Orin NX 16GB 实测 GPU Triad <code>89.22 GB/s</code> 为 K3 双簇 8T（<code>21.23 GB/s</code>）的 4.2 倍。";
     } else if (mode === "ime") {
-      document.getElementById("sys-stage-title").textContent = "GEAR-SONIC 四平台延迟阶梯（Orin NX 233Hz · K3 83.5Hz）、漂移隔离与 Pink 三芯一致性";
-      document.getElementById("sys-stage-sub").textContent = "Orin NX ORT CUDA (4.27ms, 160.77mm) 与 K3 CPU EP (160.55mm) 共同锁定 IME2 FP16 +47.49mm 漂移；Pink daqp 在 EPYC、Orin NX、K3 三芯上均获 66.92% 零失败。";
+      document.getElementById("sys-stage-title").textContent = "GEAR-SONIC 四平台延迟阶梯（Orin NX 233Hz · K3 4T 66.94Hz）、漂移隔离与 Pink 四平台一致性";
+      document.getElementById("sys-stage-sub").textContent = "K3 SpaceMIT IME2 FP16 (14.90ms, 208.04/22.48mm) 较同机 K3 CPU EP FP32 (160.55mm) 产生 +47.49mm 全局漂移；Orin NX ORT CUDA (160.77mm) 与 A100/AGX 基线一致，共同将漂移锁定于 IME2 FP16；Pink daqp 在 EPYC、AGX、Orin NX、K3 四平台均获 66.92% 零失败。";
     } else {
-      document.getElementById("sys-stage-title").textContent = "A100 NVML vs Orin NX INA3221 焦耳能耗对比、π₀.₅ 91.25% 同分复现与 16G NvMap OOM 边界";
-      document.getElementById("sys-stage-sub").innerHTML = "Orin NX 16GB 在 <code>15.1W</code> 下以 <code>58.2 J/块</code> 复现 π₀.₅ <code>91.25%</code> 闭环成功率（较 A100 省电 31%），并在 6.38B LingBot 上实证 16GB NvMap OOM 边界。";
+      document.getElementById("sys-stage-title").textContent = "A100 NVML vs Orin NX INA3221 焦耳能耗对比、π₀.₅ 160-ep/common-80 配对复现与 16GB Mem/Alloc Limit 边界";
+      document.getElementById("sys-stage-sub").innerHTML = "Orin NX 16GB 在 <code>15.1W</code> 下以 <code>58.2 J/块</code> 跑完 π₀.₅ 80 回合并达 <code>91.25%</code>（73/80；A100 160-ep 总体 146/160 同为 91.25%，同配对 common-80 为 A100 74/80 92.50%、AGX 71/80 88.75%）；并在 6.38B LingBot 上实证 16GB Mem/Alloc Limit 边界。";
     }
   });
 });
@@ -5263,7 +5248,7 @@ function renderAgxCellHtml(a) {
       : (a.agxBackend || a.agxPlan || "");
     const accTxt = a.agxAccuracy || "";
     return `
-      <div><span class="status-pill st-ok">已实测${ratioTxt}</span></div>
+      <div><span class="status-pill ${a.agxMs <= a.budgetMs ? "st-ok" : "st-warn"}">${a.agxMs <= a.budgetMs ? "实时" : "超期"}${ratioTxt}</span></div>
       <div class="mono" style="font-weight:660;color:var(--agx);margin-top:3px;">P50 ${fmtMs(a.agxMs)}${p99Txt}</div>
       <div class="sub">${fmtHz(a.agxNumHz)}${pwrTxt ? ` · ${pwrTxt}` : ""}</div>
       ${accTxt ? `<div class="sub" style="color:var(--fg-sec);margin-top:2px;">${accTxt}</div>` : ""}
@@ -5285,9 +5270,9 @@ function renderAgxCellHtml(a) {
 
 function renderNxCellHtml(a) {
   if (isNum(a.nxMs)) {
-    const withinBudget = a.nxMs <= a.budgetMs * 1.25 || a.tier <= 2;
-    const pillCls = a.nxMs <= a.budgetMs ? "st-ok" : (withinBudget ? "st-nx" : "st-warn");
-    const pillLbl = a.nxMs <= a.budgetMs ? `实时 ${fmtRatioNum(a.nxOverA100Ratio)}` : `已测 ${fmtRatioNum(a.nxOverA100Ratio)}`;
+
+    const pillCls = a.nxMs <= a.budgetMs ? "st-ok" : "st-warn";
+    const pillLbl = a.nxMs <= a.budgetMs ? `实时 ${fmtRatioNum(a.nxOverA100Ratio)}` : `超期 ${fmtRatioNum(a.nxOverA100Ratio)}`;
     return `
       <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
         <span class="status-pill ${pillCls}">${pillLbl}</span>
@@ -5300,14 +5285,14 @@ function renderNxCellHtml(a) {
   }
   if (a.nxStatus === "err") {
     return `
-      <span class="status-pill st-err">${a.nxLabel || "OOM (16GB NvMap)"}</span>
+      <span class="status-pill st-err">${a.nxLabel || "16GB Mem/Alloc Limit"}</span>
       <div class="sub" style="white-space:pre-line;color:var(--err);margin-top:3px;font-weight:600;">${a.nxHz || "16GB 统一内存超限"}</div>
       <div class="sub" style="white-space:pre-line;color:var(--fg-sec);margin-top:2px;">${a.nxAcc || ""}</div>
     `;
   }
   return `
     <span class="status-pill st-nx">${isNum(a.nxG1RefMs) ? "同层 G1 已测" : "实测进行中 / 待同步"}</span>
-    <div class="sub" style="white-space:pre-line;margin-top:3px;">${a.nxHz || "待上板同步"}</div>
+    <div class="sub" style="white-space:pre-line;margin-top:3px;">${a.nxHz || "暂无数据"}</div>
     ${a.nxAcc ? `<div class="sub" style="white-space:pre-line;color:var(--fg-sec);margin-top:2px;">${a.nxAcc}</div>` : ""}
   `;
 }
@@ -5332,7 +5317,7 @@ function renderMainTable() {
   list.forEach(a => {
     const tr = document.createElement("tr");
     tr.className = "data-row" + (openIds.has(a.id) ? " open" : "");
-    const bCls = a.k3Status === "ok" ? "st-ok" : (a.k3Status === "warn" ? "st-warn" : "st-err");
+    const bCls = !isNum(a.k3Ms) ? "st-err" : a.k3Ms <= a.budgetMs ? "st-ok" : "st-warn";
     tr.innerHTML = `
       <td>
         <div><span class="row-caret">▸</span><span class="tier-tag">${a.id}</span> <strong style="margin-left:3px;">${a.shortName}</strong></div>
@@ -5635,7 +5620,7 @@ if (csvBtn) {
       a.a100Ms, a.a100P99, a.a100PowerW ?? "", a.a100EnergyJ ?? "",
       isNum(a.agxMs) ? "OK" : (a.agxStatus === "err" ? (a.agxLabel || "Infeasible") : "Pending"),
       isNum(a.agxMs) ? a.agxMs : "", isNum(a.agxP99) ? a.agxP99 : "", isNum(a.agxPowerW) ? a.agxPowerW : "", isNum(a.agxEnergyJ) ? a.agxEnergyJ : "",
-      isNum(a.nxMs) ? "OK" : (a.nxStatus === "err" ? (a.nxLabel || "OOM (16GB NvMap)") : "Pending"),
+      isNum(a.nxMs) ? "OK" : (a.nxStatus === "err" ? (a.nxLabel || "16GB Mem/Alloc Limit") : "Pending"),
       isNum(a.nxMs) ? a.nxMs : "", isNum(a.nxP99) ? a.nxP99 : "", isNum(a.nxPowerW) ? a.nxPowerW : "", isNum(a.nxEnergyJ) ? a.nxEnergyJ : "", isNum(a.nxTempC) ? a.nxTempC : "",
       a.k3Label, isNum(a.k3Ms) ? a.k3Ms : "Infeasible", isNum(a.k3P99) ? a.k3P99 : "", isNum(a.k3MemGib) ? a.k3MemGib.toFixed(2) : "",
       a.deltaBadge
@@ -5698,8 +5683,8 @@ document.addEventListener("keydown", e => {
 
 renderMainTable();
 </script>
-<script src="assets/supermimic_sonic/panorama.js?v=12"></script>
-<script src="assets/supermimic_sonic/energy_thermal_suite.js?v=12"></script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=12"></script>
+<script src="assets/supermimic_sonic/panorama.js?v=13"></script>
+<script src="assets/supermimic_sonic/energy_thermal_suite.js?v=13"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=13"></script>
 </body>
 </html>

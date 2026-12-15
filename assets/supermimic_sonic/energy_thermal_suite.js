@@ -6,8 +6,9 @@
    - SpacemiT K3 Pico ITX (RISC-V RVA23): power_source="unavailable" (honest N/A,
      zero fabricated Watts), exact Iso-Joule Break-Even Power Peq = E_A100 / t_K3,
      and 7 on-die thermal zones (tz0..tz6) + PWM Fan RPM + 2.20 GHz lock proof
-   - Edge INA3221 Measured Reference (Orin NX 16GB 24/24 measured records, plus
-     dynamic AGX Orin 64GB auto-plot ONLY when positive latency and power are available)
+   - Edge INA3221 Measured Reference (Orin NX 16GB 24/24 measured records; 105 unique
+     Schema-v2 records across 4 platforms, plus dynamic AGX Orin 64GB auto-plot ONLY when
+     positive latency and power are available)
    ========================================================================= */
 (function () {
   "use strict";
@@ -55,16 +56,16 @@
 
   // 100% Verified Hardware Register Readings (Schema v2.0 JSONs)
   const A100_NVML = [
-    { id: "L4-1", key: "sonic_cuda", lbl: "L4-1 SONIC (CUDA)", ms: 0.8228, idleW: null, avgW: 88.70, peakW: 91.92, j: 0.1372, hzw: 7.2907, coreMeanC: 40.8, corePeakC: 41.0, hbmPeakC: 55.0, utilPct: 38.1, k3Ms: 11.9811, k3Lbl: "K3 8T IME2 (11.98 ms)" },
+    { id: "L4-1", key: "sonic_cuda", lbl: "L4-1 SONIC (CUDA)", ms: 0.8228, idleW: null, avgW: 88.70, peakW: 91.92, j: 0.1372, hzw: 7.2907, coreMeanC: 40.8, corePeakC: 41.0, hbmPeakC: 55.0, utilPct: 38.1, k3Ms: 14.8999, k3Lbl: "K3 4T IME2 (14.90 ms · 66.94 Hz)" },
     { id: "L1-1", key: "ffs_pt16",   lbl: "L1-1 FFS (PT FP16)", ms: 66.2425, idleW: 72.50, avgW: 219.58, peakW: 253.37, j: 17.3624, hzw: 0.0576, coreMeanC: 56.5, corePeakC: 58.0, hbmPeakC: 67.0, utilPct: 90.7, k3Ms: 37942.6564, k3Lbl: "K3 8T CPU (37.94 s)" },
     { id: "L2-3", key: "pi05_n5",    lbl: "L2-3 π₀.₅ (n=5 重规划)", ms: 171.9659, idleW: 63.87, avgW: 121.47, peakW: 328.30, j: 31.5144, hzw: 0.0317, coreMeanC: 47.1, corePeakC: 54.0, hbmPeakC: 64.0, utilPct: 43.7, k3Ms: null },
     { id: "L2-2", key: "ling_bf16",  lbl: "L2-2 LingBot (BF16)", ms: 461.9758, idleW: 68.98, avgW: 110.39, peakW: 252.33, j: 52.7343, hzw: 0.0190, coreMeanC: 49.2, corePeakC: 51.0, hbmPeakC: 62.0, utilPct: 59.1, k3Ms: null },
     { id: "L1-3", key: "da3_bf16",   lbl: "L1-3 DA3-BASE (30景)", ms: 137.1429, idleW: 67.88, avgW: 161.84, peakW: 352.66, j: 62.2705, hzw: 0.0161, coreMeanC: 48.2, corePeakC: 51.0, hbmPeakC: 62.0, utilPct: 38.2, k3Ms: 819845.9966, k3Lbl: "K3 8T FP32 (819.8 s)" },
     { id: "L2-3", key: "pi05_n50",   lbl: "L2-3 π₀.₅ (n=50 默认)", ms: 172.9393, idleW: 64.83, avgW: 80.60, peakW: 323.47, j: 84.0046, hzw: 0.0119, coreMeanC: 41.2, corePeakC: 45.0, hbmPeakC: 57.0, utilPct: 13.6, k3Ms: null },
     { id: "L1-1", key: "ffs_onnx",   lbl: "L1-1 FFS (ONNX FP32)", ms: 1339.4216, idleW: 71.18, avgW: 88.11, peakW: 284.44, j: 99.8165, hzw: 0.0100, coreMeanC: 48.6, corePeakC: 53.0, hbmPeakC: 64.0, utilPct: 9.9, k3Ms: null },
-    { id: "L2-1", key: "easg_10w",   lbl: "L2-1 EASG (10w 并发)", ms: 4927.4204, idleW: 45.56, avgW: 106.78, peakW: 207.83, j: 129.7479, hzw: 0.0077, coreMeanC: 46.8, corePeakC: 53.0, hbmPeakC: 65.0, utilPct: 65.1, k3Ms: null },
+    { id: "L2-1", key: "easg_10w",   lbl: "L2-1 EASG (5w+10w+10w 3-wave 6,192-step pooled · 129.8 J/inf)", ms: 4927.4204, idleW: 45.56, avgW: 106.78, peakW: 207.83, j: 129.7479, hzw: 0.0077, coreMeanC: 46.8, corePeakC: 53.0, hbmPeakC: 65.0, utilPct: 65.1, k3Ms: null },
     { id: "L2-2", key: "ling_fp32",  lbl: "L2-2 LingBot (FP32)", ms: 680.5595, idleW: 65.76, avgW: 204.84, peakW: 329.03, j: 143.9967, hzw: 0.0069, coreMeanC: 56.4, corePeakC: 66.0, hbmPeakC: 72.0, utilPct: 97.4, k3Ms: null },
-    { id: "L2-1", key: "easg_b1",    lbl: "L2-1 EASG (独占 B=1)", ms: 2525.3288, idleW: 66.98, avgW: 85.12, peakW: 165.65, j: 214.6475, hzw: 0.0047, coreMeanC: 44.0, corePeakC: 45.0, hbmPeakC: 58.0, utilPct: 33.2, k3Ms: 1027518.6834, k3Lbl: "K3 8T FP32 (1,027.5 s)" },
+    { id: "L2-1", key: "easg_b1",    lbl: "L2-1 EASG (solo B=1 · 2,525 ms / 214.6 J)", ms: 2525.3288, idleW: 66.98, avgW: 85.12, peakW: 165.65, j: 214.6475, hzw: 0.0047, coreMeanC: 44.0, corePeakC: 45.0, hbmPeakC: 58.0, utilPct: 33.2, k3Ms: 1027518.6834, k3Lbl: "K3 8T FP32 (1,027.5 s)" },
     { id: "L1-2", key: "vggt_1b",    lbl: "L1-2 VGGT-1B (30景)", ms: 728.8386, idleW: 68.27, avgW: 160.37, peakW: 369.58, j: 341.7667, hzw: 0.0029, coreMeanC: 51.7, corePeakC: 58.0, hbmPeakC: 66.0, utilPct: 39.2, k3Ms: null }
   ];
 
@@ -80,7 +81,7 @@
     { id: "L1-3", lbl: "DA3-BASE",  ms: 2900.68, w: 22.30, peakW: 24.36, cpuGpuW: 11.62, socW: 4.72, j: 78.0122, tempC: 70.09 },
     { id: "L2-1", lbl: "EASG B=1",  ms: 12017.13, w: 14.00, peakW: 20.09, cpuGpuW: 5.31, socW: 3.70, j: 168.2877, tempC: 60.66 },
     { id: "L1-2", lbl: "VGGT-1B",   ms: 17722.64, w: 20.99, peakW: 25.01, cpuGpuW: 10.71, socW: 4.49, j: 471.7169, tempC: 70.69 },
-    { id: "L4-2", lbl: "Unitree G1", ms: 0.2963, w: 10.101, peakW: 10.217, cpuGpuW: null, socW: null, j: 0.01285838, tempC: 57.28 }
+    { id: "L4-2", lbl: "Unitree G1", ms: 0.2910, w: 10.15, peakW: 10.81, cpuGpuW: null, socW: null, j: 0.01180734, tempC: 53.84 }
   ];
 
   // SpacemiT K3 7-Zone On-Die Silicon Thermal Telemetry (results_k3/*.telemetry_v2.json)
@@ -103,7 +104,7 @@
     { id: "L3-2", lbl: "PolicyIK (1T X100)",   zones: [58, 56, 59, 59, 56, 59, 56], meanC: 59.00, peakC: 59.0, fanRpm: 2775, cpuPct: 99.9,  hwmGib: 0.68 },
     { id: "L4-2", lbl: "Unitree G1 (1T 闭环)", zones: [57, 54, 57, 58, 55, 57, 55], meanC: 57.85, peakC: 58.0, fanRpm: 2762, cpuPct: null,  hwmGib: 0.86 },
     { id: "L3-1", lbl: "Pink daqp (1T X100)",  zones: [58, 56, 58, 59, 56, 59, 56], meanC: 59.00, peakC: 59.0, fanRpm: 2775, cpuPct: 99.9,  hwmGib: 0.58 },
-    { id: "L4-3", lbl: "OpenLoong (1T C++17)", zones: [57, 55, 58, 59, 56, 58, 55], meanC: 58.04, peakC: 59.0, fanRpm: 2767, cpuPct: 94.6,  hwmGib: 0.68 },
+    { id: "L4-3", lbl: "OpenLoong (1T C++17)", zones: [57, 55, 58, 59, 56, 58, 55], meanC: 58.04, peakC: 59.0, fanRpm: 2767, cpuPct: 94.6,  hwmGib: 0.092 },
     { id: "IDLE", lbl: "K3 空载锁频基线",       zones: [57, 54, 57, 57, 55, 57, 55], meanC: 56.00, peakC: 57.0, fanRpm: 2762, cpuPct: 0.0,   hwmGib: 0.00 }
   ];
 
@@ -172,7 +173,7 @@
 
     // 1. Iso-Joule Trajectories from A100 Measured Point to K3 Break-Even Threshold Peq = E_A100 / (k3Ms/1000)
     const k3LabelPos = {
-      "sonic_cuda": { dx: 7, dy: 20, anc: "start", txt: "K3 SONIC Peq=11.45W" },
+      "sonic_cuda": { dx: 7, dy: 20, anc: "start", txt: "K3 SONIC Peq=9.21W" },
       "ffs_pt16":   { dx: 0, dy: -8, anc: "middle", txt: "K3 FFS Peq=0.46W" },
       "easg_b1":    { dx: -7, dy: -7, anc: "end", txt: "K3 EASG Peq=0.21W" },
       "da3_bf16":   { dx: -7, dy: 12, anc: "end", txt: "K3 DA3 Peq=0.076W" }
@@ -298,15 +299,15 @@
     svg.appendChild(el("text", { x: 4, y: 29, fill: "var(--fg-muted)", "font-size": 9.5 }, "浅色为待机功率，深色为动态增量，菱形为峰值。SONIC 缺待机记录，仅显示均功与峰值。"));
 
     const rows = [
-      { key: "sonic_cuda", agxId: "L4-1", lbl: "L4-1 SONIC (CUDA)", nxJ: 0.1001, nxW: 15.9, peq: "K3 Peq 11.45W" },
+      { key: "sonic_cuda", agxId: "L4-1", lbl: "L4-1 SONIC (CUDA)", nxJ: 0.1001, nxW: 15.9, peq: "K3 Peq 9.21W" },
       { key: "ffs_pt16",   agxId: "L1-1", lbl: "L1-1 FFS (PT FP16)", nxJ: 41.693, nxW: 22.7, peq: "K3 Peq 0.46W" },
-      { key: "pi05_n5",    lbl: "L2-3 π₀.₅ (n=5)", nxJ: null,   nxW: null, peq: "省电 2.67×" },
+      { key: "pi05_n5",    lbl: "L2-3 π₀.₅ (n=5)", nxJ: null,   nxW: null, peq: "总任务能耗更高" },
       { key: "ling_bf16",  agxId: "L2-2", lbl: "L2-2 LingBot (BF16)", nxJ: null,   nxW: null, peq: "省电 2.73×" },
       { key: "da3_bf16",   agxId: "L1-3", lbl: "L1-3 DA3 (30 景)",    nxJ: 78.012, nxW: 22.3, peq: "K3 Peq 0.076W" },
       { key: "pi05_n50",   agxId: "L2-3", lbl: "L2-3 π₀.₅ (n=50)",    nxJ: 58.179, nxW: 15.1, peq: "NX 省 30.7%" },
       { key: "ffs_onnx",   lbl: "L1-1 FFS (ONNX)",     nxJ: null,   nxW: null, peq: "慢致高 5.75×J" },
       { key: "ling_fp32",  lbl: "L2-2 LingBot (FP32)", nxJ: null,   nxW: null, peq: "29.2G 显存" },
-      { key: "easg_b1",    agxId: "L2-1", lbl: "L2-1 EASG (独占 B=1)",nxJ: 168.29, nxW: 14.0, peq: "K3 Peq 0.21W" },
+      { key: "easg_b1",    agxId: "L2-1", lbl: "L2-1 EASG (solo B=1 · 2,525 ms / 214.6 J)",nxJ: 168.29, nxW: 14.0, peq: "K3 Peq 0.21W" },
       { key: "vggt_1b",    agxId: "L1-2", lbl: "L1-2 VGGT-1B (30景)", nxJ: 471.72, nxW: 21.0, peq: "NX 反高1.38×" }
     ];
 
@@ -378,12 +379,12 @@
       const deltaStr = r.idleW === null ? `平均 ${r.avgW.toFixed(1)} W` : `待机 ${r.idleW.toFixed(1)} W + 动态增量 ${(r.avgW - r.idleW).toFixed(1)} W = 平均 ${r.avgW.toFixed(1)} W`;
       const nxStr = cfg.nxJ !== null ? `\n边缘 INA3221 (Orin NX 实测): ${cfg.nxW.toFixed(1)} W → ${cfg.nxJ < 1 ? cfg.nxJ.toFixed(4) : cfg.nxJ.toFixed(2)} J (${cfg.nxJ > r.j ? "反高 " + (cfg.nxJ / r.j).toFixed(2) + "×" : "省电 " + (r.j / cfg.nxJ).toFixed(2) + "×"})` : "";
       const agxStr = agxOk ? `\nJetson AGX Orin 64GB (INA3221 全 SoC 实测): ${f2(agxRow.agxPowerW, 1)} W → ${agxRow.agxEnergyJ < 1 ? agxRow.agxEnergyJ.toFixed(4) : agxRow.agxEnergyJ.toFixed(2)} J` : "";
-      bindTip(g, `${r.id} · 硬件功率拆解与单次焦耳`, `A100 NVML GPU 整卡: ${deltaStr}\n瞬态峰值功率: ${r.peakW.toFixed(1)} W · GPU 占空比 ${r.utilPct}%\nA100 单次推理能耗: ${r.j < 1 ? r.j.toFixed(4) : r.j.toFixed(2)} J (${r.hzw.toFixed(4)} Hz/W)${nxStr}${agxStr}\n跨芯标注: ${cfg.peq}`);
+      bindTip(g, `${r.id} · 硬件功率拆解与单次焦耳`, `A100 NVML GPU 整卡: ${deltaStr}\n瞬态峰值功率: ${r.peakW.toFixed(1)} W · GPU 占空比 ${r.utilPct}%\nA100 单次推理能耗: ${r.j < 1 ? r.j.toFixed(4) : r.j.toFixed(2)} J (${r.hzw.toFixed(4)} Hz/W)${nxStr}${agxStr}\n跨芯标注: ${cfg.key === "pi05_n5" ? "单次 chunk 能耗 31.51 J vs 84.00 J（20 回合调用 1025 vs 123 次，总任务能耗更高）" : cfg.peq}`);
       svg.appendChild(g);
 
       const jTxt = r.j < 1 ? `${r.j.toFixed(2)}J` : `${r.j.toFixed(1)}J`;
       svg.appendChild(el("text", { x: jRight + 6, y: cy - 0.5, fill: "var(--fg)", "font-size": 8.9, "font-family": "var(--mono)", "font-weight": 670 }, `${r.avgW.toFixed(0)}W · ${jTxt}`));
-      svg.appendChild(el("text", { x: jRight + 6, y: cy + 9.5, fill: cfg.peq.includes("Peq 11.45") || cfg.peq.includes("省") ? "var(--ok)" : (cfg.peq.includes("反高") || cfg.peq.includes("慢致高") ? "var(--err)" : "var(--fg-muted)"), "font-size": 8.2, "font-family": "var(--mono)", "font-weight": 630 }, cfg.peq));
+      svg.appendChild(el("text", { x: jRight + 6, y: cy + 9.5, fill: cfg.peq.includes("Peq 9.21") || cfg.peq.includes("省") ? "var(--ok)" : (cfg.peq.includes("反高") || cfg.peq.includes("慢致高") ? "var(--err)" : "var(--fg-muted)"), "font-size": 8.2, "font-family": "var(--mono)", "font-weight": 630 }, cfg.peq));
     });
 
     const ly = 366;
@@ -443,7 +444,7 @@
           fill: tc >= 66 ? "var(--k3)" : "var(--fg)",
           "font-size": 9.5, "font-family": "var(--mono)", "font-weight": isRowMax ? 750 : 620
         }, `${tc}°`));
-        bindTip(g, `${r.lbl} · ${K3_ZONES_META[zi].short}:${K3_ZONES_META[zi].sub}`, `该温区实测峰值: ${Number.isFinite(tc) ? tc.toFixed(1) : "—"} °C\n全片最高温区: ${f2(r.peakC, 1)} °C (均温 ${f2(r.meanC)} °C)\nPWM 风扇最高转速: ${r.fanRpm} RPM\nCPU 占空比: ${Number.isFinite(r.cpuPct) ? r.cpuPct + "%" : "—"} · ${r.id === "L4-2" ? "CPU 平均 2,000 MHz (1T 闭环)" : "X100 频率锁死 2,200 MHz (0% 降频)"}`);
+        bindTip(g, `${r.lbl} · ${K3_ZONES_META[zi].short}:${K3_ZONES_META[zi].sub}`, `该温区实测峰值: ${Number.isFinite(tc) ? tc.toFixed(1) : "—"} °C\n全片最高温区: ${f2(r.peakC, 1)} °C (均温 ${f2(r.meanC)} °C)\nPWM 风扇最高转速: ${r.fanRpm} RPM\nCPU 占空比: ${Number.isFinite(r.cpuPct) ? r.cpuPct + "%" : "—"} · ${r.id === "L4-2" ? "CPU 平均 2,000 MHz (1T 闭环)" : "未观测到降频 (throttled=null)"}`);
         svg.appendChild(g);
       });
 
@@ -546,7 +547,7 @@
         g.appendChild(el("path", { d: `M ${x} ${cy - 10} l 4 4 -4 4 -4 -4 Z`, fill: "var(--agx)", stroke: "var(--halo-bg)" }));
       }
       const aDesc = it.aCore === null ? "" : it.isCpu ? `EPYC 9554 CPU Tctl: ${f2(it.aCore, 1)} °C` : `A100 GPU 核心: ${f2(it.aCore, 1)} °C · HBM2e 显存: ${f2(it.aHbm, 1)} °C`;
-      const kDesc = it.k3 !== null ? `SpacemiT K3 7温区峰值: ${f2(it.k3, 1)} °C (零降频)` : "";
+      const kDesc = it.k3 !== null ? `SpacemiT K3 7温区峰值: ${f2(it.k3, 1)} °C (温区平稳, throttled=null)` : "";
       const nDesc = it.nx !== null ? `Orin NX 16GB 峰值: ${f2(it.nx, 1)} °C` : "";
       bindTip(g, `${it.lbl} · 跨平台实测温度`, [aDesc, kDesc, nDesc, agx === null ? "" : `AGX Orin 64GB: ${agx.toFixed(1)} °C`].filter(Boolean).join("\n"));
       svg.appendChild(g);

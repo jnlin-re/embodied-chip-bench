@@ -6,44 +6,26 @@
     "L1-1": { short: "FFS 14.6M", metrics: ["BP-1/2/3 (%)", "EPE (px)", "P50/P99", "W · J/inf"], href: "#sec-official", jmp: "图 2 ↓", k3Jmp: false },
     "L1-2": { short: "VGGT 1.26B", metrics: ["Pose AUC@3–30°", "TSDF F1", "VRAM/VmHWM", "J/景"], href: "#sec-official", jmp: "图 3 ↓", k3Jmp: false },
     "L1-3": { short: "DA3 135M", metrics: ["Pose AUC@3–30°", "TSDF F1", "P50/P99", "W · J/景"], href: "#sec-official", jmp: "图 3 ↓", k3Jmp: false },
-    "L2-1": { short: "EASG 0.8B", metrics: ["闭环成功率 (%)", "语法合法率", "tok/s", "J/步"], href: "#sec-official", jmp: "图 1 ↓", k3Jmp: false },
-    "L2-2": { short: "LingBot 6.4B", metrics: ["开环 MAE (°)", "16G NvMap墙", "AGX 同步", "J/块"], href: "#sec-systems", jmp: "图 9 ↓", k3Jmp: false },
+    "L2-1": { short: "EASG 0.8B", metrics: ["任务质量 / 成功率", "语法合法率", "tok/s", "J/步"], href: "#sec-official", jmp: "图 1 ↓", k3Jmp: false },
+    "L2-2": { short: "LingBot 6.4B", metrics: ["开环 MAE (°)", "16G 分配限制", "AGX 64G BF16", "J/块"], href: "#sec-systems", jmp: "图 9 ↓", k3Jmp: false },
     "L2-3": { short: "π₀.₅ 3.6B", metrics: ["闭环 91.25%", "n=5 100%", "P50 块延时", "58.2J vs 84J"], href: "#sec-official", jmp: "图 1 ↓", k3Jmp: false },
     "L3-1": { short: "Pink QP", metrics: ["Strict 66.92%", "0 失败", "四芯一致", "1kHz P99"], href: "#sec-systems", jmp: "图 8 ↓", k3Jmp: false },
     "L3-2": { short: "PolicyIK", metrics: ["3 种子中位误差", "闭环 Hz", "mJ/步", "P99 抖动"], href: "#sec-systems", jmp: "图 8 ↓", k3Jmp: false },
-    "L3-3": { short: "OSCBF", metrics: ["0/2,400 违约", "JAX aarch64", "min h(x)", "1kHz 断言"], href: "#sec-official", jmp: "图 4 ↓", k3Jmp: false },
-    "L4-1": { short: "SONIC 49.7M", metrics: ["MPJPE (g/l/pa)", "NX 233 Hz", "K3 83.5 Hz", "0.10 J/步"], href: "#sec-evidence", jmp: "台账 ↓", k3Jmp: false },
-    "L4-2": { short: "G1 RL Gym", metrics: ["100% 存活零摔倒", "A100 0.141ms", "AGX 0.550ms · 12.1W", "NX 0.296ms · K3 0.409ms"], href: "#sec-evidence", jmp: "台账 ↓", k3Jmp: false },
-    "L4-3": { short: "OpenLoong", metrics: ["QP <1ms", "MPC <5ms", "15s 里程", "32.3× 消融"], href: "#sec-systems", jmp: "图 10 ↓", k3Jmp: false }
+    "L3-3": { short: "OSCBF", metrics: ["0/2,400 违约", "JAX aarch64", "min h(x)", "1 ms 超期率"], href: "#sec-official", jmp: "图 4 ↓", k3Jmp: false },
+    "L4-1": { short: "SONIC 49.7M", metrics: ["MPJPE (g/l/pa)", "NX 233 Hz", "K3 4T 66.94 Hz", "0.10 J/步"], href: "#sec-evidence", jmp: "台账 ↓", k3Jmp: false },
+    "L4-2": { short: "G1 RL Gym", metrics: ["100% 存活零摔倒", "A100 0.141ms", "AGX 0.5545ms · 11.2W", "NX 0.2910ms · K3 0.409ms"], href: "#sec-evidence", jmp: "台账 ↓", k3Jmp: false },
+    "L4-3": { short: "OpenLoong", metrics: ["speed_test P50", "串行 1 ms 超期率", "15s 里程", "32.3× 消融"], href: "#sec-systems", jmp: "图 10 ↓", k3Jmp: false }
   };
 
   const compactMs = ms => !isNum(ms) ? "—" : (ms < 1 ? `${ms.toFixed(2)}ms` : (ms < 100 ? `${ms.toFixed(1)}ms` : (ms < 1000 ? `${ms.toFixed(0)}ms` : `${(ms / 1000).toFixed(1)}s`)));
 
   function chipState(a, mode) {
-    if (mode === "a100") {
-      return { st: "ok", line2: a.id === "L4-3" ? "0.39 / 0.89ms" : `${compactMs(a.a100Ms)}` };
+    const ms = a[mode + "Ms"];
+    if (isNum(ms)) {
+      return { st: ms <= a.budgetMs ? "ok" : "warn", line2: compactMs(ms) };
     }
-    if (mode === "agx") {
-      if (isNum(a.agxMs)) {
-        const ok = a.agxMs <= a.budgetMs * 1.25 || a.tier <= 2;
-        return { st: ok ? "ok" : "warn", line2: compactMs(a.agxMs) };
-      }
-      if (a.agxStatus === "err") return { st: "err", line2: a.agxLabel || "受限" };
-      return { st: "agx", line2: "无数据" };
-    }
-    if (mode === "nx") {
-      if (isNum(a.nxMs)) {
-        const fast = a.nxMs <= a.budgetMs * 1.1;
-        return { st: fast ? "ok" : "warn", line2: `${compactMs(a.nxMs)}` };
-      }
-      if (a.nxStatus === "err") return { st: "err", line2: "16G OOM" };
-      if (isNum(a.nxG1RefMs)) return { st: "ok", line2: "G1 0.30ms" };
-      return { st: "agx", line2: "无数据" };
-    }
-    if (isNum(a.k3Ms)) {
-      return { st: a.k3Status === "ok" ? "ok" : "warn", line2: a.k3Status === "ok" ? compactMs(a.k3Ms) : "离线等价" };
-    }
-    return { st: "err", line2: a.k3Label || "受限" };
+    if (a[mode + "Status"] === "pending") return { st: "agx", line2: "无数据" };
+    return { st: "err", line2: mode === "nx" ? "内存/分配受限" : a[mode + "Label"] || "受限" };
   }
 
   function renderPanoSvg4() {
@@ -102,8 +84,8 @@
     const hdrs = [
       { key: "a100", title: "A100 + EPYC", badge: "12/12 通过", soft: "var(--a100-soft)", bdr: "var(--a100-bdr)", col: "var(--a100)", dash: "" },
       { key: "agx", title: "AGX Orin 64GB", badge: agxHdrBadge, soft: "var(--agx-soft)", bdr: "var(--agx-bdr)", col: "var(--agx)", dash: agxOkCnt > 0 ? "" : ' stroke-dasharray="4 2"' },
-      { key: "nx", title: "Orin NX 16GB", badge: "11通·1 OOM", soft: "var(--nx-soft)", bdr: "var(--nx-bdr)", col: "var(--nx)", dash: "" },
-      { key: "k3", title: "SpacemiT K3", badge: "5实时·3离·4限", soft: "var(--k3-soft)", bdr: "var(--k3-bdr)", col: "var(--k3)", dash: "" }
+      { key: "nx", title: "Orin NX 16GB", badge: "11通·1受限", soft: "var(--nx-soft)", bdr: "var(--nx-bdr)", col: "var(--nx)", dash: "" },
+      { key: "k3", title: "SpacemiT K3", badge: "4实时·4超·4限", soft: "var(--k3-soft)", bdr: "var(--k3-bdr)", col: "var(--k3)", dash: "" }
     ];
     hdrs.forEach(h => {
       const x = colX[h.key], w = colW[h.key];
@@ -236,24 +218,24 @@
       const chips = meta.metrics.map(mt => `<span class="pano-metric-chip">${mt}</span>`).join("");
 
       const agxCol = isNum(a.agxMs)
-        ? `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="status-pill st-ok">已测</span><span class="pano-cell-main" style="color:var(--agx)">${fmtMs(a.agxMs)}</span></div><div class="pano-cell-sub">${fmtHz(a.agxNumHz)}${isNum(a.agxPowerW) ? ` · ${a.agxPowerW.toFixed(1)}W` : ""}</div>`
+        ? `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="status-pill ${a.agxMs <= a.budgetMs ? "st-ok" : "st-warn"}">${a.agxMs <= a.budgetMs ? "实时达标" : "超期"}</span><span class="pano-cell-main" style="color:var(--agx)">${fmtMs(a.agxMs)}</span></div><div class="pano-cell-sub">${fmtHz(a.agxNumHz)}${isNum(a.agxPowerW) ? ` · ${a.agxPowerW.toFixed(1)}W` : ""}</div>`
         : `<span class="status-pill st-agx">无数据</span><div class="pano-cell-sub">${a.agxPlan || "—"} · ${a.agxNote || "—"}</div>`;
 
       let nxCol;
       if (isNum(a.nxMs)) {
-        const ok = a.nxMs <= a.budgetMs * 1.1;
-        const pCls = ok ? "st-ok" : "st-nx";
-        const pTxt = ok ? "实时达标" : "已测通过";
+        const ok = a.nxMs <= a.budgetMs;
+        const pCls = ok ? "st-ok" : "st-warn";
+        const pTxt = ok ? "实时达标" : "超期";
         const sub1 = isNum(a.nxPowerW) ? `${a.nxPowerW.toFixed(1)}W${isNum(a.nxEnergyJ) ? ` · ${a.nxEnergyJ < 0.1 ? (a.nxEnergyJ * 1000).toFixed(1) + "mJ" : a.nxEnergyJ.toFixed(1) + "J"}` : ""}` : "";
         const sub2 = (a.nxAcc || "").split("\n")[0];
         nxCol = `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="status-pill ${pCls}">${pTxt}</span><span class="pano-cell-main" style="color:var(--nx)">${fmtMs(a.nxMs)}</span></div><div class="pano-cell-sub">${sub1}${sub2 ? ` · ${sub2}` : ""}</div>`;
       } else if (a.nxStatus === "err") {
-        nxCol = `<span class="status-pill st-err">${a.nxLabel || "OOM (16GB NvMap)"}</span><div class="pano-cell-sub">6.38B 超出 15.28 GiB 统一内存</div>`;
+        nxCol = `<span class="status-pill st-err">${a.nxLabel || "16GB Mem/Alloc Limit"}</span><div class="pano-cell-sub">FP32 容量预检未通过，BF16 分配器断言</div>`;
       } else {
         nxCol = `<span class="status-pill st-nx">${a.nxLabel || "无数据"}</span><div class="pano-cell-sub">${String(a.nxHz || "").split("\n")[0]}</div>`;
       }
 
-      const k3Cls = a.k3Status === "ok" ? "st-ok" : (a.k3Status === "warn" ? "st-warn" : "st-err");
+      const k3Cls = !isNum(a.k3Ms) ? "st-err" : a.k3Ms <= a.budgetMs ? "st-ok" : "st-warn";
       const k3Main = isNum(a.k3Ms) ? fmtMs(a.k3Ms) : "未运行";
       const k3Sub = (a.k3Acc || "").split("\n")[0];
 

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const MEDIA_VER = "?v=12";
+  const MEDIA_VER = "?v=13";
 
   // Probe actual browser / Electron WebView codec decoders synchronously
   const _probe = document.createElement("video");
@@ -199,7 +199,7 @@
       desc: "双手撑地倒立翻转 360° 接推地起身：SpacemiT K3 板端 MuJoCo 3.5.0 闭环以 48.6 mm（vs A100 49.8 mm）丝滑完成手足多接触切换，单拍策略 P99 仅 2.22 ms。",
       ours: { name: "SpacemiT K3 (8T IME)", mm: 48.6, up: true, text: "48.6 mm · UP (2.14ms / 468Hz)" },
       dyn:  { name: "NVIDIA A100 基线", mm: 49.8, up: true, text: "49.8 mm · UP (0.19ms)" },
-      sonic:{ name: "同板快于 SONIC v1.1", mm: null, up: true, text: "快 7.9× (vs 16.94ms)" },
+      sonic:{ name: "同板快于 SONIC v1.1", mm: null, up: true, text: "快 7.0× (vs 4T 14.90ms)" },
       k3Ms: 2.14, k3Hz: 467.8, k3AirCm: 0.0, a100AirCm: 0.0, shortLabel: "ZEST 360°侧手翻"
     },
     {
@@ -222,13 +222,13 @@
 
   const K3_SCALING_BENCH = [
     { label: "K3 SpaceMIT EP · 8T X100", p50: 2.10, p99: 2.18, hz: 476.2, col: "var(--k3)", tag: "476 Hz · cos 0.9999999" },
-    { label: "K3 SpaceMIT EP · 4T X100", p50: 2.58, p99: 2.69, hz: 387.1, col: "var(--k3)", tag: "387 Hz · 较SONIC快6.6×" },
+    { label: "K3 SpaceMIT EP · 4T X100", p50: 2.58, p99: 2.69, hz: 387.1, col: "var(--k3)", tag: "387 Hz · 较SONIC快5.8×" },
     { label: "K3 CPU EP (RVV) · 8T X100", p50: 2.62, p99: 2.75, hz: 381.3, col: "var(--a100)", tag: "381 Hz · max_diff 1.5e-5" },
     { label: "K3 CPU EP (RVV) · 4T X100", p50: 3.34, p99: 3.41, hz: 299.8, col: "var(--a100)", tag: "300 Hz · cos 1.0000000" },
     { label: "K3 SpaceMIT EP · 2T X100", p50: 3.75, p99: 3.99, hz: 267.1, col: "var(--k3)", tag: "267 Hz · 双核5.3×余量" },
     { label: "K3 SpaceMIT EP · 1T 单核", p50: 5.92, p99: 6.47, hz: 168.7, col: "var(--ok)", tag: "169 Hz · 单核3.4×实时" },
     { label: "K3 CPU EP (RVV) · 1T 单核", p50: 8.12, p99: 8.37, hz: 122.9, col: "var(--agx)", tag: "123 Hz · 0% 超时" },
-    { label: "对照: SONIC v1.1 on K3 4T", p50: 16.94, p99: 20.07, hz: 59.0, col: "var(--err)", tag: "59 Hz · 贴近20ms红线" }
+    { label: "对照: SONIC v1.1 on K3 4T", p50: 14.90, p99: 17.23, hz: 66.94, col: "var(--err)", tag: "66.94 Hz · 13 条动捕" }
   ];
 
   const G1_VIDEOS = [
