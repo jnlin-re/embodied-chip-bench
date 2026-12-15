@@ -1141,8 +1141,8 @@
     .swipe-hint { display: block; }
   }
 </style>
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=9" />
-<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=9" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=10" />
+<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=10" />
 </head>
 <body>
 
@@ -1220,14 +1220,15 @@
 
 <main class="container">
 
-  <!-- ==================== MONOGRAPH MASTHEAD ==================== -->
-  <section class="hero hero-monograph" id="sec-overview" style="scroll-margin-top:68px;">
-    <div>
+  <!-- ==================== LUXURY LIQUID GLASS HERO + 2+4 BENTO ==================== -->
+  <section class="hero hero-v10 lg-surface" id="sec-overview" style="scroll-margin-top:92px;">
+    <div class="hero-copy-col">
       <div class="hero-kicker">实测技术报告 · 3 台异构设备 · 4 层 12 项算法 · 6 类工程指标</div>
       <h1>具身智能 12 项核心算法跨芯片实测<span>NVIDIA A100 80GB + EPYC 9554 · SpacemiT K3 (RISC-V) · Jetson AGX (Orin / Thor)</span></h1>
-      <p class="hero-lead">
-        按机器人软件栈选取三维视觉（L1）、VLA 决策（L2）、运动学逆解与安全滤波（L3）、人形全身控制（L4）每层 3 个代表算法，使用上游公开数据集、官方权重及单卡 A100 4 小时微调的 <code>SuperMimic</code> 进行同口径测试。实测结果划出明确的分工线：<strong>SpacemiT K3</strong> 可直接在板端实时运行 L3/L4 中的 5 项高频控制算法（其中 <code>SuperMimic</code> 8 核达 <code>2.10 ms / 476.2 Hz</code>，比同板 <code>SONIC v1.1</code> 快 8.1 倍）；而 L1/L2 多视图感知与十亿参数 VLA 受限于 <code>21.23 GB/s</code> LPDDR5 带宽和 <code>15.6 GiB</code> 物理内存，需部署在高带宽 GPU 或统一内存平台 <strong>Jetson AGX</strong> 上。
-      </p>
+      <div class="hero-lead">
+        <p>按机器人软件栈选取三维视觉（L1）、VLA 决策（L2）、运动学逆解与安全滤波（L3）、人形全身控制（L4）每层 3 个代表算法，使用上游公开数据集、官方权重及单卡 A100 4 小时微调的 <code>SuperMimic</code> 进行同口径测试。</p>
+        <p>实测结果划出明确的分工线：<strong>SpacemiT K3</strong> 可直接在板端实时运行 L3/L4 中的 5 项高频控制算法（其中 <code>SuperMimic</code> 8 核达 <code>2.10 ms / 476.2 Hz</code>，比同板 <code>SONIC v1.1</code> 快 8.1 倍）；而 L1/L2 多视图感知与十亿参数 VLA 受限于 <code>21.23 GB/s</code> LPDDR5 带宽和 <code>15.6 GiB</code> 物理内存，需部署在高带宽 GPU 或统一内存平台 <strong>Jetson AGX</strong> 上。</p>
+      </div>
       <div class="hero-cta-row">
         <a class="hero-btn primary" href="#sec-panorama">查看设备与算法矩阵 ↓</a>
         <a class="hero-btn k3-accent" href="#sec-k3-supermimic">K3 vs A100 闭环录像 ↓</a>
@@ -1235,233 +1236,309 @@
       </div>
       <div class="hero-meta-row">
         <span class="hero-meta-item"><span class="dot-mark" style="background:var(--a100)"></span>A100 + EPYC：12/12 实测通过</span>
-        <span class="hero-meta-item"><span class="tri-mark"></span>SpacemiT K3：5 实时 · 3 离线 · 4 受限</span>
-        <span class="hero-meta-item"><span class="agx-mark"></span>Jetson AGX：<code>run_agx.sh</code> 待机位实测</span>
+        <span class="hero-meta-item"><span class="agx-mark"></span>Jetson AGX：<code>run_agx.sh</code> 脚本就绪</span>
         <span class="hero-meta-item"><span class="sq-mark"></span>跑不通直接记 OOM 或缺库，不替换小模型</span>
       </div>
     </div>
 
-    <div class="hero-readings">
-      <div class="hero-readings-head">
-        <span>关键实测读数 (Key Measurements)</span>
-        <span>Schema v2.0</span>
+    <div class="hero-bento">
+      <div class="hb-featured-grid">
+        <div class="hb-card hb-featured tone-k3">
+          <div class="hb-top">
+            <span class="hb-label">K3 · L4-2 SuperMimic</span>
+            <span class="hb-pill pill-k3">8T IME</span>
+          </div>
+          <div class="hb-big" style="color:var(--k3)">476.2<span class="hb-unit">Hz</span></div>
+          <div class="hb-note">单拍 P50 <code>2.10 ms</code>（1T <code>5.92 ms</code>），快同板 SONIC <code>8.1×</code></div>
+        </div>
+        <div class="hb-card hb-featured tone-a100">
+          <div class="hb-top">
+            <span class="hb-label">A100 vs K3 带宽比</span>
+            <span class="hb-pill pill-a100">HBM / LPDDR5</span>
+          </div>
+          <div class="hb-big" style="color:var(--a100)">80.1<span class="hb-unit">×</span></div>
+          <div class="hb-note">HBM <code>1,699.4 GB/s</code> 对比双簇 8T <code>21.23 GB/s</code></div>
+        </div>
       </div>
-      <div class="hero-readings-grid">
-        <div class="hr-cell">
-          <div class="hr-k">K3 · L4-2 SuperMimic 控频</div>
-          <div class="hr-v" style="color:var(--k3)">476.2<span>Hz</span></div>
-          <div class="hr-s">8T P50 2.10 ms（1T 5.92 ms），快同板 SONIC 8.1×</div>
+
+      <div class="hb-sub-grid">
+        <div class="hb-card hb-sub">
+          <div class="hb-top">
+            <span class="hb-label">宇树 G1 腾空高度</span>
+            <span class="hb-pill">MuJoCo</span>
+          </div>
+          <div class="hb-mid" style="color:var(--ok)">101.7<span class="hb-unit">cm</span></div>
+          <div class="hb-note">单卡 A100 4h（K3 板端 <code>99.9 cm</code> · <code>Δ-0.3 mm</code>）</div>
         </div>
-        <div class="hr-cell">
-          <div class="hr-k">A100 vs K3 · 实测内存带宽比</div>
-          <div class="hr-v" style="color:var(--a100)">80.1×</div>
-          <div class="hr-s">HBM 1,699.4 GB/s 对比 LPDDR5 8T 21.23 GB/s</div>
+        <div class="hb-card hb-sub">
+          <div class="hb-top">
+            <span class="hb-label">双芯双目视差差值</span>
+            <span class="hb-pill">ETH3D 27对</span>
+          </div>
+          <div class="hb-mid" style="color:var(--a100)">0.0001<span class="hb-unit">px</span></div>
+          <div class="hb-note">ONNX EPE：A100 <code>0.1927</code> vs K3 <code>0.1926 px</code></div>
         </div>
-        <div class="hr-cell">
-          <div class="hr-k">宇树 G1 · 双脚离地腾空高度</div>
-          <div class="hr-v" style="color:var(--ok)">101.7<span>cm</span></div>
-          <div class="hr-s">单卡 A100 4h 微调（K3 板端闭环 99.9 cm，Δ-0.3 mm）</div>
+        <div class="hb-card hb-sub">
+          <div class="hb-top">
+            <span class="hb-label">π₀.₅ 滚动重规划</span>
+            <span class="hb-pill">libero_10</span>
+          </div>
+          <div class="hb-mid" style="color:var(--ok)">100<span class="hb-unit">%</span></div>
+          <div class="hb-note"><code>n=5</code> 实测 <code>20/20</code> 通过（单块能耗 <code>31.5 J</code>）</div>
         </div>
-        <div class="hr-cell">
-          <div class="hr-k">双芯 · L1-1 双目视差差值</div>
-          <div class="hr-v" style="color:var(--a100)">0.0001<span>px</span></div>
-          <div class="hr-s">ETH3D 27 对 ONNX EPE：0.1927 vs 0.1926 px</div>
+        <div class="hb-card hb-sub">
+          <div class="hb-top">
+            <span class="hb-label">K3 Eigen 编译提速</span>
+            <span class="hb-pill">2×2 消融</span>
+          </div>
+          <div class="hb-mid" style="color:var(--k3)">32.3<span class="hb-unit">×</span></div>
+          <div class="hb-note">同加 <code>-DNDEBUG</code> 改 <code>rv64gc</code>，IPC <code>0.068→2.28</code></div>
         </div>
-        <div class="hr-cell">
-          <div class="hr-k">A100 · L2-3 π₀.₅ 滚动重规划</div>
-          <div class="hr-v" style="color:var(--ok)">100%</div>
-          <div class="hr-s"><code>libero_10</code> <code>n=5</code> 20/20 通过（31.5 J/块）</div>
+      </div>
+
+      <div class="hb-k3-strip">
+        <div class="hb-strip-head">
+          <span>SpacemiT K3 全栈 12 项覆盖分布</span>
+          <span class="mono"><strong>5</strong> 实时 · <strong>3</strong> 离线 · <strong>4</strong> 受限</span>
         </div>
-        <div class="hr-cell">
-          <div class="hr-k">K3 · L4-3 Eigen 编译提速</div>
-          <div class="hr-v" style="color:var(--k3)">32.3×</div>
-          <div class="hr-s">同加 <code>-DNDEBUG</code> 改 <code>rv64gc</code>，IPC 0.068→2.28</div>
+        <div class="seg12-bar" aria-label="SpacemiT K3 12模型状态分布：5实时、3离线、4受限">
+          <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
+          <i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 warn"></i>
+          <i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SECTION 00 · PANORAMA ==================== -->
-  <section class="pano-section" id="sec-panorama">
-    <div class="chapter-head">
-      <div>
-        <div class="chapter-eyebrow">00 / 评测矩阵与指标定义</div>
-        <h2 class="chapter-title">评测设备、12 项算法栈与 6 类采集指标</h2>
+  <!-- ==================== SECTION 00 · LAYERED GLASS PANORAMA ==================== -->
+  <section class="pano-section" id="sec-panorama" style="scroll-margin-top:92px;">
+    <div class="card lg-surface pano-shell">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-kicker">00 · 评测矩阵与指标定义</div>
+          <div class="card-title" style="font-size:18.5px;">评测设备、12 项算法栈与 6 类采集指标</div>
+          <div class="sub">汇总 3 台目标硬件的实测带宽与覆盖进度、4×3 算法栈的运行边界，以及统一采集的 6 类性能与物理指标。</div>
+        </div>
       </div>
-      <div class="chapter-desc">汇总 3 台目标硬件的实测带宽与覆盖进度、4×3 算法栈的运行边界，以及统一采集的 6 类性能与物理指标。</div>
-    </div>
 
-    <!-- A. Unified 3-Platform Hardware Spec Ledger -->
-    <div class="pano-devices-ledger">
-      <div class="pano-dev-col">
-        <div>
+      <!-- A. 3 Independent Nested Liquid Glass Hardware Cards -->
+      <div class="pano-devices-grid">
+        <div class="pano-dev-card dev-a100">
           <div class="pano-dev-top">
             <div>
-              <div class="pano-dev-name">01 · NVIDIA A100 80GB + EPYC 9554</div>
+              <div class="pano-dev-name"><span class="dot-mark" style="background:var(--a100)"></span>NVIDIA A100 80GB + EPYC 9554</div>
               <div class="pano-dev-role">服务器端参考基线与训练节点</div>
             </div>
             <span class="status-pill st-ok">已测 12/12</span>
           </div>
-          <dl class="pano-kv-list">
-            <dt>实测带宽 / 算力</dt><dd>HBM 1,699.4 GB/s · 278 TF BF16</dd>
-            <dt>主机内存 / 功耗</dt><dd>Host 118.8 GB/s · NVML W / J</dd>
-            <dt>测试记录</dt><dd>Schema v2 全量 + G1 19 项</dd>
-            <dt>系统定位</dt><dd>L1/L2 全速推理 + L3/L4 对照基线</dd>
-          </dl>
-        </div>
-        <div>
-          <div class="pano-cov-bar">
-            <div class="pano-cov-seg" style="width:100%;background:var(--ok);"></div>
+          <div class="pano-spec-grid">
+            <div class="pano-spec-pill"><b>实测带宽 / 算力</b>HBM 1,699.4 GB/s · 278 TF</div>
+            <div class="pano-spec-pill"><b>主机内存 / 功耗</b>Host 118.8 GB/s · NVML W/J</div>
+            <div class="pano-spec-pill"><b>测试记录</b>Schema v2 全量 + G1 19 项</div>
+            <div class="pano-spec-pill"><b>系统定位</b>L1/L2 全速 + L3/L4 基线</div>
           </div>
-          <div class="pano-cov-meta">
-            <span style="color:var(--ok);font-weight:680;">12/12 通过</span>
-            <span>含 15 条 GPU 板级能耗记录</span>
+          <div class="pano-dev-foot">
+            <div class="seg12-bar">
+              <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
+              <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
+            </div>
+            <div class="pano-cov-meta">
+              <span style="color:var(--ok);font-weight:680;">12/12 实测通过</span>
+              <span>含 15 条 GPU 板级能耗记录</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="pano-dev-col">
-        <div>
+        <div class="pano-dev-card dev-k3">
           <div class="pano-dev-top">
             <div>
-              <div class="pano-dev-name">02 · SpacemiT K3 Pico ITX (RISC-V)</div>
+              <div class="pano-dev-name"><span class="tri-mark"></span>SpacemiT K3 Pico ITX (RISC-V)</div>
               <div class="pano-dev-role">RVA23 端侧控制开发板（16 核异构）</div>
             </div>
-            <span class="status-pill st-a100">已测 8 可跑 / 4 受限</span>
+            <span class="status-pill st-k3">8 可跑 / 4 受限</span>
           </div>
-          <dl class="pano-kv-list">
-            <dt>CPU / AI 核心</dt><dd>8×X100@2.4G + 8×A100@2.0G (IME)</dd>
-            <dt>实测带宽 / 内存</dt><dd>LPDDR5 21.23 GB/s · 15.6 GiB (无swap)</dd>
-            <dt>测试记录</dt><dd>Schema v2 + SuperMimic 6 项闭环</dd>
-            <dt>代表表现</dt><dd>SuperMimic 8T 2.10 ms (476.2 Hz)</dd>
-          </dl>
+          <div class="pano-spec-grid">
+            <div class="pano-spec-pill"><b>CPU / AI 核心</b>8×X100@2.4G + 8×A100@2.0G</div>
+            <div class="pano-spec-pill"><b>实测带宽 / 内存</b>LPDDR5 21.23 GB/s · 15.6 GiB</div>
+            <div class="pano-spec-pill"><b>测试记录</b>Schema v2 + SuperMimic 6项</div>
+            <div class="pano-spec-pill"><b>代表表现</b>SuperMimic 2.10 ms (476.2 Hz)</div>
+          </div>
+          <div class="pano-dev-foot">
+            <div class="seg12-bar">
+              <i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i><i class="s12 ok"></i>
+              <i class="s12 warn"></i><i class="s12 warn"></i><i class="s12 warn"></i>
+              <i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i><i class="s12 err"></i>
+            </div>
+            <div class="pano-cov-meta">
+              <span style="color:var(--ok);font-weight:680;">5 实时</span>
+              <span style="color:var(--warn);font-weight:680;">3 离线</span>
+              <span style="color:var(--err);font-weight:680;">4 受限 (OOM/缺库)</span>
+            </div>
+          </div>
         </div>
-        <div>
-          <div class="pano-cov-bar">
-            <div class="pano-cov-seg" style="width:41.7%;background:var(--ok);" title="5 项实时可用"></div>
-            <div class="pano-cov-seg" style="width:25.0%;background:var(--warn);" title="3 项离线运行"></div>
-            <div class="pano-cov-seg" style="width:33.3%;background:var(--err);" title="4 项受限于内存/算力/库"></div>
-          </div>
-          <div class="pano-cov-meta">
-            <span style="color:var(--ok);font-weight:680;">5 实时</span>
-            <span style="color:var(--warn);font-weight:680;">3 离线</span>
-            <span style="color:var(--err);font-weight:680;">4 受限 (OOM/缺库)</span>
-          </div>
-        </div>
-      </div>
 
-      <div class="pano-dev-col">
-        <div>
+        <div class="pano-dev-card dev-agx">
           <div class="pano-dev-top">
             <div>
-              <div class="pano-dev-name">03 · NVIDIA Jetson AGX (Orin / Thor)</div>
+              <div class="pano-dev-name"><span class="agx-mark"></span>NVIDIA Jetson AGX (Orin / Thor)</div>
               <div class="pano-dev-role">端侧统一内存平台（待硬件到位）</div>
             </div>
             <span class="status-pill st-agx">脚本就绪 12/12</span>
           </div>
-          <dl class="pano-kv-list">
-            <dt>可用统一内存</dt><dd>Orin 32G (~28G) / 64G (~58G) · Thor</dd>
-            <dt>推理后端</dt><dd>TensorRT FP16 · CUDA BF16 · ORT</dd>
-            <dt>执行入口</dt><dd>bundle/scripts/run_agx.sh</dd>
-            <dt>功耗采集</dt><dd>tegrastats + INA3221 电流轨</dd>
-          </dl>
-        </div>
-        <div>
-          <div class="pano-cov-bar">
-            <div class="pano-cov-seg" style="width:100%;background:var(--agx);opacity:0.75;"></div>
+          <div class="pano-spec-grid">
+            <div class="pano-spec-pill"><b>可用统一内存</b>Orin 32G(~28G) / 64G · Thor</div>
+            <div class="pano-spec-pill"><b>推理后端</b>TRT FP16 · CUDA BF16 · ORT</div>
+            <div class="pano-spec-pill"><b>执行入口</b>bundle/scripts/run_agx.sh</div>
+            <div class="pano-spec-pill"><b>功耗采集</b>tegrastats + INA3221 电流轨</div>
           </div>
-          <div class="pano-cov-meta">
-            <span style="color:var(--agx);font-weight:680;">12/12 脚本与遥测接口就绪</span>
-            <span>Orin 32G 可装入 LingBot BF16</span>
+          <div class="pano-dev-foot">
+            <div class="seg12-bar">
+              <i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i>
+              <i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i><i class="s12 agx"></i>
+            </div>
+            <div class="pano-cov-meta">
+              <span style="color:var(--agx);font-weight:680;">12/12 脚本就绪 · 待上板实测</span>
+              <span>Orin 32G 可装 LingBot BF16</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- B. Visual Panorama Coverage Map -->
-    <div class="pano-svg-card">
-      <div class="pano-svg-head">
-        <div class="pano-svg-title">图 0 · 三平台 × 12 项算法运行状态分布（点击任意色块可跳转对应台账或闭环录像）</div>
-        <div class="pano-legend-row">
-          <span class="pano-leg-dot"><i style="background:var(--ok)"></i>达到实时周期 / 测试通过</span>
-          <span class="pano-leg-dot"><i style="background:var(--warn)"></i>离线运行（精度一致，耗时超出实时）</span>
-          <span class="pano-leg-dot"><i style="background:var(--err)"></i>内存不足 / 算力超时 / 缺二进制库</span>
-          <span class="pano-leg-dot"><i style="background:var(--agx)"></i>AGX 待上板实测</span>
+      <!-- B. Centerpiece Optical Capability Map SVG -->
+      <div class="pano-svg-card">
+        <div class="pano-svg-head">
+          <div>
+            <div class="pano-svg-title">图 0 · 三平台 × 12 项算法运行状态分布</div>
+            <div class="pano-svg-hint">悬停任意芯片可跨三平台同步高亮同一模型；点击可展开第 05 节原始遥测抽屉或跳转闭环录像</div>
+          </div>
+          <div class="pano-legend-row">
+            <span class="pano-leg-dot"><i style="background:var(--ok)"></i>达到实时周期 / 测试通过</span>
+            <span class="pano-leg-dot"><i style="background:var(--warn)"></i>离线运行（精度一致）</span>
+            <span class="pano-leg-dot"><i style="background:var(--err)"></i>内存不足 / 算力超时 / 缺库</span>
+            <span class="pano-leg-dot"><i style="background:transparent;border:1.5px dashed var(--agx)"></i>AGX 脚本就绪待上板</span>
+          </div>
+        </div>
+        <div class="chart-plane">
+          <svg id="svg-panorama-map" class="vchart wide" viewBox="0 0 1200 414" preserveAspectRatio="xMidYMid meet" aria-label="三平台×4层×12模型运行状态图"></svg>
         </div>
       </div>
-      <div class="chart-plane">
-        <svg id="svg-panorama-map" class="vchart wide" viewBox="0 0 1120 362" preserveAspectRatio="xMidYMid meet" aria-label="三平台×4层×12模型运行状态图"></svg>
-      </div>
-    </div>
 
-    <!-- C. Filterable 12-Model Matrix -->
-    <div class="pano-toolbar">
-      <div class="glass-seg" id="pano-filter-seg">
-        <button type="button" class="seg-btn active" data-panofilter="all">全部 (12)</button>
-        <button type="button" class="seg-btn" data-panofilter="1">L1 三维视觉 (3)</button>
-        <button type="button" class="seg-btn" data-panofilter="2">L2 VLA 策略 (3)</button>
-        <button type="button" class="seg-btn" data-panofilter="3">L3 逆解与护栏 (3)</button>
-        <button type="button" class="seg-btn" data-panofilter="4">L4 全身运控 (3)</button>
-        <button type="button" class="seg-btn" data-panofilter="k3_ok">K3 实时可用 (5)</button>
+      <!-- C. Filterable 12-Model Glass Matrix with Metric Chips -->
+      <div class="pano-toolbar">
+        <div class="glass-seg" id="pano-filter-seg">
+          <button type="button" class="seg-btn active" data-panofilter="all">全部 (12)</button>
+          <button type="button" class="seg-btn" data-panofilter="1">L1 三维视觉 (3)</button>
+          <button type="button" class="seg-btn" data-panofilter="2">L2 VLA 策略 (3)</button>
+          <button type="button" class="seg-btn" data-panofilter="3">L3 逆解与护栏 (3)</button>
+          <button type="button" class="seg-btn" data-panofilter="4">L4 全身运控 (3)</button>
+          <button type="button" class="seg-btn" data-panofilter="k3_ok">K3 实时可用 (5)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="pano-count-pill mono" id="pano-match-count">12 / 12 项</span>
+          <input class="search-input" id="pano-search" type="search" placeholder="过滤模型、数据集、指标（如 MPJPE、LIBERO、SuperMimic）..." />
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="mono" id="pano-match-count" style="font-size:11px;color:var(--fg-muted);">12 / 12 项</span>
-        <input class="search-input" id="pano-search" type="search" placeholder="过滤模型、数据集、指标（如 MPJPE、LIBERO、SuperMimic）..." />
-      </div>
-    </div>
 
-    <div class="pano-table-wrap">
-      <table class="pano-table">
-        <thead>
-          <tr>
-            <th style="width:21%">表 0 · 算法与参数规模</th>
-            <th style="width:23%">测试数据集与采集指标</th>
-            <th style="width:18.5%">A100 + EPYC 实测</th>
-            <th style="width:21.5%">SpacemiT K3 实测</th>
-            <th style="width:11%">Jetson AGX</th>
-            <th style="width:5%;text-align:right;">跳转</th>
-          </tr>
-        </thead>
-        <tbody id="pano-matrix-body"></tbody>
-      </table>
-    </div>
-
-    <!-- D. 6-Dimension Metrics Specification Ledger -->
-    <div class="pano-metrics-ledger">
-      <div class="pano-metrics-head">
-        <div>6 类评测指标定义</div>
-        <span>沿用各论文原始评价脚本与 Schema v2.0 遥测结构</span>
+      <div class="pano-table-wrap">
+        <table class="pano-table">
+          <thead>
+            <tr>
+              <th style="width:21%">表 0 · 算法与参数规模</th>
+              <th style="width:23.5%">测试数据集与采集指标</th>
+              <th style="width:18%">A100 + EPYC 实测</th>
+              <th style="width:21.5%">SpacemiT K3 实测</th>
+              <th style="width:11%">Jetson AGX</th>
+              <th style="width:5%;text-align:right;">跳转</th>
+            </tr>
+          </thead>
+          <tbody id="pano-matrix-body"></tbody>
+        </table>
       </div>
-      <div class="pano-metrics-grid">
-        <div class="pano-metric-cell">
-          <div class="pano-mc-title"><span class="pano-mc-num">01</span>任务精度与物理闭环</div>
-          <p class="pano-mc-desc">直接运行各算法上游公开测试集，记录双目视差坏点率、多视图相机位姿与三维重建、VLA 闭环成功率及人形关节跟踪误差。</p>
-          <div class="pano-mc-list">BP-1/2/3 · EPE (px) · Pose AUC@3°–30° · TSDF F1 · LIBERO SR (%) · 14-Body MPJPE (mm) · 腾空高度 (cm) · CBF 违约步数</div>
+
+      <!-- D. 6-Dimension Metrics Nested Bento Cards + Pill Chips -->
+      <div class="pano-metrics-wrap">
+        <div class="pano-metrics-top">
+          <div class="pano-metrics-heading">6 类评测指标定义</div>
+          <span class="mono">沿用各论文原始评价脚本与 Schema v2.0 遥测结构</span>
         </div>
-        <div class="pano-metric-cell">
-          <div class="pano-mc-title"><span class="pano-mc-num">02</span>延迟分位数与周期超时率</div>
-          <p class="pano-mc-desc">同时统计中位耗时与长尾抖动，按控制环周期（全身运控 50Hz=20ms，QP 力控 1kHz=1ms）计算超期比例。</p>
-          <div class="pano-mc-list">P50 / P95 / P99 / Max (ms) · 尾抖动 (P99−P50) · 吞吐频率 (Hz) · Deadline Miss (%)</div>
-        </div>
-        <div class="pano-metric-cell">
-          <div class="pano-mc-title"><span class="pano-mc-num">03</span>跨芯片数值偏差</div>
-          <p class="pano-mc-desc">固定同一权重与输入观测，对比 A100 CUDA、EPYC FP32 与 SpacemiT K3 (IME/RVV)，拆解低精度算子舍入与长程累积漂移。</p>
-          <div class="pano-mc-list">Max / Mean Abs Diff · 动作余弦相似度 (0.9999999) · ΔEPE (0.0001 px) · ΔMPJPE (-0.3 mm)</div>
-        </div>
-        <div class="pano-metric-cell">
-          <div class="pano-mc-title"><span class="pano-mc-num">04</span>内存占用与实测带宽</div>
-          <p class="pano-mc-desc">采集峰值显存与进程物理驻留内存，结合 C++ STREAM Triad 实测内存带宽，解释不同参数规模在端侧的吞吐差异与 OOM 边界。</p>
-          <div class="pano-mc-list">Peak VRAM (GiB) · VmHWM / VmRSS (MiB) · STREAM Triad (GB/s) · 统一内存预算 (15.6G / 28G / 58G)</div>
-        </div>
-        <div class="pano-metric-cell">
-          <div class="pano-mc-title"><span class="pano-mc-num">05</span>板级功耗与热状态</div>
-          <p class="pano-mc-desc">A100 通过 NVML 读取实时功率与单次推理能耗；K3 主板无电流采样芯片（功耗记 N/A），记录 7 个温区峰值温度与风扇转速。</p>
-          <div class="pano-mc-list">NVML Avg/Peak (W) · 单次推理能耗 (J/inf) · 能效比 (Hz/W) · K3 温区 (°C) · AGX INA3221</div>
-        </div>
-        <div class="pano-metric-cell">
-          <div class="pano-mc-title"><span class="pano-mc-num">06</span>硬件计数器与受控消融</div>
-          <p class="pano-mc-desc">通过 Linux <code>perf</code> 读取指令吞吐与缓存缺失率，配合 1T–8T 线程扩展和编译选项四象限对照定位底层瓶颈。</p>
-          <div class="pano-mc-list">perf IPC · L1d Cache Miss (%) · 1T–8T 扩展曲线 · {rv64gc, rv64gcv}×{±DNDEBUG} · 权重 SHA-256</div>
+        <div class="pano-metrics-cards">
+          <div class="pano-metric-card">
+            <div class="pano-mc-eyebrow">01 · 任务精度与物理闭环</div>
+            <div class="pano-mc-title">原生公开数据集与刚体闭环指标</div>
+            <p class="pano-mc-desc">直接运行各算法上游测试集，记录双目视差坏点率、多视图相机位姿与三维重建、VLA 闭环成功率及人形关节跟踪误差。</p>
+            <div class="pano-mc-tags">
+              <span class="pano-metric-chip">BP-1/2/3 &amp; EPE(px)</span>
+              <span class="pano-metric-chip">Pose AUC@3°–30°</span>
+              <span class="pano-metric-chip">TSDF F1</span>
+              <span class="pano-metric-chip">LIBERO SR(%)</span>
+              <span class="pano-metric-chip">14-Body MPJPE(mm)</span>
+              <span class="pano-metric-chip">腾空高度(cm)</span>
+              <span class="pano-metric-chip">CBF 违约步数</span>
+            </div>
+          </div>
+
+          <div class="pano-metric-card">
+            <div class="pano-mc-eyebrow">02 · 延迟分位数与周期超时率</div>
+            <div class="pano-mc-title">中位耗时、长尾抖动与实时周期达标</div>
+            <p class="pano-mc-desc">同时统计中位耗时与长尾抖动，按控制环周期（全身运控 50Hz=20ms，QP 力控 1kHz=1ms）计算超期比例。</p>
+            <div class="pano-mc-tags">
+              <span class="pano-metric-chip">P50 / P95 / P99 (ms)</span>
+              <span class="pano-metric-chip">尾抖动 (P99−P50)</span>
+              <span class="pano-metric-chip">吞吐频率 (Hz)</span>
+              <span class="pano-metric-chip">Deadline Miss (%)</span>
+              <span class="pano-metric-chip">50Hz=20ms · 1kHz=1ms</span>
+            </div>
+          </div>
+
+          <div class="pano-metric-card">
+            <div class="pano-mc-eyebrow">03 · 跨芯片数值偏差</div>
+            <div class="pano-mc-title">低精度舍入分离与闭环轨迹对照</div>
+            <p class="pano-mc-desc">固定同一权重与输入观测，对比 A100 CUDA、EPYC FP32 与 SpacemiT K3 (IME/RVV)，拆解低精度算子舍入与长程累积漂移。</p>
+            <div class="pano-mc-tags">
+              <span class="pano-metric-chip">Max / Mean Abs Diff</span>
+              <span class="pano-metric-chip">余弦相似度 (0.9999999)</span>
+              <span class="pano-metric-chip">ΔEPE (0.0001 px)</span>
+              <span class="pano-metric-chip">ΔMPJPE (-0.3 mm)</span>
+            </div>
+          </div>
+
+          <div class="pano-metric-card">
+            <div class="pano-mc-eyebrow">04 · 内存占用与实测带宽</div>
+            <div class="pano-mc-title">显存 / 驻留内存峰值与 STREAM 带宽</div>
+            <p class="pano-mc-desc">采集峰值显存与进程物理驻留内存，结合 C++ STREAM Triad 实测内存带宽，解释不同参数规模在端侧的吞吐差异与 OOM 边界。</p>
+            <div class="pano-mc-tags">
+              <span class="pano-metric-chip">Peak VRAM (GiB)</span>
+              <span class="pano-metric-chip">VmHWM / VmRSS</span>
+              <span class="pano-metric-chip">STREAM Triad (GB/s)</span>
+              <span class="pano-metric-chip">15.6G / 28G / 58G 预算</span>
+            </div>
+          </div>
+
+          <div class="pano-metric-card">
+            <div class="pano-mc-eyebrow">05 · 板级功耗与热状态</div>
+            <div class="pano-mc-title">NVML 焦耳能耗与端侧多温区监测</div>
+            <p class="pano-mc-desc">A100 通过 NVML 读取实时功率与单次推理能耗；K3 主板无电流采样芯片（功耗记 N/A），记录 7 个温区峰值温度与风扇转速。</p>
+            <div class="pano-mc-tags">
+              <span class="pano-metric-chip">NVML Avg/Peak (W)</span>
+              <span class="pano-metric-chip">单次能耗 (J/inf)</span>
+              <span class="pano-metric-chip">能效比 (Hz/W)</span>
+              <span class="pano-metric-chip">K3 温区 (°C)</span>
+              <span class="pano-metric-chip">AGX INA3221</span>
+            </div>
+          </div>
+
+          <div class="pano-metric-card">
+            <div class="pano-mc-eyebrow">06 · 硬件计数器与受控消融</div>
+            <div class="pano-mc-title">perf 流水线吞吐、线程扩展与编译对照</div>
+            <p class="pano-mc-desc">通过 Linux <code>perf</code> 读取指令吞吐与缓存缺失率，配合 1T–8T 线程扩展和编译选项四象限对照定位底层瓶颈。</p>
+            <div class="pano-mc-tags">
+              <span class="pano-metric-chip">perf IPC</span>
+              <span class="pano-metric-chip">L1d Cache Miss (%)</span>
+              <span class="pano-metric-chip">1T–8T 扩展曲线</span>
+              <span class="pano-metric-chip">{rv64gc,gcv}×{±DNDEBUG}</span>
+              <span class="pano-metric-chip">权重 SHA-256</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2065,9 +2142,9 @@
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=9" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
-            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=9" type='video/mp4; codecs="avc1.4D401F"' />
-            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=9" type='video/webm; codecs="vp9"' />
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=10" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=10" type='video/mp4; codecs="avc1.4D401F"' />
+            <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=10" type='video/webm; codecs="vp9"' />
           </video>
         </div>
         <div class="g1-cinema-meta">
@@ -2694,15 +2771,30 @@ const BENCH_DATA = {
 };
 
 /* =========================================================================
-   SUBTLE POINTER SHEEN + TOOLTIP + SVG HELPERS
+   rAF-THROTTLED OPTICAL SPECULAR SHEEN + TOOLTIP + SVG HELPERS
    ========================================================================= */
-document.querySelectorAll(".lg-surface").forEach(card => {
-  card.addEventListener("mousemove", e => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-});
+if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+  document.addEventListener("pointermove", e => {
+    const target = e.target && e.target.closest ? e.target.closest(".lg-surface, .hb-card, .pano-dev-card, .pano-metric-card") : null;
+    if (!target || target._rafSheen) return;
+    const cx = e.clientX, cy = e.clientY;
+    target._rafSheen = requestAnimationFrame(() => {
+      target._rafSheen = 0;
+      const r = target.getBoundingClientRect();
+      target.style.setProperty("--mx", `${(cx - r.left).toFixed(1)}px`);
+      target.style.setProperty("--my", `${(cy - r.top).toFixed(1)}px`);
+    });
+    const outer = target.classList.contains("lg-surface") ? null : (target.closest ? target.closest(".lg-surface") : null);
+    if (outer && !outer._rafSheen) {
+      outer._rafSheen = requestAnimationFrame(() => {
+        outer._rafSheen = 0;
+        const r2 = outer.getBoundingClientRect();
+        outer.style.setProperty("--mx", `${(cx - r2.left).toFixed(1)}px`);
+        outer.style.setProperty("--my", `${(cy - r2.top).toFixed(1)}px`);
+      });
+    }
+  }, { passive: true });
+}
 
 const tipEl = document.getElementById("chart-tooltip");
 const tipTitle = document.getElementById("ct-title");
@@ -4112,7 +4204,7 @@ document.addEventListener("keydown", e => {
 
 renderMainTable();
 </script>
-<script src="assets/supermimic_sonic/panorama.js?v=9"></script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=9"></script>
+<script src="assets/supermimic_sonic/panorama.js?v=10"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=10"></script>
 </body>
 </html>

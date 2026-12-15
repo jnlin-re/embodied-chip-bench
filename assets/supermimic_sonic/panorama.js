@@ -1,6 +1,7 @@
 /* =========================================================================
-   EMBODIEDCHIPBENCH · TECHNICAL PANORAMA MAP & 12-MODEL MATRIX (v9)
-   3 Hardware Platforms × 4 Tiers × 12 Models (3 per Tier) × 6 Metric Axes
+   EMBODIEDCHIPBENCH · LUXURY LIQUID GLASS PANORAMA & 12-MODEL MATRIX (v10)
+   Co-designed synthesis: 1200×416 Optical SVG · Stepped 5-Chip K3 Real-Time Halo
+   Cross-Platform Synced Hover · Restored Jewel Metric Chips & Tier Grouping
    ========================================================================= */
 (function () {
   "use strict";
@@ -14,7 +15,7 @@
       metrics: ["BP-1/2/3 (%)", "EPE (px)", "P50/P99", "NVML W/J"],
       a100Main: "66.2 ms (13.1 Hz)", a100Sub: "BP-1 1.57% · EPE 0.192px · 17.4J",
       k3Status: "warn", k3Badge: "离线运行", k3Main: "37.9 s (8T CPU)", k3Sub: "EPE 0.1926px (Δ0.0001px) · 3.38G",
-      agxBadge: "TRT FP16", agxSub: "预估 ~1.8 GiB · 待机位",
+      agxBadge: "TRT FP16", agxSub: "预估 ~1.8 GiB · 待上板实测",
       jumpHref: "#sec-official", jumpLabel: "图 2 ↓", jumpK3: false
     },
     {
@@ -34,7 +35,7 @@
       metrics: ["Pose AUC@3–30°", "TSDF F1", "P50/P99", "VmHWM"],
       a100Main: "137.1 ms (6.59 景/s)", a100Sub: "AUC@30 83.25% · TSDF 23.42% · 3.62G",
       k3Status: "warn", k3Badge: "离线运行", k3Main: "819.8 s/景 (44.4s/帧)", k3Sub: "AUC@30 83.28% · VmHWM 8.07G",
-      agxBadge: "TRT FP16", agxSub: "预估 ~2.2 GiB · 待机位",
+      agxBadge: "TRT FP16", agxSub: "预估 ~2.2 GiB · 待上板实测",
       jumpHref: "#sec-official", jumpLabel: "图 3 ↓", jumpK3: false
     },
 
@@ -46,7 +47,7 @@
       metrics: ["闭环成功率 (%)", "语法合法率", "tok/s", "NVML J/步"],
       a100Main: "2,525 ms (40.2 tok/s)", a100Sub: "闭环 24/30 = 80.0% · 1.73G · 214.6J",
       k3Status: "warn", k3Badge: "离线运行", k3Main: "1,027.5 s (0.10 tok/s)", k3Sub: "100 tok 至 EOS 语法合规 · 5.48G",
-      agxBadge: "CUDA BF16", agxSub: "预估 ~3.8 GiB · 待机位",
+      agxBadge: "CUDA BF16", agxSub: "预估 ~3.8 GiB · 待上板实测",
       jumpHref: "#sec-official", jumpLabel: "图 1 ↓", jumpK3: false
     },
     {
@@ -78,7 +79,7 @@
       metrics: ["Strict/Coarse (%)", "位置误差 (mm)", "QP 失败数", "1kHz P99"],
       a100Main: "0.104 ms (8,985 Hz)", a100Sub: "Strict 66.92% · 0 失败 · 0.026 mm",
       k3Status: "ok", k3Badge: "实时可用", k3Main: "0.590 ms (1,582 Hz)", k3Sub: "Strict 66.92% (Δ0.13μm) · 0% 超期",
-      agxBadge: "CPU daqp", agxSub: "预估 ~0.3 GiB · 待机位",
+      agxBadge: "CPU daqp", agxSub: "预估 ~0.3 GiB · 待上板实测",
       jumpHref: "#sec-systems", jumpLabel: "图 8 ↓", jumpK3: false
     },
     {
@@ -88,7 +89,7 @@
       metrics: ["中位位置/姿态误差", "前向差值", "闭环 Hz", "P99 抖动"],
       a100Main: "0.118 ms (7,862 Hz)", a100Sub: "17.48±2.72 mm · 2.34° · 纯MLP 20.7kHz",
       k3Status: "ok", k3Badge: "实时可用", k3Main: "0.637 ms (1,447 Hz)", k3Sub: "17.46±2.73 mm (Δ0.02mm) · 0% 超期",
-      agxBadge: "CPU FP32", agxSub: "预估 ~0.3 GiB · 待机位",
+      agxBadge: "CPU FP32", agxSub: "预估 ~0.3 GiB · 待上板实测",
       jumpHref: "#sec-systems", jumpLabel: "图 8 ↓", jumpK3: false
     },
     {
@@ -110,7 +111,7 @@
       metrics: ["14-Body MPJPE (g/l/pa)", "完赛率 (%)", "50Hz 超时率", "带宽占用"],
       a100Main: "0.823 ms (1,211 Hz)", a100Sub: "13 动捕 MPJPE_pa 22.48mm · 19 项 12/19",
       k3Status: "ok", k3Badge: "83.5 Hz 压线", k3Main: "11.98 ms (8T IME2)", k3Sub: "4T 15.2ms / 闭环 16.9ms · RSS 922.6M",
-      agxBadge: "ORT CUDA", agxSub: "预估 ~1.3 GiB · 待机位",
+      agxBadge: "ORT CUDA", agxSub: "预估 ~1.3 GiB · 待上板实测",
       jumpHref: "#sec-g1-wbc", jumpLabel: "录像 ↓", jumpK3: false
     },
     {
@@ -120,7 +121,7 @@
       metrics: ["14-Body MPJPE (mm)", "腾空高度 (cm)", "跨芯余弦", "50Hz 超时率"],
       a100Main: "0.189 ms (5,288 Hz)", a100Sub: "18/19 完赛 (66.0mm) · 腾空 101.7cm",
       k3Status: "ok", k3Badge: "476.2 Hz 达标", k3Main: "2.10 ms (8T) · 5.92 ms (1T)", k3Sub: "6/6 通 (70.3 vs 70.6mm) · 腾空 99.9cm · 快SONIC 8.1×",
-      agxBadge: "TRT / ORT", agxSub: "33.9 MiB ONNX · 待机位",
+      agxBadge: "TRT / ORT", agxSub: "33.9 MiB ONNX · 待上板实测",
       jumpHref: "#sec-k3-supermimic", jumpLabel: "K3 录像 ↓", jumpK3: true
     },
     {
@@ -130,7 +131,7 @@
       metrics: ["QP <1ms / MPC <5ms", "15s 里程 (m)", "2×2 编译消融", "perf IPC"],
       a100Main: "0.535 ms WBC / 0.893 ms MPC", a100Sub: "15s 行走 4.8660 m · 纯 QP 0.203 ms",
       k3Status: "ok", k3Badge: "MPC/QP 达标", k3Main: "QP 0.84ms · MPC 3.76ms", k3Sub: "15s 4.8784 m · Eigen 编译提速 32.3×",
-      agxBadge: "C++17 arm64", agxSub: "预估 ~0.35 GiB · 待机位",
+      agxBadge: "C++17 arm64", agxSub: "预估 ~0.35 GiB · 待上板实测",
       jumpHref: "#sec-systems", jumpLabel: "图 10 ↓", jumpK3: false
     }
   ];
@@ -139,42 +140,86 @@
     const tipEl = document.getElementById("chart-tooltip");
     const tipTitle = document.getElementById("ct-title");
     const tipBody = document.getElementById("ct-body");
+    const allCells = Array.from(svg.querySelectorAll(".pano-svg-cell"));
 
-    svg.querySelectorAll(".pano-svg-cell").forEach(cell => {
+    function setPeerHighlight(mid, on) {
+      svg.classList.toggle("has-peer-hover", on);
+      allCells.forEach(c => {
+        c.classList.toggle("is-peer-active", on && c.getAttribute("data-mid") === mid);
+      });
+    }
+
+    function activateCell(mid, mode) {
+      if (tipEl) tipEl.classList.remove("show");
+      if (mid === "L4-2" && mode === "k3") {
+        const k3Sec = document.getElementById("sec-k3-supermimic");
+        if (k3Sec) {
+          k3Sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
+      if (typeof window.focusMasterAlgoRow === "function") {
+        window.focusMasterAlgoRow(mid);
+      }
+    }
+
+    allCells.forEach(cell => {
       const mid = cell.getAttribute("data-mid");
       const mode = cell.getAttribute("data-mode");
       const m = PANO_MODELS.find(x => x.id === mid);
       if (!m) return;
 
-      if (tipEl && tipTitle && tipBody) {
-        cell.addEventListener("mouseenter", () => {
-          const platName = mode === "a100" ? "A100 + EPYC" : (mode === "k3" ? "SpacemiT K3" : "Jetson AGX");
-          tipTitle.textContent = `${m.id} ${m.name} · ${platName}`;
-          const mainLine = mode === "a100" ? `${m.a100Main}\n${m.a100Sub}` : (mode === "k3" ? `[${m.k3Badge}] ${m.k3Main}\n${m.k3Sub}` : `[${m.agxBadge}] ${m.agxSub}`);
-          tipBody.textContent = `测试集: ${m.dataset}\n${mainLine}\n点击查看原始遥测记录`;
-          tipEl.classList.add("show");
-        });
-        cell.addEventListener("mousemove", e => {
-          let x = e.clientX + 14, y = e.clientY + 14;
-          if (x + 340 > window.innerWidth) x = e.clientX - 350;
-          if (y + 130 > window.innerHeight) y = e.clientY - 130;
+      const showTip = (clientX, clientY) => {
+        if (!tipEl || !tipTitle || !tipBody) return;
+        const platName = mode === "a100" ? "NVIDIA A100 + EPYC" : (mode === "k3" ? "SpacemiT K3 (RISC-V)" : "Jetson AGX (Orin / Thor)");
+        tipTitle.textContent = `${m.id} ${m.name} · ${platName}`;
+        const mainLine = mode === "a100"
+          ? `${m.a100Main}\n${m.a100Sub}`
+          : (mode === "k3" ? `[${m.k3Badge}] ${m.k3Main}\n${m.k3Sub}` : `[${m.agxBadge} · 脚本就绪待上板] ${m.agxSub}`);
+        const actionHint = mode === "agx"
+          ? "点击跳转第 05 节查看 AGX 部署配置与 run_agx.sh 规划"
+          : (mid === "L4-2" && mode === "k3" ? "点击直接观看 K3 vs A100 闭环仿真对比录像" : "点击展开第 05 节原始遥测记录与 SHA-256");
+        tipBody.textContent = `测试集: ${m.dataset}\n${mainLine}\n${actionHint}`;
+        tipEl.classList.add("show");
+        if (typeof clientX === "number" && typeof clientY === "number") {
+          let x = clientX + 14, y = clientY + 14;
+          if (x + 350 > window.innerWidth) x = clientX - 360;
+          if (y + 135 > window.innerHeight) y = clientY - 135;
           tipEl.style.left = `${x}px`;
           tipEl.style.top = `${y}px`;
-        });
-        cell.addEventListener("mouseleave", () => tipEl.classList.remove("show"));
-      }
-
-      cell.addEventListener("click", () => {
-        if (tipEl) tipEl.classList.remove("show");
-        if (mid === "L4-2" && mode === "k3") {
-          const k3Sec = document.getElementById("sec-k3-supermimic");
-          if (k3Sec) {
-            k3Sec.scrollIntoView({ behavior: "smooth", block: "start" });
-            return;
-          }
         }
-        if (typeof window.focusMasterAlgoRow === "function") {
-          window.focusMasterAlgoRow(mid);
+      };
+
+      cell.addEventListener("mouseenter", e => {
+        setPeerHighlight(mid, true);
+        showTip(e.clientX, e.clientY);
+      });
+      cell.addEventListener("mousemove", e => {
+        if (!tipEl) return;
+        let x = e.clientX + 14, y = e.clientY + 14;
+        if (x + 350 > window.innerWidth) x = e.clientX - 360;
+        if (y + 135 > window.innerHeight) y = e.clientY - 135;
+        tipEl.style.left = `${x}px`;
+        tipEl.style.top = `${y}px`;
+      });
+      cell.addEventListener("mouseleave", () => {
+        setPeerHighlight(mid, false);
+        if (tipEl) tipEl.classList.remove("show");
+      });
+      cell.addEventListener("focus", () => {
+        setPeerHighlight(mid, true);
+        const r = cell.getBoundingClientRect();
+        showTip(r.left + r.width / 2, r.bottom);
+      });
+      cell.addEventListener("blur", () => {
+        setPeerHighlight(mid, false);
+        if (tipEl) tipEl.classList.remove("show");
+      });
+      cell.addEventListener("click", () => activateCell(mid, mode));
+      cell.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateCell(mid, mode);
         }
       });
     });
@@ -184,15 +229,15 @@
     const svg = document.getElementById("svg-panorama-map");
     if (!svg) return;
 
-    const W = 1120;
-    const H = 362;
+    const W = 1200;
+    const H = 414;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
     const statusStyle = {
-      ok:   { fill: "var(--ok-soft)",   stroke: "var(--ok-bdr)",   text: "var(--ok)" },
-      warn: { fill: "var(--warn-soft)", stroke: "var(--warn-bdr)", text: "var(--warn)" },
-      err:  { fill: "var(--err-soft)",  stroke: "var(--err-bdr)",  text: "var(--err)" },
-      agx:  { fill: "var(--agx-soft)",  stroke: "var(--agx-bdr)",  text: "var(--agx)" }
+      ok:   { fill: "url(#pano-grad-ok)",   stroke: "var(--ok-bdr)",   text: "var(--ok)",   glyph: "dot" },
+      warn: { fill: "url(#pano-grad-warn)", stroke: "var(--warn-bdr)", text: "var(--warn)", glyph: "ring" },
+      err:  { fill: "url(#pano-grad-err)",  stroke: "var(--err-bdr)",  text: "var(--err)",  glyph: "cross" },
+      agx:  { fill: "url(#pano-grad-agx)",  stroke: "var(--agx-bdr)",  text: "var(--agx)",  glyph: "diamond" }
     };
 
     const tiers = [
@@ -202,52 +247,98 @@
       { t: 4, title: "L4 · 人形全身运动控制", sub: "3 项 · MuJoCo / 宇树 G1", col: "var(--k3)" }
     ];
 
-    let out = "";
+    // Theme-aware vertical glass gradients + soft K3 spotlight glow
+    let out = `
+      <defs>
+        <linearGradient id="pano-grad-ok" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--ok)" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="var(--ok)" stop-opacity="0.055" />
+        </linearGradient>
+        <linearGradient id="pano-grad-warn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--warn)" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="var(--warn)" stop-opacity="0.055" />
+        </linearGradient>
+        <linearGradient id="pano-grad-err" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--err)" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="var(--err)" stop-opacity="0.045" />
+        </linearGradient>
+        <linearGradient id="pano-grad-agx" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--agx)" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="var(--agx)" stop-opacity="0.045" />
+        </linearGradient>
+        <linearGradient id="pano-grad-star" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="var(--k3)" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="var(--ok)" stop-opacity="0.10" />
+        </linearGradient>
+        <filter id="pano-k3-glow" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="var(--k3)" flood-opacity="0.24" />
+        </filter>
+      </defs>
+    `;
 
-    const colX = { tier: 10, a100: 210, k3: 534, agx: 868 };
-    const colW = { tier: 186, a100: 308, k3: 318, agx: 242 };
+    // Generous column widths so AGX chips (94px wide each) never feel cramped
+    const colX = { tier: 12, a100: 214, k3: 554, agx: 894 };
+    const colW = { tier: 188, a100: 326, k3: 326, agx: 294 };
 
-    // Top Column Headers (Sharp 4px technical blocks)
-    out += `<rect x="${colX.tier}" y="6" width="${colW.tier}" height="30" rx="4" fill="var(--surface-tint)" stroke="var(--hairline-strong)" />`;
-    out += `<text x="${colX.tier + 12}" y="25" fill="var(--fg)" font-size="11.2" font-weight="700">算法层级 (4 × 3 = 12)</text>`;
+    // Top Platform Capsule Headers
+    out += `<rect x="${colX.tier}" y="8" width="${colW.tier}" height="34" rx="12" fill="var(--surface-tint)" stroke="var(--hairline-strong)" />`;
+    out += `<text x="${colX.tier + 14}" y="29" fill="var(--fg)" font-size="11.5" font-weight="720">全栈架构 (4 层 × 3 项)</text>`;
 
-    out += `<rect x="${colX.a100}" y="6" width="${colW.a100}" height="30" rx="4" fill="var(--a100-soft)" stroke="var(--a100-bdr)" />`;
-    out += `<circle cx="${colX.a100 + 15}" cy="21" r="3.6" fill="var(--a100)" />`;
-    out += `<text x="${colX.a100 + 25}" y="25" fill="var(--a100)" font-size="11.2" font-weight="700">A100 80GB + EPYC 9554 (12/12 通过)</text>`;
+    out += `<rect x="${colX.a100}" y="8" width="${colW.a100}" height="34" rx="12" fill="var(--a100-soft)" stroke="var(--a100-bdr)" />`;
+    out += `<circle cx="${colX.a100 + 16}" cy="25" r="4" fill="var(--a100)" />`;
+    out += `<text x="${colX.a100 + 27}" y="29" fill="var(--a100)" font-size="11.5" font-weight="720">NVIDIA A100 + EPYC</text>`;
+    out += `<rect x="${colX.a100 + colW.a100 - 82}" y="15" width="72" height="20" rx="10" fill="var(--surface-solid)" stroke="var(--a100-bdr)" />`;
+    out += `<text x="${colX.a100 + colW.a100 - 46}" y="28.5" text-anchor="middle" fill="var(--a100)" font-family="var(--mono)" font-size="9.6" font-weight="700">12/12 通过</text>`;
 
-    out += `<rect x="${colX.k3}" y="6" width="${colW.k3}" height="30" rx="4" fill="var(--k3-soft)" stroke="var(--k3-bdr)" />`;
-    out += `<polygon points="${colX.k3 + 15},16.5 ${colX.k3 + 19.5},25 ${colX.k3 + 10.5},25" fill="var(--k3)" />`;
-    out += `<text x="${colX.k3 + 26}" y="25" fill="var(--k3)" font-size="11.2" font-weight="700">SpacemiT K3 (5 实时 / 3 离线 / 4 受限)</text>`;
+    out += `<rect x="${colX.k3}" y="8" width="${colW.k3}" height="34" rx="12" fill="var(--k3-soft)" stroke="var(--k3-bdr)" />`;
+    out += `<polygon points="${colX.k3 + 16},20 ${colX.k3 + 21},29 ${colX.k3 + 11},29" fill="var(--k3)" />`;
+    out += `<text x="${colX.k3 + 28}" y="29" fill="var(--k3)" font-size="11.5" font-weight="720">SpacemiT K3 (RISC-V)</text>`;
+    out += `<rect x="${colX.k3 + colW.k3 - 114}" y="15" width="104" height="20" rx="10" fill="var(--surface-solid)" stroke="var(--k3-bdr)" />`;
+    out += `<text x="${colX.k3 + colW.k3 - 62}" y="28.5" text-anchor="middle" fill="var(--k3)" font-family="var(--mono)" font-size="9.4" font-weight="700">5实时·3离线·4限</text>`;
 
-    out += `<rect x="${colX.agx}" y="6" width="${colW.agx}" height="30" rx="4" fill="var(--agx-soft)" stroke="var(--agx-bdr)" stroke-dasharray="4 2" />`;
-    out += `<text x="${colX.agx + 12}" y="25" fill="var(--agx)" font-size="11.2" font-weight="700">Jetson AGX Orin/Thor (脚本就绪)</text>`;
+    out += `<rect x="${colX.agx}" y="8" width="${colW.agx}" height="34" rx="12" fill="var(--agx-soft)" stroke="var(--agx-bdr)" stroke-dasharray="4 2" />`;
+    out += `<polygon points="${colX.agx + 16},20.5 ${colX.agx + 20.5},25 ${colX.agx + 16},29.5 ${colX.agx + 11.5},25" fill="none" stroke="var(--agx)" stroke-width="1.5" />`;
+    out += `<text x="${colX.agx + 27}" y="29" fill="var(--agx)" font-size="11.5" font-weight="720">Jetson AGX</text>`;
+    out += `<rect x="${colX.agx + colW.agx - 86}" y="15" width="76" height="20" rx="10" fill="var(--surface-solid)" stroke="var(--agx-bdr)" />`;
+    out += `<text x="${colX.agx + colW.agx - 48}" y="28.5" text-anchor="middle" fill="var(--agx)" font-family="var(--mono)" font-size="9.4" font-weight="700">12/12 就绪</text>`;
 
-    // Real-time boundary box around K3 L3+L4
-    out += `<rect x="${colX.k3 - 4}" y="200" width="${colW.k3 + 8}" height="154" rx="5" fill="none" stroke="var(--ok)" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.8" />`;
-    out += `<rect x="${colX.k3 + colW.k3 - 130}" y="191" width="126" height="16" rx="3" fill="var(--ok)" />`;
-    out += `<text x="${colX.k3 + colW.k3 - 67}" y="202" text-anchor="middle" fill="#ffffff" font-family="var(--mono)" font-size="9.1" font-weight="680">K3 实时控制区 (L3–L4)</text>`;
+    const rowY = [54, 142, 232, 320];
+    const rowH = 76;
 
-    const rowY = [48, 124, 206, 282];
-    const rowH = 66;
+    // Stepped 5-Chip K3 Real-Time Halo: encloses L3-1 + L3-2 (cols 0..1 of row 2) and L4-1 + L4-2 + L4-3 (cols 0..2 of row 3),
+    // truthfully excluding L3-3 OSCBF (col 2 of row 2, which lacks riscv64 jaxlib)!
+    const k3Pad = 7, k3Gap = 7;
+    const k3ChipW = (colW.k3 - k3Pad * 2 - k3Gap * 2) / 3;
+    const stepSplitX = (colX.k3 + k3Pad + 2 * k3ChipW + 1.5 * k3Gap).toFixed(1);
+    const hx0 = (colX.k3 - 4).toFixed(1);
+    const hx1 = (colX.k3 + colW.k3 + 4).toFixed(1);
+    const hy0 = (rowY[2] - 5).toFixed(1);
+    const hyMid = (rowY[3] - 6).toFixed(1);
+    const hy1 = (rowY[3] + rowH + 5).toFixed(1);
+
+    const steppedPath = `M ${hx0} ${hy0} L ${stepSplitX} ${hy0} L ${stepSplitX} ${hyMid} L ${hx1} ${hyMid} L ${hx1} ${hy1} L ${hx0} ${hy1} Z`;
+    out += `<path d="${steppedPath}" fill="var(--ok)" fill-opacity="0.035" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 3" stroke-linejoin="round" />`;
+    out += `<rect x="${colX.k3 + 8}" y="${rowY[2] - 13}" width="118" height="17" rx="8.5" fill="var(--ok)" />`;
+    out += `<text x="${colX.k3 + 67}" y="${rowY[2] - 1.5}" text-anchor="middle" fill="#ffffff" font-family="var(--mono)" font-size="9.2" font-weight="700">K3 实时可用 · 5 项</text>`;
 
     tiers.forEach((tr, ti) => {
       const y = rowY[ti];
       const ms = PANO_MODELS.filter(m => m.tier === tr.t);
 
-      // Tier Left Label Box
-      out += `<rect x="${colX.tier}" y="${y}" width="${colW.tier}" height="${rowH}" rx="4" fill="var(--surface-tint)" stroke="var(--hairline-strong)" />`;
-      out += `<rect x="${colX.tier}" y="${y}" width="3.5" height="${rowH}" rx="1" fill="${tr.col}" />`;
-      out += `<text x="${colX.tier + 13}" y="${y + 26}" fill="var(--fg)" font-size="11.8" font-weight="700">${tr.title}</text>`;
-      out += `<text x="${colX.tier + 13}" y="${y + 45}" fill="var(--fg-muted)" font-family="var(--mono)" font-size="9.9">${tr.sub}</text>`;
+      // Tier Left Glass Container
+      out += `<rect x="${colX.tier}" y="${y}" width="${colW.tier}" height="${rowH}" rx="14" fill="var(--surface-tint)" stroke="var(--hairline-strong)" />`;
+      out += `<rect x="${colX.tier + 6}" y="${y + 14}" width="3.5" height="${rowH - 28}" rx="1.8" fill="${tr.col}" />`;
+      out += `<text x="${colX.tier + 18}" y="${y + 31}" fill="var(--fg)" font-size="12" font-weight="730">${tr.title}</text>`;
+      out += `<text x="${colX.tier + 18}" y="${y + 51}" fill="var(--fg-muted)" font-family="var(--mono)" font-size="10">${tr.sub}</text>`;
 
       const drawChips = (xStart, boxW, mode) => {
         const cols = 3;
-        const gap = 6;
-        const pad = 6;
+        const gap = 7;
+        const pad = 7;
         const cw = (boxW - pad * 2 - gap * (cols - 1)) / cols;
         const ch = rowH - pad * 2;
 
-        out += `<rect x="${xStart}" y="${y}" width="${boxW}" height="${rowH}" rx="4" fill="var(--halo-bg)" stroke="var(--hairline)" />`;
+        out += `<rect x="${xStart}" y="${y}" width="${boxW}" height="${rowH}" rx="14" fill="var(--halo-bg)" fill-opacity="0.65" stroke="var(--hairline)" />`;
 
         ms.forEach((m, mi) => {
           const cx = xStart + pad + mi * (cw + gap);
@@ -287,11 +378,33 @@
             line2 = m.agxBadge;
           }
 
-          const isHighlight = m.id === "L4-2" && mode === "k3";
-          out += `<g class="pano-svg-cell" data-mid="${m.id}" data-mode="${mode}">`;
-          out += `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="3" fill="${st.fill}" stroke="${isHighlight ? "var(--k3)" : st.stroke}" stroke-width="${isHighlight ? "1.5" : "1"}" />`;
-          out += `<text x="${(cx + 6).toFixed(1)}" y="${(cy + 20).toFixed(1)}" fill="var(--fg)" font-size="9.8" font-weight="680">${line1}</text>`;
-          out += `<text x="${(cx + 6).toFixed(1)}" y="${(cy + 38).toFixed(1)}" fill="${isHighlight ? "var(--k3)" : st.text}" font-family="var(--mono)" font-size="9.0" font-weight="660">${line2}</text>`;
+          const isStar = m.id === "L4-2" && mode === "k3";
+          const fillVal = isStar ? "url(#pano-grad-star)" : st.fill;
+          const strokeVal = isStar ? "var(--k3)" : st.stroke;
+          const textCol = isStar ? "var(--k3)" : st.text;
+
+          out += `<g class="pano-svg-cell" data-mid="${m.id}" data-mode="${mode}" tabindex="0" role="button" aria-label="${m.id} ${m.name} (${mode})"${isStar ? ' filter="url(#pano-k3-glow)"' : ""}>`;
+          out += `<rect class="pano-chip-bg" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="10" fill="${fillVal}" stroke="${strokeVal}" stroke-width="${isStar ? "1.6" : "1"}" />`;
+          // Subtle top specular inner highlight line on each glass chip
+          out += `<line x1="${(cx + 8).toFixed(1)}" y1="${(cy + 1.2).toFixed(1)}" x2="${(cx + cw - 8).toFixed(1)}" y2="${(cy + 1.2).toFixed(1)}" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" />`;
+
+          // Status micro-glyph in top-right of chip
+          const gx = cx + cw - 10, gy = cy + 12;
+          if (isStar) {
+            out += `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="3.2" fill="var(--k3)" />`;
+          } else if (st.glyph === "dot") {
+            out += `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="2.6" fill="var(--ok)" opacity="0.85" />`;
+          } else if (st.glyph === "ring") {
+            out += `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="2.6" fill="none" stroke="var(--warn)" stroke-width="1.4" />`;
+          } else if (st.glyph === "diamond") {
+            out += `<polygon points="${gx.toFixed(1)},${(gy - 3).toFixed(1)} ${(gx + 3).toFixed(1)},${gy.toFixed(1)} ${(gx).toFixed(1)},${(gy + 3).toFixed(1)} ${(gx - 3).toFixed(1)},${gy.toFixed(1)}" fill="none" stroke="var(--agx)" stroke-width="1.2" />`;
+          } else {
+            out += `<line x1="${(gx - 2.3).toFixed(1)}" y1="${(gy - 2.3).toFixed(1)}" x2="${(gx + 2.3).toFixed(1)}" y2="${(gy + 2.3).toFixed(1)}" stroke="var(--err)" stroke-width="1.3" />`;
+            out += `<line x1="${(gx + 2.3).toFixed(1)}" y1="${(gy - 2.3).toFixed(1)}" x2="${(gx - 2.3).toFixed(1)}" y2="${(gy + 2.3).toFixed(1)}" stroke="var(--err)" stroke-width="1.3" />`;
+          }
+
+          out += `<text x="${(cx + 8).toFixed(1)}" y="${(cy + 23).toFixed(1)}" fill="var(--fg)" font-size="10.1" font-weight="710">${line1}</text>`;
+          out += `<text x="${(cx + 8).toFixed(1)}" y="${(cy + 44).toFixed(1)}" fill="${textCol}" font-family="var(--mono)" font-size="9.2" font-weight="670">${line2}</text>`;
           out += `</g>`;
         });
       };
@@ -327,21 +440,24 @@
       countEl.textContent = `${list.length} / ${PANO_MODELS.length} 项`;
     }
 
+    let prevTier = null;
     tbody.innerHTML = list.map(m => {
       const k3PillCls = m.k3Status === "ok" ? "st-ok" : (m.k3Status === "warn" ? "st-warn" : "st-err");
-      const metricLine = m.metrics.join(" · ");
+      const metricChips = m.metrics.map(mt => `<span class="pano-metric-chip">${mt}</span>`).join("");
+      const tierBreakCls = (prevTier !== null && prevTier !== m.tier) ? " tier-divider" : "";
+      prevTier = m.tier;
       return `
-        <tr class="${m.spotlight ? "is-spotlight" : ""}">
+        <tr class="${m.spotlight ? "is-spotlight" : ""}${tierBreakCls}">
           <td>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="tier-tag">${m.id}</span>
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;">
+              <span class="tier-tag tier-t${m.tier}">${m.id}</span>
               <span class="pano-model-name">${m.name}</span>
             </div>
             <div class="pano-model-sub">${m.tierLabel} · ${m.params}</div>
           </td>
           <td>
-            <div style="font-weight:620;color:var(--fg);font-size:11.8px;">${m.dataset}</div>
-            <div class="pano-metric-inline">${metricLine}</div>
+            <div style="font-weight:650;color:var(--fg);font-size:11.9px;margin-bottom:3px;">${m.dataset}</div>
+            <div class="pano-chip-group">${metricChips}</div>
           </td>
           <td>
             <div class="pano-cell-main" style="color:var(--a100)">${m.a100Main}</div>

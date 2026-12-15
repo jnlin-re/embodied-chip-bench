@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>宇树 G1 全身运动控制与 Sim2Real DR 专项评测 — SuperMimic vs NVIDIA SONIC v1.1 | EmbodiedChipBench</title>
 <meta name="description" content="宇树 Unitree G1 (29-DoF) 全身运动控制横向评测：SuperMimic (单卡 A100 4h 原版纯净奖励 + 温和 DR，最高 101.7 cm 真滞空翻转) vs SuperMimic Dyn vs NVIDIA SONIC v1.1，含 23 支 MuJoCo 3.16 闭环物理视频一键导出 MP4、CMU 结尾彩蛋与腰踝并联连杆建模全解。" />
-<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=9" />
-<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=9" />
+<link rel="stylesheet" href="assets/supermimic_sonic/g1_wbc_styles.css?v=10" />
+<link rel="stylesheet" href="assets/supermimic_sonic/panorama.css?v=10" />
 <style>
   :root,
   [data-theme="light"] {
@@ -216,8 +216,9 @@
         <div class="brand-sub">SuperMimic · SuperMimic Dyn · NVIDIA SONIC v1.1</div>
       </div>
     </div>
-    <nav class="nav-links">
-      <a class="nav-link" href="#g1-cinema-anchor">录像检视</a>
+    <nav class="nav-links" id="chapter-nav">
+      <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
+      <a class="nav-link active" href="#g1-cinema-anchor">录像检视</a>
       <a class="nav-link" href="#sec-k3-supermimic">K3 vs A100</a>
       <a class="nav-link" href="#sec-videos">23 段录像库</a>
       <a class="nav-link" href="#sec-chart">19 项误差</a>
@@ -228,6 +229,7 @@
       <a class="btn-sm" href="SuperMimic_vs_SONIC_Technical_Report.md" target="_blank" rel="noopener">MD 报告</a>
       <button class="btn-sm" id="btn-theme">深色</button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
   </header>
 </div>
 
@@ -309,9 +311,9 @@
     </div>
     <div class="g1-cinema">
       <div class="g1-cinema-screen-wrap">
-        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=9" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
-          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=9" type='video/mp4; codecs="avc1.4D401F"' />
-          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=9" type='video/webm; codecs="vp9"' />
+        <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=10" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=10" type='video/mp4; codecs="avc1.4D401F"' />
+          <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=10" type='video/webm; codecs="vp9"' />
         </video>
       </div>
       <div class="g1-cinema-meta">
@@ -499,8 +501,52 @@
     apply(nxt);
     try { localStorage.setItem("ecb_theme", nxt); } catch (_) {}
   });
+
+  if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener("pointermove", e => {
+      const target = e.target && e.target.closest ? e.target.closest(".lg-surface, .k3-kpi-box, .g1-ref-card") : null;
+      if (!target || target._rafSheen) return;
+      const cx = e.clientX, cy = e.clientY;
+      target._rafSheen = requestAnimationFrame(() => {
+        target._rafSheen = 0;
+        const r = target.getBoundingClientRect();
+        target.style.setProperty("--mx", `${(cx - r.left).toFixed(1)}px`);
+        target.style.setProperty("--my", `${(cy - r.top).toFixed(1)}px`);
+      });
+    }, { passive: true });
+  }
+
+  const nav = document.getElementById("chapter-nav");
+  const slider = document.getElementById("nav-slider");
+  const pBar = document.getElementById("scroll-progress-bar");
+  if (nav && slider) {
+    const links = Array.from(nav.querySelectorAll(".nav-link"));
+    const secs = links.map(l => ({ link: l, id: l.getAttribute("href").slice(1), el: document.querySelector(l.getAttribute("href")) })).filter(x => x.el);
+    function pos(el) {
+      if (!el) return;
+      slider.style.width = `${el.offsetWidth}px`;
+      slider.style.height = `${el.offsetHeight}px`;
+      slider.style.transform = `translate3d(${el.offsetLeft}px, ${el.offsetTop}px, 0)`;
+      slider.style.opacity = "1";
+    }
+    function onScroll() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (pBar && docH > 0) pBar.style.width = `${Math.min(100, Math.max(0, (window.scrollY / docH) * 100)).toFixed(2)}%`;
+      let chosen = secs[0];
+      for (const s of secs) {
+        if (s.el.getBoundingClientRect().top <= 200) chosen = s;
+      }
+      if (chosen) {
+        links.forEach(l => l.classList.toggle("active", l === chosen.link));
+        pos(chosen.link);
+      }
+    }
+    window.addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+    window.addEventListener("resize", () => pos(nav.querySelector(".nav-link.active") || links[0]));
+    requestAnimationFrame(() => { pos(links[0]); onScroll(); });
+  }
 })();
 </script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=9"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=10"></script>
 </body>
 </html>
