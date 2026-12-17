@@ -1222,6 +1222,29 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  #sec-experiments { font-variant-numeric: tabular-nums; }
+  #sec-experiments .card { margin-bottom: 0; }
+  #sec-experiments h3 { font-size: 17px; line-height: 1.5; margin: 6px 0 12px; }
+  #sec-experiments p { font-size: 13px; line-height: 1.75; color: var(--fg-sec); margin: 12px 0 0; }
+  #sec-experiments .chapter-eyebrow, #sec-experiments strong { color: var(--a100); }
+  #sec-experiments .exp-table { overflow-x: auto; scrollbar-width: thin; }
+  #sec-experiments table { min-width: 0; white-space: nowrap; }
+  #sec-experiments :is(td,th) { text-align: right; padding: 8px 6px; }
+  #sec-experiments :is(td,th):first-child { text-align: left; padding-left: 0; }
+  #sec-experiments th { color: var(--fg-sec); }
+  #sec-experiments details { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+  #sec-experiments details[open] summary { margin-bottom: 12px; }
+  #sec-experiments summary { cursor: pointer; font-size: 14px; font-weight: 650; color: var(--a100); }
+  .exp-bars { margin: 16px 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px 12px; font-size: 12px; }
+  .exp-bars b { text-align: right; font-family: var(--mono); }
+  .exp-bars i { height: 10px; position: relative; background: var(--hairline); border-radius: 2px; }
+  .exp-bars i::before { content: ""; display: block; border-radius: inherit; height: 100%; width: var(--value); background: var(--series,var(--a100)); }
+  .exp-bars i::after { content: ""; position: absolute; left: var(--limit); top: -3px; bottom: -3px; border-left: 1.5px solid var(--fg); }
+  .exp-raster { width: 100%; height: 22px; display: block; margin-top: 12px; background: var(--hairline); fill: var(--k3); }
+  @media (max-width: 960px) {
+    #sec-experiments .two-col { grid-template-columns: minmax(0,1fr); }
+    #sec-experiments .card { padding: 18px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -1293,6 +1316,7 @@
     <nav class="nav-links" id="chapter-nav">
       <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
       <a class="nav-link active" href="#sec-overview">概览</a>
+      <a class="nav-link" href="#sec-experiments">专项实验</a>
       <a class="nav-link" href="#sec-panorama">全景矩阵</a>
       <a class="nav-link" href="#sec-official">01 精度</a>
       <a class="nav-link" href="#sec-latency">02 延迟与功耗</a>
@@ -1323,6 +1347,7 @@
       </div>
       <div class="hero-cta-row">
         <a class="hero-btn primary" href="#sec-panorama">查看四芯与算法矩阵 ↓</a>
+        <a class="hero-btn ghost" href="#sec-experiments">12.17 更新 · 从算子到控制周期 ↓</a>
         <a class="hero-btn k3-accent" href="#sec-k3-supermimic">K3 vs A100 闭环录像 ↓</a>
         <a class="hero-btn ghost" href="g1-wbc-bench.html">宇树 G1 专项页 ↗</a>
       </div>
@@ -1397,6 +1422,176 @@
         <div class="seg12-bar" data-budget-chip="k3" aria-label="SpacemiT K3 12模型状态分布：4实时、4超期、4受限"></div>
       </div>
     </div>
+  </section>
+
+  <section class="chapter" id="sec-experiments" aria-labelledby="exp-title">
+    <div class="chapter-head">
+      <div>
+        <div class="chapter-eyebrow">2026.12.17 · 专项实验</div>
+        <h2 class="chapter-title" id="exp-title">从视觉算子到 1 kHz 控制，时间花在哪里？</h2>
+        <p>算子加速不等于整次推理加速，求解快也不保证按时完成。各项独立计时，不能相加为整机延迟。i9 仅参与专项测试，四平台主表仍为 105 条记录。</p>
+      </div>
+      <a class="hero-btn ghost" href="assets/experiments-20261217.json" download>下载专项数据与来源哈希 · JSON ↓</a>
+    </div>
+    <div class="two-col">
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">L1 · Fast-FoundationStereo / FP16</div>
+        <h3>A100 上 GWC 加速 30.13 倍，完整前向加速 1.27 倍</h3>
+        <p>换用 Triton 后，构建分组相关代价体（GWC）只需 0.40 ms。完整前向仍需 37.96 ms，继续优化这一项的收益有限。</p>
+        <div class="exp-bars" style="--limit:100%" aria-label="Triton 耗时占各自 PyTorch 耗时的比例">
+          <span>GWC 耗时占比</span><i style="--value:3.32%"></i><b>3.32%</b>
+          <span>完整前向耗时占比</span><i style="--value:78.82%"></i><b>78.82%</b>
+        </div>
+        <div class="exp-table"><table aria-label="立体视觉延迟中位数，毫秒">
+          <thead><tr><th>平台与实现</th><th>GWC P50 · ms</th><th>前向 P50 · ms</th></tr></thead>
+          <tbody>
+            <tr><td>A100 · PyTorch</td><td>12.10</td><td>48.17</td></tr>
+            <tr><td>A100 · Triton</td><td>0.40</td><td>37.96</td></tr>
+            <tr><td>AGX Orin · PyTorch</td><td>162.76</td><td>722.89</td></tr>
+          </tbody>
+        </table></div>
+        <p>条形以 A100 PyTorch 的对应耗时为 100%。输入 256 × 480，迭代 8 次，每组预热 5 次、计时 10 次。倍数按未舍入的中位数计算。A100 两种实现的视差输出平均绝对差约 0.001 像素；AGX 环境未安装 Triton。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">L2 · AGX Orin 64GB / BF16</div>
+        <h3>两款 VLA 耗时最长的阶段都是动作去噪</h3>
+        <p>假设每块 50 步、执行频率 50 Hz，一块可用 1 秒。π₀.₅ 的 10 次完整推理全部超过这条线，最短也要 1,020.40 ms。</p>
+        <div class="exp-bars" style="--limit:40%;--series:var(--agx)" aria-label="完整推理 P50，竖线为 1000 毫秒">
+          <span>π₀.₅</span><i style="--value:40.85%"></i><b>1,021.21 ms</b>
+          <span>LingBot</span><i style="--value:92.15%"></i><b>2,303.67 ms</b>
+        </div>
+        <div class="exp-table"><table aria-label="动作生成分阶段计时">
+          <thead><tr><th>P50 · ms</th><th>视觉编码</th><th>预填充</th><th>10 步去噪</th></tr></thead>
+          <tbody>
+            <tr><td>π₀.₅</td><td>73.88</td><td>341.20</td><td>597.24</td></tr>
+            <tr><td>LingBot</td><td>64.38</td><td>202.13</td><td>2,019.23</td></tr>
+          </tbody>
+        </table></div>
+        <p>每个模型用 CUDA 事件计时 10 次，阶段中位数之和不等于完整耗时。旧仿真采用 π₀.₅ 的 975.2 ms 延迟。新测量下能否连续执行，还要验证预取、排队和缓冲。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">L4 · AGX Orin / SONIC 单线程回放</div>
+        <h3>与 π₀.₅ 并发时，18 次超时集中在 5 段</h3>
+        <p>GPU 空载时，256 次计算全部在 20 ms 内完成。并发时，P50 仍在预算内，P99 已超过预算。下图每格代表一次计算，橙色表示超时。</p>
+        <svg class="exp-raster" viewBox="0 0 256 1" preserveAspectRatio="none" role="img" aria-label="按时间排列的 256 次计算，连续超时分别为 4、3、4、4、3 次">
+          <path d="M3 0h4v1H3z M60 0h3v1H60z M116 0h4v1H116z M172 0h4v1H172z M229 0h3v1H229z"/>
+        </svg>
+        <div class="exp-table"><table aria-label="SONIC 在不同并发负载下的计算耗时">
+          <thead><tr><th>GPU 负载</th><th>P50 · ms</th><th>P99 · ms</th><th>超时率</th><th>最长连续</th></tr></thead>
+          <tbody>
+            <tr><td>空载</td><td>16.80</td><td>17.39</td><td>0%</td><td>0 次</td></tr>
+            <tr><td>π₀.₅</td><td>17.53</td><td>20.48</td><td>7.03%</td><td>4 次</td></tr>
+            <tr><td>Triad 带宽压力</td><td>22.95</td><td>24.07</td><td>100%</td><td>256 次</td></tr>
+          </tbody>
+        </table></div>
+        <p>ONNX Runtime CPU 单线程绑定核 11，每组循环使用 32 对观测，连续计算 256 次。统计单次计算耗时，未按 50 Hz 周期唤醒，不能据此推算实机丢帧率。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">双板控制 · Core i9-14900 + AGX Orin</div>
+        <h3>i9 上 97.48% 的超时在控制线程醒来时已发生</h3>
+        <p>Windows 普通优先级下，80,000 个周期有 1,948 次超时，其中 1,899 次醒来时已过截止时间。即使求解更快，也应先检查调度延迟。</p>
+        <div class="exp-bars" style="--limit:28.5714%;--series:var(--nx)" aria-label="从计划释放到完成的 P99，竖线为 1000 微秒">
+          <span>P 核 · AGX 空载</span><i style="--value:25.54%"></i><b>893.8 μs</b>
+          <span>P 核 · AGX 加压</span><i style="--value:32.35%"></i><b>1,132.3 μs</b>
+          <span>E 核 · AGX 空载</span><i style="--value:56.55%"></i><b>1,979.1 μs</b>
+          <span>E 核 · AGX 加压</span><i style="--value:91.56%"></i><b>3,204.5 μs</b>
+        </div>
+        <p>条形为从计划启动到计算完成的 P99，竖线为 1 ms。AGX 按 50 Hz 的 UDP 请求返回 4 KiB 合成动作块，加压使用 FP16 矩阵乘和 DMA，不运行 VLA。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">K3 · 64 × 64 单精度矩阵乘</div>
+        <h3>只关掉循环向量化，Eigen 耗时降至原来的 14%</h3>
+        <p>同一颗 K3 上，默认编译两次测得 828.95 和 828.87 μs。关闭循环向量化后为 116.37 μs，单独关闭基本块向量化（SLP）则几乎不变。</p>
+        <div class="exp-table"><table aria-label="K3 单线程矩阵乘，每次调用耗时">
+          <thead><tr><th>实现与编译选项</th><th>耗时 · μs</th></tr></thead>
+          <tbody>
+            <tr><td>Eigen · 默认</td><td>828.95</td></tr>
+            <tr><td>Eigen · 关闭 SLP</td><td>828.75</td></tr>
+            <tr><td>Eigen · 关闭循环向量化</td><td>116.37</td></tr>
+            <tr><td>Eigen · 关闭两类及库内向量化</td><td>114.56</td></tr>
+            <tr><td>OpenBLAS · 默认</td><td>25.59</td></tr>
+          </tbody>
+        </table></div>
+        <p>核 7，GCC 15.2、Eigen 3.4，重复使用相同输入，取 15 批平均耗时的中位数。这里只改变 Eigen 编译选项，不代表所有向量指令都慢，也不是主表的 37 × 37 双精度测试。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">K3 · 1 kHz 逆运动学与约束求解</div>
+        <h3>核 7 在 4 万拍内没有超时，核 0 有 16 次</h3>
+        <p>核 0 的 16 次超时都发生在唤醒前。两核的求解 P99 均不足 24 μs。零次超时只描述本次样本，不是硬实时保证。</p>
+        <div class="exp-table"><table aria-label="K3 从计划启动到完成的 P99 和超时次数">
+          <thead><tr><th>核心与 AGX 负载</th><th>周期 P99 · μs</th><th>超时次数</th></tr></thead>
+          <tbody>
+            <tr><td>核 0 · 空载</td><td>86.89</td><td>11</td></tr>
+            <tr><td>核 0 · 加压</td><td>87.29</td><td>5</td></tr>
+            <tr><td>核 7 · 空载</td><td>85.96</td><td>0</td></tr>
+            <tr><td>核 7 · 加压</td><td>85.30</td><td>0</td></tr>
+          </tbody>
+        </table></div>
+        <p>K3 运行 Linux，i9 运行 Windows。系统、计时器和编译器不同，不能据此给两种指令集排名。</p>
+      </article>
+    </div>
+    <details>
+      <summary>双板控制明细 · 16 万拍中，多少次在唤醒时就已超时？</summary>
+      <p>每组 2 轮，每轮 10,000 拍。按计划启动时间计算，完成时超过 1,000 μs 记为超时，包含追赶周期。P99 按排序后第 19,800 个样本计算，求解列仅计 IK 与二次规划（QP）更新。</p>
+      <div class="exp-table"><table aria-label="i9 与 K3 八组控制周期明细，每组两万拍">
+        <thead><tr><th>控制端</th><th>AGX</th><th>求解 P99 · μs</th><th>周期 P99 · μs</th><th>超时次数</th><th>其中唤醒时已超时</th></tr></thead>
+        <tbody>
+          <tr><td>i9 · P 核 12</td><td>空载</td><td>12.3</td><td>893.8</td><td>165</td><td>161</td></tr>
+          <tr><td>i9 · P 核 12</td><td>加压</td><td>10.8</td><td>1,132.3</td><td>235</td><td>224</td></tr>
+          <tr><td>i9 · E 核 28</td><td>空载</td><td>16.6</td><td>1,979.1</td><td>760</td><td>744</td></tr>
+          <tr><td>i9 · E 核 28</td><td>加压</td><td>16.9</td><td>3,204.5</td><td>788</td><td>770</td></tr>
+          <tr><td>K3 · 核 0</td><td>空载</td><td>23.332</td><td>86.892</td><td>11</td><td>11</td></tr>
+          <tr><td>K3 · 核 0</td><td>加压</td><td>23.248</td><td>87.291</td><td>5</td><td>5</td></tr>
+          <tr><td>K3 · 核 7</td><td>空载</td><td>22.957</td><td>85.964</td><td>0</td><td>0</td></tr>
+          <tr><td>K3 · 核 7</td><td>加压</td><td>22.457</td><td>85.302</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      <p>仅纳入修正姿态误差符号后的记录。在初始误差为 0.01 rad 的单步验证中，原版更新后误差增至 0.01866 rad，修正后降至 0.00110 rad。</p>
+    </details>
+    <details>
+      <summary>求解器纠错 · 收紧关节增量限制后，原版有 25 次未通过最优性检查</summary>
+      <p>在 K3 核 0 上固定同一轮 10,000 个问题的二次项和梯度，分别改变关节增量上限。原版在所有变量都达到边界时漏查了乘子，修正版仍检查乘子。下表统计投影梯度无穷范数超过 10⁻⁸ 的次数。</p>
+      <div class="exp-table"><table aria-label="相同问题离线回放的最优性检查与求解耗时">
+        <thead><tr><th>对称限幅 · rad</th><th>原版未通过</th><th>修正版未通过</th><th>原版求解 P99 · μs</th><th>修正版求解 P99 · μs</th></tr></thead>
+        <tbody>
+          <tr><td>±0.08</td><td>0</td><td>0</td><td>10.416</td><td>10.333</td></tr>
+          <tr><td>±0.005</td><td>1</td><td>0</td><td>10.416</td><td>10.333</td></tr>
+          <tr><td>±0.001</td><td>3</td><td>0</td><td>10.416</td><td>10.416</td></tr>
+          <tr><td>±0.0001</td><td>21</td><td>0</td><td>16.291</td><td>16.166</td></tr>
+        </tbody>
+      </table></div>
+      <p>这是离线回放，不是重新运行的闭环。这里的 25 次是跨限幅设置累计的数值检查失败，不是控制超时，也不代表 25 个不同的控制周期。</p>
+    </details>
+    <details>
+      <summary>通信实测 · 4 KiB 数据从 K3 发往 AGX 并收到确认，中位耗时 0.752 ms</summary>
+      <p>空载下比较两条路径：K3 通过 TCP 发给 AGX 并等待 64 字节确认；AGX 本机通过共享内存和 eventfd 通知另一核。两者均非单向网络延迟，也不同于控制实验中的 UDP 请求。表中单位均为毫秒。</p>
+      <div class="exp-table"><table aria-label="空载 TCP 发送并确认与片内共享内存，毫秒">
+        <thead><tr><th>负载</th><th>每路径样本</th><th>TCP P50</th><th>TCP P99</th><th>共享内存 P50</th><th>共享内存 P99</th></tr></thead>
+        <tbody>
+          <tr><td>64 B</td><td>1,980</td><td>0.7392</td><td>0.7663</td><td>0.0047</td><td>0.0053</td></tr>
+          <tr><td>512 B</td><td>1,980</td><td>0.7402</td><td>0.7663</td><td>0.0047</td><td>0.0052</td></tr>
+          <tr><td>4 KiB</td><td>1,980</td><td>0.7524</td><td>0.7711</td><td>0.0052</td><td>0.0055</td></tr>
+          <tr><td>64 KiB</td><td>1,980</td><td>1.1133</td><td>1.3132</td><td>0.0128</td><td>0.0135</td></tr>
+          <tr><td>512 KiB</td><td>290</td><td>4.9967</td><td>5.1851</td><td>0.0670</td><td>0.0747</td></tr>
+          <tr><td>2 MiB</td><td>290</td><td>18.3784</td><td>18.5787</td><td>0.2355</td><td>0.2532</td></tr>
+          <tr><td>8 MiB</td><td>290</td><td>71.8721</td><td>72.2829</td><td>1.3831</td><td>1.4130</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <details>
+      <summary>G1 固定延迟仿真 · 动作块用完前能接上下一块，跟踪误差仍可能超标</summary>
+      <p>MuJoCo 以 500 Hz 推进物理、50 Hz 更新动作。按旧版 AGX π₀.₅ 配置固定等待 975.2 ms，再加 0.752457 ms 链路延迟。目标由参考轨迹生成，没有运行真实 VLA。每档 3 个种子，每次 2.5 秒。</p>
+      <div class="exp-table"><table aria-label="固定延迟仿真，末动作保持时间和跟踪误差为三个种子的均值">
+        <thead><tr><th>每块步数</th><th>耗尽后保持末动作的时间占比</th><th>跟踪 RMSE · rad</th><th>超标次数</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>88.08%</td><td>0.0728</td><td>0 / 3</td></tr>
+          <tr><td>10</td><td>76.08%</td><td>0.0958</td><td>0 / 3</td></tr>
+          <tr><td>25</td><td>40.08%</td><td>0.1097</td><td>3 / 3</td></tr>
+          <tr><td>50</td><td>0%</td><td>0.1057</td><td>3 / 3</td></tr>
+        </tbody>
+      </table></div>
+      <p>时间占比和关节跟踪误差取三次均值，单次 RMSE 大于 0.10 rad 记为超标。12 次仿真均未跌倒。这个结果只适用于该固定延迟和轨迹，不是新计时下的实机成功率。</p>
+    </details>
   </section>
 
   <!-- ==================== SECTION 00 · LAYERED GLASS PANORAMA ==================== -->
