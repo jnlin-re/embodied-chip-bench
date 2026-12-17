@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="./chip-river.svg" />
 <title>EmbodiedChipBench · 具身智能 12 项基准算法四平台架构实测（A100+EPYC · Jetson AGX Orin 64GB · Jetson Orin NX 16GB · SpacemiT K3）</title>
 <style>
   :root, [data-theme="light"] {
@@ -357,21 +358,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    min-width: 0;
+    flex-shrink: 0;
     padding-left: 4px;
   }
   .brand-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--fg);
-    color: var(--bg-canvas);
-    display: grid;
-    place-items: center;
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: -0.02em;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
   }
   .brand-title {
@@ -426,7 +418,7 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--fg-sec);
-    padding: 6px 11px;
+    padding: 6px 9px;
     border-radius: 999px;
     white-space: nowrap;
     transition: color .2s ease, background .16s ease;
@@ -1154,6 +1146,7 @@
     .topbar-wrap { padding: 0 12px; top: 8px; }
     .topbar { border-radius: 16px; flex-wrap: wrap; padding: 10px 12px; }
     .brand-sub, .btn-txt { display: none; }
+    .top-actions .btn-sm { padding-inline: 6px; }
     .nav-links {
       order: 3; width: 100%; padding: 6px 8px 2px; border-top: 1px solid var(--hairline);
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
@@ -1307,10 +1300,10 @@
 <div class="topbar-wrap">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">EB</div>
+      <img class="brand-mark" src="./chip-river.svg" width="32" height="32" alt="" />
       <div>
         <div class="brand-title">EmbodiedChipBench</div>
-        <div class="brand-sub">A100+EPYC · AGX Orin 64G · Orin NX 16G · SpacemiT K3</div>
+        <div class="brand-sub" title="A100+EPYC · AGX Orin 64G · Orin NX 16G · SpacemiT K3">A100 · AGX Orin · Orin NX · K3</div>
       </div>
     </div>
     <nav class="nav-links" id="chapter-nav">
