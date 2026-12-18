@@ -487,7 +487,7 @@
     color: var(--fg-muted);
     margin-bottom: 14px;
   }
-  .hero h1 {
+  .hero h2 {
     margin: 0 0 18px;
     font-size: 34px;
     line-height: 1.2;
@@ -495,7 +495,7 @@
     font-weight: 760;
     color: var(--fg);
   }
-  .hero h1 span {
+  .hero h2 span {
     display: block;
     font-size: 19px;
     font-weight: 500;
@@ -1158,8 +1158,8 @@
     svg.vchart { min-width: 500px; }
     .container { padding: 16px 12px 54px; }
     .hero { padding: 22px 18px; }
-    .hero h1 { font-size: 24px; }
-    .hero h1 span { font-size: 15px; }
+    .hero h2 { font-size: 24px; }
+    .hero h2 span { font-size: 15px; }
     .ledger-compact { grid-template-columns: 1fr; gap: 10px; }
     .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpi-cell:nth-child(even) { border-right: none; }
@@ -1239,6 +1239,7 @@
     #sec-experiments .card { padding: 18px 16px; }
   }
 </style>
+<link rel="stylesheet" href="assets/overview.css?v=20261218">
 </head>
 <body>
 
@@ -1308,15 +1309,17 @@
     </div>
     <nav class="nav-links" id="chapter-nav">
       <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
-      <a class="nav-link active" href="#sec-overview">概览</a>
+      <a class="nav-link active" href="#sec-overview">性能总表</a>
+      <a class="nav-link" href="#sec-operators">瓶颈拆解</a>
+      <a class="nav-link" href="#sec-sonic">控制闭环</a>
       <a class="nav-link" href="#sec-experiments">专项实验</a>
-      <a class="nav-link" href="#sec-panorama">全景矩阵</a>
-      <a class="nav-link" href="#sec-official">01 精度</a>
-      <a class="nav-link" href="#sec-latency">02 延迟与功耗</a>
-      <a class="nav-link" href="#sec-systems">03 实时与内存</a>
-      <a class="nav-link" href="#sec-conclusions">04 结论与根因</a>
-      <a class="nav-link" href="#sec-evidence">05 原始台账</a>
-      <a class="nav-link" href="#sec-g1-wbc">06 G1 录像</a>
+      <a class="nav-link" href="#sec-panorama">矩阵</a>
+      <a class="nav-link" href="#sec-official">精度</a>
+      <a class="nav-link" href="#sec-latency">功耗</a>
+      <a class="nav-link" href="#sec-systems">实时性</a>
+      <a class="nav-link" href="#sec-conclusions">结论</a>
+      <a class="nav-link" href="#sec-evidence">台账</a>
+      <a class="nav-link" href="#sec-g1-wbc">G1 录像</a>
     </nav>
     <div class="top-actions">
       <button class="btn-sm" id="btn-export-csv" title="导出 12 项算法实测汇总 CSV"><span class="mono">CSV</span><span class="btn-txt"> 导出</span></button>
@@ -1329,13 +1332,62 @@
 
 <main class="container">
 
-  <!-- ==================== LUXURY LIQUID GLASS HERO + 2+4 BENTO ==================== -->
-  <section class="hero hero-v10 lg-surface" id="sec-overview" style="scroll-margin-top:92px;">
+  <section class="ov" id="sec-overview" aria-labelledby="ov-heading">
+    <div class="ov-head">
+      <div>
+        <div class="ov-kicker">EMBODIED CHIP BENCH <span>/</span> 2026.12.18</div>
+        <h1 id="ov-heading">具身算法性能总表</h1>
+      </div>
+      <div class="ov-stats" id="ov-stats"></div>
+    </div>
+    <div class="ov-board">
+      <div class="ov-tools">
+        <div class="ov-tabs" role="group" aria-label="按算法层筛选" id="ov-layer">
+          <button data-layer="0" aria-pressed="true">全部</button>
+          <button data-layer="1" aria-pressed="false">L1 感知</button>
+          <button data-layer="2" aria-pressed="false">L2 决策</button>
+          <button data-layer="3" aria-pressed="false">L3 逆解</button>
+          <button data-layer="4" aria-pressed="false">L4 控制</button>
+        </div>
+        <div class="ov-tabs ov-metrics" role="group" aria-label="切换总表指标" id="ov-metric">
+          <button data-metric="Ms" aria-pressed="true">延迟 P50</button>
+          <button data-metric="P99" aria-pressed="false">长尾 P99</button>
+          <button data-metric="NumHz" aria-pressed="false">吞吐量</button>
+          <button data-metric="relative" aria-pressed="false">耗时倍率</button>
+          <button data-metric="budget" aria-pressed="false">周期预算</button>
+        </div>
+      </div>
+      <div class="ov-guide"><span id="ov-scale" aria-live="polite"></span><span>点开算法查看后端和测试范围</span></div>
+      <table class="ov-table" aria-label="四个平台按算法对照">
+        <thead id="ov-columns"></thead>
+        <tbody id="ov-body"></tbody>
+      </table>
+      <div class="ov-foot">* K3 的感知与决策计时采用不同后端或输入范围，单列展示。服务器列的 CPU 项使用 EPYC 9554。条长比较各平台的部署方案，不能单独归因于芯片。<a href="#sec-evidence">查阅台账 ↗</a></div>
+    </div>
+    <noscript>启用 JavaScript 可使用交互总表，也可直接阅读下方专项实验。</noscript>
+  </section>
+  <section id="sec-operators" class="ov" aria-labelledby="op-heading">
+    <div class="ov-head">
+      <div><div class="ov-kicker">01 <span>/</span> 算子实测</div><h2 id="op-heading">时间花在哪里？</h2></div>
+      <a class="ov-download" href="assets/operators-20261218.json" download>下载算子与闭环数据 ↓</a>
+    </div>
+    <div id="ov-plots" class="ov-grid"></div>
+  </section>
+  <section id="sec-sonic" class="ov" aria-labelledby="loop-heading">
+    <div class="ov-head">
+      <div><div class="ov-kicker">02 <span>/</span> GEAR-SONIC · AGX ORIN</div><h2 id="loop-heading">推理更快，控制更稳吗？</h2></div>
+      <a class="ov-download" href="#sec-g1-wbc">查看 G1 录像 ↗</a>
+    </div>
+    <div id="ov-loop" class="ov-grid"></div>
+  </section>
+  <details class="ov-archive">
+  <summary>查看平台规格、基准设置与其他实验入口</summary>
+  <section class="hero hero-v10 lg-surface" id="platform-overview">
     <div class="hero-copy-col">
       <div class="hero-kicker">实测技术报告 · 4 台异构平台 · 4 层 12 项算法 · 6 类工程指标</div>
-      <h1>具身智能 12 项核心算法四平台跨芯片实测<span>NVIDIA A100 80GB + EPYC 9554 · Jetson AGX Orin 64GB · Jetson Orin NX 16GB · SpacemiT K3 (RISC-V)</span></h1>
+      <h2>四个平台的测试环境<span>NVIDIA A100 80GB + EPYC 9554 · Jetson AGX Orin 64GB · Jetson Orin NX 16GB · SpacemiT K3 (RISC-V)</span></h2>
       <div class="hero-lead">
-        <p>按机器人软件栈选取三维视觉（L1）、VLA 决策（L2）、运动学逆解与安全滤波（L3）、人形全身控制（L4）每层 3 个代表算法，在云端服务器（<code>A100 + EPYC</code>）、旗舰 64GB 统一内存端侧大脑（<code>AGX Orin 64GB</code>）、紧凑型 25W 边缘模组（<code>Orin NX 16GB</code>）与国产 RVA23 控制板（<code>SpacemiT K3</code>）上进行同口径测试。</p>
+        <p>按机器人软件栈选取三维视觉（L1）、VLA 决策（L2）、运动学逆解与安全滤波（L3）、人形全身控制（L4）每层 3 个代表算法，在云端服务器（<code>A100 + EPYC</code>）、旗舰 64GB 统一内存端侧大脑（<code>AGX Orin 64GB</code>）、紧凑型 25W 边缘模组（<code>Orin NX 16GB</code>）与国产 RVA23 控制板（<code>SpacemiT K3</code>）上运行测试。测试范围和精度差异见总表各行说明。</p>
         <p>实测划出清晰的三级边缘边界：<strong>SpacemiT K3</strong>（<code>21.23 GB/s</code>）板端可运行 5 项高频控制，其中 4 项 P50 达标（<code>L4-2 Unitree G1</code> 闭环拍 <code>0.409 ms / 2,312 Hz</code>）；<strong>Jetson Orin NX 16GB</strong>（<code>89.22 GB/s · MAXN 25W</code>）已封板 24/24 条遥测，在 <code>9.9–22.8 W</code> 下跑通含 <code>VGGT-1B</code>、<code>π₀.₅ (91.25%, 58.2 J)</code> 与原生 <code>JAX OSCBF</code> 在内的 11 项工作负载，仅在 <code>6.38B LingBot-VLA 2.0</code> 上受内存容量或分配限制；<strong>Jetson AGX Orin 64GB</strong>（<code>145.01 GB/s · 61.35 GiB</code>）已封板 24/24 条遥测，12/12 项全量实测，含 <code>LingBot-VLA 2.0</code> FP32/BF16 均可运行（BF16 <code>14.6 GiB · 19.6 W</code>）。</p>
       </div>
       <div class="hero-cta-row">
@@ -1417,6 +1469,7 @@
     </div>
   </section>
 
+  </details>
   <section class="chapter" id="sec-experiments" aria-labelledby="exp-title">
     <div class="chapter-head">
       <div>
@@ -5801,7 +5854,8 @@ if (csvBtn) {
       "A100_P50_ms", "A100_P99_ms", "A100_Power_W", "A100_Energy_J",
       "AGX64_Status", "AGX64_P50_ms", "AGX64_P99_ms", "AGX64_Power_W", "AGX64_Energy_J",
       "OrinNX16_Status", "OrinNX16_P50_ms", "OrinNX16_P99_ms", "OrinNX16_Power_W", "OrinNX16_Energy_J", "OrinNX16_Temp_C",
-      "K3_Status", "K3_P50_ms", "K3_P99_ms", "K3_Mem_GiB", "Cross_Chip_Delta"
+      "K3_Status", "K3_P50_ms", "K3_P99_ms", "K3_Mem_GiB", "Cross_Chip_Delta",
+      "Server_Processor", "Server_units_per_s", "AGX64_units_per_s", "OrinNX16_units_per_s", "K3_units_per_s"
     ];
     const rows = BENCH_DATA.algos.map(a => [
       a.id, `L${a.tier}`, a.name, a.arch, a.dataset, a.budgetLabel,
@@ -5811,7 +5865,8 @@ if (csvBtn) {
       isNum(a.nxMs) ? "OK" : (a.nxStatus === "err" ? (a.nxLabel || "16GB Mem/Alloc Limit") : "Pending"),
       isNum(a.nxMs) ? a.nxMs : "", isNum(a.nxP99) ? a.nxP99 : "", isNum(a.nxPowerW) ? a.nxPowerW : "", isNum(a.nxEnergyJ) ? a.nxEnergyJ : "", isNum(a.nxTempC) ? a.nxTempC : "",
       a.k3Label, isNum(a.k3Ms) ? a.k3Ms : "Infeasible", isNum(a.k3P99) ? a.k3P99 : "", isNum(a.k3MemGib) ? a.k3MemGib.toFixed(2) : "",
-      a.deltaBadge
+      a.deltaBadge, a.tier<=2 || a.id==="L4-1" ? "A100" : "EPYC 9554",
+      a.a100NumHz, a.agxNumHz, a.nxNumHz, a.k3NumHz
     ].map(esc).join(","));
     const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
@@ -5871,6 +5926,8 @@ document.addEventListener("keydown", e => {
 
 renderMainTable();
 </script>
+<script src="assets/overview.js?v=20261218"></script>
+<script src="assets/operators.js?v=20261218"></script>
 <script src="assets/supermimic_sonic/panorama.js?v=13"></script>
 <script src="assets/supermimic_sonic/energy_thermal_suite.js?v=13"></script>
 <script src="assets/supermimic_sonic/g1_wbc_data.js?v=13"></script>
