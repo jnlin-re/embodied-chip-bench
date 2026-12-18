@@ -300,6 +300,142 @@
     background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.08), transparent 64%);
   }
 
+  /* === EXTRA-TRANSLUCENT LIQUID GLASS CAPSULE NAVIGATION === */
+  .topbar-wrap {
+    position: sticky;
+    top: 12px;
+    z-index: 60;
+    max-width: 1240px;
+    margin: 12px auto 0;
+    padding: 0 22px;
+  }
+  .topbar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--glass-nav);
+    backdrop-filter: blur(22px) saturate(210%) contrast(1.03) brightness(1.03);
+    -webkit-backdrop-filter: blur(22px) saturate(210%) contrast(1.03) brightness(1.03);
+    border: 1px solid var(--glass-nav-rim);
+    box-shadow: var(--glass-shadow-nav);
+  }
+  .topbar::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.96) 28%, rgba(255, 255, 255, 0.96) 72%, transparent 100%);
+  }
+  [data-theme="dark"] .topbar::before {
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 30%, rgba(255, 255, 255, 0.28) 70%, transparent 100%);
+  }
+  .scroll-progress {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 1px;
+    height: 2px;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 99px;
+  }
+  .scroll-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--a100) 0%, var(--k3) 100%);
+    opacity: 0.86;
+    transition: width 0.12s ease-out;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding-left: 4px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+  .nav-links {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-slider {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-radius: 999px;
+    background: var(--glass-nav-pill);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 2px 10px -2px rgba(24, 26, 31, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease;
+    will-change: transform, width, height;
+  }
+  [data-theme="dark"] .nav-slider {
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .nav-link {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg-sec);
+    padding: 6px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: color .2s ease, background .16s ease;
+  }
+  .nav-link:hover {
+    color: var(--fg);
+    background: rgba(255, 255, 255, 0.26);
+    text-decoration: none;
+  }
+  [data-theme="dark"] .nav-link:hover { background: rgba(255, 255, 255, 0.06); }
+  .nav-link.active {
+    color: var(--fg);
+    font-weight: 600;
+    text-shadow: 0 0 0.01px currentColor;
+    background: transparent;
+  }
+  .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .btn-sm {
     border: 1px solid rgba(255, 255, 255, 0.62);
     background: rgba(255, 255, 255, 0.28);
@@ -1007,6 +1143,16 @@
     .brief-col:last-child { border-bottom: none; }
   }
   @media (max-width: 720px) {
+    .topbar-wrap { padding: 0 12px; top: 8px; }
+    .topbar { border-radius: 16px; flex-wrap: wrap; padding: 10px 12px; }
+    .brand-sub, .btn-txt { display: none; }
+    .top-actions .btn-sm { padding-inline: 6px; }
+    .nav-links {
+      order: 3; width: 100%; padding: 6px 8px 2px; border-top: 1px solid var(--hairline);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
+    }
+    .chapter, #sec-overview { scroll-margin-top: 120px !important; }
     .glass-seg { border-radius: 14px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
     .glass-seg::-webkit-scrollbar { display: none; }
     svg.vchart { min-width: 500px; }
@@ -1093,8 +1239,7 @@
     #sec-experiments .card { padding: 18px 16px; }
   }
 </style>
-<link rel="stylesheet" href="assets/overview.css?v=20261218b">
-<noscript><style>main.container > section { display:block }</style></noscript>
+<link rel="stylesheet" href="assets/overview.css?v=20261218c">
 </head>
 <body>
 
@@ -1153,388 +1298,128 @@
 </svg>
 
 <!-- FLOATING CAPSULE NAVIGATION -->
-<header class="site-header">
-  <div class="site-bar">
-    <a class="site-logo" href="#sec-overview" aria-label="EmbodiedChipBench 首页">
-      <img src="./chip-river.svg" width="30" height="30" alt=""><span>EmbodiedChipBench</span>
-    </a>
-    <nav id="chapter-nav" aria-label="主导航">
-      <a href="#sec-overview" aria-current="page">性能对比</a>
-      <a href="#sec-operators">瓶颈分析</a>
-      <a href="#sec-library">实验资料</a>
-    </nav>
-    <div class="site-actions">
-      <details id="downloads">
-        <summary aria-label="下载数据" title="下载数据">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-          <span>下载数据</span>
-        </summary>
-        <div class="download-menu">
-          <button id="btn-export-csv">性能总表 <small>CSV</small></button>
-          <button id="btn-export">基准明细 <small>JSON</small></button>
-          <a href="assets/operators-20261218.json" download>算子与闭环 <small>JSON</small></a>
-          <a href="assets/experiments-20261217.json" download>专项实验 <small>JSON</small></a>
-        </div>
-      </details>
-      <button id="btn-theme" aria-label="切换深色模式" title="切换深色模式">
-        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
-        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
+<div class="topbar-wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="./chip-river.svg" width="32" height="32" alt="" />
+      <div>
+        <div class="brand-title">EmbodiedChipBench</div>
+        <div class="brand-sub" title="A100+EPYC · AGX Orin 64G · Orin NX 16G · SpacemiT K3">A100 · AGX Orin · Orin NX · K3</div>
+      </div>
     </div>
-  </div>
-</header>
+    <nav class="nav-links" id="chapter-nav" aria-label="报告章节">
+      <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
+      <a class="nav-link active" href="#sec-overview">性能总表</a>
+      <a class="nav-link" href="#sec-operators">算子瓶颈</a>
+      <a class="nav-link" href="#sec-sonic">控制闭环</a>
+      <a class="nav-link" href="#op-concurrent">并发回放</a>
+      <a class="nav-link" href="#sec-library">平台选型</a>
+      <a class="nav-link" href="#sec-evidence">数据台账</a>
+      <a class="nav-link" href="#sec-g1-wbc">G1 录像</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn-sm" id="btn-export-csv" title="导出 12 项算法实测汇总 CSV"><span class="mono">CSV</span><span class="btn-txt"> 导出</span></button>
+      <button class="btn-sm" id="btn-export" title="下载 Schema-v2 实测 JSON 数据"><span class="mono">JSON</span><span class="btn-txt"> 导出</span></button>
+      <button class="btn-sm" id="btn-theme" title="切换浅色/深色外观">深色</button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
+  </header>
+</div>
 
 <main class="container">
-  <section class="ov is-current" id="sec-overview" aria-labelledby="ov-heading">
+
+  <section class="ov" id="sec-overview" aria-labelledby="ov-heading">
     <div class="ov-head">
-      <h1 id="ov-heading">具身算法性能对比</h1>
-      <span class="ov-meta">4 个平台 · 12 项算法</span>
+      <div>
+        <div class="ov-kicker">01 <span>/</span> 四平台实测 · 2026.12.18</div>
+        <h1 id="ov-heading">具身算法性能总表</h1>
+        <p class="story-deck">从感知到控制，哪块芯片跑得动，哪一步拖慢了机器人？</p>
+      </div>
+      <div class="ov-stats" id="ov-stats"></div>
     </div>
     <div class="ov-board">
       <div class="ov-tools">
         <div class="ov-tabs" role="group" aria-label="按算法层筛选" id="ov-layer">
           <button data-layer="0" aria-pressed="true">全部</button>
-          <button data-layer="1" aria-pressed="false">感知</button>
-          <button data-layer="2" aria-pressed="false">决策</button>
-          <button data-layer="3" aria-pressed="false">逆解</button>
-          <button data-layer="4" aria-pressed="false">控制</button>
+          <button data-layer="1" aria-pressed="false">L1 感知</button>
+          <button data-layer="2" aria-pressed="false">L2 决策</button>
+          <button data-layer="3" aria-pressed="false">L3 逆解</button>
+          <button data-layer="4" aria-pressed="false">L4 控制</button>
         </div>
-        <span id="ov-scale" aria-live="polite"></span>
-        <select id="ov-metric" aria-label="比较指标">
-          <option value="Ms">中位延迟 P50</option>
-          <option value="P99">长尾延迟 P99</option>
-          <option value="NumHz">吞吐量</option>
-          <option value="relative">耗时倍率</option>
-          <option value="budget">周期预算</option>
-        </select>
+        <div class="ov-tabs ov-metrics" role="group" aria-label="切换总表指标" id="ov-metric">
+          <button data-metric="Ms" aria-pressed="true">延迟 P50</button>
+          <button data-metric="P99" aria-pressed="false">长尾 P99</button>
+          <button data-metric="NumHz" aria-pressed="false">吞吐量</button>
+          <button data-metric="relative" aria-pressed="false">耗时倍率</button>
+          <button data-metric="budget" aria-pressed="false">周期预算</button>
+        </div>
       </div>
-      <table class="ov-table" aria-label="按算法对比四个平台">
-        <thead id="ov-columns">
-          <tr>
-            <th scope="col" class="ov-tier">层级</th>
-            <th scope="col">算法</th>
-            <th scope="col" class="ov-a100"><i class="ov-dot"></i><span>A100 / EPYC</span><span class="ov-short">服务器</span></th>
-            <th scope="col" class="ov-agx"><i class="ov-dot"></i>AGX<span> Orin</span></th>
-            <th scope="col" class="ov-nx"><i class="ov-dot"></i><span>Orin </span>NX</th>
-            <th scope="col" class="ov-k3"><i class="ov-dot"></i>K3</th>
-            <th scope="col" class="ov-signal">性能关注点</th>
-          </tr>
-        </thead>
+      <div class="ov-guide"><span id="ov-scale" aria-live="polite"></span><span>点开算法查看后端和测试范围</span></div>
+      <table class="ov-table" aria-label="四个平台按算法对照">
+        <thead id="ov-columns"></thead>
         <tbody id="ov-body"></tbody>
       </table>
-      <div class="ov-foot">
-        <span>服务器的感知、决策和 SONIC 使用 A100，其余使用 EPYC 9554。<span id="ov-exception">* 测试条件不同，单独列出。</span></span>
-        <span class="ov-full">点开算法查看测试条件</span>
-      </div>
+      <div class="ov-foot">* K3 的感知与决策计时采用不同后端或输入范围，单列展示。服务器列的 CPU 项使用 EPYC 9554。条长比较各平台的部署方案，不能单独归因于芯片。<a href="#sec-evidence">查阅台账 ↓</a></div>
     </div>
-    <noscript>交互总表需要启用 JavaScript。下方保留了各项实验说明。</noscript>
-  </section>
-
-  <section id="sec-operators" data-script="assets/operators.js?v=20261218b" class="ov" aria-labelledby="op-heading">
-    <div class="ov-head"><h2 id="op-heading">瓶颈分析</h2></div>
-    <nav class="topic-tabs" aria-label="分析主题">
-      <a href="#sec-operators">感知与决策</a>
-      <a href="#op-motion">逆解与控制</a>
-      <a href="#op-decoder">解码热点</a>
-      <a href="#op-transfer">估算与量化</a>
-      <a href="#sec-sonic">闭环验证</a>
+    <noscript>启用 JavaScript 可使用交互总表，也可直接阅读下方专项实验。</noscript>
+    <nav class="story-path" aria-label="沿着三项实验往下读">
+      <a href="#sec-operators"><span>双目视觉</span><b>30.13× <i>→</i> 1.27×</b><small>算子提速后，整网快多少？</small></a>
+      <a href="#sec-sonic"><span>人形控制</span><b>20 ms</b><small>每秒更新 50 次动作，时间够吗？</small></a>
+      <a href="#op-concurrent"><span>视觉与控制并发</span><b>41 次 <i>→</i> 4 次</b><small>超时变少了，动作也更稳吗？</small></a>
     </nav>
+  </section>
+
+  <section id="sec-operators" class="ov" aria-labelledby="op-heading">
+    <div class="ov-head">
+      <div><div class="ov-kicker">02 <span>/</span> 从算子到整网</div><h2 id="op-heading">一个算子提速 30 倍，整网能快多少？</h2></div>
+      <a class="ov-download" href="assets/operators-20261218.json" download>下载算子与闭环数据 ↓</a>
+    </div>
+    <p class="story-lead">先拆开总表第一行的双目网络。匹配代价体原本就只占整网耗时的约四分之一。换到动作生成模型，最费时的又变成了反复去噪。</p>
     <div id="ov-plots" class="ov-grid"></div>
+    <p class="story-bridge">到了逆解和全身控制，计时单位缩小到微秒。即使单次求解很快，串行执行多个步骤也可能用完整个周期。</p>
     <div id="op-motion" class="ov-grid"></div>
+  </section>
+
+  <section id="sec-sonic" class="ov" aria-labelledby="loop-heading">
+    <div class="ov-head">
+      <div><div class="ov-kicker">03 <span>/</span> 从推理到动作 · GEAR-SONIC</div><h2 id="loop-heading">一拍只有 20 ms，先优化哪里？</h2></div>
+      <a class="ov-download" href="#ov-loop">直接看闭环实测 ↓</a>
+    </div>
+    <p class="story-lead">选取总表中的 L4-1。G1 每秒更新 50 次动作，SONIC 先把参考动作编码，再结合机器人状态解码出关节指令。先拆解耗时最多的解码层，看看换平台能快多少。</p>
     <div id="op-decoder" class="ov-grid"></div>
+    <p class="story-bridge">一次只算一拍，读取权重的成本很突出。用带宽估算新平台的耗时有多准？把权重压到 INT8，又会怎样影响动作？</p>
     <div id="op-transfer" class="ov-grid"></div>
-    <div id="sec-sonic" class="ov-grid"></div>
+    <p class="story-bridge">量化会改变输出。为了单独观察时间的影响，下一组实验保留 FP32，改从编码器中跳过 G1 用不到的分支，再把控制器放回仿真。</p>
+    <div id="ov-loop" class="ov-grid"></div>
   </section>
 
-  <section id="sec-library" class="ov" aria-labelledby="library-title">
-    <div class="ov-head"><h2 id="library-title">实验资料</h2></div>
-    <div class="library-groups">
-      <div>
-        <h3>测量结果</h3>
-        <a href="#sec-official">精度与任务表现<small>视觉误差、动作跟踪与成功率</small></a>
-        <a href="#sec-latency">延迟与功耗<small>各平台耗时、能效与热表现</small></a>
-        <a href="#sec-systems">实时性与内存<small>周期预算、内存占用与运行限制</small></a>
-      </div>
-      <div>
-        <h3>对照实验</h3>
-        <a href="#sec-experiments">专项实验<small>视觉算子、并发干扰与控制周期</small></a>
-        <a href="#sec-conclusions">选型与部署<small>硬件分工、编译设置与性能差异</small></a>
-        <a href="#sec-g1-wbc">G1 仿真录像<small>SONIC 与 SuperMimic 归档研究</small></a>
-      </div>
-      <div>
-        <h3>复核数据</h3>
-        <a href="#sec-evidence">原始台账<small>测试记录、数据集与权重校验</small></a>
-        <a href="#sec-panorama">测试矩阵<small>平台覆盖与指标定义</small></a>
-        <a href="#platform-overview">测试环境<small>设备规格、基准设置与项目存档</small></a>
-      </div>
+  <section id="op-concurrent" class="ov" aria-labelledby="concurrent-heading">
+    <div class="ov-head">
+      <div><div class="ov-kicker">04 <span>/</span> 从单独运行到并发 · AGX ORIN</div><h2 id="concurrent-heading">超时少了，为什么还要逐拍看？</h2></div>
     </div>
-  </section>
-  <a id="back-library" href="#sec-library" hidden>← 实验资料</a>
-  <section class="hero hero-v10 lg-surface" id="platform-overview">
-    <div class="hero-copy-col">
-      <div class="hero-kicker">实测技术报告 · 4 台异构平台 · 4 层 12 项算法 · 6 类工程指标</div>
-      <h2>四个平台的测试环境<span>NVIDIA A100 80GB + EPYC 9554 · Jetson AGX Orin 64GB · Jetson Orin NX 16GB · SpacemiT K3 (RISC-V)</span></h2>
-      <div class="hero-lead">
-        <p>按机器人软件栈选取三维视觉（L1）、VLA 决策（L2）、运动学逆解与安全滤波（L3）、人形全身控制（L4）每层 3 个代表算法，在云端服务器（<code>A100 + EPYC</code>）、旗舰 64GB 统一内存端侧大脑（<code>AGX Orin 64GB</code>）、紧凑型 25W 边缘模组（<code>Orin NX 16GB</code>）与国产 RVA23 控制板（<code>SpacemiT K3</code>）上运行测试。测试范围和精度差异见总表各行说明。</p>
-        <p>实测划出清晰的三级边缘边界：<strong>SpacemiT K3</strong>（<code>21.23 GB/s</code>）板端可运行 5 项高频控制，其中 4 项 P50 达标（<code>L4-2 Unitree G1</code> 闭环拍 <code>0.409 ms / 2,312 Hz</code>）；<strong>Jetson Orin NX 16GB</strong>（<code>89.22 GB/s · MAXN 25W</code>）已封板 24/24 条遥测，在 <code>9.9–22.8 W</code> 下跑通含 <code>VGGT-1B</code>、<code>π₀.₅ (91.25%, 58.2 J)</code> 与原生 <code>JAX OSCBF</code> 在内的 11 项工作负载，仅在 <code>6.38B LingBot-VLA 2.0</code> 上受内存容量或分配限制；<strong>Jetson AGX Orin 64GB</strong>（<code>145.01 GB/s · 61.35 GiB</code>）已封板 24/24 条遥测，12/12 项全量实测，含 <code>LingBot-VLA 2.0</code> FP32/BF16 均可运行（BF16 <code>14.6 GiB · 19.6 W</code>）。</p>
-      </div>
-      <div class="hero-cta-row">
-        <a class="hero-btn primary" href="#sec-panorama">查看测试矩阵 →</a>
-        <a class="hero-btn ghost" href="#sec-experiments">专项实验 →</a>
-        <a class="hero-btn k3-accent" href="#sec-k3-supermimic">K3 与 A100 闭环录像 →</a>
-        <a class="hero-btn ghost" href="g1-wbc-bench.html">宇树 G1 专项页 ↗</a>
-      </div>
-      <div class="hero-meta-row">
-        <span class="hero-meta-item"><span class="dot-mark" style="background:var(--a100)"></span>A100 + EPYC：36 条已测 (12/12)</span>
-        <span class="hero-meta-item" id="hero-agx-meta"><span class="agx-mark"></span>AGX Orin 64GB：24/24 已测 · 全量封板</span>
-        <span class="hero-meta-item"><span class="nx-mark"></span>Orin NX 16GB：24/24 已测 (11通 · L2-2 16GB 内存/分配限制)</span>
-        <span class="hero-meta-item"><span class="tri-mark"></span>SpacemiT K3：21/21 已测 (4实时 · 4超期 · 4限)</span>
-      </div>
-    </div>
-
-    <div class="hero-bento">
-      <div class="hb-featured-grid">
-        <div class="hb-card hb-featured tone-k3">
-          <div class="hb-top">
-            <span class="hb-label">K3 · L4-2 Unitree G1</span>
-            <span class="hb-pill pill-k3">TorchScript</span>
-          </div>
-          <div class="hb-big" style="color:var(--k3)">2,312<span class="hb-unit">Hz</span></div>
-          <div class="hb-note">闭环拍 P50 <code>0.409 ms</code>（A100 <code>0.141 ms</code> · Orin NX <code>0.2910 ms</code> · AGX <code>0.5545 ms</code>）</div>
-        </div>
-        <div class="hb-card hb-featured tone-a100">
-          <div class="hb-top">
-            <span class="hb-label">A100 vs K3 带宽比</span>
-            <span class="hb-pill pill-a100">HBM / LPDDR5</span>
-          </div>
-          <div class="hb-big" style="color:var(--a100)">80.1<span class="hb-unit">×</span></div>
-          <div class="hb-note">HBM <code>1,699.4 GB/s</code> 对比双簇 8T <code>21.23 GB/s</code></div>
-        </div>
-      </div>
-
-      <div class="hb-sub-grid">
-        <div class="hb-card hb-sub">
-          <div class="hb-top">
-            <span class="hb-label">宇树 G1 腾空高度</span>
-            <span class="hb-pill">MuJoCo</span>
-          </div>
-          <div class="hb-mid" style="color:var(--ok)">101.7<span class="hb-unit">cm</span></div>
-          <div class="hb-note">单卡 A100 4h（K3 板端 <code>99.9 cm</code> · <code>Δ-0.3 mm</code>）</div>
-        </div>
-        <div class="hb-card hb-sub">
-          <div class="hb-top">
-            <span class="hb-label">双芯双目视差差值</span>
-            <span class="hb-pill">ETH3D 27对</span>
-          </div>
-          <div class="hb-mid" style="color:var(--a100)">0.0001<span class="hb-unit">px</span></div>
-          <div class="hb-note">ONNX EPE：A100 <code>0.1927</code> vs K3 <code>0.1926 px</code></div>
-        </div>
-        <div class="hb-card hb-sub">
-          <div class="hb-top">
-            <span class="hb-label">π₀.₅ 滚动重规划</span>
-            <span class="hb-pill">libero_10</span>
-          </div>
-          <div class="hb-mid" style="color:var(--ok)">100<span class="hb-unit">%</span></div>
-          <div class="hb-note"><code>n=5</code> 实测 <code>20/20</code> 通过（单块能耗 <code>31.5 J</code>）</div>
-        </div>
-        <div class="hb-card hb-sub">
-          <div class="hb-top">
-            <span class="hb-label">K3 Eigen 编译提速</span>
-            <span class="hb-pill">2×2 消融</span>
-          </div>
-          <div class="hb-mid" style="color:var(--k3)">32.3<span class="hb-unit">×</span></div>
-          <div class="hb-note">同加 <code>-DNDEBUG</code> 改 <code>rv64gc</code>，IPC <code>0.068→2.28</code></div>
-        </div>
-      </div>
-
-      <div class="hb-k3-strip">
-        <div class="hb-strip-head">
-          <span>SpacemiT K3 全栈 12 项覆盖分布</span>
-          <span class="mono"><strong>4</strong> 实时 · <strong>4</strong> 超期 · <strong>4</strong> 受限</span>
-        </div>
-        <div class="seg12-bar" data-budget-chip="k3" aria-label="SpacemiT K3 12模型状态分布：4实时、4超期、4受限"></div>
-      </div>
-    </div>
+    <p class="story-lead">把双目视觉和刚才的控制器放在同一块 AGX 上。GPU 连续处理固定图像，CPU 运行 SONIC。两者共享板上资源，视觉输出不参与控制。</p>
+    <div id="op-trace" class="ov-card"></div>
+    <div id="op-replay" class="ov-grid"></div>
+    <p class="story-takeaway"><b>部署前，连续问三件事</b>整个任务快了多少？并发时哪些拍迟到了？这些时刻，机器人完成动作了吗？</p>
   </section>
 
-  <section class="chapter" id="sec-experiments" aria-labelledby="exp-title">
-    <div class="chapter-head">
-      <div>
-        <div class="chapter-eyebrow">2026.12.17 · 专项实验</div>
-        <h2 class="chapter-title" id="exp-title">从视觉算子到 1 kHz 控制，时间花在哪里？</h2>
-        <p>算子加速不等于整次推理加速，求解快也不保证按时完成。各项独立计时，不能相加为整机延迟。i9 仅参与专项测试，四平台主表仍为 105 条记录。</p>
-      </div>
-      <a class="hero-btn ghost" href="assets/experiments-20261217.json" download>下载专项数据与来源哈希 · JSON ↓</a>
-    </div>
-    <div class="two-col">
-      <article class="card lg-surface">
-        <div class="chapter-eyebrow">L1 · Fast-FoundationStereo / FP16</div>
-        <h3>A100 上 GWC 加速 30.13 倍，完整前向加速 1.27 倍</h3>
-        <p>换用 Triton 后，构建分组相关代价体（GWC）只需 0.40 ms。完整前向仍需 37.96 ms，继续优化这一项的收益有限。</p>
-        <div class="exp-bars" style="--limit:100%" aria-label="Triton 耗时占各自 PyTorch 耗时的比例">
-          <span>GWC 耗时占比</span><i style="--value:3.32%"></i><b>3.32%</b>
-          <span>完整前向耗时占比</span><i style="--value:78.82%"></i><b>78.82%</b>
-        </div>
-        <div class="exp-table"><table aria-label="立体视觉延迟中位数，毫秒">
-          <thead><tr><th>平台与实现</th><th>GWC P50 · ms</th><th>前向 P50 · ms</th></tr></thead>
-          <tbody>
-            <tr><td>A100 · PyTorch</td><td>12.10</td><td>48.17</td></tr>
-            <tr><td>A100 · Triton</td><td>0.40</td><td>37.96</td></tr>
-            <tr><td>AGX Orin · PyTorch</td><td>162.76</td><td>722.89</td></tr>
-          </tbody>
-        </table></div>
-        <p>条形以 A100 PyTorch 的对应耗时为 100%。输入 256 × 480，迭代 8 次，每组预热 5 次、计时 10 次。倍数按未舍入的中位数计算。A100 两种实现的视差输出平均绝对差约 0.001 像素；AGX 环境未安装 Triton。</p>
-      </article>
-      <article class="card lg-surface">
-        <div class="chapter-eyebrow">L2 · AGX Orin 64GB / BF16</div>
-        <h3>两款 VLA 耗时最长的阶段都是动作去噪</h3>
-        <p>假设每块 50 步、执行频率 50 Hz，一块可用 1 秒。π₀.₅ 的 10 次完整推理全部超过这条线，最短也要 1,020.40 ms。</p>
-        <div class="exp-bars" style="--limit:40%;--series:var(--agx)" aria-label="完整推理 P50，竖线为 1000 毫秒">
-          <span>π₀.₅</span><i style="--value:40.85%"></i><b>1,021.21 ms</b>
-          <span>LingBot</span><i style="--value:92.15%"></i><b>2,303.67 ms</b>
-        </div>
-        <div class="exp-table"><table aria-label="动作生成分阶段计时">
-          <thead><tr><th>P50 · ms</th><th>视觉编码</th><th>预填充</th><th>10 步去噪</th></tr></thead>
-          <tbody>
-            <tr><td>π₀.₅</td><td>73.88</td><td>341.20</td><td>597.24</td></tr>
-            <tr><td>LingBot</td><td>64.38</td><td>202.13</td><td>2,019.23</td></tr>
-          </tbody>
-        </table></div>
-        <p>每个模型用 CUDA 事件计时 10 次，阶段中位数之和不等于完整耗时。旧仿真采用 π₀.₅ 的 975.2 ms 延迟。新测量下能否连续执行，还要验证预取、排队和缓冲。</p>
-      </article>
-      <article class="card lg-surface">
-        <div class="chapter-eyebrow">L4 · AGX Orin / SONIC 单线程回放</div>
-        <h3>与 π₀.₅ 并发时，18 次超时集中在 5 段</h3>
-        <p>GPU 空载时，256 次计算全部在 20 ms 内完成。并发时，P50 仍在预算内，P99 已超过预算。下图每格代表一次计算，橙色表示超时。</p>
-        <svg class="exp-raster" viewBox="0 0 256 1" preserveAspectRatio="none" role="img" aria-label="按时间排列的 256 次计算，连续超时分别为 4、3、4、4、3 次">
-          <path d="M3 0h4v1H3z M60 0h3v1H60z M116 0h4v1H116z M172 0h4v1H172z M229 0h3v1H229z"/>
-        </svg>
-        <div class="exp-table"><table aria-label="SONIC 在不同并发负载下的计算耗时">
-          <thead><tr><th>GPU 负载</th><th>P50 · ms</th><th>P99 · ms</th><th>超时率</th><th>最长连续</th></tr></thead>
-          <tbody>
-            <tr><td>空载</td><td>16.80</td><td>17.39</td><td>0%</td><td>0 次</td></tr>
-            <tr><td>π₀.₅</td><td>17.53</td><td>20.48</td><td>7.03%</td><td>4 次</td></tr>
-            <tr><td>Triad 带宽压力</td><td>22.95</td><td>24.07</td><td>100%</td><td>256 次</td></tr>
-          </tbody>
-        </table></div>
-        <p>ONNX Runtime CPU 单线程绑定核 11，每组循环使用 32 对观测，连续计算 256 次。统计单次计算耗时，未按 50 Hz 周期唤醒，不能据此推算实机丢帧率。</p>
-      </article>
-      <article class="card lg-surface">
-        <div class="chapter-eyebrow">双板控制 · Core i9-14900 + AGX Orin</div>
-        <h3>i9 上 97.48% 的超时在控制线程醒来时已发生</h3>
-        <p>Windows 普通优先级下，80,000 个周期有 1,948 次超时，其中 1,899 次醒来时已过截止时间。即使求解更快，也应先检查调度延迟。</p>
-        <div class="exp-bars" style="--limit:28.5714%;--series:var(--nx)" aria-label="从计划释放到完成的 P99，竖线为 1000 微秒">
-          <span>P 核 · AGX 空载</span><i style="--value:25.54%"></i><b>893.8 μs</b>
-          <span>P 核 · AGX 加压</span><i style="--value:32.35%"></i><b>1,132.3 μs</b>
-          <span>E 核 · AGX 空载</span><i style="--value:56.55%"></i><b>1,979.1 μs</b>
-          <span>E 核 · AGX 加压</span><i style="--value:91.56%"></i><b>3,204.5 μs</b>
-        </div>
-        <p>条形为从计划启动到计算完成的 P99，竖线为 1 ms。AGX 按 50 Hz 的 UDP 请求返回 4 KiB 合成动作块，加压使用 FP16 矩阵乘和 DMA，不运行 VLA。</p>
-      </article>
-      <article class="card lg-surface">
-        <div class="chapter-eyebrow">K3 · 64 × 64 单精度矩阵乘</div>
-        <h3>只关掉循环向量化，Eigen 耗时降至原来的 14%</h3>
-        <p>同一颗 K3 上，默认编译两次测得 828.95 和 828.87 μs。关闭循环向量化后为 116.37 μs，单独关闭基本块向量化（SLP）则几乎不变。</p>
-        <div class="exp-table"><table aria-label="K3 单线程矩阵乘，每次调用耗时">
-          <thead><tr><th>实现与编译选项</th><th>耗时 · μs</th></tr></thead>
-          <tbody>
-            <tr><td>Eigen · 默认</td><td>828.95</td></tr>
-            <tr><td>Eigen · 关闭 SLP</td><td>828.75</td></tr>
-            <tr><td>Eigen · 关闭循环向量化</td><td>116.37</td></tr>
-            <tr><td>Eigen · 关闭两类及库内向量化</td><td>114.56</td></tr>
-            <tr><td>OpenBLAS · 默认</td><td>25.59</td></tr>
-          </tbody>
-        </table></div>
-        <p>核 7，GCC 15.2、Eigen 3.4，重复使用相同输入，取 15 批平均耗时的中位数。这里只改变 Eigen 编译选项，不代表所有向量指令都慢，也不是主表的 37 × 37 双精度测试。</p>
-      </article>
-      <article class="card lg-surface">
-        <div class="chapter-eyebrow">K3 · 1 kHz 逆运动学与约束求解</div>
-        <h3>核 7 在 4 万拍内没有超时，核 0 有 16 次</h3>
-        <p>核 0 的 16 次超时都发生在唤醒前。两核的求解 P99 均不足 24 μs。零次超时只描述本次样本，不是硬实时保证。</p>
-        <div class="exp-table"><table aria-label="K3 从计划启动到完成的 P99 和超时次数">
-          <thead><tr><th>核心与 AGX 负载</th><th>周期 P99 · μs</th><th>超时次数</th></tr></thead>
-          <tbody>
-            <tr><td>核 0 · 空载</td><td>86.89</td><td>11</td></tr>
-            <tr><td>核 0 · 加压</td><td>87.29</td><td>5</td></tr>
-            <tr><td>核 7 · 空载</td><td>85.96</td><td>0</td></tr>
-            <tr><td>核 7 · 加压</td><td>85.30</td><td>0</td></tr>
-          </tbody>
-        </table></div>
-        <p>K3 运行 Linux，i9 运行 Windows。系统、计时器和编译器不同，不能据此给两种指令集排名。</p>
-      </article>
-    </div>
-    <details>
-      <summary>双板控制明细 · 16 万拍中，多少次在唤醒时就已超时？</summary>
-      <p>每组 2 轮，每轮 10,000 拍。按计划启动时间计算，完成时超过 1,000 μs 记为超时，包含追赶周期。P99 按排序后第 19,800 个样本计算，求解列仅计 IK 与二次规划（QP）更新。</p>
-      <div class="exp-table"><table aria-label="i9 与 K3 八组控制周期明细，每组两万拍">
-        <thead><tr><th>控制端</th><th>AGX</th><th>求解 P99 · μs</th><th>周期 P99 · μs</th><th>超时次数</th><th>其中唤醒时已超时</th></tr></thead>
-        <tbody>
-          <tr><td>i9 · P 核 12</td><td>空载</td><td>12.3</td><td>893.8</td><td>165</td><td>161</td></tr>
-          <tr><td>i9 · P 核 12</td><td>加压</td><td>10.8</td><td>1,132.3</td><td>235</td><td>224</td></tr>
-          <tr><td>i9 · E 核 28</td><td>空载</td><td>16.6</td><td>1,979.1</td><td>760</td><td>744</td></tr>
-          <tr><td>i9 · E 核 28</td><td>加压</td><td>16.9</td><td>3,204.5</td><td>788</td><td>770</td></tr>
-          <tr><td>K3 · 核 0</td><td>空载</td><td>23.332</td><td>86.892</td><td>11</td><td>11</td></tr>
-          <tr><td>K3 · 核 0</td><td>加压</td><td>23.248</td><td>87.291</td><td>5</td><td>5</td></tr>
-          <tr><td>K3 · 核 7</td><td>空载</td><td>22.957</td><td>85.964</td><td>0</td><td>0</td></tr>
-          <tr><td>K3 · 核 7</td><td>加压</td><td>22.457</td><td>85.302</td><td>0</td><td>0</td></tr>
-        </tbody>
-      </table></div>
-      <p>仅纳入修正姿态误差符号后的记录。在初始误差为 0.01 rad 的单步验证中，原版更新后误差增至 0.01866 rad，修正后降至 0.00110 rad。</p>
-    </details>
-    <details>
-      <summary>求解器纠错 · 收紧关节增量限制后，原版有 25 次未通过最优性检查</summary>
-      <p>在 K3 核 0 上固定同一轮 10,000 个问题的二次项和梯度，分别改变关节增量上限。原版在所有变量都达到边界时漏查了乘子，修正版仍检查乘子。下表统计投影梯度无穷范数超过 10⁻⁸ 的次数。</p>
-      <div class="exp-table"><table aria-label="相同问题离线回放的最优性检查与求解耗时">
-        <thead><tr><th>对称限幅 · rad</th><th>原版未通过</th><th>修正版未通过</th><th>原版求解 P99 · μs</th><th>修正版求解 P99 · μs</th></tr></thead>
-        <tbody>
-          <tr><td>±0.08</td><td>0</td><td>0</td><td>10.416</td><td>10.333</td></tr>
-          <tr><td>±0.005</td><td>1</td><td>0</td><td>10.416</td><td>10.333</td></tr>
-          <tr><td>±0.001</td><td>3</td><td>0</td><td>10.416</td><td>10.416</td></tr>
-          <tr><td>±0.0001</td><td>21</td><td>0</td><td>16.291</td><td>16.166</td></tr>
-        </tbody>
-      </table></div>
-      <p>这是离线回放，不是重新运行的闭环。这里的 25 次是跨限幅设置累计的数值检查失败，不是控制超时，也不代表 25 个不同的控制周期。</p>
-    </details>
-    <details>
-      <summary>通信实测 · 4 KiB 数据从 K3 发往 AGX 并收到确认，中位耗时 0.752 ms</summary>
-      <p>空载下比较两条路径：K3 通过 TCP 发给 AGX 并等待 64 字节确认；AGX 本机通过共享内存和 eventfd 通知另一核。两者均非单向网络延迟，也不同于控制实验中的 UDP 请求。表中单位均为毫秒。</p>
-      <div class="exp-table"><table aria-label="空载 TCP 发送并确认与片内共享内存，毫秒">
-        <thead><tr><th>负载</th><th>每路径样本</th><th>TCP P50</th><th>TCP P99</th><th>共享内存 P50</th><th>共享内存 P99</th></tr></thead>
-        <tbody>
-          <tr><td>64 B</td><td>1,980</td><td>0.7392</td><td>0.7663</td><td>0.0047</td><td>0.0053</td></tr>
-          <tr><td>512 B</td><td>1,980</td><td>0.7402</td><td>0.7663</td><td>0.0047</td><td>0.0052</td></tr>
-          <tr><td>4 KiB</td><td>1,980</td><td>0.7524</td><td>0.7711</td><td>0.0052</td><td>0.0055</td></tr>
-          <tr><td>64 KiB</td><td>1,980</td><td>1.1133</td><td>1.3132</td><td>0.0128</td><td>0.0135</td></tr>
-          <tr><td>512 KiB</td><td>290</td><td>4.9967</td><td>5.1851</td><td>0.0670</td><td>0.0747</td></tr>
-          <tr><td>2 MiB</td><td>290</td><td>18.3784</td><td>18.5787</td><td>0.2355</td><td>0.2532</td></tr>
-          <tr><td>8 MiB</td><td>290</td><td>71.8721</td><td>72.2829</td><td>1.3831</td><td>1.4130</td></tr>
-        </tbody>
-      </table></div>
-    </details>
-    <details>
-      <summary>G1 固定延迟仿真 · 动作块用完前能接上下一块，跟踪误差仍可能超标</summary>
-      <p>MuJoCo 以 500 Hz 推进物理、50 Hz 更新动作。按旧版 AGX π₀.₅ 配置固定等待 975.2 ms，再加 0.752457 ms 链路延迟。目标由参考轨迹生成，没有运行真实 VLA。每档 3 个种子，每次 2.5 秒。</p>
-      <div class="exp-table"><table aria-label="固定延迟仿真，末动作保持时间和跟踪误差为三个种子的均值">
-        <thead><tr><th>每块步数</th><th>耗尽后保持末动作的时间占比</th><th>跟踪 RMSE · rad</th><th>超标次数</th></tr></thead>
-        <tbody>
-          <tr><td>5</td><td>88.08%</td><td>0.0728</td><td>0 / 3</td></tr>
-          <tr><td>10</td><td>76.08%</td><td>0.0958</td><td>0 / 3</td></tr>
-          <tr><td>25</td><td>40.08%</td><td>0.1097</td><td>3 / 3</td></tr>
-          <tr><td>50</td><td>0%</td><td>0.1057</td><td>3 / 3</td></tr>
-        </tbody>
-      </table></div>
-      <p>时间占比和关节跟踪误差取三次均值，单次 RMSE 大于 0.10 rad 记为超标。12 次仿真均未跌倒。这个结果只适用于该固定延迟和轨迹，不是新计时下的实机成功率。</p>
-    </details>
+  <section id="sec-library" class="ov" aria-labelledby="library-heading">
+    <div class="ov-kicker">05 <span>/</span> 回到四个平台</div>
+    <h2 id="library-heading">把控制周期和任务质量一起列进选型条件</h2>
+    <p class="story-lead">先排除放不下模型或缺少后端的平台，再用同一数据集核对精度、能耗和高负载下的响应。下面按这个顺序列出测试条件与各项实测。</p>
+    <nav class="study-links" aria-label="平台选型与实验依据">
+      <a href="#sec-panorama">平台规格</a><a href="#sec-official">任务精度</a><a href="#sec-latency">延迟与能耗</a><a href="#sec-systems">实时性</a><a href="#sec-experiments">干扰与调优</a><a href="#sec-conclusions">部署建议</a>
+    </nav>
   </section>
 
   <!-- ==================== SECTION 00 · LAYERED GLASS PANORAMA ==================== -->
-  <section class="pano-section" id="sec-panorama" data-script="assets/supermimic_sonic/panorama.js?v=13" style="scroll-margin-top:92px;">
+  <section class="pano-section" id="sec-panorama">
     <div class="card lg-surface pano-shell">
-      <div class="card-head">
+      <div class="card-head" id="platform-overview">
         <div class="card-title-wrap">
-          <div class="card-kicker">00 · 评测矩阵与指标定义</div>
-          <div class="card-title" style="font-size:18.5px;">四平台评测设备、12 项算法栈与 6 类采集指标</div>
-          <div class="sub">汇总 4 台异构计算平台（A100+EPYC、Jetson AGX Orin 64GB、Jetson Orin NX 16GB、SpacemiT K3）的实测带宽、覆盖进度、4×3 算法运行边界及 6 类物理遥测定义。</div>
+          <div class="card-kicker">选型依据 A · 平台与负载</div>
+          <div class="card-title" style="font-size:18.5px;">先看容量和后端，哪些平台具备运行条件？</div>
+          <div class="sub">A100 服务器与 AGX Orin 各覆盖 12 项算法。Orin NX 在 LingBot 上出现分配或断言失败。K3 有 8 项计时，其中 4 项的 P50 在各自预算内。</div>
         </div>
       </div>
 
@@ -1557,7 +1442,7 @@
           <div class="pano-dev-foot">
             <div class="seg12-bar" data-budget-chip="a100"></div>
             <div class="pano-cov-meta">
-              <span style="color:var(--ok);font-weight:680;">12/12 实测通过</span>
+              <span style="color:var(--ok);font-weight:680;">12 项有计时</span>
               <span>36 条 v2 遥测</span>
             </div>
           </div>
@@ -1603,8 +1488,8 @@
           <div class="pano-dev-foot">
             <div class="seg12-bar" data-budget-chip="nx"></div>
             <div class="pano-cov-meta">
-              <span style="color:var(--nx);font-weight:680;">11 项通过 (22 ok)</span>
-              <span style="color:var(--err);font-weight:680;">L2-2 16GB Mem/Alloc Limit</span>
+              <span style="color:var(--nx);font-weight:680;">11 项有计时</span>
+              <span style="color:var(--err);font-weight:680;">LingBot 受限</span>
             </div>
           </div>
         </div>
@@ -1626,7 +1511,7 @@
           <div class="pano-dev-foot">
             <div class="seg12-bar" data-budget-chip="k3"></div>
             <div class="pano-cov-meta">
-              <span style="color:var(--ok);font-weight:680;">4 实时</span>
+              <span style="color:var(--ok);font-weight:680;">4 项 P50 达标</span>
               <span style="color:var(--warn);font-weight:680;">4 超期</span>
               <span style="color:var(--err);font-weight:680;">4 受限</span>
             </div>
@@ -1639,7 +1524,7 @@
         <div class="pano-svg-head">
           <div>
             <div class="pano-svg-title">图 0 · 四平台 × 12 项算法运行状态分布</div>
-            <div class="pano-svg-hint">悬停可对照同一算法在四个平台的表现，点击可查看对应台账。</div>
+            <div class="pano-svg-hint">悬停可对照同一算法，点击可查阅四平台台账或相关录像。</div>
           </div>
           <div class="pano-legend-row">
             <span class="pano-leg-dot"><i style="background:var(--ok)"></i>P50 不超过预算</span>
@@ -1782,8 +1667,8 @@
   <section class="chapter" id="sec-official">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">01 / 数据集精度复现</div>
-        <h2 class="chapter-title">公开数据集精度复现与跨芯片误差归因</h2>
+        <div class="chapter-eyebrow">选型依据 B · 任务精度</div>
+        <h2 class="chapter-title">换一个后端，输出还一样吗？</h2>
       </div>
       <div class="chapter-desc">按各任务原始量纲分为四组：百分率指标（图 1）、ETH3D 27 对双目视差误差（图 2）、HiRoom 30 景相机位姿曲线（图 3），以及全身动捕漂移分离与安全约束验证（图 4）。</div>
     </div>
@@ -1867,13 +1752,13 @@
   <!-- ===================================================================== -->
   <!-- CHAPTER 2: LATENCY SPECTRUM, ENERGY & PARETO (FIG. 05 - FIG. 07)      -->
   <!-- ===================================================================== -->
-  <section class="chapter" id="sec-latency" data-script="assets/supermimic_sonic/energy_thermal_suite.js?v=13">
+  <section class="chapter" id="sec-latency">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">02 / 延迟分布与板级能耗</div>
-        <h2 class="chapter-title">四平台跨芯片延迟分布、NVML / INA3221 板级能耗与频率-精度分布</h2>
+        <div class="chapter-eyebrow">选型依据 C · 延迟与能耗</div>
+        <h2 class="chapter-title">完成同一个任务，需要多少时间和能量？</h2>
       </div>
-      <div class="chapter-desc">12 项算法耗时横跨 7 个数量级：Orin NX 16GB 在 25W 功耗预算内把 L1/L2 延迟较 K3 缩短 19.5–283 倍，并在 π₀.₅（58.2 vs 84.0 J）与 SONIC（0.100 vs 0.137 J）上实现比 A100 更低的单次焦耳能耗。</div>
+      <div class="chapter-desc">先确认输入、精度和成功率可比，再读时间和能耗。A100 的 NVML 读数覆盖 GPU，Jetson 读数覆盖板上供电域。相同的焦耳数指向不同的测量范围，部分窗口还包含仿真。</div>
     </div>
 
     <!-- FIG 05 -->
@@ -1979,8 +1864,8 @@
   <section class="chapter" id="sec-systems">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">03 / 实时死线、内存容量与变量消融</div>
-        <h2 class="chapter-title">控制环周期占用、统一内存上限与微架构消融实验</h2>
+        <div class="chapter-eyebrow">选型依据 D · 实时性与内存</div>
+        <h2 class="chapter-title">留给调度和其他任务的时间还有多少？</h2>
       </div>
       <div class="chapter-desc">展示 K3 各控制环的 P50/P99 周期占用率（含 OpenLoong <code>wbc_1khz_tick = 2.276 ms</code> 与 EPYC 4T 线程抢占抖动），比较 A100、Orin NX 与 K3 的实测内存峰值，并在图 10 列出 2×2 编译消融与双簇 STREAM 带宽数据。</div>
     </div>
@@ -2085,41 +1970,215 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CHAPTER 4: BRIEF CONCLUSIONS FIRST -> DETAILED MECHANISMS SECOND      -->
+  <!-- SUPPLEMENTARY MEASUREMENTS AND DEPLOYMENT RESULTS                    -->
   <!-- ===================================================================== -->
+  <section class="chapter" id="sec-experiments" aria-labelledby="exp-title">
+    <div class="chapter-head">
+      <div>
+        <div class="chapter-eyebrow">选型依据 E · 干扰与调优 / 2026.12.17</div>
+        <h2 class="chapter-title" id="exp-title">超时发生在计算中，还是线程醒来之前？</h2>
+        <p>从 AGX 的视觉并发再往前一步，分别检查后台负载、线程唤醒和绑核。这里的 i9 只参与双板实验。各项计时独立，不能相加为整机延迟。</p>
+      </div>
+      <a class="hero-btn ghost" href="assets/experiments-20261217.json" download>下载专项数据与来源哈希 · JSON ↓</a>
+    </div>
+    <div class="two-col">
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">L4 · AGX Orin / SONIC 单线程回放</div>
+        <h3>与 π₀.₅ 并发时，18 次超时集中在 5 段</h3>
+        <p>GPU 空载时，256 次计算全部在 20 ms 内完成。并发时，P50 仍在预算内，P99 已超过预算。下图每格代表一次计算，橙色表示超时。</p>
+        <svg class="exp-raster" viewBox="0 0 256 1" preserveAspectRatio="none" role="img" aria-label="按时间排列的 256 次计算，连续超时分别为 4、3、4、4、3 次">
+          <path d="M3 0h4v1H3z M60 0h3v1H60z M116 0h4v1H116z M172 0h4v1H172z M229 0h3v1H229z"/>
+        </svg>
+        <div class="exp-table"><table aria-label="SONIC 在不同并发负载下的计算耗时">
+          <thead><tr><th>GPU 负载</th><th>P50 · ms</th><th>P99 · ms</th><th>超时率</th><th>最长连续</th></tr></thead>
+          <tbody>
+            <tr><td>空载</td><td>16.80</td><td>17.39</td><td>0%</td><td>0 次</td></tr>
+            <tr><td>π₀.₅</td><td>17.53</td><td>20.48</td><td>7.03%</td><td>4 次</td></tr>
+            <tr><td>Triad 带宽压力</td><td>22.95</td><td>24.07</td><td>100%</td><td>256 次</td></tr>
+          </tbody>
+        </table></div>
+        <p>ONNX Runtime CPU 单线程绑定核 11，每组循环使用 32 对观测，连续计算 256 次。统计单次计算耗时，未按 50 Hz 周期唤醒，不能据此推算实机丢帧率。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">双板控制 · Core i9-14900 + AGX Orin</div>
+        <h3>i9 上 97.48% 的超时在控制线程醒来时已发生</h3>
+        <p>Windows 普通优先级下，80,000 个周期有 1,948 次超时，其中 1,899 次醒来时已过截止时间。即使求解更快，也应先检查调度延迟。</p>
+        <div class="exp-bars" style="--limit:28.5714%;--series:var(--nx)" aria-label="从计划释放到完成的 P99，竖线为 1000 微秒">
+          <span>P 核 · AGX 空载</span><i style="--value:25.54%"></i><b>893.8 μs</b>
+          <span>P 核 · AGX 加压</span><i style="--value:32.35%"></i><b>1,132.3 μs</b>
+          <span>E 核 · AGX 空载</span><i style="--value:56.55%"></i><b>1,979.1 μs</b>
+          <span>E 核 · AGX 加压</span><i style="--value:91.56%"></i><b>3,204.5 μs</b>
+        </div>
+        <p>条形为从计划启动到计算完成的 P99，竖线为 1 ms。AGX 按 50 Hz 的 UDP 请求返回 4 KiB 合成动作块，加压使用 FP16 矩阵乘和 DMA，不运行 VLA。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">K3 · 64 × 64 单精度矩阵乘</div>
+        <h3>只关掉循环向量化，Eigen 耗时降至原来的 14%</h3>
+        <p>同一颗 K3 上，默认编译两次测得 828.95 和 828.87 μs。关闭循环向量化后为 116.37 μs，单独关闭基本块向量化（SLP）则几乎不变。</p>
+        <div class="exp-table"><table aria-label="K3 单线程矩阵乘，每次调用耗时">
+          <thead><tr><th>实现与编译选项</th><th>耗时 · μs</th></tr></thead>
+          <tbody>
+            <tr><td>Eigen · 默认</td><td>828.95</td></tr>
+            <tr><td>Eigen · 关闭 SLP</td><td>828.75</td></tr>
+            <tr><td>Eigen · 关闭循环向量化</td><td>116.37</td></tr>
+            <tr><td>Eigen · 关闭两类及库内向量化</td><td>114.56</td></tr>
+            <tr><td>OpenBLAS · 默认</td><td>25.59</td></tr>
+          </tbody>
+        </table></div>
+        <p>核 7，GCC 15.2、Eigen 3.4，重复使用相同输入，取 15 批平均耗时的中位数。这里只改变 Eigen 编译选项，不代表所有向量指令都慢，也不是主表的 37 × 37 双精度测试。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">K3 · 1 kHz 逆运动学与约束求解</div>
+        <h3>核 7 在 4 万拍内没有超时，核 0 有 16 次</h3>
+        <p>核 0 的 16 次超时都发生在唤醒前。两核的求解 P99 均不足 24 μs。零次超时只描述本次样本，不是硬实时保证。</p>
+        <div class="exp-table"><table aria-label="K3 从计划启动到完成的 P99 和超时次数">
+          <thead><tr><th>核心与 AGX 负载</th><th>周期 P99 · μs</th><th>超时次数</th></tr></thead>
+          <tbody>
+            <tr><td>核 0 · 空载</td><td>86.89</td><td>11</td></tr>
+            <tr><td>核 0 · 加压</td><td>87.29</td><td>5</td></tr>
+            <tr><td>核 7 · 空载</td><td>85.96</td><td>0</td></tr>
+            <tr><td>核 7 · 加压</td><td>85.30</td><td>0</td></tr>
+          </tbody>
+        </table></div>
+        <p>K3 运行 Linux，i9 运行 Windows。系统、计时器和编译器不同，不能据此给两种指令集排名。</p>
+      </article>
+    </div>
+    <details>
+      <summary>双板控制明细 · 16 万拍中，多少次在唤醒时就已超时？</summary>
+      <p>每组 2 轮，每轮 10,000 拍。按计划启动时间计算，完成时超过 1,000 μs 记为超时，包含追赶周期。P99 按排序后第 19,800 个样本计算，求解列仅计 IK 与二次规划（QP）更新。</p>
+      <div class="exp-table"><table aria-label="i9 与 K3 八组控制周期明细，每组两万拍">
+        <thead><tr><th>控制端</th><th>AGX</th><th>求解 P99 · μs</th><th>周期 P99 · μs</th><th>超时次数</th><th>其中唤醒时已超时</th></tr></thead>
+        <tbody>
+          <tr><td>i9 · P 核 12</td><td>空载</td><td>12.3</td><td>893.8</td><td>165</td><td>161</td></tr>
+          <tr><td>i9 · P 核 12</td><td>加压</td><td>10.8</td><td>1,132.3</td><td>235</td><td>224</td></tr>
+          <tr><td>i9 · E 核 28</td><td>空载</td><td>16.6</td><td>1,979.1</td><td>760</td><td>744</td></tr>
+          <tr><td>i9 · E 核 28</td><td>加压</td><td>16.9</td><td>3,204.5</td><td>788</td><td>770</td></tr>
+          <tr><td>K3 · 核 0</td><td>空载</td><td>23.332</td><td>86.892</td><td>11</td><td>11</td></tr>
+          <tr><td>K3 · 核 0</td><td>加压</td><td>23.248</td><td>87.291</td><td>5</td><td>5</td></tr>
+          <tr><td>K3 · 核 7</td><td>空载</td><td>22.957</td><td>85.964</td><td>0</td><td>0</td></tr>
+          <tr><td>K3 · 核 7</td><td>加压</td><td>22.457</td><td>85.302</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      <p>仅纳入修正姿态误差符号后的记录。在初始误差为 0.01 rad 的单步验证中，原版更新后误差增至 0.01866 rad，修正后降至 0.00110 rad。</p>
+    </details>
+    <details>
+      <summary>求解器纠错 · 收紧关节增量限制后，原版有 25 次未通过最优性检查</summary>
+      <p>在 K3 核 0 上固定同一轮 10,000 个问题的二次项和梯度，分别改变关节增量上限。原版在所有变量都达到边界时漏查了乘子，修正版仍检查乘子。下表统计投影梯度无穷范数超过 10⁻⁸ 的次数。</p>
+      <div class="exp-table"><table aria-label="相同问题离线回放的最优性检查与求解耗时">
+        <thead><tr><th>对称限幅 · rad</th><th>原版未通过</th><th>修正版未通过</th><th>原版求解 P99 · μs</th><th>修正版求解 P99 · μs</th></tr></thead>
+        <tbody>
+          <tr><td>±0.08</td><td>0</td><td>0</td><td>10.416</td><td>10.333</td></tr>
+          <tr><td>±0.005</td><td>1</td><td>0</td><td>10.416</td><td>10.333</td></tr>
+          <tr><td>±0.001</td><td>3</td><td>0</td><td>10.416</td><td>10.416</td></tr>
+          <tr><td>±0.0001</td><td>21</td><td>0</td><td>16.291</td><td>16.166</td></tr>
+        </tbody>
+      </table></div>
+      <p>这是离线回放，不是重新运行的闭环。这里的 25 次是跨限幅设置累计的数值检查失败，不是控制超时，也不代表 25 个不同的控制周期。</p>
+    </details>
+    <details>
+      <summary>通信实测 · 4 KiB 数据从 K3 发往 AGX 并收到确认，中位耗时 0.752 ms</summary>
+      <p>空载下比较两条路径：K3 通过 TCP 发给 AGX 并等待 64 字节确认；AGX 本机通过共享内存和 eventfd 通知另一核。两者均非单向网络延迟，也不同于控制实验中的 UDP 请求。表中单位均为毫秒。</p>
+      <div class="exp-table"><table aria-label="空载 TCP 发送并确认与片内共享内存，毫秒">
+        <thead><tr><th>负载</th><th>每路径样本</th><th>TCP P50</th><th>TCP P99</th><th>共享内存 P50</th><th>共享内存 P99</th></tr></thead>
+        <tbody>
+          <tr><td>64 B</td><td>1,980</td><td>0.7392</td><td>0.7663</td><td>0.0047</td><td>0.0053</td></tr>
+          <tr><td>512 B</td><td>1,980</td><td>0.7402</td><td>0.7663</td><td>0.0047</td><td>0.0052</td></tr>
+          <tr><td>4 KiB</td><td>1,980</td><td>0.7524</td><td>0.7711</td><td>0.0052</td><td>0.0055</td></tr>
+          <tr><td>64 KiB</td><td>1,980</td><td>1.1133</td><td>1.3132</td><td>0.0128</td><td>0.0135</td></tr>
+          <tr><td>512 KiB</td><td>290</td><td>4.9967</td><td>5.1851</td><td>0.0670</td><td>0.0747</td></tr>
+          <tr><td>2 MiB</td><td>290</td><td>18.3784</td><td>18.5787</td><td>0.2355</td><td>0.2532</td></tr>
+          <tr><td>8 MiB</td><td>290</td><td>71.8721</td><td>72.2829</td><td>1.3831</td><td>1.4130</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <details>
+      <summary>G1 固定延迟仿真 · 动作块用完前能接上下一块，跟踪误差仍可能超标</summary>
+      <p>MuJoCo 以 500 Hz 推进物理、50 Hz 更新动作。按旧版 AGX π₀.₅ 配置固定等待 975.2 ms，再加 0.752457 ms 链路延迟。目标由参考轨迹生成，没有运行真实 VLA。每档 3 个种子，每次 2.5 秒。</p>
+      <div class="exp-table"><table aria-label="固定延迟仿真，末动作保持时间和跟踪误差为三个种子的均值">
+        <thead><tr><th>每块步数</th><th>耗尽后保持末动作的时间占比</th><th>跟踪 RMSE · rad</th><th>超标次数</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>88.08%</td><td>0.0728</td><td>0 / 3</td></tr>
+          <tr><td>10</td><td>76.08%</td><td>0.0958</td><td>0 / 3</td></tr>
+          <tr><td>25</td><td>40.08%</td><td>0.1097</td><td>3 / 3</td></tr>
+          <tr><td>50</td><td>0%</td><td>0.1057</td><td>3 / 3</td></tr>
+        </tbody>
+      </table></div>
+      <p>时间占比和关节跟踪误差取三次均值，单次 RMSE 大于 0.10 rad 记为超标。12 次仿真均未跌倒。这个结果只适用于该固定延迟和轨迹，不是新计时下的实机成功率。</p>
+    </details>
+    <details>
+      <summary>复核第 02 节的视觉和动作生成实验 · 输入尺寸、输出差异与完整计时表</summary>
+      <div class="two-col">
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">L1 · Fast-FoundationStereo / FP16</div>
+        <h3>A100 上 GWC 加速 30.13 倍，完整前向加速 1.27 倍</h3>
+        <p>换用 Triton 后，构建分组相关代价体（GWC）只需 0.40 ms。完整前向仍需 37.96 ms，继续优化这一项的收益有限。</p>
+        <div class="exp-bars" style="--limit:100%" aria-label="Triton 耗时占各自 PyTorch 耗时的比例">
+          <span>GWC 耗时占比</span><i style="--value:3.32%"></i><b>3.32%</b>
+          <span>完整前向耗时占比</span><i style="--value:78.82%"></i><b>78.82%</b>
+        </div>
+        <div class="exp-table"><table aria-label="立体视觉延迟中位数，毫秒">
+          <thead><tr><th>平台与实现</th><th>GWC P50 · ms</th><th>前向 P50 · ms</th></tr></thead>
+          <tbody>
+            <tr><td>A100 · PyTorch</td><td>12.10</td><td>48.17</td></tr>
+            <tr><td>A100 · Triton</td><td>0.40</td><td>37.96</td></tr>
+            <tr><td>AGX Orin · PyTorch</td><td>162.76</td><td>722.89</td></tr>
+          </tbody>
+        </table></div>
+        <p>条形以 A100 PyTorch 的对应耗时为 100%。输入 256 × 480，迭代 8 次，每组预热 5 次、计时 10 次。倍数按未舍入的中位数计算。A100 两种实现的视差输出平均绝对差约 0.001 像素；AGX 环境未安装 Triton。</p>
+      </article>
+      <article class="card lg-surface">
+        <div class="chapter-eyebrow">L2 · AGX Orin 64GB / BF16</div>
+        <h3>两款 VLA 耗时最长的阶段都是动作去噪</h3>
+        <p>假设每块 50 步、执行频率 50 Hz，一块可用 1 秒。π₀.₅ 的 10 次完整推理全部超过这条线，最短也要 1,020.40 ms。</p>
+        <div class="exp-bars" style="--limit:40%;--series:var(--agx)" aria-label="完整推理 P50，竖线为 1000 毫秒">
+          <span>π₀.₅</span><i style="--value:40.85%"></i><b>1,021.21 ms</b>
+          <span>LingBot</span><i style="--value:92.15%"></i><b>2,303.67 ms</b>
+        </div>
+        <div class="exp-table"><table aria-label="动作生成分阶段计时">
+          <thead><tr><th>P50 · ms</th><th>视觉编码</th><th>预填充</th><th>10 步去噪</th></tr></thead>
+          <tbody>
+            <tr><td>π₀.₅</td><td>73.88</td><td>341.20</td><td>597.24</td></tr>
+            <tr><td>LingBot</td><td>64.38</td><td>202.13</td><td>2,019.23</td></tr>
+          </tbody>
+        </table></div>
+        <p>每个模型用 CUDA 事件计时 10 次，阶段中位数之和不等于完整耗时。旧仿真采用 π₀.₅ 的 975.2 ms 延迟。新测量下能否连续执行，还要验证预取、排队和缓冲。</p>
+      </article>
+      </div>
+    </details>
+  </section>
+
   <section class="chapter" id="sec-conclusions">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">04 / 选型建议与微架构归因</div>
-        <h2 class="chapter-title">工程选型结论与底层根因分析</h2>
+        <div class="chapter-eyebrow">选型依据 F · 部署建议</div>
+        <h2 class="chapter-title">四个平台分别适合承担哪些任务？</h2>
       </div>
-      <div class="chapter-desc">上半部分汇总硬件分工与关键编译/部署参数；下半部分结合 <code>perf</code> IPC 计数器、NVML 能耗读数与受控对照实验拆解六项具体现象。</div>
+      <div class="chapter-desc">下列建议限于已测的模型、软件和负载。按平台查完部署条件后，可以继续核对具体的编译、带宽与精度实验。</div>
     </div>
 
     <div class="card lg-surface">
       <div class="card-kicker" style="margin-bottom:8px;">硬件分工与部署要点</div>
-      <p class="brief-headline">
-        按实测内存带宽与延迟抖动划分：Orin NX 16GB 跑通 VGGT-1B 和 π₀.₅，LingBot FP32 容量预检未通过（不足 24 GiB），BF16 触发 CUDA 分配器断言。千赫兹逆解与中量级全身控制可常驻缓存或借助 IME 矩阵单元，适合由 SpacemiT K3 独立绑核承担。
-      </p>
-
-      <!-- TIER 1: BRIEF & HUMAN -->
+      <p class="brief-headline">同一块板可以跑通一种控制器，也可能在另一种控制器上每拍都超时。选型时，把算法、执行后端和周期写在一起。</p>
       <div class="brief-grid">
         <div class="brief-col">
-          <div class="brief-idx" style="color:var(--ok)">01 · 端侧实时运控边界</div>
-          <h3>K3 跑官方 Unitree G1 闭环达 2,312 Hz（P50 0.409 ms）</h3>
-          <p><code>Pink daqp</code>（<code>0.590 ms</code>，<code>66.92%</code> 零失败）与 <code>PolicyIK</code>（<code>0.637 ms</code>，跨芯差 <code>0.02 mm</code>）单核均超过 1.4 kHz；L4-2 官方 <code>Unitree G1</code>（<code>motion.pt</code> 12-DoF）单核闭环拍 <code>0.409 ms</code>（<code>2,312 Hz</code>，60 s 行走 <code>25.2596 m</code> 与 A100 四位小数一致；Orin NX <code>0.2910 ms</code>、AGX <code>0.5545 ms</code> 同为 60.0 s 标准化闭环（2,950 计时拍），均 100% 存活零摔倒），而 <code>SONIC (49.7M)</code> 受限于权重访存带宽，4T 闭环为 <code>14.90 ms</code>（66.94 Hz）；<code>OpenLoong</code> 纯 QP <code>0.843 ms</code>、MPC <code>3.764 ms</code>，含动力学更新的完整拍为 <code>2.276 ms</code>（<code>416 Hz</code>）。</p>
+          <div class="brief-idx" style="color:var(--a100)">A100 / EPYC</div>
+          <h3>为视觉和大模型建立基线</h3>
+          <p>A100 上 LingBot 每块动作的 GPU 能耗从 FP32 的 144.00 J 降至 BF16 的 52.73 J。逆解使用 EPYC，单测 WBC 很快，串行加入 MPC 后仍有 21.03% 的周期超过 1 ms。</p>
         </div>
-
         <div class="brief-col">
-          <div class="brief-idx" style="color:var(--err)">02 · 80.1× 带宽差距</div>
-          <h3>L1/L2 在 K3 上慢 407–5,978 倍，离线数值一致</h3>
-          <p>A100 实测 HBM 带宽（<code>1,699.4 GB/s</code>）是 K3 双簇 8T LPDDR5（<code>21.23 GB/s</code>）的 <code>80.1</code> 倍。K3 运行对称填边 <code>FFS</code>（<code>37.94 s</code>，EPE <code>0.1926</code> vs <code>0.1927 px</code>）、<code>DA3</code>（<code>819.8 s/景</code>，<code>83.28%</code>）与 100-token <code>EASG</code>（<code>1,027.5 s</code>）输出精度未退化，但延迟无法满足在线闭环；A100 NVML 单次推理能耗介于 <code>0.137 J</code>（SONIC）与 <code>341.8 J</code>（VGGT）之间。</p>
+          <div class="brief-idx" style="color:var(--agx)">AGX ORIN · 64 GB</div>
+          <h3>在同一块板上复测并发</h3>
+          <p>12 项都有计时，LingBot BF16 峰值显存约 14.6 GiB。把视觉和控制放在一起前，先在目标负载下复测逐拍响应，再验收轨迹。<a href="#op-concurrent">看并发回放 ↑</a></p>
         </div>
-
         <div class="brief-col">
-          <div class="brief-idx" style="color:var(--a100)">03 · 四项实操配置</div>
-          <h3>A100 BF16 节能、n=5 重规划、关 rv64gcv、单核隔离</h3>
-          <p>L2-2 LingBot-VLA 2.0 (6.38B) 实测 A100 FP32 峰值显存 29.19 GiB（VmHWM 9.36 GiB，144.00 J/块），A100 BF16 峰值显存 14.59 GiB（VmHWM 11.91 GiB，52.73 J/块，省电 2.73×）；<code>π₀.₅</code> 设 <code>n=5</code> 滚动重规划后 <code>libero_10</code> 达 <code>20/20</code>；K3 编译 Eigen 动态小矩阵需用 <code>-DNDEBUG -march=rv64gc</code>（提速 <code>32.3×</code>）；实时控制环需单核绑核，避免 4T OpenMP 同步引起的 P99 尾抖动。</p>
+          <div class="brief-idx" style="color:var(--nx)">ORIN NX · 16 GB</div>
+          <h3>先核实内存余量</h3>
+          <p>VGGT 和 π₀.₅ 均能运行。LingBot 的 FP32 配置未通过容量预检，BF16 配置触发分配器断言。移植前需实测目标输入下的峰值与分配开销。</p>
+        </div>
+        <div class="brief-col">
+          <div class="brief-idx" style="color:var(--k3)">SPACEMIT K3 · RISC-V</div>
+          <h3>按完整周期筛选控制任务</h3>
+          <p>官方 G1 行走仿真的单拍计算 P50 为 0.409 ms，策略按 50 Hz 更新。换成 1 kHz OpenLoong 串行控制，本轮所有周期都超时。两项控制任务不能共用一个达标结论。</p>
         </div>
       </div>
 
@@ -2158,7 +2217,7 @@
             <span class="finding-cat">03 · 双 L2 簇 LPDDR5 带宽上限</span>
             <span class="finding-toggle" aria-hidden="true"></span>
           </div>
-          <h4>跨双 L2 簇绑核释放 21.23 GB/s 带宽峰值，80.1× 带宽比决定视觉与自回归吞吐</h4>
+          <h4>K3 跨簇实测带宽 21.23 GB/s，视觉与文本生成仍需长时间等待</h4>
           <p class="finding-lead">单簇 4 核受限于单个 L2 请求队列（15.48 GB/s），跨双簇分配 4 核即可提升 29.2% 至 20.00 GB/s。</p>
           <p class="finding-detail">K3 的 8 颗 X100 分为 <code>cpu 0–3</code> 与 <code>cpu 4–7</code> 两个 4 MiB L2 簇。C++ STREAM Triad 实测：1T 为 <code>10.46 GB/s</code>（IPC <code>1.63</code>），单簇 4T（<code>0–3</code>）为 <code>15.48 GB/s</code>，跨双簇 4T（<code>0,1,4,5</code>）升至 <code>20.00 GB/s</code>，双簇 8T 达 <code>21.23 GB/s</code>（对比 EPYC 16T <code>118.8 GB/s</code> 与 A100 HBM <code>1,699.4 GB/s</code>）。因此 <code>L1-1</code>（8T <code>37.94 s</code>，对称 <code>InputPadder</code> 修复后 EPE <code>0.1926</code> vs A100 <code>0.1927 px</code>）、<code>L1-3</code>（<code>819.8 s/景</code> vs A100 <code>137.14 ms</code>）与 <code>L2-1</code>（解码 100 token 至 EOS 耗时 <code>1,027.5 s</code> vs A100 <code>2.525 s</code> = <code>407×</code>）在 K3 上精度无损但受访存吞吐限制。</p>
         </div>
@@ -2202,8 +2261,8 @@
   <section class="chapter" id="sec-evidence">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">05 / 原始测试台账与权重校验</div>
-        <h2 class="chapter-title">12 项算法实测台账、数据集口径与权重 SHA-256</h2>
+        <div class="chapter-eyebrow">06 / 实验复核</div>
+        <h2 class="chapter-title">回到原始记录，核对每项算法的测试条件</h2>
       </div>
       <div class="glass-seg" id="ev-tabs">
         <button class="seg-btn active" data-ev="ev-table">12 项实测台账</button>
@@ -2232,7 +2291,7 @@
             <input class="search-input" id="search-box" type="search" placeholder="按 / 搜索算法、Orin NX、内存、W/J、IPC 或 SHA..." />
           </div>
         </div>
-        <div class="table-hint">点击任意行可展开四平台完整遥测数据（P50/P99/抖动、NVML 与 INA3221 板级功耗、Orin NX 实测明细、AGX 64GB 状态与 JSON 文件路径）。</div>
+        <div class="table-hint">点击任意行展开四平台遥测与原始文件路径。105 条记录包含 1 条 EASG 三轮汇总，独立计数时保留其 3 条来源，共 104 条原始记录。</div>
         <div class="swipe-hint">左右滑动可查看完整 9 列四平台总表</div>
         <div class="tbl-wrap">
           <table>
@@ -2352,13 +2411,13 @@
   <!-- ===================================================================== -->
   <!-- CHAPTER 6: UNITREE G1 WHOLE-BODY CONTROL, CMU EASTER EGG & SIM2REAL DR -->
   <!-- ===================================================================== -->
-  <section class="chapter" id="sec-g1-wbc" data-script="assets/supermimic_sonic/g1_wbc_data.js?v=13">
+  <section class="chapter" id="sec-g1-wbc">
     <div class="chapter-head">
       <div>
-        <div class="chapter-eyebrow">06 / 宇树 G1 闭环仿真与 K3 板端部署</div>
-        <h2 class="chapter-title">G1 闭环仿真录像与 K3 对比</h2>
+        <div class="chapter-eyebrow">07 / 延伸实验 · G1 仿真录像</div>
+        <h2 class="chapter-title">在仿真中看 G1 如何跟踪动作</h2>
       </div>
-      <div class="chapter-desc"><strong>归档社区复现侧研究（非 12 算法矩阵成员）：</strong>SuperMimic 为社区复现（无官方权重，单卡 A100 4h 自训），不属于 L4-2；L4-2 为官方 Unitree RL Gym G1，数据见<a href="#sec-overview">性能对比</a>。全部录像均由 MuJoCo 刚体接触求解器按 50Hz/200Hz 与 500Hz 双控制栈闭环直录（非视频生成模型，支持导出 H.264 <code>.mp4</code>），包含 101.7 cm 腾空翻转、旋风飞踢、《闪身步 Pro》、7机/14机编队群舞、CMU 动捕片段及 K3 vs A100 6 项同屏对比。</div>
+      <div class="chapter-desc">这里对照 SuperMimic 社区复现和 SONIC v1.1 的 MuJoCo 录像，另有 K3 与 A100 的同屏回放。SuperMimic 使用自训权重，与总表 L4-2 的官方 Unitree RL Gym G1 分开统计。这组录像也与第 04 节的并发实验分开采集。</div>
     </div>
 
     <!-- KPI Strip -->
@@ -2431,7 +2490,7 @@
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="none" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=13" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=13" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
             <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=13" type='video/mp4; codecs="avc1.4D401F"' />
             <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=13" type='video/webm; codecs="vp9"' />
           </video>
@@ -2670,8 +2729,8 @@
 </main>
 
 <footer class="footer">
-  <span>EmbodiedChipBench · 2026.12.18</span>
-  <a href="https://github.com/jnlin-re/embodied-chip-bench" target="_blank" rel="noopener">GitHub ↗</a>
+  <div><strong>EmbodiedChipBench</strong> · 汇总数据：<code>results_v2_master_summary.json</code> · Orin NX 遥测：<code>results_orin_nx/</code> · AGX 脚本：<code>bundle/scripts/run_agx.sh</code> · 仓库：<a href="https://github.com/jnlin-re/embodied-chip-bench" target="_blank" rel="noopener">jnlin-re/embodied-chip-bench</a></div>
+  <div class="mono">A100 80GB + EPYC 9554 · Jetson AGX Orin 64GB · Jetson Orin NX 16GB · SpacemiT K3 (RISC-V RVA23)</div>
 </footer>
 
 <script>
@@ -4118,7 +4177,6 @@ function hydrateAgxOverview() {
   const valSum = BENCH_DATA.validation_summary || {};
 
   const badgeEl = document.getElementById("agx-dev-badge");
-  const heroMetaEl = document.getElementById("hero-agx-meta");
   document.querySelectorAll("[data-budget-chip]").forEach(bar => {
     const chip = bar.dataset.budgetChip;
     bar.innerHTML = algos.map(a => {
@@ -4137,12 +4195,9 @@ function hydrateAgxOverview() {
       badgeEl.className = agxMeasured.length === algos.length ? "status-pill st-ok" : "status-pill st-agx";
       badgeEl.textContent = agxDone >= algos.length ? `已测 ${v2Cnt} 条 (${agxMeasured.length}/12)` : `实测中 ${agxDone}/12`;
     }
-    if (heroMetaEl) {
-      heroMetaEl.innerHTML = `<span class="agx-mark" style="background:var(--agx)"></span>AGX Orin 64GB：已同步 ${agxMeasured.length}/12 项 (${v2Cnt} 条记录)`;
-    }
     if (metaEl) {
       const pendCnt = algos.length - agxDone;
-      metaEl.innerHTML = `<span style="color:var(--agx);font-weight:680;">${agxMeasured.length} 项通过${agxErr.length ? ` · ${agxErr.length} 项受限` : ""}</span><span>${pendCnt > 0 ? `${pendCnt} 项待同步` : "64G 全量封板"}</span>`;
+      metaEl.innerHTML = `<span style="color:var(--agx);font-weight:680;">${agxMeasured.length} 项有计时${agxErr.length ? ` · ${agxErr.length} 项受限` : ""}</span><span>${pendCnt > 0 ? `${pendCnt} 项待同步` : "64G 全量封板"}</span>`;
     }
   }
   if (isNum(hwAgx.stream_triad_gbps)) {
@@ -5582,8 +5637,7 @@ document.getElementById("search-box").addEventListener("input", e => {
 const themeBtn = document.getElementById("btn-theme");
 function applyTheme(t) {
   document.documentElement.setAttribute("data-theme", t);
-  themeBtn.title = t === "light" ? "切换深色模式" : "切换浅色模式";
-  themeBtn.setAttribute("aria-label", themeBtn.title);
+  themeBtn.textContent = t === "light" ? "深色" : "浅色";
 }
 try {
   const savedTheme = localStorage.getItem("ecb_theme");
@@ -5652,10 +5706,6 @@ if (expandAllBtn) {
 }
 
 window.focusMasterAlgoRow = function (algoId) {
-  if (!document.getElementById("sec-evidence").classList.contains("is-current")) {
-    location.hash = "record-" + algoId;
-    return;
-  }
   const evTableTab = document.querySelector('#ev-tabs .seg-btn[data-ev="ev-table"]');
   if (evTableTab && !evTableTab.classList.contains("active")) evTableTab.click();
   if (activeFilter !== "all" || searchQuery !== "") {
@@ -5677,8 +5727,11 @@ window.focusMasterAlgoRow = function (algoId) {
 };
 
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
-    const target = document.querySelector(".is-current #pano-search, .is-current .ev-pane.active #search-box, .is-current #g1-video-search");
+  if (e.key === "/" && !["INPUT", "TEXTAREA"].includes((document.activeElement || {}).tagName)) {
+    const panoIn = document.getElementById("pano-search");
+    const mainIn = document.getElementById("search-box");
+    const mainRect = mainIn ? mainIn.getBoundingClientRect() : null;
+    const target = (mainRect && mainRect.top < window.innerHeight && mainRect.bottom > 0) ? mainIn : (panoIn || mainIn);
     if (target) {
       e.preventDefault();
       target.focus();
@@ -5688,7 +5741,11 @@ document.addEventListener("keydown", e => {
 
 renderMainTable();
 </script>
-<script src="assets/overview.js?v=20261218b"></script>
-<script src="assets/navigation.js?v=20261218b"></script>
+<script src="assets/overview.js?v=20261218c"></script>
+<script src="assets/navigation.js?v=20261218c"></script>
+<script src="assets/operators.js?v=20261218c"></script>
+<script src="assets/supermimic_sonic/panorama.js?v=14"></script>
+<script src="assets/supermimic_sonic/energy_thermal_suite.js?v=13"></script>
+<script src="assets/supermimic_sonic/g1_wbc_data.js?v=13"></script>
 </body>
 </html>

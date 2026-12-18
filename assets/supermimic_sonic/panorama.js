@@ -167,7 +167,7 @@
       cell.addEventListener("mouseenter", e => {
         setPeer(mid, true);
         tipTitle.textContent = `${a.id} ${a.shortName} · ${platNames[mode]}`;
-        tipBody.textContent = `测试集: ${a.dataset}\n${tipDetail()}\n点击展开第 05 节四平台原始遥测台账`;
+        tipBody.textContent = `测试集: ${a.dataset}\n${tipDetail()}\n点击展开第 06 节四平台原始遥测台账`;
         tipEl.classList.add("show");
         let x = e.clientX + 14, y = e.clientY + 14;
         if (x + 360 > window.innerWidth) x = e.clientX - 365;

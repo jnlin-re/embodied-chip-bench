@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const plots=document.getElementById("ov-plots"), loop=document.getElementById("sec-sonic");
+  const plots=document.getElementById("ov-plots"), loop=document.getElementById("ov-loop");
   const f=(v,n=2)=>v.toFixed(n);
   const pct=x=>f(x*100,1)+"%";
   const bar=(v,max,c)=>`<div class="ov-track ov-${c}"><i style="width:${v/max*100}%"></i></div>`;
@@ -47,7 +47,7 @@
       return [head[i],f(i<2?op.peak_us:op.median_us),pct(share)+bar(share,1,i%2?"agx":"a100")];
     });
     plots.innerHTML=
-      card("L1　双目感知 · A100","局部加速 "+f(a/b)+" 倍，整网加速 "+f(pt.total/tr.total)+" 倍",
+      card("L1　双目感知 · A100","匹配快了 "+f(a/b)+" 倍，整网快了 "+f(pt.total/tr.total)+" 倍",
         "Fast-FoundationStereo 换用 Triton 后，构建匹配代价体仅耗时 0.40 ms。继续优化这一处，能省下的时间已经很少。",
         bars([["GWC · 原始",a,"a100"],["GWC · 优化",b,"agx"],["整网 · 原始",pt.total,"a100"],["整网 · 优化",tr.total,"agx"]],pt.total,"ms"),
         "固定 480 × 256 图像，FP16，8 次迭代，10 次计时取中位数。主表使用 ETH3D 全集，两组分开统计。")+
@@ -91,11 +91,58 @@
     controls(d);
   }
 
+  function timeline(q) {
+    const target=document.getElementById("op-trace");
+    const width=Math.max(...q.C.clips.map(c=>c.matched_n));
+    const names=["单腿跳","单腿跳 · 镜像","舞蹈","舞蹈 · 镜像"];
+    target.innerHTML=`
+      <div class="trace-head">
+        <div><div class="ov-kicker">AGX · 50 Hz <span>/</span> 每组 ${q.C.matched_ms.n.toLocaleString("en-US")} 拍 · 响应超过 20 ms</div>
+          <h3 id="trace-title" aria-live="polite"></h3></div>
+        <div class="ov-tabs" role="group" aria-label="切换 GPU 视觉负载">
+          <button aria-pressed="true">视觉并发</button><button aria-pressed="false">视觉空闲</button>
+        </div>
+      </div>
+      <div class="trace-key"><span class="trace-raw">原图</span><span class="trace-routed">分流</span>竖线标记超时，右侧为次数</div>
+      <div class="trace-rows"></div>
+      <p class="trace-detail"></p>
+      <p class="ov-note">横轴为各片段的计时拍序号，起始动作不计时。每段只比较四组都记录到的部分，斜纹区域不参与比较。两种动作各含镜像，各条件轮换顺序，每段每个条件只跑一次。跌倒按整段仿真统计。</p>`;
+    function lane(clip,routed) {
+      const ticks=clip.raw_response_ms.slice(0,clip.matched_n).flatMap((v,i)=>v>20?[i]:[]);
+      const label=(routed?"分流":"原图")+"超时 "+ticks.length+" 次";
+      const marks=ticks.map(i=>`<i style="left:${(i+.5)*100/width}%"></i>`).join("");
+      return `<div class="trace-lane trace-${routed?"routed":"raw"}" aria-label="${label}">
+        <div class="trace-rail">${marks}<span style="left:${clip.matched_n*100/width}%"></span></div>
+        <b>${ticks.length}</b></div>`;
+    }
+    function draw(busy) {
+      const [a,b]=busy?[q.C,q.D]:[q.A,q.B];
+      target.querySelector("#trace-title").textContent=
+        `超时 ${a.matched_ms.over20} 次 → ${b.matched_ms.over20} 次`;
+      target.querySelector(".trace-rows").innerHTML=a.clips.map((clip,i)=>{
+        const alt=b.clips[i];
+        return `<div class="trace-row">
+          <div class="trace-label">${names[i]}<small>${clip.matched_n} 拍${alt.fall?" · 跌倒":""}</small></div>
+          <div>${lane(clip,false)}${lane(alt,true)}</div>
+        </div>`;
+      }).join("")+'<div class="trace-axis"><span>1</span><span>125</span><span>250</span><span>375</span><span>'+width+' 拍</span></div>';
+      target.querySelector(".trace-detail").innerHTML=busy
+        ? "原图在舞蹈中连续 <b>24 拍</b>超时（第 73–96 拍），仍完成动作。分流后的单腿跳镜像<b>只有首拍超时</b>，却在第 245 拍跌倒。"
+        : "视觉模型驻留显存，暂停计算。分流后的 <b>14 次</b>超时中，13 次出现在舞蹈及其镜像中。两组都完成了四段动作。";
+    }
+    const buttons=target.querySelectorAll("button");
+    buttons.forEach((button,i)=>button.addEventListener("click",()=>{
+      buttons.forEach(b=>b.setAttribute("aria-pressed",String(button===b)));
+      draw(i===0);
+    }));
+    draw(true);
+  }
+
   function controls(d) {
     const q=d.concurrent, cases=["A","B","C","D"];
-    const timing=key=>table(["AGX · ms","P50","P99","超 20 ms","跌倒"],cases.map((k,i)=>{
+    const timing=key=>table(["AGX · ms","P50","P99","超时","跌倒"],cases.map((k,i)=>{
       const v=q[k][key];
-      return [["原图","分流","视觉 + 原图","视觉 + 分流"][i],f(v.p50),f(v.p99)+bar(v.p99,30,i%2?"agx":"a100"),v.over20+" / "+v.n,q[k].falls+" / 4"];
+      return [k+" · "+["原图","分流","视觉 + 原图","视觉 + 分流"][i],f(v.p50),f(v.p99)+bar(v.p99,30,i%2?"agx":"a100"),v.over20+" / "+v.n,q[k].falls+" / 4"];
     }));
     const c=d.agx_controller;
     const route=d.route_ms;
@@ -109,13 +156,15 @@
       card("02　AGX CPU · 13 段仿真","超时减半，全局误差却增加",
         "分流缩短了从计划启动到动作算完的时间。局部姿态更准，全局轨迹反而偏离更多，两组均未跌倒。",
         table(["50 Hz 控制","原图","分流"],[["响应 P50 · ms",f(c.A.response.p50),f(c.B.response.p50)],["超时次数 / 7,591",c.A.response.over20,c.B.response.over20],["局部误差 · mm",f(c.A.agx.l),f(c.B.agx.l)],["全局误差 · mm",f(c.A.agx.e1000),f(c.B.agx.e1000)]]),
-        "同机运行控制器与 MuJoCo，按实测响应调整动作生效时间。全局误差按每帧 1,000 mm 封顶，与主表原始 MPJPE 分开报告。")+
-      card("03　双目视觉 + SONIC","视觉并发下，分流减少了超时",
-        "取相同片段长度，视觉并发下分流后超时从 41 次降至 4 次，但有 1 段跌倒。视觉空闲时，分流后超时反而更多。",
+        "同机运行控制器与 MuJoCo，按实测响应调整动作生效时间。全局误差按每帧 1,000 mm 封顶，与主表原始 MPJPE 分开报告。");
+    timeline(q);
+    document.getElementById("op-replay").innerHTML=
+      card("03　双目视觉 + SONIC","只从计算开始计时，会漏掉 30 次超时",
+        "视觉并发时，原图 41 次超时中，只有 11 次的计算本身超过 20 ms。其余 30 次加上计划启动到实际开算的等待才超时。",
         timing("matched_ms")+more("查看全部实测拍数及全局误差",timing("response_ms")+table(["完整仿真","局部 · mm","封顶全局 · mm"],cases.map((k,i)=>[["原图","分流","视觉 + 原图","视觉 + 分流"][i],f(q[k].local),f(q[k].e1000)]))),
-        "AGX GPU 连续运行固定图像的双目网络，CPU 运行 50 Hz SONIC。视觉结果未送入控制器。两种动作各含镜像，四组轮换顺序。因一段提前结束，各组取逐段共有的 1,740 拍。跌倒按全部 4 段统计。")+
+        "若四段都只看前 244 拍，并发时超时从 34 次降至 4 次，空闲时从 2 次增至 5 次。等待可包含上一拍仿真积压。<a href='assets/sonic-deadlines-20261218.csv' download>下载超时分解 CSV ↓</a>")+
       card("04　同机回放 · 单腿跳镜像","首拍延迟相差 2 ms，跌倒结果改变",
-        "首个计时动作在 "+f(d.check_fall.measured_response_ms)+" ms 算完，按 2 ms 仿真步长到 22 ms 生效。保留该时序，原图和分流图都在第 245 拍跌倒。只改为 20 ms，两者均通过这段回放。",
+        "首个计时动作在 "+f(d.check_fall.measured_response_ms)+" ms 算完，按 2 ms 仿真步长到 22 ms 生效。保留该时序，原图和分流图都在第 245 拍跌倒。只改为 20 ms，两者到观察结束时都未跌倒。",
         '<small>仅改变首个计时动作的生效延迟 · ms</small><div class="ov-ticks">'+d.first_tick.checks.map(v=>`<b class="${v.fall?"ov-fall":""}" aria-label="${v.ms} 毫秒${v.fall?"跌倒":"未跌倒"}">${v.ms}</b>`).join("")+'</div><small>分流图逐点回放 · 仅 22 ms 在观察期内跌倒</small>',
         "这是发现跌倒后追加的对照。其余时序保持相同，观察期止于原实测第 245 拍。24 和 26 ms 也通过了这段回放，不能据此设定通用安全阈值。所有控制结果均为仿真。");
   }
@@ -123,6 +172,6 @@
     .then(r=>{if (!r.ok) throw Error(r.status); return r.json();})
     .then(charts).catch(err=>{
       console.error("Operator dataset",err);
-      for (const el of document.querySelectorAll("#sec-operators .ov-grid")) el.innerHTML='<p>专项图表暂时加载失败。<a href="assets/operators-20261218.json">查看原始数据</a></p>';
-    });
+      for (const el of document.querySelectorAll(".ov-grid, #op-trace")) el.innerHTML='<p>专项图表暂时加载失败。<a href="assets/operators-20261218.json">查看原始数据</a></p>';
+    }).finally(()=>window.dispatchEvent(new Event("bench-charts-ready")));
 })();

@@ -3,7 +3,11 @@ Embodied AI Chip Architecture Layered Performance Benchmark Dashboard (A100 + EP
 
 首页总表读取 `index.html` 内的 `BENCH_DATA.algos`。48 个算法与平台组合中，43 个有计时，5 个受限。服务器的逆解和部分全身控制使用 EPYC CPU。K3 的感知、决策计时采用不同条件，不参与条长和相对耗时比较。
 
-[性能对比](https://norin.top/embodied-chip-bench/)仅显示主表，点击算法可查看测试条件和对应台账。[瓶颈分析](https://norin.top/embodied-chip-bench/#sec-operators)按主题显示对照实验。[实验资料](https://norin.top/embodied-chip-bench/#sec-library)收录测试方法、详细结果和录像，各章节保留原有链接。
+[首页](https://norin.top/embodied-chip-bench/)从四平台总表开始，向下依次为[算子拆解](https://norin.top/embodied-chip-bench/#sec-operators)、[控制闭环](https://norin.top/embodied-chip-bench/#sec-sonic)、[并发逐拍图](https://norin.top/embodied-chip-bench/#op-concurrent)、[平台选型](https://norin.top/embodied-chip-bench/#sec-library)、台账与 G1 录像。顶部导航和总表行内链接可直接跳到相关章节。K3 的 DA3 和 EASG 分别只有 3 次和 1 次计时，首页总表不展示这两项的 P99。
+
+并发图按每段四个条件的最短计时序列对齐，标出响应大于 20 ms 的拍。每组共 1,740 拍，跌倒按整段统计。每种条件只跑两种动作及各自镜像一次，视觉输出没有送入控制器。点击“视觉空闲”可对照 GPU 不执行推理时的结果。
+
+[超时分解 CSV](assets/sonic-deadlines-20261218.csv) 给出上述对齐区间内全部 62 条超时记录。A、B 依次为空闲原图、空闲分流，C、D 依次为并发原图、并发分流。片段 11、12、2、3 依次为单腿跳、其镜像、舞蹈、其镜像。起始动作 k=0 不计时。三列毫秒数分别为计划启动至实际开算、实际开算至命令算完、前两项之和。C 组 41 次超时中有 30 次第二列耗时不超过 20 ms。等待时间可能包含串行仿真积压，无法单独归因为操作系统调度。
 
 12 月 18 日新增的[算子和并发数据](assets/operators-20261218.json)包含实验口径、来源哈希、两轮 CUDA 计时、并发响应序列及仿真干预结果。主表和[12 月 17 日专项](assets/experiments-20261217.json)各自保留原有统计范围。图表需要通过 HTTP 读取 JSON。
 
