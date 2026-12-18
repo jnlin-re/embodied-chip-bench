@@ -300,142 +300,6 @@
     background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.08), transparent 64%);
   }
 
-  /* === EXTRA-TRANSLUCENT LIQUID GLASS CAPSULE NAVIGATION === */
-  .topbar-wrap {
-    position: sticky;
-    top: 12px;
-    z-index: 60;
-    max-width: 1240px;
-    margin: 12px auto 0;
-    padding: 0 22px;
-  }
-  .topbar {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 7px 13px;
-    border-radius: 999px;
-    background: var(--glass-nav);
-    backdrop-filter: blur(22px) saturate(210%) contrast(1.03) brightness(1.03);
-    -webkit-backdrop-filter: blur(22px) saturate(210%) contrast(1.03) brightness(1.03);
-    border: 1px solid var(--glass-nav-rim);
-    box-shadow: var(--glass-shadow-nav);
-  }
-  .topbar::before {
-    content: "";
-    position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 0;
-    height: 1px;
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.96) 28%, rgba(255, 255, 255, 0.96) 72%, transparent 100%);
-  }
-  [data-theme="dark"] .topbar::before {
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 30%, rgba(255, 255, 255, 0.28) 70%, transparent 100%);
-  }
-  .scroll-progress {
-    position: absolute;
-    left: 22px;
-    right: 22px;
-    bottom: 1px;
-    height: 2px;
-    pointer-events: none;
-    overflow: hidden;
-    border-radius: 99px;
-  }
-  .scroll-progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--a100) 0%, var(--k3) 100%);
-    opacity: 0.86;
-    transition: width 0.12s ease-out;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    padding-left: 4px;
-  }
-  .brand-mark {
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-  }
-  .brand-title {
-    font-weight: 700;
-    font-size: 13.5px;
-    letter-spacing: -0.015em;
-    white-space: nowrap;
-  }
-  .brand-sub {
-    font-size: 11px;
-    color: var(--fg-muted);
-    white-space: nowrap;
-  }
-  .nav-links {
-    position: relative;
-    display: flex;
-    gap: 2px;
-    align-items: center;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 2px;
-  }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-slider {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 0;
-    height: 0;
-    border-radius: 999px;
-    background: var(--glass-nav-pill);
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    box-shadow: 0 2px 10px -2px rgba(24, 26, 31, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-    transition:
-      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.22s ease;
-    will-change: transform, width, height;
-  }
-  [data-theme="dark"] .nav-slider {
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  }
-  .nav-link {
-    position: relative;
-    z-index: 1;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--fg-sec);
-    padding: 6px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-    transition: color .2s ease, background .16s ease;
-  }
-  .nav-link:hover {
-    color: var(--fg);
-    background: rgba(255, 255, 255, 0.26);
-    text-decoration: none;
-  }
-  [data-theme="dark"] .nav-link:hover { background: rgba(255, 255, 255, 0.06); }
-  .nav-link.active {
-    color: var(--fg);
-    font-weight: 600;
-    text-shadow: 0 0 0.01px currentColor;
-    background: transparent;
-  }
-  .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .btn-sm {
     border: 1px solid rgba(255, 255, 255, 0.62);
     background: rgba(255, 255, 255, 0.28);
@@ -1143,16 +1007,6 @@
     .brief-col:last-child { border-bottom: none; }
   }
   @media (max-width: 720px) {
-    .topbar-wrap { padding: 0 12px; top: 8px; }
-    .topbar { border-radius: 16px; flex-wrap: wrap; padding: 10px 12px; }
-    .brand-sub, .btn-txt { display: none; }
-    .top-actions .btn-sm { padding-inline: 6px; }
-    .nav-links {
-      order: 3; width: 100%; padding: 6px 8px 2px; border-top: 1px solid var(--hairline);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 16px), transparent 100%);
-    }
-    .chapter, #sec-overview { scroll-margin-top: 120px !important; }
     .glass-seg { border-radius: 14px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
     .glass-seg::-webkit-scrollbar { display: none; }
     svg.vchart { min-width: 500px; }
@@ -1239,7 +1093,8 @@
     #sec-experiments .card { padding: 18px 16px; }
   }
 </style>
-<link rel="stylesheet" href="assets/overview.css?v=20261218">
+<link rel="stylesheet" href="assets/overview.css?v=20261218b">
+<noscript><style>main.container > section { display:block }</style></noscript>
 </head>
 <body>
 
@@ -1298,90 +1153,123 @@
 </svg>
 
 <!-- FLOATING CAPSULE NAVIGATION -->
-<div class="topbar-wrap">
-  <header class="topbar">
-    <div class="brand">
-      <img class="brand-mark" src="./chip-river.svg" width="32" height="32" alt="" />
-      <div>
-        <div class="brand-title">EmbodiedChipBench</div>
-        <div class="brand-sub" title="A100+EPYC · AGX Orin 64G · Orin NX 16G · SpacemiT K3">A100 · AGX Orin · Orin NX · K3</div>
-      </div>
-    </div>
-    <nav class="nav-links" id="chapter-nav">
-      <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
-      <a class="nav-link active" href="#sec-overview">性能总表</a>
-      <a class="nav-link" href="#sec-operators">瓶颈拆解</a>
-      <a class="nav-link" href="#sec-sonic">控制闭环</a>
-      <a class="nav-link" href="#sec-experiments">专项实验</a>
-      <a class="nav-link" href="#sec-panorama">矩阵</a>
-      <a class="nav-link" href="#sec-official">精度</a>
-      <a class="nav-link" href="#sec-latency">功耗</a>
-      <a class="nav-link" href="#sec-systems">实时性</a>
-      <a class="nav-link" href="#sec-conclusions">结论</a>
-      <a class="nav-link" href="#sec-evidence">台账</a>
-      <a class="nav-link" href="#sec-g1-wbc">G1 录像</a>
+<header class="site-header">
+  <div class="site-bar">
+    <a class="site-logo" href="#sec-overview" aria-label="EmbodiedChipBench 首页">
+      <img src="./chip-river.svg" width="30" height="30" alt=""><span>EmbodiedChipBench</span>
+    </a>
+    <nav id="chapter-nav" aria-label="主导航">
+      <a href="#sec-overview" aria-current="page">性能对比</a>
+      <a href="#sec-operators">瓶颈分析</a>
+      <a href="#sec-library">实验资料</a>
     </nav>
-    <div class="top-actions">
-      <button class="btn-sm" id="btn-export-csv" title="导出 12 项算法实测汇总 CSV"><span class="mono">CSV</span><span class="btn-txt"> 导出</span></button>
-      <button class="btn-sm" id="btn-export" title="下载 Schema-v2 实测 JSON 数据"><span class="mono">JSON</span><span class="btn-txt"> 导出</span></button>
-      <button class="btn-sm" id="btn-theme" title="切换浅色/深色外观">深色</button>
+    <div class="site-actions">
+      <details id="downloads">
+        <summary aria-label="下载数据" title="下载数据">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          <span>下载数据</span>
+        </summary>
+        <div class="download-menu">
+          <button id="btn-export-csv">性能总表 <small>CSV</small></button>
+          <button id="btn-export">基准明细 <small>JSON</small></button>
+          <a href="assets/operators-20261218.json" download>算子与闭环 <small>JSON</small></a>
+          <a href="assets/experiments-20261217.json" download>专项实验 <small>JSON</small></a>
+        </div>
+      </details>
+      <button id="btn-theme" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
     </div>
-    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
-  </header>
-</div>
+  </div>
+</header>
 
 <main class="container">
-
-  <section class="ov" id="sec-overview" aria-labelledby="ov-heading">
+  <section class="ov is-current" id="sec-overview" aria-labelledby="ov-heading">
     <div class="ov-head">
-      <div>
-        <div class="ov-kicker">EMBODIED CHIP BENCH <span>/</span> 2026.12.18</div>
-        <h1 id="ov-heading">具身算法性能总表</h1>
-      </div>
-      <div class="ov-stats" id="ov-stats"></div>
+      <h1 id="ov-heading">具身算法性能对比</h1>
+      <span class="ov-meta">4 个平台 · 12 项算法</span>
     </div>
     <div class="ov-board">
       <div class="ov-tools">
         <div class="ov-tabs" role="group" aria-label="按算法层筛选" id="ov-layer">
           <button data-layer="0" aria-pressed="true">全部</button>
-          <button data-layer="1" aria-pressed="false">L1 感知</button>
-          <button data-layer="2" aria-pressed="false">L2 决策</button>
-          <button data-layer="3" aria-pressed="false">L3 逆解</button>
-          <button data-layer="4" aria-pressed="false">L4 控制</button>
+          <button data-layer="1" aria-pressed="false">感知</button>
+          <button data-layer="2" aria-pressed="false">决策</button>
+          <button data-layer="3" aria-pressed="false">逆解</button>
+          <button data-layer="4" aria-pressed="false">控制</button>
         </div>
-        <div class="ov-tabs ov-metrics" role="group" aria-label="切换总表指标" id="ov-metric">
-          <button data-metric="Ms" aria-pressed="true">延迟 P50</button>
-          <button data-metric="P99" aria-pressed="false">长尾 P99</button>
-          <button data-metric="NumHz" aria-pressed="false">吞吐量</button>
-          <button data-metric="relative" aria-pressed="false">耗时倍率</button>
-          <button data-metric="budget" aria-pressed="false">周期预算</button>
-        </div>
+        <span id="ov-scale" aria-live="polite"></span>
+        <select id="ov-metric" aria-label="比较指标">
+          <option value="Ms">中位延迟 P50</option>
+          <option value="P99">长尾延迟 P99</option>
+          <option value="NumHz">吞吐量</option>
+          <option value="relative">耗时倍率</option>
+          <option value="budget">周期预算</option>
+        </select>
       </div>
-      <div class="ov-guide"><span id="ov-scale" aria-live="polite"></span><span>点开算法查看后端和测试范围</span></div>
-      <table class="ov-table" aria-label="四个平台按算法对照">
-        <thead id="ov-columns"></thead>
+      <table class="ov-table" aria-label="按算法对比四个平台">
+        <thead id="ov-columns">
+          <tr>
+            <th scope="col" class="ov-tier">层级</th>
+            <th scope="col">算法</th>
+            <th scope="col" class="ov-a100"><i class="ov-dot"></i><span>A100 / EPYC</span><span class="ov-short">服务器</span></th>
+            <th scope="col" class="ov-agx"><i class="ov-dot"></i>AGX<span> Orin</span></th>
+            <th scope="col" class="ov-nx"><i class="ov-dot"></i><span>Orin </span>NX</th>
+            <th scope="col" class="ov-k3"><i class="ov-dot"></i>K3</th>
+            <th scope="col" class="ov-signal">性能关注点</th>
+          </tr>
+        </thead>
         <tbody id="ov-body"></tbody>
       </table>
-      <div class="ov-foot">* K3 的感知与决策计时采用不同后端或输入范围，单列展示。服务器列的 CPU 项使用 EPYC 9554。条长比较各平台的部署方案，不能单独归因于芯片。<a href="#sec-evidence">查阅台账 ↗</a></div>
+      <div class="ov-foot">
+        <span>服务器的感知、决策和 SONIC 使用 A100，其余使用 EPYC 9554。<span id="ov-exception">* 测试条件不同，单独列出。</span></span>
+        <span class="ov-full">点开算法查看测试条件</span>
+      </div>
     </div>
-    <noscript>启用 JavaScript 可使用交互总表，也可直接阅读下方专项实验。</noscript>
+    <noscript>交互总表需要启用 JavaScript。下方保留了各项实验说明。</noscript>
   </section>
-  <section id="sec-operators" class="ov" aria-labelledby="op-heading">
-    <div class="ov-head">
-      <div><div class="ov-kicker">01 <span>/</span> 算子实测</div><h2 id="op-heading">时间花在哪里？</h2></div>
-      <a class="ov-download" href="assets/operators-20261218.json" download>下载算子与闭环数据 ↓</a>
-    </div>
+
+  <section id="sec-operators" data-script="assets/operators.js?v=20261218b" class="ov" aria-labelledby="op-heading">
+    <div class="ov-head"><h2 id="op-heading">瓶颈分析</h2></div>
+    <nav class="topic-tabs" aria-label="分析主题">
+      <a href="#sec-operators">感知与决策</a>
+      <a href="#op-motion">逆解与控制</a>
+      <a href="#op-decoder">解码热点</a>
+      <a href="#op-transfer">估算与量化</a>
+      <a href="#sec-sonic">闭环验证</a>
+    </nav>
     <div id="ov-plots" class="ov-grid"></div>
+    <div id="op-motion" class="ov-grid"></div>
+    <div id="op-decoder" class="ov-grid"></div>
+    <div id="op-transfer" class="ov-grid"></div>
+    <div id="sec-sonic" class="ov-grid"></div>
   </section>
-  <section id="sec-sonic" class="ov" aria-labelledby="loop-heading">
-    <div class="ov-head">
-      <div><div class="ov-kicker">02 <span>/</span> GEAR-SONIC · AGX ORIN</div><h2 id="loop-heading">推理更快，控制更稳吗？</h2></div>
-      <a class="ov-download" href="#sec-g1-wbc">查看 G1 录像 ↗</a>
+
+  <section id="sec-library" class="ov" aria-labelledby="library-title">
+    <div class="ov-head"><h2 id="library-title">实验资料</h2></div>
+    <div class="library-groups">
+      <div>
+        <h3>测量结果</h3>
+        <a href="#sec-official">精度与任务表现<small>视觉误差、动作跟踪与成功率</small></a>
+        <a href="#sec-latency">延迟与功耗<small>各平台耗时、能效与热表现</small></a>
+        <a href="#sec-systems">实时性与内存<small>周期预算、内存占用与运行限制</small></a>
+      </div>
+      <div>
+        <h3>对照实验</h3>
+        <a href="#sec-experiments">专项实验<small>视觉算子、并发干扰与控制周期</small></a>
+        <a href="#sec-conclusions">选型与部署<small>硬件分工、编译设置与性能差异</small></a>
+        <a href="#sec-g1-wbc">G1 仿真录像<small>SONIC 与 SuperMimic 归档研究</small></a>
+      </div>
+      <div>
+        <h3>复核数据</h3>
+        <a href="#sec-evidence">原始台账<small>测试记录、数据集与权重校验</small></a>
+        <a href="#sec-panorama">测试矩阵<small>平台覆盖与指标定义</small></a>
+        <a href="#platform-overview">测试环境<small>设备规格、基准设置与项目存档</small></a>
+      </div>
     </div>
-    <div id="ov-loop" class="ov-grid"></div>
   </section>
-  <details class="ov-archive">
-  <summary>查看平台规格、基准设置与其他实验入口</summary>
+  <a id="back-library" href="#sec-library" hidden>← 实验资料</a>
   <section class="hero hero-v10 lg-surface" id="platform-overview">
     <div class="hero-copy-col">
       <div class="hero-kicker">实测技术报告 · 4 台异构平台 · 4 层 12 项算法 · 6 类工程指标</div>
@@ -1391,9 +1279,9 @@
         <p>实测划出清晰的三级边缘边界：<strong>SpacemiT K3</strong>（<code>21.23 GB/s</code>）板端可运行 5 项高频控制，其中 4 项 P50 达标（<code>L4-2 Unitree G1</code> 闭环拍 <code>0.409 ms / 2,312 Hz</code>）；<strong>Jetson Orin NX 16GB</strong>（<code>89.22 GB/s · MAXN 25W</code>）已封板 24/24 条遥测，在 <code>9.9–22.8 W</code> 下跑通含 <code>VGGT-1B</code>、<code>π₀.₅ (91.25%, 58.2 J)</code> 与原生 <code>JAX OSCBF</code> 在内的 11 项工作负载，仅在 <code>6.38B LingBot-VLA 2.0</code> 上受内存容量或分配限制；<strong>Jetson AGX Orin 64GB</strong>（<code>145.01 GB/s · 61.35 GiB</code>）已封板 24/24 条遥测，12/12 项全量实测，含 <code>LingBot-VLA 2.0</code> FP32/BF16 均可运行（BF16 <code>14.6 GiB · 19.6 W</code>）。</p>
       </div>
       <div class="hero-cta-row">
-        <a class="hero-btn primary" href="#sec-panorama">查看四芯与算法矩阵 ↓</a>
-        <a class="hero-btn ghost" href="#sec-experiments">12.17 更新 · 从算子到控制周期 ↓</a>
-        <a class="hero-btn k3-accent" href="#sec-k3-supermimic">K3 vs A100 闭环录像 ↓</a>
+        <a class="hero-btn primary" href="#sec-panorama">查看测试矩阵 →</a>
+        <a class="hero-btn ghost" href="#sec-experiments">专项实验 →</a>
+        <a class="hero-btn k3-accent" href="#sec-k3-supermimic">K3 与 A100 闭环录像 →</a>
         <a class="hero-btn ghost" href="g1-wbc-bench.html">宇树 G1 专项页 ↗</a>
       </div>
       <div class="hero-meta-row">
@@ -1469,7 +1357,6 @@
     </div>
   </section>
 
-  </details>
   <section class="chapter" id="sec-experiments" aria-labelledby="exp-title">
     <div class="chapter-head">
       <div>
@@ -1641,7 +1528,7 @@
   </section>
 
   <!-- ==================== SECTION 00 · LAYERED GLASS PANORAMA ==================== -->
-  <section class="pano-section" id="sec-panorama" style="scroll-margin-top:92px;">
+  <section class="pano-section" id="sec-panorama" data-script="assets/supermimic_sonic/panorama.js?v=13" style="scroll-margin-top:92px;">
     <div class="card lg-surface pano-shell">
       <div class="card-head">
         <div class="card-title-wrap">
@@ -1752,7 +1639,7 @@
         <div class="pano-svg-head">
           <div>
             <div class="pano-svg-title">图 0 · 四平台 × 12 项算法运行状态分布</div>
-            <div class="pano-svg-hint">悬停任意芯片可跨四平台同步高亮同一模型；点击可展开第 05 节原始遥测抽屉或跳转闭环录像</div>
+            <div class="pano-svg-hint">悬停可对照同一算法在四个平台的表现，点击可查看对应台账。</div>
           </div>
           <div class="pano-legend-row">
             <span class="pano-leg-dot"><i style="background:var(--ok)"></i>P50 不超过预算</span>
@@ -1980,7 +1867,7 @@
   <!-- ===================================================================== -->
   <!-- CHAPTER 2: LATENCY SPECTRUM, ENERGY & PARETO (FIG. 05 - FIG. 07)      -->
   <!-- ===================================================================== -->
-  <section class="chapter" id="sec-latency">
+  <section class="chapter" id="sec-latency" data-script="assets/supermimic_sonic/energy_thermal_suite.js?v=13">
     <div class="chapter-head">
       <div>
         <div class="chapter-eyebrow">02 / 延迟分布与板级能耗</div>
@@ -2465,13 +2352,13 @@
   <!-- ===================================================================== -->
   <!-- CHAPTER 6: UNITREE G1 WHOLE-BODY CONTROL, CMU EASTER EGG & SIM2REAL DR -->
   <!-- ===================================================================== -->
-  <section class="chapter" id="sec-g1-wbc">
+  <section class="chapter" id="sec-g1-wbc" data-script="assets/supermimic_sonic/g1_wbc_data.js?v=13">
     <div class="chapter-head">
       <div>
         <div class="chapter-eyebrow">06 / 宇树 G1 闭环仿真与 K3 板端部署</div>
-        <h2 class="chapter-title">【归档侧研究】宇树 G1 (29-DoF) 全身控制：SuperMimic vs SONIC v1.1 闭环录像与 K3 对比</h2>
+        <h2 class="chapter-title">G1 闭环仿真录像与 K3 对比</h2>
       </div>
-      <div class="chapter-desc"><strong>归档社区复现侧研究（非 12 算法矩阵成员）：</strong>SuperMimic 为社区复现（无官方权重，单卡 A100 4h 自训），不属于 L4-2；L4-2 为官方 Unitree RL Gym G1，数据见上文四平台对比。全部录像均由 MuJoCo 刚体接触求解器按 50Hz/200Hz 与 500Hz 双控制栈闭环直录（非视频生成模型，支持导出 H.264 <code>.mp4</code>），包含 101.7 cm 腾空翻转、旋风飞踢、《闪身步 Pro》、7机/14机编队群舞、CMU 动捕片段及 K3 vs A100 6 项同屏对比。</div>
+      <div class="chapter-desc"><strong>归档社区复现侧研究（非 12 算法矩阵成员）：</strong>SuperMimic 为社区复现（无官方权重，单卡 A100 4h 自训），不属于 L4-2；L4-2 为官方 Unitree RL Gym G1，数据见<a href="#sec-overview">性能对比</a>。全部录像均由 MuJoCo 刚体接触求解器按 50Hz/200Hz 与 500Hz 双控制栈闭环直录（非视频生成模型，支持导出 H.264 <code>.mp4</code>），包含 101.7 cm 腾空翻转、旋风飞踢、《闪身步 Pro》、7机/14机编队群舞、CMU 动捕片段及 K3 vs A100 6 项同屏对比。</div>
     </div>
 
     <!-- KPI Strip -->
@@ -2544,7 +2431,7 @@
       </div>
       <div class="g1-cinema">
         <div class="g1-cinema-screen-wrap">
-          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="metadata" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=13" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
+          <video id="g1-cinema-video" class="g1-managed-video" controls playsinline preload="none" poster="assets/supermimic_sonic/posters/k3/01_airborne_flip_1m_k3_vs_a100_sim.jpg?v=13" data-vid-id="k3_01_airborne_flip_1m" data-mp4="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4">
             <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.mp4?v=13" type='video/mp4; codecs="avc1.4D401F"' />
             <source src="assets/supermimic_sonic/videos/k3/01_airborne_flip_1m_k3_vs_a100_sim.webm?v=13" type='video/webm; codecs="vp9"' />
           </video>
@@ -2783,8 +2670,8 @@
 </main>
 
 <footer class="footer">
-  <div><strong>EmbodiedChipBench</strong> · 汇总数据：<code>results_v2_master_summary.json</code> · Orin NX 遥测：<code>results_orin_nx/</code> · AGX 脚本：<code>bundle/scripts/run_agx.sh</code> · 仓库：<a href="https://github.com/jnlin-re/embodied-chip-bench" target="_blank" rel="noopener">jnlin-re/embodied-chip-bench</a></div>
-  <div class="mono">A100 80GB + EPYC 9554 · Jetson AGX Orin 64GB · Jetson Orin NX 16GB · SpacemiT K3 (RISC-V RVA23)</div>
+  <span>EmbodiedChipBench · 2026.12.18</span>
+  <a href="https://github.com/jnlin-re/embodied-chip-bench" target="_blank" rel="noopener">GitHub ↗</a>
 </footer>
 
 <script>
@@ -5678,133 +5565,6 @@ function renderMainTable() {
   });
 })();
 
-/* =========================================================================
-   SMOOTH SPRING-SLIDING LIQUID GLASS SCROLL-SPY NAVIGATION
-   ========================================================================= */
-(function initSmoothScrollSpy() {
-  const nav = document.getElementById("chapter-nav");
-  const slider = document.getElementById("nav-slider");
-  const progressBar = document.getElementById("scroll-progress-bar");
-  const links = Array.from(nav.querySelectorAll(".nav-link"));
-  const sections = links
-    .map(l => ({ link: l, id: l.getAttribute("href").slice(1), el: document.querySelector(l.getAttribute("href")) }))
-    .filter(x => x.el);
-
-  let currentId = sections[0]?.id || "";
-  let clickLockUntil = 0;
-  let rafPending = false;
-
-  function positionSlider(linkEl, instant = false) {
-    if (!linkEl || !slider) return;
-    if (instant) slider.style.transition = "none";
-    const left = linkEl.offsetLeft;
-    const top = linkEl.offsetTop;
-    const width = linkEl.offsetWidth;
-    const height = linkEl.offsetHeight;
-    slider.style.width = `${width}px`;
-    slider.style.height = `${height}px`;
-    slider.style.transform = `translate3d(${left}px, ${top}px, 0)`;
-    slider.style.opacity = "1";
-    if (instant) {
-      slider.offsetHeight;
-      slider.style.transition = "";
-    }
-  }
-
-  function setActive(id, { scrollNav = true, instant = false } = {}) {
-    if (id === currentId && !instant) return;
-    currentId = id;
-    let activeLink = null;
-    links.forEach(l => {
-      const match = l.getAttribute("href") === `#${id}`;
-      l.classList.toggle("active", match);
-      if (match) activeLink = l;
-    });
-    if (activeLink) {
-      positionSlider(activeLink, instant);
-      if (scrollNav && nav.scrollWidth > nav.clientWidth + 4) {
-        const targetScrollLeft = activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2;
-        nav.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: "smooth" });
-      }
-    }
-  }
-
-  function updateOnScroll() {
-    rafPending = false;
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    if (progressBar && docH > 0) {
-      const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
-      progressBar.style.width = `${pct.toFixed(2)}%`;
-    }
-    if (Date.now() < clickLockUntil) return;
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
-      setActive(sections[sections.length - 1].id);
-      return;
-    }
-    if (window.scrollY < 140) {
-      setActive(sections[0].id);
-      return;
-    }
-    const triggerLine = Math.min(window.innerHeight * 0.30, 230);
-    let chosen = sections[0].id;
-    for (const s of sections) {
-      const rect = s.el.getBoundingClientRect();
-      if (rect.top <= triggerLine) chosen = s.id;
-      else break;
-    }
-    setActive(chosen);
-  }
-
-  window.addEventListener("scroll", () => {
-    if (!rafPending) {
-      rafPending = true;
-      requestAnimationFrame(updateOnScroll);
-    }
-  }, { passive: true });
-
-  links.forEach(link => {
-    link.addEventListener("click", e => {
-      const id = link.getAttribute("href").slice(1);
-      const target = document.getElementById(id);
-      if (!target) return;
-      e.preventDefault();
-      clickLockUntil = Date.now() + 1500;
-      setActive(id, { scrollNav: true });
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", `#${id}`);
-    });
-  });
-
-  if ("onscrollend" in window) {
-    window.addEventListener("scrollend", () => {
-      if (clickLockUntil > 0) {
-        clickLockUntil = 0;
-        updateOnScroll();
-      }
-    }, { passive: true });
-  }
-  ["wheel", "touchstart"].forEach(ev => {
-    window.addEventListener(ev, () => { clickLockUntil = 0; }, { passive: true });
-  });
-
-  window.addEventListener("resize", () => {
-    const active = nav.querySelector(".nav-link.active") || links[0];
-    positionSlider(active, true);
-  });
-
-  requestAnimationFrame(() => {
-    const active = nav.querySelector(".nav-link.active") || links[0];
-    positionSlider(active, true);
-    updateOnScroll();
-  });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      const active = nav.querySelector(".nav-link.active") || links[0];
-      positionSlider(active, true);
-    });
-  }
-})();
-
 document.querySelectorAll("#tier-filters .pill").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#tier-filters .pill").forEach(b => b.classList.remove("active"));
@@ -5822,7 +5582,8 @@ document.getElementById("search-box").addEventListener("input", e => {
 const themeBtn = document.getElementById("btn-theme");
 function applyTheme(t) {
   document.documentElement.setAttribute("data-theme", t);
-  themeBtn.textContent = t === "light" ? "深色" : "浅色";
+  themeBtn.title = t === "light" ? "切换深色模式" : "切换浅色模式";
+  themeBtn.setAttribute("aria-label", themeBtn.title);
 }
 try {
   const savedTheme = localStorage.getItem("ecb_theme");
@@ -5891,6 +5652,10 @@ if (expandAllBtn) {
 }
 
 window.focusMasterAlgoRow = function (algoId) {
+  if (!document.getElementById("sec-evidence").classList.contains("is-current")) {
+    location.hash = "record-" + algoId;
+    return;
+  }
   const evTableTab = document.querySelector('#ev-tabs .seg-btn[data-ev="ev-table"]');
   if (evTableTab && !evTableTab.classList.contains("active")) evTableTab.click();
   if (activeFilter !== "all" || searchQuery !== "") {
@@ -5912,11 +5677,8 @@ window.focusMasterAlgoRow = function (algoId) {
 };
 
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && !["INPUT", "TEXTAREA"].includes((document.activeElement || {}).tagName)) {
-    const panoIn = document.getElementById("pano-search");
-    const mainIn = document.getElementById("search-box");
-    const mainRect = mainIn ? mainIn.getBoundingClientRect() : null;
-    const target = (mainRect && mainRect.top < window.innerHeight && mainRect.bottom > 0) ? mainIn : (panoIn || mainIn);
+  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+    const target = document.querySelector(".is-current #pano-search, .is-current .ev-pane.active #search-box, .is-current #g1-video-search");
     if (target) {
       e.preventDefault();
       target.focus();
@@ -5926,10 +5688,7 @@ document.addEventListener("keydown", e => {
 
 renderMainTable();
 </script>
-<script src="assets/overview.js?v=20261218"></script>
-<script src="assets/operators.js?v=20261218"></script>
-<script src="assets/supermimic_sonic/panorama.js?v=13"></script>
-<script src="assets/supermimic_sonic/energy_thermal_suite.js?v=13"></script>
-<script src="assets/supermimic_sonic/g1_wbc_data.js?v=13"></script>
+<script src="assets/overview.js?v=20261218b"></script>
+<script src="assets/navigation.js?v=20261218b"></script>
 </body>
 </html>
