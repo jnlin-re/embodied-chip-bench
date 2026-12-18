@@ -9,6 +9,8 @@ Embodied AI Chip Architecture Layered Performance Benchmark Dashboard (A100 + EP
 
 [超时分解 CSV](assets/sonic-deadlines-20261218.csv) 给出上述对齐区间内全部 62 条超时记录。A、B 依次为空闲原图、空闲分流，C、D 依次为并发原图、并发分流。片段 11、12、2、3 依次为单腿跳、其镜像、舞蹈、其镜像。起始动作 k=0 不计时。三列毫秒数分别为计划启动至实际开算、实际开算至命令算完、前两项之和。C 组 41 次超时中有 30 次第二列耗时不超过 20 ms。等待时间可能包含串行仿真积压，无法单独归因为操作系统调度。
 
+[全部逐拍时间](assets/sonic-schedule-20261218.csv) 包含 7,722 拍。按条件筛选后分别对 `wake_to_end_ms` 和 `release_to_end_ms` 取线性插值 P99。保留 `tick <= matched_n` 可复算逐段对齐结果，改用 `tick <= 244` 可复算统一时间窗。图中的各个 P99 分别计算，分位数不能相加。
+
 12 月 18 日新增的[算子和并发数据](assets/operators-20261218.json)包含实验口径、来源哈希、两轮 CUDA 计时、并发响应序列及仿真干预结果。主表和[12 月 17 日专项](assets/experiments-20261217.json)各自保留原有统计范围。图表需要通过 HTTP 读取 JSON。
 
 > 注：SuperMimic 仅作为侧研究评测（社区复现、无官方权重），不属于 12 算法矩阵；L4-2 以官方 Unitree RL Gym G1 为准。`g1-wbc-bench.html` 与 SuperMimic 技术报告为归档侧研究。

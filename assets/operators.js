@@ -140,7 +140,7 @@
 
   function controls(d) {
     const q=d.concurrent, cases=["A","B","C","D"];
-    const timing=key=>table(["AGX · ms","P50","P99","超时","跌倒"],cases.map((k,i)=>{
+    const timing=key=>table(["计划启动 · ms","P50","P99","超时","跌倒"],cases.map((k,i)=>{
       const v=q[k][key];
       return [k+" · "+["原图","分流","视觉 + 原图","视觉 + 分流"][i],f(v.p50),f(v.p99)+bar(v.p99,30,i%2?"agx":"a100"),v.over20+" / "+v.n,q[k].falls+" / 4"];
     }));
@@ -160,8 +160,11 @@
     timeline(q);
     document.getElementById("op-replay").innerHTML=
       card("03　双目视觉 + SONIC","只从计算开始计时，会漏掉 30 次超时",
-        "视觉并发时，原图 41 次超时中，只有 11 次的计算本身超过 20 ms。其余 30 次加上计划启动到实际开算的等待才超时。",
-        timing("matched_ms")+more("查看全部实测拍数及全局误差",timing("response_ms")+table(["完整仿真","局部 · mm","封顶全局 · mm"],cases.map((k,i)=>[["原图","分流","视觉 + 原图","视觉 + 分流"][i],f(q[k].local),f(q[k].e1000)]))),
+        "同一组视觉并发原图数据（C），从实际开算计时，P99 为 <b>19.30 ms</b>，有 11 次超时。从计划启动计时，P99 为 <b>27.33 ms</b>，有 41 次超时。",
+        timing("matched_ms")+more("换个统计窗口，结论会变吗？",
+          table(["C 组 · P99","从开算起","从计划启动起"],[["对齐 1,740 拍","19.30 ms","27.33 ms"],["全段 1,994 拍","19.26 ms","24.66 ms"],["各取前 244 拍","20.01 ms","35.04 ms"]])+
+          "只取每段前 244 拍时，两种计时的 P99 都超过 20 ms。下表列出各组所有计时拍，未补齐提前结束的片段。<a href='assets/sonic-schedule-20261218.csv' download>逐拍计时 CSV ↓</a>"+
+          timing("response_ms")+table(["完整仿真","局部 · mm","封顶全局 · mm"],cases.map((k,i)=>[["原图","分流","视觉 + 原图","视觉 + 分流"][i],f(q[k].local),f(q[k].e1000)]))),
         "若四段都只看前 244 拍，并发时超时从 34 次降至 4 次，空闲时从 2 次增至 5 次。等待可包含上一拍仿真积压。<a href='assets/sonic-deadlines-20261218.csv' download>下载超时分解 CSV ↓</a>")+
       card("04　同机回放 · 单腿跳镜像","首拍延迟相差 2 ms，跌倒结果改变",
         "首个计时动作在 "+f(d.check_fall.measured_response_ms)+" ms 算完，按 2 ms 仿真步长到 22 ms 生效。保留该时序，原图和分流图都在第 245 拍跌倒。只改为 20 ms，两者到观察结束时都未跌倒。",
