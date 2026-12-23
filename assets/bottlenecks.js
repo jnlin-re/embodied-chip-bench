@@ -759,6 +759,9 @@
       else renderOperator(stageBox, data);
       if (scrollIntoView) {
         const anchor = $("bn-lab-head");
+        if (typeof window.ecbRecordJump === "function") {
+          window.ecbRecordJump("查看证据实验室图表", document.activeElement, anchor);
+        }
         if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
