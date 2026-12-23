@@ -33,29 +33,29 @@
 .bn-st-limit { color: var(--quiet); background: var(--soft); border-color: var(--hairline-strong); }
 
 /* 12x4 Matrix Board */
-.bn-matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bn-matrix-wrap { overflow: visible; }
 #sec-bottlenecks table,
 .ov .bn-matrix { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 0; }
 .ov .bn-matrix { table-layout: fixed; }
 .bn-matrix th, .bn-matrix td {
   padding: 9px 11px; vertical-align: top; border-bottom: 1px solid var(--hairline);
   font-size: 12.2px; line-height: 1.48; text-align: left; color: var(--fg);
-  white-space: normal; overflow-wrap: anywhere;
+  white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 .bn-matrix thead th {
   background: var(--soft); border-top: 1px solid var(--hairline);
   font-size: 12px; font-weight: 650; color: var(--fg-sec);
   position: sticky; top: 72px; z-index: 2;
 }
-.bn-matrix thead th:first-child { width: 21%; }
-.bn-matrix thead th:nth-child(n+2) { width: 19.75%; }
+.bn-matrix thead th:first-child { width: 22%; }
+.bn-matrix thead th:nth-child(n+2) { width: 19.5%; }
 .bn-matrix .bn-mrow { cursor: pointer; transition: background .14s ease; }
 .bn-matrix .bn-mrow:hover, .bn-matrix .bn-mrow.bn-open, .bn-matrix .bn-mextra { background: var(--soft); }
 .bn-matrix .bn-mrow.bn-group:not(:first-child) > * { border-top: 1px solid var(--hairline-strong); }
 .bn-matrix .bn-mbtn {
-  display: flex; align-items: flex-start; gap: 8px; width: 100%;
-  font-weight: 650; font-size: 12.8px; line-height: 1.38; color: var(--fg);
-  white-space: normal; overflow-wrap: anywhere;
+  display: flex; align-items: flex-start; gap: 6px; width: 100%;
+  font-weight: 650; font-size: 12.5px; line-height: 1.38; color: var(--fg);
+  white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 .bn-matrix .bn-mbtn > span:nth-child(2) { flex: 1 1 0; min-width: 0; }
 .bn-matrix .bn-mbtn small { display: block; font-weight: 450; color: var(--quiet); font-size: 11px; margin-top: 2px; }
