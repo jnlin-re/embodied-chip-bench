@@ -5,12 +5,62 @@
 
   const MAX_STACK = 15;
   const MIN_JUMP_DELTA = 140;
+  const STORAGE_KEY = `ecb-jump-stack:${location.pathname}`;
+  const STORAGE_TTL_MS = 30 * 60 * 1000;
+
   const undoStack = [];
   const redoStack = [];
   let dismissed = false;
   let trailOpen = false;
   let isNavigating = false;
   let lastClickPushTs = 0;
+  let lastStableY = Math.round(window.scrollY);
+  let lastStableSection = "";
+
+  /* ---------- Persistence across Page Refreshes ---------- */
+  function saveStacks() {
+    try {
+      const strip = list =>
+        list.map(e => ({
+          y: e.y,
+          section: e.section,
+          trigger: e.trigger,
+          targetLabel: e.targetLabel || "",
+          hash: e.hash || "",
+          ts: e.ts
+        }));
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ savedAt: Date.now(), undo: strip(undoStack), redo: strip(redoStack) })
+      );
+    } catch (_) {}
+  }
+
+  function restoreStacks() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || Date.now() - (parsed.savedAt || 0) > STORAGE_TTL_MS) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      if (Array.isArray(parsed.undo)) {
+        parsed.undo.slice(-MAX_STACK).forEach(e => {
+          if (typeof e.y === "number") {
+            undoStack.push({ ...e, originEl: null, originViewportTop: null });
+          }
+        });
+      }
+      if (Array.isArray(parsed.redo)) {
+        parsed.redo.slice(-MAX_STACK).forEach(e => {
+          if (typeof e.y === "number") {
+            redoStack.push({ ...e, originEl: null, originViewportTop: null });
+          }
+        });
+      }
+    } catch (_) {}
+  }
 
   /* ---------- Smart Section & Label Resolution ---------- */
   function escHtml(s) {
@@ -20,6 +70,7 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+
   function cleanLabel(text, maxLen = 20) {
     if (!text) return "";
     const s = String(text)
@@ -33,7 +84,6 @@
     const navLinks = [...document.querySelectorAll('#chapter-nav a[href^="#"]')];
     if (!navLinks.length) return null;
 
-    // 1) Try nearest ancestor section matching a chapter-nav hash
     let node = el;
     while (node && node !== document.body) {
       if (node.id) {
@@ -43,7 +93,6 @@
       node = node.parentElement;
     }
 
-    // 2) Fallback to currently active chapter-nav item
     const active = navLinks.find(a => a.classList.contains("active"));
     if (active) return cleanLabel(active.textContent, 16);
     return null;
@@ -61,7 +110,6 @@
       if (h) return cleanLabel(h.textContent, 18);
     }
 
-    // Scan visible major sections near current scrollY
     const candidates = [...document.querySelectorAll("main section[id], .ov[id], .chapter[id]")];
     let current = null;
     for (const c of candidates) {
@@ -76,7 +124,6 @@
 
   function resolveTriggerLabel(el) {
     if (!el) return "";
-    // For story-path cards, pick the crisp span label instead of concatenating giant numbers
     const span = el.matches?.(".story-path a") ? el.querySelector("span") : null;
     if (span) return cleanLabel(span.textContent, 18);
     if (el.getAttribute?.("data-algo-id")) return el.getAttribute("data-algo-id");
@@ -93,23 +140,22 @@
 
   function pushSnapshot(meta = {}) {
     if (isNavigating) return;
-    const startY = Math.round(window.scrollY);
+    const startY = typeof meta.startY === "number" ? Math.round(meta.startY) : Math.round(window.scrollY);
     const originEl = meta.originEl || null;
     const section = meta.section || resolveSectionLabel(originEl);
     const trigger = meta.trigger || resolveTriggerLabel(originEl);
     const targetLabel = meta.targetLabel || "";
     const targetY = typeof meta.targetY === "number" ? meta.targetY : null;
 
-    // Ignore trivial micro-jumps inside the same viewport unless explicitly forced
     if (!meta.force && targetY !== null && Math.abs(targetY - startY) < MIN_JUMP_DELTA) {
       return;
     }
 
     const last = undoStack[undoStack.length - 1];
     if (last && Math.abs(last.y - startY) < 72 && last.section === section) {
-      // Update trigger label in place rather than pushing duplicate
       if (trigger) last.trigger = trigger;
       dismissed = false;
+      saveStacks();
       renderUI();
       return;
     }
@@ -133,6 +179,7 @@
     redoStack.length = 0;
     dismissed = false;
     trailOpen = false;
+    saveStacks();
     renderUI();
   }
 
@@ -153,7 +200,6 @@
     isNavigating = true;
 
     let destY = entry.y;
-    // If origin element still exists and is visible in layout, preserve its exact viewport offset
     if (
       entry.originEl &&
       entry.originEl.isConnected &&
@@ -176,7 +222,6 @@
       behavior: reducedMotion ? "auto" : "smooth"
     });
 
-    // Keep URL hash cleanly synced without polluting browser history
     try {
       const cleanUrl = location.pathname + location.search + (entry.hash || "");
       history.replaceState(null, "", cleanUrl);
@@ -185,15 +230,16 @@
     window.setTimeout(() => {
       flashOrigin(entry.originEl);
       isNavigating = false;
+      lastStableY = Math.round(window.scrollY);
+      lastStableSection = resolveSectionLabel(null);
       updateDirectionArrow();
-    }, reducedMotion ? 40 : 420);
+    }, reducedMotion ? 40 : 440);
   }
 
   function jumpBack(steps = 1) {
     if (!undoStack.length) return;
     const count = Math.max(1, Math.min(steps, undoStack.length));
 
-    // Save current position onto redo stack so user can jump forward again
     redoStack.push({
       y: Math.round(window.scrollY),
       section: resolveSectionLabel(null),
@@ -211,6 +257,7 @@
     }
     trailOpen = false;
     dismissed = false;
+    saveStacks();
     renderUI();
     scrollToEntry(targetEntry);
   }
@@ -229,11 +276,29 @@
     });
     trailOpen = false;
     dismissed = false;
+    saveStacks();
     renderUI();
     scrollToEntry(nextEntry);
   }
 
-  /* ---------- Build Floating Liquid Glass Dock ---------- */
+  /* ---------- 1. Inject Contextual Return Pill into Sticky Topbar ---------- */
+  let topbarReturnBtn = null;
+  const topActions = document.querySelector(".topbar .top-actions") || document.querySelector(".topbar");
+  if (topActions) {
+    topbarReturnBtn = document.createElement("button");
+    topbarReturnBtn.type = "button";
+    topbarReturnBtn.className = "ecb-topbar-return";
+    topbarReturnBtn.id = "ecb-topbar-return";
+    topbarReturnBtn.hidden = true;
+    topbarReturnBtn.title = "一键回到跳转前原位置（Alt + ←）";
+    topbarReturnBtn.addEventListener("click", () => jumpBack(1));
+    topActions.insertBefore(topbarReturnBtn, topActions.firstChild);
+  }
+
+  /* ---------- 2. Build Bottom-Right Floating Liquid Glass Dock ---------- */
+  const hasOverview = Boolean(document.getElementById("sec-overview"));
+  const topLabelText = hasOverview ? "回到总表" : "回到顶部";
+
   const dock = document.createElement("aside");
   dock.className = "ecb-jump-dock";
   dock.setAttribute("aria-label", "跳转回溯导航");
@@ -261,7 +326,9 @@
         <button type="button" class="ecb-jump-icon-btn" id="ecb-jump-forward-btn" aria-label="前进回到刚才位置" title="前进回到刚才位置（Alt + →）" hidden>↪</button>
         <button type="button" class="ecb-jump-icon-btn" id="ecb-jump-dismiss" aria-label="收起返回提示" title="收起提示">✕</button>
       </div>
-      <button type="button" class="ecb-jump-top" id="ecb-jump-top" aria-label="回到顶部" title="回到顶部（原位置会自动记住，可随时返回）">↑</button>
+      <button type="button" class="ecb-jump-top" id="ecb-jump-top" aria-label="${topLabelText}" title="${topLabelText}（会自动记住当前位置，可一键返回）">
+        <span aria-hidden="true">↑</span><span class="ecb-top-txt">${topLabelText}</span>
+      </button>
     </div>
   `;
   document.body.appendChild(dock);
@@ -297,7 +364,6 @@
     if (trailEl.hidden) return;
 
     trailListEl.innerHTML = "";
-    // Display newest hop at top (steps=1), oldest hop at bottom (steps=undoStack.length)
     for (let i = undoStack.length - 1, step = 1; i >= 0; i--, step++) {
       const entry = undoStack[i];
       const item = document.createElement("button");
@@ -325,8 +391,20 @@
     const showPill = !dismissed && (hasUndo || hasRedo);
 
     pillEl.classList.toggle("is-visible", showPill);
+    topBtn.classList.toggle("is-compact", showPill);
     backBtn.hidden = !hasUndo;
     fwdBtn.hidden = !hasRedo;
+
+    if (topbarReturnBtn) {
+      if (hasUndo) {
+        const top = undoStack[undoStack.length - 1];
+        const countBadge = undoStack.length >= 2 ? `<span class="ecb-tb-badge">${undoStack.length}</span>` : "";
+        topbarReturnBtn.innerHTML = `<span>↩ 返回 ${escHtml(top.section)}</span>${countBadge}`;
+        topbarReturnBtn.hidden = false;
+      } else {
+        topbarReturnBtn.hidden = true;
+      }
+    }
 
     if (hasUndo) {
       const top = undoStack[undoStack.length - 1];
@@ -371,6 +449,7 @@
     redoStack.length = 0;
     trailOpen = false;
     dismissed = false;
+    saveStacks();
     renderUI();
   });
 
@@ -386,7 +465,7 @@
         originEl: null,
         section: resolveSectionLabel(null),
         trigger: "回顶前阅读位置",
-        targetLabel: "页面顶部",
+        targetLabel: topLabelText,
         targetY: 0,
         force: true
       });
@@ -395,7 +474,6 @@
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   });
 
-  // Close history trail when clicking outside
   document.addEventListener("click", event => {
     if (trailOpen && !dock.contains(event.target)) {
       trailOpen = false;
@@ -410,12 +488,12 @@
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
         return;
       }
-      const link = event.target.closest('a[href^="#"]');
+      const link = event.target.closest('a[href*="#"]');
       if (!link || dock.contains(link)) return;
-      const href = link.getAttribute("href");
-      if (!href || href === "#") return;
+      if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+      if (!link.hash || link.hash === "#") return;
 
-      const id = decodeURIComponent(href.slice(1));
+      const id = decodeURIComponent(link.hash.slice(1));
       const isRecord = /^record-(L[1-4]-[1-3])$/.test(id);
       const targetEl = document.getElementById(id) || (isRecord ? document.getElementById("sec-evidence") : null);
       if (!targetEl) return;
@@ -436,7 +514,20 @@
     true
   );
 
-  // Public helper for programmatic scrollIntoView jumps (e.g. bottlenecks lab, panorama)
+  // Fallback for direct hashchange jumps triggered outside regular clicks
+  window.addEventListener("hashchange", () => {
+    if (isNavigating || Date.now() - lastClickPushTs < 400) return;
+    if (Math.abs(window.scrollY - lastStableY) >= MIN_JUMP_DELTA) {
+      pushSnapshot({
+        startY: lastStableY,
+        section: lastStableSection || "之前位置",
+        trigger: "页面锚点跳转",
+        force: true
+      });
+    }
+  });
+
+  // Public helper for programmatic scrollIntoView jumps
   window.ecbRecordJump = function (label, sourceEl, targetEl) {
     if (Date.now() - lastClickPushTs < 260) return;
     pushSnapshot({
@@ -448,7 +539,6 @@
     });
   };
 
-  // Wrap window.focusMasterAlgoRow so programmatic jumps from Panorama/tables are tracked too
   if (typeof window.focusMasterAlgoRow === "function" && !window.focusMasterAlgoRow.__ecbWrapped) {
     const origFocus = window.focusMasterAlgoRow;
     const wrappedFocus = function (algoId) {
@@ -487,12 +577,19 @@
     }
   });
 
-  // Update back-to-top visibility & dynamic ↑/↓ arrow on scroll
   let scrollRaf = 0;
+  let stableTimer = 0;
   function onScroll() {
     scrollRaf = 0;
-    topBtn.classList.toggle("is-visible", window.scrollY > 520);
+    topBtn.classList.toggle("is-visible", window.scrollY > 360);
     updateDirectionArrow();
+    window.clearTimeout(stableTimer);
+    stableTimer = window.setTimeout(() => {
+      if (!isNavigating) {
+        lastStableY = Math.round(window.scrollY);
+        lastStableSection = resolveSectionLabel(null);
+      }
+    }, 180);
   }
   window.addEventListener(
     "scroll",
@@ -502,6 +599,12 @@
     { passive: true }
   );
 
+  // Initialize & restore any recent jump stack from sessionStorage
+  restoreStacks();
   onScroll();
   renderUI();
+  window.addEventListener("bench-charts-ready", () => {
+    onScroll();
+    renderUI();
+  }, { once: true });
 })();
