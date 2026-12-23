@@ -5,7 +5,7 @@ Embodied AI Chip Architecture Layered Performance Benchmark Dashboard (A100 + EP
 
 [首页](https://norin.top/embodied-chip-bench/)从四平台总表开始，向下依次为[四维瓶颈拆解](https://norin.top/embodied-chip-bench/#sec-bottlenecks)（算力、带宽、缓存与算子）、[算子拆解](https://norin.top/embodied-chip-bench/#sec-operators)、[控制闭环](https://norin.top/embodied-chip-bench/#sec-sonic)、[并发逐拍图](https://norin.top/embodied-chip-bench/#op-concurrent)、[平台选型](https://norin.top/embodied-chip-bench/#sec-library)、台账与 G1 录像。顶部导航和总表行内链接可直接跳到相关章节。K3 的 DA3 和 EASG 分别只有 3 次和 1 次计时，首页总表不展示这两项的 P99。
 
-12 月 23 日新增[四维瓶颈复算包 JSON](assets/bottlenecks-20261223.json)与[12 算法四维总表 CSV](assets/bottlenecks-12algos-20261223.csv)，离线聚合 33 份本地审计与实测输入（含三 GPU 经验 Roofline、Orin NX `nsys` 独立内核追踪、三机指针追逐与 16 KiB→8/64 MiB 工作集干预、PolicyIK 同权重单核 PyTorch/ORT 对照、K3 共享 L2 跨簇与 EPYC AutoNUMA 实测，以及权限/平台受限的显式 `null` 标注）。
+12 月 23 日新增[四维瓶颈复算包 JSON](assets/bottlenecks-20261223.json)与[12 算法四维总表 CSV](assets/bottlenecks-12algos-20261223.csv)，离线聚合 33 份本地审计与实测输入（含三 GPU 经验 Roofline、Orin NX `nsys` 独立内核追踪、三机指针追逐与 16 KiB→8/64 MiB 工作集干预、PolicyIK 同权重单核 PyTorch/ORT 对照、K3 共享 L2 跨簇与 EPYC AutoNUMA 实测，以及权限/平台受限的显式 `null` 标注）。同日新增[历代论文演进与 PDF 归档页](https://norin.top/embodied-chip-bench/papers.html)（`papers.html` 及 `assets/papers/` 下 8 份完整 PDF 与 1 份双核 EEVDF 源码包）。
 
 并发图按每段四个条件的最短计时序列对齐，标出响应大于 20 ms 的拍。每组共 1,740 拍，跌倒按整段统计。每种条件只跑两种动作及各自镜像一次，视觉输出没有送入控制器。点击“视觉空闲”可对照 GPU 不执行推理时的结果。
 

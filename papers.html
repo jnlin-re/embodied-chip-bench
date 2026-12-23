@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="./chip-river.svg" />
+<title>历代论文演进、Idea 与 PDF 归档 · EmbodiedChipBench</title>
+<style>
+  :root, [data-theme="light"] {
+    --bg-canvas: #f3f0e9;
+    --paper: #faf8f4;
+    --soft: rgba(29, 92, 110, 0.055);
+    --surface-solid: #ffffff;
+    --glass-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 253, 249, 0.36) 100%);
+    --glass-nav-rim: rgba(255, 255, 255, 0.72);
+    --glass-shadow-nav: 0 12px 32px -12px rgba(24, 26, 31, 0.14), 0 2px 8px -2px rgba(24, 26, 31, 0.05), inset 0 1.5px 1px rgba(255, 255, 255, 0.94);
+    --hairline: rgba(24, 26, 31, 0.09);
+    --hairline-strong: rgba(24, 26, 31, 0.17);
+    --fg: #181a1f;
+    --fg-sec: #4b525e;
+    --quiet: #6d7481;
+    --a100: #1d5c6e; --a100-soft: rgba(29, 92, 110, 0.09); --a100-bdr: rgba(29, 92, 110, 0.25);
+    --agx: #3b6e52;  --agx-soft: rgba(59, 110, 82, 0.09);  --agx-bdr: rgba(59, 110, 82, 0.26);
+    --nx: #5b4b8a;   --nx-soft: rgba(91, 75, 138, 0.09);   --nx-bdr: rgba(91, 75, 138, 0.26);
+    --k3: #b5583b;   --k3-soft: rgba(181, 88, 59, 0.09);   --k3-bdr: rgba(181, 88, 59, 0.26);
+    --warn: #8f6829; --warn-soft: rgba(143, 104, 41, 0.10); --warn-bdr: rgba(143, 104, 41, 0.26);
+    --sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg-canvas: #101217;
+    --paper: #171b22;
+    --soft: rgba(94, 170, 192, 0.08);
+    --surface-solid: #1e232c;
+    --glass-nav: linear-gradient(180deg, rgba(26, 31, 42, 0.72) 0%, rgba(16, 20, 28, 0.56) 100%);
+    --glass-nav-rim: rgba(255, 255, 255, 0.16);
+    --glass-shadow-nav: 0 12px 30px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --hairline: rgba(255, 255, 255, 0.09);
+    --hairline-strong: rgba(255, 255, 255, 0.18);
+    --fg: #eceae4;
+    --fg-sec: #b5bcc6;
+    --quiet: #87909f;
+    --a100: #5eaac0; --a100-soft: rgba(94, 170, 192, 0.16); --a100-bdr: rgba(94, 170, 192, 0.35);
+    --agx: #7ec49b;  --agx-soft: rgba(126, 196, 155, 0.16); --agx-bdr: rgba(126, 196, 155, 0.35);
+    --nx: #a594e0;   --nx-soft: rgba(165, 148, 224, 0.16); --nx-bdr: rgba(165, 148, 224, 0.35);
+    --k3: #dc866a;   --k3-soft: rgba(220, 134, 106, 0.16); --k3-bdr: rgba(220, 134, 106, 0.35);
+    --warn: #d4a657; --warn-soft: rgba(212, 166, 87, 0.16); --warn-bdr: rgba(212, 166, 87, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg-canvas); color: var(--fg);
+    font: 14px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums; overflow-x: clip;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 46% at 8% -2%, rgba(164, 198, 209, 0.44) 0%, transparent 60%),
+      radial-gradient(ellipse 56% 42% at 92% 6%, rgba(224, 192, 174, 0.40) 0%, transparent 56%);
+  }
+  [data-theme="dark"] body::before {
+    background:
+      radial-gradient(ellipse 64% 48% at 12% 0%, rgba(45, 92, 108, 0.28) 0%, transparent 62%),
+      radial-gradient(ellipse 52% 42% at 90% 10%, rgba(155, 82, 58, 0.22) 0%, transparent 58%);
+  }
+  a { color: var(--a100); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3, p { margin: 0; }
+  .mono { font-family: var(--mono); }
+
+  /* Floating Topbar */
+  .topbar-wrap { position: sticky; top: 12px; z-index: 50; max-width: 1220px; margin: 12px auto 0; padding: 0 20px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 14px; border-radius: 999px; background: var(--glass-nav);
+    backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid var(--glass-nav-rim); box-shadow: var(--glass-shadow-nav);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); flex-shrink: 0; }
+  .brand:hover { text-decoration: none; }
+  .brand-title { font-weight: 700; font-size: 13.5px; letter-spacing: -0.015em; }
+  .brand-sub { font-size: 11px; color: var(--quiet); }
+  .nav-links { display: flex; gap: 4px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    font-size: 12.2px; font-weight: 600; color: var(--fg-sec); padding: 6px 11px;
+    border-radius: 999px; white-space: nowrap; transition: background .15s ease, color .15s ease;
+  }
+  .nav-link:hover { background: var(--soft); color: var(--fg); text-decoration: none; }
+  .nav-link.home-link { background: var(--a100-soft); color: var(--a100); }
+  .btn-sm {
+    border: 1px solid var(--hairline-strong); background: var(--paper); color: var(--fg-sec);
+    padding: 6px 12px; border-radius: 999px; font: 600 12px/1.2 var(--sans); cursor: pointer;
+    white-space: nowrap; transition: background .15s ease, color .15s ease;
+  }
+  .btn-sm:hover { color: var(--fg); background: var(--soft); text-decoration: none; }
+
+  .container { max-width: 1220px; margin: 0 auto; padding: 28px 20px 72px; }
+  .kicker { color: var(--a100); font: 650 11px/1.3 var(--mono); letter-spacing: .09em; margin-bottom: 6px; }
+  .kicker span { opacity: .48; padding: 0 4px; }
+  .hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 14px; }
+  .hero-head h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; line-height: 1.22; }
+  .hero-lead { font-size: 15px; line-height: 1.75; color: var(--fg-sec); max-width: 62em; margin-bottom: 22px; }
+  .stats-row { display: flex; gap: 0; font-size: 12px; color: var(--fg-sec); }
+  .stats-row span { padding: 0 14px; border-left: 1px solid var(--hairline-strong); white-space: nowrap; }
+  .stats-row span:first-child { border-left: 0; padding-left: 0; }
+  .stats-row b { font: 680 22px/1 var(--sans); color: var(--fg); margin-right: 4px; letter-spacing: -.03em; }
+
+  .board, .card {
+    background: var(--paper); border: 1px solid var(--hairline); border-radius: 18px;
+    box-shadow: 0 8px 24px -16px rgba(21, 44, 57, 0.24), 0 1px 2px rgba(21, 44, 57, 0.04);
+  }
+  section { margin-top: 34px; scroll-margin-top: 86px; }
+  section:first-of-type { margin-top: 0; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 14px; }
+  .sec-head h2 { font-size: clamp(19px, 2.2vw, 24px); letter-spacing: -.025em; }
+  .sec-head p { font-size: 13px; color: var(--fg-sec); }
+
+  /* Evolution Timeline */
+  .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .stage-card { padding: 16px 17px; display: flex; flex-direction: column; gap: 6px; position: relative; border-top: 3px solid var(--a100); }
+  .stage-card.st-2 { border-top-color: var(--nx); }
+  .stage-card.st-3 { border-top-color: var(--agx); }
+  .stage-card.st-4 { border-top-color: var(--k3); }
+  .stage-date { font: 680 11px/1.2 var(--mono); color: var(--quiet); }
+  .stage-card h3 { font-size: 15px; line-height: 1.38; color: var(--fg); }
+  .stage-card p { font-size: 12.6px; line-height: 1.58; color: var(--fg-sec); }
+
+  /* Pills */
+  .pill {
+    display: inline-block; font: 620 10.6px/1.3 var(--mono); padding: 2px 7px;
+    border-radius: 5px; border: 1px solid var(--hairline-strong); white-space: nowrap;
+  }
+  .p-atlas { color: var(--agx); background: var(--agx-soft); border-color: var(--agx-bdr); }
+  .p-theory { color: var(--nx); background: var(--nx-soft); border-color: var(--nx-bdr); }
+  .p-sys { color: var(--a100); background: var(--a100-soft); border-color: var(--a100-bdr); }
+  .p-bench { color: var(--k3); background: var(--k3-soft); border-color: var(--k3-bdr); }
+  .p-latest { color: var(--surface-solid); background: var(--agx); border-color: var(--agx); }
+  .p-muted { color: var(--quiet); background: var(--soft); border-color: var(--hairline-strong); }
+
+  /* Summary Comparison Table */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+  table.cmp th, table.cmp td {
+    padding: 10px 12px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--hairline); line-height: 1.5;
+  }
+  table.cmp thead th { background: var(--soft); color: var(--fg-sec); font-weight: 650; border-top: 1px solid var(--hairline); white-space: nowrap; }
+  table.cmp tbody tr:hover { background: var(--soft); }
+  table.cmp td small { display: block; color: var(--quiet); font-size: 11px; margin-top: 2px; }
+  .tbl-actions { display: flex; flex-wrap: wrap; gap: 6px; white-space: nowrap; }
+
+  /* Filter tabs */
+  .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 11px; background: var(--paper); border: 1px solid var(--hairline); margin-bottom: 16px; }
+  .tabs button {
+    border: 0; background: none; color: var(--fg-sec); padding: 6px 13px; border-radius: 8px;
+    font: 600 12.6px/1.3 var(--sans); cursor: pointer;
+  }
+  .tabs button:hover { background: var(--soft); color: var(--fg); }
+  .tabs button[aria-pressed="true"] { background: var(--a100); color: var(--surface-solid); }
+
+  /* Paper Cards */
+  .paper-list { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .paper-card { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .paper-card.is-latest { border-color: var(--agx-bdr); box-shadow: 0 10px 28px -16px rgba(59, 110, 82, 0.32), inset 0 0 0 1px var(--agx-bdr); }
+  .pc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 16px; }
+  .pc-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .pc-title-en { font-size: clamp(16.5px, 1.8vw, 20px); font-weight: 700; letter-spacing: -.018em; line-height: 1.32; color: var(--fg); }
+  .pc-title-zh { font-size: 13.5px; color: var(--a100); font-weight: 600; margin-top: 3px; }
+  .pc-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-shrink: 0; }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 9px;
+    font: 620 12.5px/1.2 var(--sans); cursor: pointer; white-space: nowrap; border: 1px solid transparent;
+    transition: opacity .15s ease, background .15s ease;
+  }
+  .btn-primary { background: var(--a100); color: var(--surface-solid); }
+  .btn-primary:hover { opacity: .9; text-decoration: none; }
+  .btn-ghost { background: var(--soft); color: var(--fg); border-color: var(--hairline-strong); }
+  .btn-ghost:hover { background: var(--hairline); text-decoration: none; }
+  .pc-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 12px; }
+  .pc-col { background: var(--soft); border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px; }
+  .pc-col h4 { font: 700 11.5px/1.3 var(--mono); color: var(--a100); letter-spacing: .05em; margin: 0 0 6px; }
+  .pc-col p { font-size: 12.8px; line-height: 1.62; color: var(--fg-sec); }
+  .pc-col ul { margin: 0; padding-left: 17px; font-size: 12.6px; line-height: 1.62; color: var(--fg-sec); }
+  .pc-col li + li { margin-top: 5px; }
+  .pc-col b { color: var(--fg); font-weight: 640; }
+  .pc-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px;
+    padding-top: 8px; border-top: 1px solid var(--hairline); font: 450 11.5px/1.4 var(--mono); color: var(--quiet);
+  }
+
+  /* PDF Modal Viewer */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100; background: rgba(16, 18, 23, 0.68);
+    backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(1160px, 100%); height: min(88vh, 900px); background: var(--paper);
+    border: 1px solid var(--hairline-strong); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  }
+  .modal-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 11px 16px; border-bottom: 1px solid var(--hairline); background: var(--soft);
+  }
+  .modal-title { font-size: 13.5px; font-weight: 680; color: var(--fg); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modal-frame { flex: 1; width: 100%; border: 0; background: #525659; }
+
+  @media (max-width: 1020px) {
+    .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pc-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .topbar-wrap { padding: 0 10px; }
+    .topbar { padding: 7px 10px; gap: 6px; border-radius: 18px; flex-wrap: wrap; }
+    .brand-sub { display: none; }
+    .nav-links { order: 3; width: 100%; padding-top: 4px; border-top: 1px solid var(--hairline); }
+    .container { padding: 26px 12px 56px; }
+    .timeline { grid-template-columns: 1fr; }
+    .paper-card { padding: 16px 14px; }
+    .pc-btns { flex: 1 1 100%; max-width: 100%; }
+    .btn-primary, .btn-ghost { padding: 7px 11px; font-size: 12px; }
+    .stats-row { flex-wrap: wrap; gap: 8px; }
+    .stats-row span { padding: 0 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar-wrap">
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <img src="./chip-river.svg" width="30" height="30" alt="" />
+      <div>
+        <div class="brand-title">EmbodiedChipBench</div>
+        <div class="brand-sub">历代论文演进与 PDF 归档</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="论文归档导航">
+      <a class="nav-link home-link" href="./index.html">← 返回基准主页</a>
+      <a class="nav-link" href="./index.html#sec-bottlenecks">四维瓶颈诊断</a>
+      <a class="nav-link" href="#sec-timeline">演进脉络</a>
+      <a class="nav-link" href="#sec-compare">横向总表</a>
+      <a class="nav-link" href="#sec-versions">逐版与 PDF</a>
+    </nav>
+    <button type="button" class="btn-sm" id="btn-theme" title="切换浅色/深色外观">深色</button>
+  </header>
+</div>
+
+<main class="container">
+  <section id="sec-timeline">
+    <div class="hero-head">
+      <div>
+        <div class="kicker">PAPER ARCHIVE <span>/</span> 2026.12.20 – 2026.12.23</div>
+        <h1>历代论文版本：Idea、创新点与完整 PDF</h1>
+      </div>
+      <div class="stats-row" id="paper-stats"></div>
+    </div>
+    <p class="hero-lead">完整收录从 12 月 20 日到 23 日演化出的各版论文文稿（含 8 份已编译 PDF、1 份双核 EEVDF 源码包及 EmbodiedBench 原始构想节点）。每版卡片严格对照原文提炼核心问题、创新点与迭代动因，支持页内预览与直接下载。</p>
+
+    <div class="timeline">
+      <article class="card stage-card">
+        <div class="stage-date">STAGE 01 · 12-20</div>
+        <h3>双线起稿：动作调度反馈价值 + EmbodiedBench 构想</h3>
+        <p>一边在 ICML 线完成学习式动作调度反馈检验（27 页 PDF）；另一边确立「跨芯片四维瓶颈」EmbodiedBench 构想（RQ1–RQ3）。</p>
+      </article>
+      <article class="card stage-card st-2">
+        <div class="stage-date">STAGE 02 · 12-21</div>
+        <h3>深挖队列与内核调度：尾延迟界 + EEVDF 双核抢占</h3>
+        <p>在 SIGMETRICS 线给出有限 FIFO 队列历史窗长与迁移紧界（34p → 41p）；在 ATC 线定位 Linux 6.8 EEVDF 4 ms 唤醒量化悬崖并用 futex 回收空闲算力。</p>
+      </article>
+      <article class="card stage-card st-3">
+        <div class="stage-date">STAGE 03 · 12-22</div>
+        <h3>收敛为十二算法主线：On Time with Old Data</h3>
+        <p>串联 12 项具身负载 × 4 平台，聚焦「组件准时但数据陈旧」，从 13p v1 扩至 18p 双栏 / 28p ACM，再由 T3 整合为 42p SIGMETRICS 完整稿。</p>
+      </article>
+      <article class="card stage-card st-4">
+        <div class="stage-date">STAGE 04 · 12-23</div>
+        <h3>双轮盲审终稿 V3 + 主页回归芯片四维瓶颈</h3>
+        <p>引入三阶段账本与 Simplicity Baseline Razor 完成 43p 盲审终稿 V3；同时在主页补齐芯片视角四维瓶颈拆解（算力/带宽/缓存/算子），回应原 EmbodiedBench 主线。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-compare">
+    <div class="sec-head">
+      <h2>横向总表 · 一眼对比各版 Idea 与创新侧重</h2>
+      <p>点击右侧「预览」直接打开 PDF，「下载」保存本地文件</p>
+    </div>
+    <div class="board tbl-wrap">
+      <table class="cmp" aria-label="历代论文版本横向对比总表">
+        <thead>
+          <tr>
+            <th style="width:13%">版本 · 日期</th>
+            <th style="width:14%">路线 / 目标</th>
+            <th style="width:24%">一句话核心 Idea</th>
+            <th style="width:24%">关键创新点</th>
+            <th style="width:13%">页数 / 附件</th>
+            <th style="width:12%">操作</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-versions">
+    <div class="sec-head">
+      <h2>逐版拆解 · 核心 Idea、创新点与演进脉络</h2>
+      <p>所有数字与主张均核对自对应 PDF/TeX 原文首页与实验章节</p>
+    </div>
+    <div class="tabs" id="track-tabs" role="group" aria-label="按论文路线筛选">
+      <button data-track="all" aria-pressed="true">全部版本 (10)</button>
+      <button data-track="atlas" aria-pressed="false">十二算法主线 · On Time with Old Data (5)</button>
+      <button data-track="theory" aria-pressed="false">调度与尾延迟线 · ICML / SIGMETRICS / ATC (4)</button>
+      <button data-track="bench" aria-pressed="false">芯片瓶颈构想 · EmbodiedBench (1)</button>
+    </div>
+    <div class="paper-list" id="paper-list"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-bar">
+      <div class="modal-title" id="modal-title">PDF 预览</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a class="btn-sm" id="modal-newtab" href="#" target="_blank" rel="noopener">新标签页打开 ↗</a>
+        <a class="btn-sm" id="modal-download" href="#" download>下载 PDF ↓</a>
+        <button type="button" class="btn-sm" id="modal-close">关闭 (Esc)</button>
+      </div>
+    </div>
+    <iframe class="modal-frame" id="modal-frame" title="论文 PDF 在线预览"></iframe>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const PAPERS = [
+    {
+      id: "V3-OPT",
+      track: "atlas",
+      badgeClass: "p-atlas",
+      latest: true,
+      date: "2026-12-23",
+      venue: "ACM SIGMETRICS 2027 · 双轮盲审优化终稿",
+      titleEn: "On Time with Old Data: Auditing Selection, Execution, and Action Consumption Beyond Component Deadlines",
+      titleZh: "十二算法主线 V3（终稿）：超越组件截止期的三阶段端到端审计",
+      shortIdea: "组件 100% 准时不等于机器人用新鲜数据行动：用「选择-执行-消费」三阶段账本 + 极简基线剃刀重构十二算法实证。",
+      keyInnovation: "三阶段闭环账本（Selection/Execution/Consumption）+ Simplicity Baseline Razor + 43 项部署跨平台配对审计",
+      idea: "单测组件全部满足截止期（100% 准时）仍可能让机器人持续追随几十到几百毫秒前的旧目标。本文在固定硬件条件下，把控制命令的真实质量拆成三阶段闭环账本：选择（利用率 ρ=S/T 下哪一帧进入服务）、执行（跨核簇与 NUMA 迁页下 ρ 与突发是否维持）、消费（执行器锁存与多步动作块索引），并用 Simplicity Baseline Razor 先检验等容量静态基线再决定是否加复杂运行时机制。",
+      innovations: [
+        "<b>三阶段端到端账本（Selection → Execution → Consumption）</b>：统一解释 12 算法 × 4 平台（43 组计时）中“55/58 跨平台配对筛查结论一致，但 56 对 99% 最小预算互不相交”的结构性脱节。",
+        "<b>硬件实测 + 闭环反例实证</b>：AGX 100% 准时下保留 2 帧积压致图像到达控制端 51.8 ms、到达执行器 64.3 ms；去积压使 100 Hz 跟踪误差 25.8→10.8 mm（50 Hz FIFO 无需丢帧即可追平），4 ms 保持翻转奇偶帧优劣。",
+        "<b>跨平台执行与消费审计</b>：K3 跨簇把逆解迟到从 28,800 压到 62；EPYC AutoNUMA 把中位服务降 1.83 ms 却使预热后迟到从 1 飙到 624；经过两轮独立 Claude 盲审与零上下文数字审计并重绘全部 10 张图。"
+      ],
+      evolution: "在 T3 42 页 SIGMETRICS 稿基础上重构了主叙事与架构统一性（从零散现象提炼出三阶段统一账本和极简基线剃刀），消除审稿人“拼接感”质疑；局限仍是偏系统评测与数据新鲜度主线，未覆盖完整硬件微架构计数器（该部分已单独补到主页「四维瓶颈诊断」）。",
+      file: "assets/papers/07-on-time-old-data-v3-opt.pdf",
+      pages: 43,
+      sizeKB: 1107,
+      sha: "13c40ade312bb9bc"
+    },
+    {
+      id: "T3-SIG",
+      track: "atlas",
+      badgeClass: "p-atlas",
+      date: "2026-12-22",
+      venue: "ACM SIGMETRICS 2027 · T3 整合版",
+      titleEn: "On Time with Old Data: What Deadlines Miss in Robot Control",
+      titleZh: "十二算法主线（T3 完整整合版）：截止期在机器人控制中漏掉了什么",
+      shortIdea: "把 12 项机器人负载、视觉年龄队列、K3 簇放置、EPYC AutoNUMA 与 VLA 预取跳跃整合为 42 页 SIGMETRICS 长文。",
+      keyInnovation: "首次汇齐全部 12 项负载 × 4 平台证据链，系统呈现截止期漏检的视觉陈旧、NUMA 迁页与 VLA 动作索引偏差",
+      idea: "追问核心问题：孤立地给单个算法测耗时，能否指导部署选型与结果使用？通过 12 项具身负载在服务器与三块边缘平台上的实测，证明只盯组件截止期会漏掉队列积压年龄、预热后 NUMA 突发、共享 L2 簇争用与动作块索引错位。",
+      innovations: [
+        "<b>完整十二算法跨平台实证基底</b>：覆盖 43 组有效计时配置，首次在统一稿件内打通 L1–L4 计时、K3 跨簇共跑与双路 EPYC AutoNUMA 实证。",
+        "<b>视觉相位预测与 VLA 动作步跳过对照</b>：建立低负载相位模型预测 4 ms 延迟翻转奇偶帧表现；在 80 回合操作任务中证明 3 步预取下跳 3 步成功率 56→74，而新鲜输入下跳 3 步反降 74→51。",
+        "<b>严格的统计与边界披露</b>：明确区分硬件实测时钟与仿真任务结果，标注预取+跳步相对执行完整 50 步在任务均成功率/小时上无显著优势。"
+      ],
+      evolution: "由早期 18p/28p 版本大幅扩充而来，数据严谨度极高；但在多轮“发现异常→补干预”迭代后主线略显分散，因而催生了 V3 终稿的三阶段账本重构。",
+      file: "assets/papers/06-on-time-old-data-t3-sigmetrics.pdf",
+      pages: 42,
+      sizeKB: 1044,
+      sha: "3fb601e65da0f733"
+    },
+    {
+      id: "ATLAS-V2-ACM",
+      track: "atlas",
+      badgeClass: "p-atlas",
+      date: "2026-12-22",
+      venue: "十二算法早版 v2 · ACM 单栏版",
+      titleEn: "On Time with Old Data: Testing Deployment Decisions Across Twelve Robotics Workloads (ACM Format)",
+      titleZh: "十二算法 v2（ACM 单栏排版）：检验部署决策何时被基准误导",
+      shortIdea: "从部署工程师的 4 个实操决策切入，展示 91,200 次控制全部准时却追踪 439 ms 旧目标的鲜明反差。",
+      keyInnovation: "把 18 页双栏版重构为 28 页 ACM 标准评审版，量化 43 组配置中仅 20 组达 99% 预算",
+      idea: "直接围绕工程师在 2 核边缘端选 50 Hz 还是 100 Hz、用 FIFO 还是 Latest 队列、是否跳过 VLA 前 3 步等具体部署问题，拆解“可用性、选择、执行”三项独立检验方法。",
+      innovations: [
+        "<b>91,200 次全准时下的 10 倍数据年龄反差</b>：AGX 20 ms 预算 100% 达标，但 100 Hz FIFO 积压让学习逆解看到平均 439 ms 旧图（跟踪误差 25.8 mm），改 Latest 降至 42 ms / 10.8 mm，而更简单的 50 Hz FIFO 已达 10.7 mm。",
+        "<b>43 组配置 99% 守时审计</b>：明确标出 43 组计时配置中只有 20 组在 99% 调用上满足基准预算。",
+        "<b>VLA 预取 vs 新鲜输入的双面效应</b>：同一“跳前 3 步”操作在 3 步预取下救回成功率（56→74/80），在新鲜输入下反伤成功率（74→51/80）。"
+      ],
+      evolution: "与下方 18 页双栏版内容对应，仅排版切换为 ACM 单栏评审格式；随后并入 K3 簇拓扑与 EPYC AutoNUMA 形成 42 页 T3 SIGMETRICS 版。",
+      file: "assets/papers/05c-on-time-old-data-v2-acm.pdf",
+      pages: 28,
+      sizeKB: 811,
+      sha: "2ebc3b1f1ee1e3ee"
+    },
+    {
+      id: "ATLAS-V2",
+      track: "atlas",
+      badgeClass: "p-atlas",
+      date: "2026-12-22",
+      venue: "十二算法早版 v2 · 双栏精炼版",
+      titleEn: "On Time with Old Data: Testing Deployment Decisions Across Twelve Robotics Workloads (v2 Two-Column)",
+      titleZh: "十二算法 v2（18 页双栏）：精炼视觉化实证稿",
+      shortIdea: "18 页紧凑双栏版，图文节奏明快，将操作实验修正为 56→74 vs 74→51 的严格对称对照。",
+      keyInnovation: "紧凑双栏信息密度高，补全 43 组配置 99% 守时统计与更严格的操作实验口径",
+      idea: "在 v1 13 页初稿上补全 12 项负载总体审计与操作实验的对称对照，将核心故事收束在“基准何时会诱导工程师接受错误部署”。",
+      innovations: [
+        "<b>首页直出“FIFO 270 ms vs Latest 50 ms”腕部双目滑块视觉对比图</b>，一眼展示全准时下的旧数据延迟。",
+        "<b>修正并加固 VLA 操作对照口径</b>：从 v1 的 60→79 修正为更严格匹配的 56→74（预取）与 74→51（新鲜输入），并验证吞吐率无优势。",
+        "<b>明确实验边界</b>：清晰分离硬件实测执行时钟与仿真闭环任务结果，强调离线检验不构成控制稳定性保证。"
+      ],
+      evolution: "作为 v1（13p）到 ACM 版（28p）的关键过渡版，双栏阅读体验最轻快，适合快速翻阅主线思想。",
+      file: "assets/papers/05b-on-time-old-data-v2-twocol.pdf",
+      pages: 18,
+      sizeKB: 549,
+      sha: "3d650d2e1571b98f"
+    },
+    {
+      id: "ATLAS-V1",
+      track: "atlas",
+      badgeClass: "p-atlas",
+      date: "2026-12-22",
+      venue: "十二算法首版 v1 · 双栏初稿",
+      titleEn: "On Time with Old Data: Testing Deployment Decisions Across Twelve Robotics Workloads (v1)",
+      titleZh: "十二算法 v1（13 页初稿）：On Time with Old Data 概念首发",
+      shortIdea: "首次提出 “On Time with Old Data” 标题与核心反差：用 AGX 91,200 拍全准时串联 12 项负载。",
+      keyInnovation: "奠定 100 Hz FIFO vs Latest（439→42 ms）与 4 ms 保持翻转奇偶帧的原型框架",
+      idea: "从“两颗空闲核如何选 50/100 Hz 相机与队列策略”的贴身工程问题起笔，确立整条十二算法论文的“可用性 / 选择 / 执行”三段分析范式。",
+      innovations: [
+        "<b>确立核心金句与反差</b>：“A robot can issue every command on time and still follow a target that moved hundreds of milliseconds ago.”",
+        "<b>首个完整端到端干预实验</b>：在 AGX 上以同硬件实测 100 Hz FIFO / Latest 与 50 Hz FIFO 的年龄与追踪误差。",
+        "<b>13 页短小精悍</b>：保留早期操作实验（60→79/80）与精简图表，完整记录思想成型时的原始形态。"
+      ],
+      evolution: "后续在 v2 中修正了 VLA 匹配回合口径并补充了 43 组 99% 预算审计。",
+      file: "assets/papers/05a-on-time-old-data-v1.pdf",
+      pages: 13,
+      sizeKB: 432,
+      sha: "52099a25c4cc74a9"
+    },
+    {
+      id: "ATC-EEVDF",
+      track: "theory",
+      badgeClass: "p-sys",
+      date: "2026-12-21",
+      venue: "USENIX ATC / EuroSys 线 · 双核边缘调度",
+      titleEn: "Reclaiming Sub-Period CPU Slack Without Privileges: EEVDF Wakeup Preemption and Completion-Triggered Futex Signaling on a Two-Core Edge SoC",
+      titleZh: "非特权双核边缘调度：Linux 6.8 EEVDF 唤醒悬崖与完工触发 futex 回收",
+      shortIdea: "在无 root/CAP_SYS_NICE 的普通 Linux SCHED_OTHER 下，消除 nice 19 后台唤醒导致的 4 ms 量化抢占，同时把前景提前完工的亚周期空闲算力安全回收给后台视觉。",
+      keyInnovation: "发现 Linux 6.8 EEVDF 200 µs 跨界触发 4.0 ms (1/HZ) 抢占悬崖 + SIGALRM 预泊车与 FUTEX_WAIT_BITSET 完工唤醒机制",
+      idea: "边缘机器人常在 2 颗 ARM 核上以普通权限共跑 50 Hz 控制循环和双目视觉后台。单靠 nice 19 会在唤醒时触发公平调度器抢占，而保守定时停泊又浪费前景提前完工后的空闲周期。本文用非特权用户态协作把两者兼得。",
+      innovations: [
+        "<b>定位 Linux 6.8 EEVDF（HZ=250, 无 HRTICK）量化悬崖</b>：后台唤醒偏移仅跨 20 ms 释放边界 200 µs（−0.10→+0.10 ms），即在整个 [+0.10, +12.0] ms 平台诱发 4.0 ms 非自愿离核，把 39.7%–40.2% 的 17 ms 前景控制推过 20 ms 截止期。",
+        "<b>零特权、零内核修改、零标定的用户态方案</b>：后台在释放前 −0.45 ms 用 SIGALRM 预停泊，前景完工发布 SYS_futex（FUTEX_WAIT_BITSET）完成计数立刻唤醒后台。",
+        "<b>Jetson AGX Orin 192 次随机双核实测（583,200 拍）</b>：前景迟到仅 2/20,250（与白盒 90 分位相位定时器齐平），同时多回收 +5.1%–+28.8% 后台视觉完成量（96/96 全部为正，Holm p=0.0011），比黑盒全局定时器高 4.29×。"
+      ],
+      evolution: "纯粹的操作系统与实时调度系统论文，工程机制最干净聚焦；目前本地为完整 LaTeX 源码 + 4 张矢量 PDF 成图（本机未装 Windows pdflatex，提供源码+图包直接下载）。",
+      file: "assets/papers/04-atc27-eevdf-futex-source.zip",
+      isZip: true,
+      pages: null,
+      sizeKB: 354,
+      sha: "e9f19b6d03f54c4b"
+    },
+    {
+      id: "SIG-V2",
+      track: "theory",
+      badgeClass: "p-theory",
+      date: "2026-12-21",
+      venue: "ACM SIGMETRICS / POMACS 线 · v2（迁移界）",
+      titleEn: "When Does a Measured Tail-Latency Budget Transfer to a New Replay?",
+      titleZh: "尾延迟预算迁移线 v2：历史录制的尾延迟预算何时能迁移到新回放？",
+      shortIdea: "把尾延迟重放率决策拆成两个正交问题——「需要留多长顺序历史」与「何时必须重新测服务耗时」，给出紧数学界与物理失效定位。",
+      keyInnovation: "有限 FIFO 队列短历史误差紧界 + 0.5 MiB 缓冲区致 36 视频全反转定位 + 16 次预热探针将决策失败从 90/192 归零",
+      idea: "从历史耗时记录反推满足 99% 截止期的重放速率时，究竟是顺序历史截断导致误差，还是跨进程执行时服务成本本身漂移？本文把两者解耦为可分别检验的理论界与实证探针。",
+      innovations: [
+        "<b>有限 FIFO 队列短历史误差紧界</b>：给定允许超时预算，精确刻画用短历史 h 替代完整序列时最小可行周期的偏差上界。",
+        "<b>完整历史仍会跨进程失效的物理实证</b>：计时前仅把文件校验缓冲增大 0.5 MiB，就在固定输入与速率下反转全部 36 个视频的准入判定，并通过堆与缺页计数定位增量来源。",
+        "<b>16 次轻量预热探针校准 + 奖励口径反转</b>：在另 24 个视频上用 16 次预热修正成本模型，决策失败从 90/192 降至 0；并证明把奖励从“整批通过”改成“逐作业计分”会在三台机器上反转最优成本模型。"
+      ],
+      evolution: "在 34 页 v1 基础上收紧实验口径（把顺序收益在独立校准后从 56.98 校准至更诚实的 9.06 jobs/s 并在另两组视频证无显著增益），论证更加克制严密。",
+      file: "assets/papers/03-sigmetrics-v2-tail-latency-transfer.pdf",
+      pages: 41,
+      sizeKB: 1440,
+      sha: "9729672ae5559863"
+    },
+    {
+      id: "SIG-V1",
+      track: "theory",
+      badgeClass: "p-theory",
+      date: "2026-12-21",
+      venue: "ACM SIGMETRICS 线 · v1（历史窗长界）",
+      titleEn: "How Much History Does a Tail-Latency Decision Need?",
+      titleZh: "尾延迟决策线 v1：设定 99% 尾延迟重放率需要多长执行历史？",
+      shortIdea: "提出有限 FIFO 队列下 h-步截断与相同 h-元组计数重排的两条紧界，并在 20,664 次 CPU 执行上检验顺序历史与服务复用的边界。",
+      keyInnovation: "两条紧队列理论界（h-历史截断界 & 相同连续 h-元组重排界）+ 20,664 次 CPU 实测",
+      idea: "针对“需要保留多少执行历史才能设出 99% 守时重放率”这一经典排队测量问题，同时给出最坏情况紧系数与真实服务器多核执行验证。",
+      innovations: [
+        "<b>双紧界定理</b>：同时界定「仅用近 h 作业计算响应的周期误差」和「共享前缀且连续 h-作业序列计数相同的不同排列间最小周期变化」，两系数均紧且显式依赖超时预算。",
+        "<b>揭示“相对交换预测大胜，相对统一最优微弱”的统计幻觉</b>：36 组服务器负载上，按序预测比互换预测高 56.98 jobs/s，但比事后最佳公共周期仅高 3.22 jobs/s，放宽 0.5 ms 优势即消失。",
+        "<b>发现 0.5 MiB 缓冲反转与计分口径反转</b>：为后续 v2 的跨进程迁移框架埋下关键实证种子。"
+      ],
+      evolution: "v1 偏理论与“历史窗长”立意；随后在 v2（41p）将主题进一步升维为“历史记录何时能迁移到新回放”并补强了 16 次预热探针校准。",
+      file: "assets/papers/02-sigmetrics-v1-tail-latency-history.pdf",
+      pages: 34,
+      sizeKB: 1405,
+      sha: "9d3d5b26c90b606d"
+    },
+    {
+      id: "ICML-27",
+      track: "theory",
+      badgeClass: "p-theory",
+      date: "2026-12-20",
+      venue: "ICML 2027 线 · 学习式动作调度",
+      titleEn: "Testing the Value of Feedback in Learned Action Scheduling",
+      titleZh: "ICML 线：检验学习式动作调度中「实时反馈」的真实价值",
+      shortIdea: "当只有部分电机指令能立即生效时，调度器真的依赖“新扰动反馈”吗？提出同态分支闭环检验，推翻大量表面胜出。",
+      keyInnovation: "同态分支闭环反事实检验（覆盖全部 28 种可行顺序）+ 揭示评估视界（8 步 vs 64 步）反转结论 + 有限总体审计法",
+      idea: "运动控制中调度器加速某条指令，可能因为步态到达可预测相位（开环即可），也可能因为刚受到扰动（真需要反馈）。本文指出简单互换试验间的调度序列会制造虚假的反馈收益，并构造严格的闭环分支检验。",
+      innovations: [
+        "<b>同态分支闭环检验（Branching Test）</b>：在相同初始状态分支仿真、保持底层电机闭环响应，严格界定不同时刻暴露扰动信息给调度器的真实价值。",
+        "<b>大比例推翻“表面反馈胜出”</b>：在 4 个运动任务上穷举全部 28 种可行顺序后，推翻 466/624 个看似胜过观测最佳顺序的案例（独立训练控制器上推翻 346/544）。",
+        "<b>评估视界反转 + 有限总体轻量审计</b>：仅替换前 8 个调度决策时，8 组任务-训练组合中有 3 组在 8 步时显著为正、到 64 步反转为显著为负；并给出无需穷举的有限总体抽样审计方法。"
+      ],
+      evolution: "最早完成的一篇完整机器学习/控制方法论长文（27 页），奠定了整个系列「反事实配对检验 + 审视评估幻觉」的方法论基因。",
+      file: "assets/papers/01-icml27-learned-action-scheduling.pdf",
+      pages: 27,
+      sizeKB: 2387,
+      sha: "55ea4f95c9f63ffa"
+    },
+    {
+      id: "EMBODIED-BENCH",
+      track: "bench",
+      badgeClass: "p-bench",
+      date: "2026-12-20（构想）→ 12-23（主页补实）",
+      venue: "原始总构想 · 跨芯片架构瓶颈主线",
+      titleEn: "EmbodiedBench (RQ1–RQ3): Cross-Architecture Bottleneck Characterization Across 12 Embodied Workloads",
+      titleZh: "EmbodiedBench 原始主线构想：芯片 × 四层具身算法的瓶颈刻画",
+      shortIdea: "回答三个根本架构问题：同一芯片为何在不同层优势迥异（RQ1）、算力/带宽/缓存/算子各在何时成瓶颈（RQ2）、多层并发竞争如何毁掉实时性与成功率（RQ3）。",
+      keyInnovation: "把 12 项负载按芯片视角拆分「硬件架构硬伤 vs 软件栈背锅」，已在主页 #sec-bottlenecks 补齐四维实证",
+      idea: "区别于后续偏向「测评方法与数据陈旧」的 On Time with Old Data 稿件，EmbodiedBench 构想直指计算机体系结构主线：刻画 A100+EPYC、AGX Orin、Orin NX、SpacemiT K3 四类异构芯片在 L1 感知、L2 决策、L3 逆解、L4 全身控制上的物理短板与软件栈错觉。",
+      innovations: [
+        "<b>RQ1（四层分化）</b>：定位各芯片从 L1 到 L4 的主导制约迁移（如 A100 转前后处理 I/O，AGX/NX 回到 GPU 算力，NX L2 撞 16 GB 容量墙，K3 L1/L2 撞纯 CPU 算力墙）。",
+        "<b>RQ2（四维实证 + 剥离软件栈）</b>：已在主页补齐三 GPU Roofline、Orin NX 4 模型 nsys 内核剖析、三机指针追逐与 768 组缓存驱逐、PolicyIK 12.3× 同权重换框架与 K3 RVV 14.3× 编译退化。",
+        "<b>RQ3（并发干扰）与诚实边界</b>：已汇总 AGX 视觉+SONIC 并发、K3 同簇 L2 争用（14,400→20/42）与 EPYC 自旋/AutoNUMA；同时在主页明示 ncu / EPYC PMU / NX π₀.₅ nsys 等未补齐项为 null。"
+      ],
+      evolution: "最初 12 月 20 日提出，中间因论文线转向 On Time with Old Data 而未单独写成稿件；12 月 23 日已先落地为个人主页的四维芯片缺点诊断台（点击右侧直达）。",
+      file: "./index.html#sec-bottlenecks",
+      isLink: true,
+      pages: null,
+      sizeKB: null,
+      sha: "live-on-site"
+    }
+  ];
+
+  const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const pdfCount = PAPERS.filter(p => !p.isZip && !p.isLink).length;
+  const totalPages = PAPERS.reduce((acc, p) => acc + (p.pages || 0), 0);
+
+  document.getElementById("paper-stats").innerHTML = [
+    [PAPERS.length, "条演进版本"],
+    [pdfCount, "份完整 PDF"],
+    [totalPages, "页累计文稿"],
+    ["4", "条会议路线"]
+  ].map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join("");
+
+  function openModal(title, url) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-frame").src = url;
+    document.getElementById("modal-newtab").href = url;
+    document.getElementById("modal-download").href = url;
+    document.getElementById("pdf-modal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
+    document.getElementById("pdf-modal").classList.remove("open");
+    document.getElementById("modal-frame").src = "about:blank";
+    document.body.style.overflow = "";
+  }
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("pdf-modal").addEventListener("click", ev => {
+    if (ev.target === ev.currentTarget) closeModal();
+  });
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape") closeModal();
+  });
+
+  // Comparison Table
+  document.getElementById("cmp-body").innerHTML = PAPERS.map(p => {
+    const fileCol = p.isLink
+      ? `<span class="pill p-bench">主页交互版</span>`
+      : p.isZip
+        ? `<b>源码 + 4 图</b><small>${p.sizeKB} KB ZIP</small>`
+        : `<b>${p.pages} 页 PDF</b><small>${(p.sizeKB / 1024).toFixed(2)} MB</small>`;
+    const actions = p.isLink
+      ? `<a class="btn-sm" href="${p.file}">直达诊断台 →</a>`
+      : p.isZip
+        ? `<a class="btn-sm" href="${p.file}" download>下载 ZIP ↓</a>`
+        : `<button type="button" class="btn-sm" data-preview="${esc(p.file)}" data-title="${esc(p.id + ' · ' + p.titleEn)}">预览</button>
+           <a class="btn-sm" href="${p.file}" download>下载 ↓</a>`;
+    return `<tr>
+      <td><b>${esc(p.id)}</b>${p.latest ? ' <span class="pill p-latest">最新</span>' : ""}<small>${esc(p.date)}</small></td>
+      <td><span class="pill ${p.badgeClass}">${esc(p.venue)}</span></td>
+      <td>${esc(p.shortIdea)}</td>
+      <td>${esc(p.keyInnovation)}</td>
+      <td>${fileCol}</td>
+      <td><div class="tbl-actions">${actions}</div></td>
+    </tr>`;
+  }).join("");
+
+  let activeTrack = "all";
+  function renderCards() {
+    const list = PAPERS.filter(p => activeTrack === "all" || p.track === activeTrack);
+    document.getElementById("paper-list").innerHTML = list.map(p => {
+      const btns = p.isLink
+        ? `<a class="btn-primary" href="${p.file}">打开主页四维瓶颈诊断 →</a>`
+        : p.isZip
+          ? `<a class="btn-primary" href="${p.file}" download>下载 LaTeX 源码 + 4 图 ZIP (${p.sizeKB} KB) ↓</a>`
+          : `<button type="button" class="btn-primary" data-preview="${esc(p.file)}" data-title="${esc(p.id + ' · ' + p.titleEn)}">在线预览 PDF (${p.pages} 页)</button>
+             <a class="btn-ghost" href="${p.file}" target="_blank" rel="noopener">新标签打开 ↗</a>
+             <a class="btn-ghost" href="${p.file}" download>下载 PDF (${(p.sizeKB / 1024).toFixed(2)} MB) ↓</a>`;
+      const metaRight = p.isLink
+        ? `状态：已上线主页 #sec-bottlenecks`
+        : p.isZip
+          ? `归档：${p.file} · 4 张矢量图 + TeX`
+          : `文件：${p.file.split("/").pop()} · SHA-256 ${p.sha}…`;
+      return `<article class="card paper-card${p.latest ? " is-latest" : ""}" id="paper-${esc(p.id)}">
+        <div class="pc-top">
+          <div style="min-width:0;flex:1 1 420px;">
+            <div class="pc-badges">
+              <span class="pill ${p.badgeClass}">${esc(p.venue)}</span>
+              <span class="pill p-muted">${esc(p.id)} · ${esc(p.date)}</span>
+              ${p.latest ? '<span class="pill p-latest">当前最新终稿</span>' : ""}
+            </div>
+            <div class="pc-title-en">${esc(p.titleEn)}</div>
+            <div class="pc-title-zh">${esc(p.titleZh)}</div>
+          </div>
+          <div class="pc-btns">${btns}</div>
+        </div>
+        <div class="pc-grid">
+          <div class="pc-col">
+            <h4>核心 IDEA · 解决什么问题</h4>
+            <p>${esc(p.idea)}</p>
+          </div>
+          <div class="pc-col">
+            <h4>主要创新点 · 原文核对</h4>
+            <ul>${p.innovations.map(it => `<li>${it}</li>`).join("")}</ul>
+          </div>
+          <div class="pc-col">
+            <h4>演进定位与客观评价</h4>
+            <p>${esc(p.evolution)}</p>
+          </div>
+        </div>
+        <div class="pc-meta">
+          <span>定位：${esc(p.shortIdea)}</span>
+          <span>${esc(metaRight)}</span>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  document.getElementById("track-tabs").addEventListener("click", ev => {
+    const btn = ev.target.closest("button[data-track]");
+    if (!btn) return;
+    [...ev.currentTarget.children].forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    activeTrack = btn.dataset.track;
+    renderCards();
+  });
+
+  document.addEventListener("click", ev => {
+    const btn = ev.target.closest("[data-preview]");
+    if (!btn) return;
+    openModal(btn.dataset.title, btn.dataset.preview);
+  });
+
+  // Theme toggle (consistent with main page)
+  const themeBtn = document.getElementById("btn-theme");
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "浅色" : "深色";
+    try { localStorage.setItem("ecb-theme", t); } catch (_) {}
+  }
+  try {
+    const saved = localStorage.getItem("ecb-theme");
+    if (saved === "dark" || saved === "light") applyTheme(saved);
+  } catch (_) {}
+  themeBtn.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  renderCards();
+})();
+</script>
+</body>
+</html>
