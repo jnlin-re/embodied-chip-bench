@@ -281,21 +281,7 @@
     scrollToEntry(nextEntry);
   }
 
-  /* ---------- 1. Inject Contextual Return Pill into Sticky Topbar ---------- */
-  let topbarReturnBtn = null;
-  const topActions = document.querySelector(".topbar .top-actions") || document.querySelector(".topbar");
-  if (topActions) {
-    topbarReturnBtn = document.createElement("button");
-    topbarReturnBtn.type = "button";
-    topbarReturnBtn.className = "ecb-topbar-return";
-    topbarReturnBtn.id = "ecb-topbar-return";
-    topbarReturnBtn.hidden = true;
-    topbarReturnBtn.title = "一键回到跳转前原位置（Alt + ←）";
-    topbarReturnBtn.addEventListener("click", () => jumpBack(1));
-    topActions.insertBefore(topbarReturnBtn, topActions.firstChild);
-  }
-
-  /* ---------- 2. Build Bottom-Right Floating Liquid Glass Dock ---------- */
+  /* ---------- Build Bottom-Right Floating High-Contrast Dock ---------- */
   const hasOverview = Boolean(document.getElementById("sec-overview"));
   const topLabelText = hasOverview ? "回到总表" : "回到顶部";
 
@@ -394,17 +380,6 @@
     topBtn.classList.toggle("is-compact", showPill);
     backBtn.hidden = !hasUndo;
     fwdBtn.hidden = !hasRedo;
-
-    if (topbarReturnBtn) {
-      if (hasUndo) {
-        const top = undoStack[undoStack.length - 1];
-        const countBadge = undoStack.length >= 2 ? `<span class="ecb-tb-badge">${undoStack.length}</span>` : "";
-        topbarReturnBtn.innerHTML = `<span>↩ 返回 ${escHtml(top.section)}</span>${countBadge}`;
-        topbarReturnBtn.hidden = false;
-      } else {
-        topbarReturnBtn.hidden = true;
-      }
-    }
 
     if (hasUndo) {
       const top = undoStack[undoStack.length - 1];

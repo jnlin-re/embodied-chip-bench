@@ -1,72 +1,8 @@
 /* ==========================================================================
-   EmbodiedChipBench — High-Contrast Dual-Surface Multi-Hop Jump-Back UI
-   1) Contextual Petrol-Teal Return Chip inside Sticky Topbar (immediate sightline)
-   2) High-Contrast Floating Multi-Hop Capsule + Trail Popover at Bottom-Right
+   EmbodiedChipBench — High-Contrast Multi-Hop Jump-Back Dock (Bottom-Right)
+   Harmonizes cleanly with Warm-Porcelain Light & Charcoal Dark themes.
    ========================================================================== */
 
-/* ---------- 1. Sticky Topbar Contextual Return Pill ---------- */
-.ecb-topbar-return {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  max-width: 164px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--a100);
-  background: var(--a100);
-  color: #ffffff;
-  font: 650 11.8px/1.2 var(--sans);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex-shrink: 0;
-  cursor: pointer;
-  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--a100) 65%, transparent);
-  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
-  animation: ecbTopPillIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-theme="dark"] .ecb-topbar-return {
-  color: #0d1318;
-}
-
-.ecb-topbar-return[hidden] {
-  display: none !important;
-}
-
-.ecb-topbar-return:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--a100) 75%, transparent);
-}
-
-.ecb-topbar-return:focus-visible {
-  outline: 2px solid var(--a100);
-  outline-offset: 2px;
-}
-
-.ecb-topbar-return .ecb-tb-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
-  font: 700 10px/1 var(--mono);
-}
-
-[data-theme="dark"] .ecb-topbar-return .ecb-tb-badge {
-  background: rgba(13, 19, 24, 0.22);
-}
-
-@keyframes ecbTopPillIn {
-  from { opacity: 0; transform: translateY(-4px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* ---------- 2. Bottom-Right High-Contrast Liquid Glass Dock ---------- */
 .ecb-jump-dock {
   position: fixed;
   right: max(20px, env(safe-area-inset-right));
@@ -484,11 +420,6 @@
 
 /* Mobile Compact Layout */
 @media (max-width: 760px) {
-  .ecb-topbar-return {
-    padding: 5px 8px;
-    font-size: 11px;
-  }
-
   .ecb-jump-dock {
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
@@ -526,7 +457,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ecb-topbar-return,
   .ecb-jump-pill,
   .ecb-jump-top,
   .ecb-jump-trail,
