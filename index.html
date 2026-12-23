@@ -1240,6 +1240,7 @@
   }
 </style>
 <link rel="stylesheet" href="assets/overview.css?v=20261218c">
+<link rel="stylesheet" href="assets/bottlenecks.css?v=20261223b">
 </head>
 <body>
 
@@ -1310,6 +1311,7 @@
     <nav class="nav-links" id="chapter-nav" aria-label="报告章节">
       <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
       <a class="nav-link active" href="#sec-overview">性能总表</a>
+      <a class="nav-link" href="#sec-bottlenecks">四维瓶颈</a>
       <a class="nav-link" href="#sec-operators">算子瓶颈</a>
       <a class="nav-link" href="#sec-sonic">控制闭环</a>
       <a class="nav-link" href="#op-concurrent">并发回放</a>
@@ -1362,11 +1364,54 @@
       <div class="ov-foot">* K3 的感知与决策计时采用不同后端或输入范围，单列展示。服务器列的 CPU 项使用 EPYC 9554。条长比较各平台的部署方案，不能单独归因于芯片。<a href="#sec-evidence">查阅台账 ↓</a></div>
     </div>
     <noscript>启用 JavaScript 可使用交互总表，也可直接阅读下方专项实验。</noscript>
-    <nav class="story-path" aria-label="沿着三项实验往下读">
+    <nav class="story-path story-path-4" aria-label="沿着四项分析往下读">
+      <a href="#sec-bottlenecks"><span>四维瓶颈拆解</span><b>12 × 4</b><small>算力、带宽、缓存、算子与反例</small></a>
       <a href="#sec-operators"><span>双目视觉</span><b>30.13× <i>→</i> 1.27×</b><small>算子提速后，整网快多少？</small></a>
       <a href="#sec-sonic"><span>人形控制</span><b>20 ms</b><small>每秒更新 50 次动作，时间够吗？</small></a>
       <a href="#op-concurrent"><span>视觉与控制并发</span><b>41 次 <i>→</i> 4 次</b><small>超时变少了，动作也更稳吗？</small></a>
     </nav>
+  </section>
+
+  <section id="sec-bottlenecks" class="ov" aria-labelledby="bn-heading">
+    <div class="ov-head">
+      <div>
+        <div class="ov-kicker">01B <span>/</span> 四维瓶颈拆解 · 2026.12.23</div>
+        <h2 id="bn-heading">把 12 项负载拆到算力、带宽、缓存与算子</h2>
+      </div>
+      <div class="bn-downloads">
+        <a class="ov-download" href="assets/bottlenecks-12algos-20261223.csv" download>四维总表 CSV ↓</a>
+        <a class="ov-download" href="assets/bottlenecks-20261223.json" download>复算包 JSON ↓</a>
+      </div>
+    </div>
+    <p class="story-lead">仅看端到端耗时，很容易把推理框架差异、动态形状退化或编译器行为误判成“芯片算力差距”。下面把 12 项基准拆到<b>算力、带宽、缓存与拓扑、算子与运行时</b>四个维度，并把能推翻朴素归因的反例与权限受限项一并标出。</p>
+    <div id="bn-matrix" class="ov-board"></div>
+
+    <div class="bn-subhead">
+      <h3>A. 算力与带宽 · 三 GPU 经验 Roofline 与校准反例</h3>
+      <p>A100 · AGX Orin · Orin NX 同一 4096² 权重，切换校准参考立即改变越线结论</p>
+    </div>
+    <div id="bn-roofline" class="ov-grid"></div>
+
+    <div class="bn-subhead">
+      <h3>B. 带宽与内核组成 · Orin NX 独立 nsys 追踪与阶段转移</h3>
+      <p>区分 GPU 内核、设备内拷贝与主机间隔，并对照 A100 与边缘 GPU 的阶段主导迁移</p>
+    </div>
+    <div id="bn-traces" class="ov-grid"></div>
+
+    <div class="bn-subhead">
+      <h3>C. 缓存与访存拓扑 · 指针追逐、工作集驱逐、K3 共享 L2 与 EPYC AutoNUMA</h3>
+      <p>768 组固定核心配对干预 + ARM L2 回填反例 + 多核簇隔离与跨节点迁页实测</p>
+    </div>
+    <div id="bn-cache" class="ov-grid"></div>
+    <div id="bn-topo" class="ov-grid" style="margin-top:16px;"></div>
+
+    <div class="bn-subhead">
+      <h3>D. 算子与运行时实现 · 同权重换框架提速 12.3× 与六项软件栈对照</h3>
+      <p>先排除框架、求解器、线程自旋和向量编译效应，再谈芯片底层瓶颈</p>
+    </div>
+    <div id="bn-operator" class="ov-grid"></div>
+
+    <div id="bn-prov" class="ov-card" style="margin-top:16px;"></div>
   </section>
 
   <section id="sec-operators" class="ov" aria-labelledby="op-heading">
@@ -5744,6 +5789,7 @@ renderMainTable();
 <script src="assets/overview.js?v=20261218c"></script>
 <script src="assets/navigation.js?v=20261218c"></script>
 <script src="assets/operators.js?v=20261218d"></script>
+<script src="assets/bottlenecks.js?v=20261223b"></script>
 <script src="assets/supermimic_sonic/panorama.js?v=14"></script>
 <script src="assets/supermimic_sonic/energy_thermal_suite.js?v=13"></script>
 <script src="assets/supermimic_sonic/g1_wbc_data.js?v=13"></script>
