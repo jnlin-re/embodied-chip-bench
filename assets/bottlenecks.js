@@ -12,20 +12,34 @@
     const pct = max > 0 ? Math.max(1.5, Math.min(100, (v / max) * 100)) : 0;
     return `<div class="ov-track ov-${cls}"><i style="width:${pct.toFixed(2)}%"></i></div>`;
   };
-  const pill = st => {
-    const map = {
-      "实测归因": "bn-st-measured",
-      "干预对照": "bn-st-intervene",
-      "反例警示": "bn-st-counter",
-      "受限未测": "bn-st-limit",
-    };
+  const statusPill = st => {
+    const map = { "实测归因": "bn-st-measured", "干预对照": "bn-st-intervene", "反例警示": "bn-st-counter", "受限未测": "bn-st-limit" };
     return `<span class="bn-pill ${map[st] || "bn-st-limit"}">${esc(st)}</span>`;
   };
-  const shortKernel = name => {
-    if (name.length <= 34) return name;
-    return name.slice(0, 22) + "…" + name.slice(-9);
+  const BLAME_LABEL = {
+    hardware: "芯片硬件",
+    software: "软件栈",
+    mixed: "软硬叠加",
+    blocked_hw: "硬件受限",
+    blocked_sw: "软件缺位",
+    ok: "达标",
   };
+  const blamePill = (blame, customLabel) =>
+    `<span class="bn-pill bn-blame-${blame}">${esc(customLabel || BLAME_LABEL[blame] || blame)}</span>`;
 
+  const shortKernel = name => (name.length <= 34 ? name : name.slice(0, 22) + "…" + name.slice(-9));
+  const CHIPS = [
+    ["a100", "A100 / EPYC"],
+    ["agx", "AGX Orin"],
+    ["nx", "Orin NX"],
+    ["k3", "SpacemiT K3"],
+  ];
+  const LAYER_HEADERS = {
+    1: "L1 · 三维视觉感知（3 项）",
+    2: "L2 · 具身决策与 VLA（3 项）",
+    3: "L3 · 逆运动学与安全滤波（3 项）",
+    4: "L4 · 人形全身控制（3 项）",
+  };
   const DIMS = [
     ["compute", "算力"],
     ["bandwidth", "带宽"],
@@ -33,83 +47,221 @@
     ["operator", "算子与运行时"],
   ];
 
-  function renderMatrix(data) {
-    const box = $("bn-matrix");
-    let layer = 0, focusDim = "all", openId = "L4-1";
+  let switchLabTab = null;
+
+  function labTargetForDim(dim) {
+    if (/算子|编译|运行时|生态/.test(dim)) return ["operator", "看软件栈对照 ↓"];
+    if (/缓存|容量|拓扑|NUMA/.test(dim)) return ["cache", "看缓存与拓扑图 ↓"];
+    if (/系统 I\/O/.test(dim)) return ["traces", "看阶段与内核图 ↓"];
+    return ["roofline", "看三 GPU Roofline ↓"];
+  }
+
+  /* ================= PART 1: CHIP-FIRST WEAKNESS DIAGNOSTIC ================= */
+  function renderChipDiagnostic(data) {
+    const box = $("bn-chip-diag");
+    let activeChip = "agx";
+
+    function blameCount(profile) {
+      let hw = 0, sw = 0, mx = 0;
+      for (const w of profile.weaknesses) {
+        if (w.blame === "hardware") hw++;
+        else if (w.blame === "software") sw++;
+        else mx++;
+      }
+      return { hw, sw, mx };
+    }
+
+    function renderAlgoChip(text) {
+      const m = /^(L[1-4]-[1-3])\s+(.+)$/.exec(text);
+      if (!m) return `<span class="bn-algo-chip">${esc(text)}</span>`;
+      return `<span class="bn-algo-chip"><i>${esc(m[1])}</i>${esc(m[2])}</span>`;
+    }
 
     function draw() {
-      const rows = data.matrix.filter(r => !layer || r.layer === layer);
-      $("bn-matrix-body").innerHTML = rows.map(r => {
+      const selector = data.chip_profiles.map(p => {
+        const c = blameCount(p);
+        return `<button class="bn-chip-btn ov-${p.key}" data-chip="${p.key}" aria-pressed="${p.key === activeChip}">
+          <strong><i class="ov-dot"></i>${esc(p.short)}</strong>
+          <small>${esc(p.role)}</small>
+          <div class="bn-chip-counts">
+            ${c.hw ? `<span style="color:var(--k3)">硬件 ${c.hw}</span>` : ""}
+            ${c.sw ? `<span style="color:var(--nx)">软件 ${c.sw}</span>` : ""}
+            ${c.mx ? `<span style="color:var(--warn)">叠加 ${c.mx}</span>` : ""}
+          </div>
+        </button>`;
+      }).join("");
+
+      const p = data.chip_profiles.find(x => x.key === activeChip) || data.chip_profiles[0];
+      const sortedWeak = [...p.weaknesses].sort((a, b) => a.layer - b.layer);
+
+      const layerStrip = p.layer_strip.map(ls => `
+        <div class="bn-layer-cell">
+          <div class="bn-layer-top"><b>${esc(ls.label)}</b>${blamePill(ls.blame)}</div>
+          <p>${esc(ls.verdict)}</p>
+        </div>`).join("");
+
+      const cards = sortedWeak.map(w => {
+        const [tabKey, jumpLabel] = labTargetForDim(w.dim);
+        return `<article class="bn-weak-card bn-wc-${w.blame}">
+          <div class="bn-weak-tags">
+            ${blamePill(w.blame, w.blame_label)}
+            <span class="bn-pill bn-dim-pill">${esc(w.dim)}</span>
+            ${w.algos.map(renderAlgoChip).join("")}
+          </div>
+          <div class="bn-weak-symptom">${esc(w.symptom)}</div>
+          <div class="bn-weak-body"><b>为什么：</b>${esc(w.why)}</div>
+          <div class="bn-weak-foot">
+            <span><b>建议 / 边界：</b>${esc(w.fix)}</span>
+            <button type="button" class="bn-jump" data-lab-jump="${tabKey}">${jumpLabel}</button>
+          </div>
+        </article>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="bn-chip-bar" role="group" aria-label="选择要诊断的芯片平台" id="bn-chip-tabs">${selector}</div>
+        <div class="ov-board bn-chip-panel ov-${p.key}">
+          <div class="bn-chip-head">
+            <div>
+              <div class="ov-kicker"><i class="ov-dot"></i>${esc(p.name)} <span>/</span> 四层表现与缺点定性</div>
+              <h3>${esc(p.short)}：哪些是芯片硬伤，哪些是软件栈背锅？</h3>
+              <p>${esc(p.summary)}</p>
+            </div>
+          </div>
+          <div class="bn-layer-strip" aria-label="该芯片在 L1 到 L4 四层的总体诊断">${layerStrip}</div>
+          <div class="bn-weak-grid">${cards}</div>
+        </div>`;
+
+      $("bn-chip-tabs").addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-chip]");
+        if (!btn) return;
+        activeChip = btn.dataset.chip;
+        draw();
+      });
+      box.querySelectorAll("[data-lab-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (switchLabTab) switchLabTab(btn.dataset.labJump, true);
+        });
+      });
+    }
+    draw();
+  }
+
+  /* ================= PART 2: 12x4 LAYERED CHIP-ALGO MATRIX ================= */
+  function renderMatrix(data) {
+    const box = $("bn-matrix");
+    const dimMap = Object.fromEntries(data.matrix.map(r => [r.id, r]));
+    let layerFilter = 0;
+    let blameFilter = "all";
+    let openId = "L3-2";
+
+    function matchBlame(cellBlame) {
+      if (blameFilter === "all") return true;
+      if (blameFilter === "hardware") return cellBlame === "hardware" || cellBlame === "blocked_hw";
+      if (blameFilter === "software") return cellBlame === "software" || cellBlame === "blocked_sw";
+      return cellBlame === blameFilter;
+    }
+
+    function draw() {
+      const rows = data.chip_algo_grid.filter(r => !layerFilter || r.layer === layerFilter);
+      let html = "";
+      let prevLayer = 0;
+
+      for (const r of rows) {
+        if (r.layer !== prevLayer) {
+          prevLayer = r.layer;
+          html += `<tr class="bn-layer-divider"><td colspan="5">${esc(LAYER_HEADERS[r.layer])}</td></tr>`;
+        }
         const isOpen = openId === r.id;
-        const cells = DIMS.map(([k, lbl]) => {
-          const d = r.dims[k];
-          const cls = focusDim === "all" ? "" : (focusDim === k ? " bn-cell-hi" : " bn-cell-dim");
-          return `<td data-dim="${lbl}" class="${cls}">${pill(d.status)}<span class="bn-cell-txt">${esc(d.headline)}</span></td>`;
+        const cells = CHIPS.map(([ck, clbl]) => {
+          const c = r.cells[ck];
+          const hit = matchBlame(c.blame);
+          const dimCls = blameFilter === "all" ? "" : (hit ? " bn-cell-hi" : " bn-cell-dim");
+          return `<td data-chip="${esc(clbl)}" class="ov-${ck}${dimCls}">
+            <div class="bn-cell-badges">${blamePill(c.blame)}<span class="bn-pill bn-dim-pill">${esc(c.dim)}</span></div>
+            <span class="bn-cell-txt">${esc(c.short)}</span>
+          </td>`;
         }).join("");
-        const detail = isOpen ? `
-          <tr class="bn-mextra"><td colspan="5"><div class="bn-detail-box">
-            <div class="bn-detail-grid">${DIMS.map(([k, lbl]) => {
-              const d = r.dims[k];
-              return `<div class="bn-detail-col"><h4><span>${lbl}</span>${pill(d.status)}</h4><b>${esc(d.headline)}</b><div>${esc(d.detail)}</div></div>`;
-            }).join("")}</div>
-            <div class="bn-limit-bar"><strong>测量边界与反例</strong>${esc(r.limits)}</div>
-          </div></td></tr>` : "";
-        return `<tr data-bn-row="${r.id}" class="bn-mrow${r.id.endsWith("-1") ? " bn-group" : ""}${isOpen ? " bn-open" : ""}">
+
+        let detail = "";
+        if (isOpen) {
+          const d4 = dimMap[r.id];
+          const chipCols = CHIPS.map(([ck, clbl]) => {
+            const c = r.cells[ck];
+            return `<div class="bn-detail-col ov-${ck}">
+              <h4><span><i class="ov-dot"></i>${esc(clbl)}</span>${blamePill(c.blame)}</h4>
+              <b>${esc(c.dim)} · ${esc(c.short)}</b>
+              <div>${esc(c.detail)}</div>
+            </div>`;
+          }).join("");
+          const dimCols = d4 ? DIMS.map(([dk, dlbl]) => {
+            const d = d4.dims[dk];
+            return `<div class="bn-detail-col">
+              <h4><span>${dlbl}</span>${statusPill(d.status)}</h4>
+              <b>${esc(d.headline)}</b>
+              <div>${esc(d.detail)}</div>
+            </div>`;
+          }).join("") : "";
+          detail = `<tr class="bn-mextra"><td colspan="5"><div class="bn-detail-box">
+            <div class="bn-detail-sec-lbl">${esc(r.id)} ${esc(r.name)}（${esc(r.layer_label)}）· 四芯片归因细拆</div>
+            <div class="bn-detail-grid">${chipCols}</div>
+            ${dimCols ? `<div class="bn-detail-sec-lbl">同一算法的四维证据（算力 / 带宽 / 缓存 / 算子）</div><div class="bn-detail-grid">${dimCols}</div>` : ""}
+            ${d4 ? `<div class="bn-limit-bar"><strong>测量边界与反例</strong>${esc(d4.limits)}</div>` : ""}
+          </div></td></tr>`;
+        }
+
+        html += `<tr data-bn-row="${r.id}" class="bn-mrow${isOpen ? " bn-open" : ""}">
           <th scope="row"><button class="bn-mbtn" aria-expanded="${isOpen}">
             <span class="ov-id">${r.id}</span>
-            <span>${esc(r.name)}<small>${esc(r.path)}</small><span class="bn-primary">${esc(r.primary_label)}</span></span>
+            <span>${esc(r.name)}<small>${esc(r.layer_label)}</small></span>
             <span class="bn-plus" aria-hidden="true">${isOpen ? "−" : "+"}</span>
           </button></th>${cells}</tr>${detail}`;
-      }).join("");
+      }
+      $("bn-matrix-body").innerHTML = html;
     }
 
     box.innerHTML = `
       <div class="ov-tools">
-        <div class="ov-tabs" role="group" aria-label="按层级筛选" id="bn-layer-tabs">
+        <div class="ov-tabs" role="group" aria-label="按算法层筛选" id="bn-layer-tabs">
           <button data-layer="0" aria-pressed="true">全部 (12)</button>
           <button data-layer="1" aria-pressed="false">L1 感知</button>
           <button data-layer="2" aria-pressed="false">L2 决策</button>
           <button data-layer="3" aria-pressed="false">L3 逆解</button>
           <button data-layer="4" aria-pressed="false">L4 控制</button>
         </div>
-        <div class="ov-tabs ov-metrics" role="group" aria-label="高亮瓶颈维度" id="bn-dim-tabs">
-          <button data-dim="all" aria-pressed="true">四维全览</button>
-          <button data-dim="compute" aria-pressed="false">算力</button>
-          <button data-dim="bandwidth" aria-pressed="false">带宽</button>
-          <button data-dim="cache" aria-pressed="false">缓存</button>
-          <button data-dim="operator" aria-pressed="false">算子</button>
+        <div class="ov-tabs ov-metrics" role="group" aria-label="按硬件或软件归属筛选" id="bn-blame-tabs">
+          <button data-blame="all" aria-pressed="true">全部归属</button>
+          <button data-blame="hardware" aria-pressed="false">只看芯片硬件</button>
+          <button data-blame="software" aria-pressed="false">只看软件栈</button>
+          <button data-blame="mixed" aria-pressed="false">只看软硬叠加</button>
         </div>
       </div>
       <div class="ov-guide">
-        <span>按四维拆分 12 项负载：区分硬件实测归因、干预对照、反例警示与权限/硬件受限项</span>
-        <span>点击任意行展开完整四维数据与测量边界</span>
+        <span>按 L1–L4 明确分层，每格标出「硬件/软件归属」与「瓶颈维度」</span>
+        <span>点击任意行展开四芯片 + 四维完整证据与测量边界</span>
       </div>
       <div class="bn-matrix-wrap">
-        <table class="bn-matrix" aria-label="12 项基准算法四维瓶颈证据矩阵">
+        <table class="bn-matrix" aria-label="12 项分层算法在四块芯片上的缺点与软硬归属速查矩阵">
           <thead><tr>
-            <th scope="col">算法与主导瓶颈</th>
-            <th scope="col">算力 · Compute</th>
-            <th scope="col">带宽 · Bandwidth</th>
-            <th scope="col">缓存与拓扑 · Cache</th>
-            <th scope="col">算子与运行时 · Operator</th>
+            <th scope="col">层级与算法</th>
+            ${CHIPS.map(([ck, clbl]) => `<th scope="col" class="ov-${ck}"><i class="ov-dot"></i>${esc(clbl)}</th>`).join("")}
           </tr></thead>
           <tbody id="bn-matrix-body"></tbody>
         </table>
       </div>
-      <div class="ov-foot">状态标签：${pill("实测归因")} 硬件或阶段计时证据　${pill("干预对照")} 控制变量因果实测　${pill("反例警示")} 推翻朴素归因的反例　${pill("受限未测")} 权限或平台不支持，保留 null。</div>`;
+      <div class="ov-foot">归属图例：${blamePill("hardware")} / ${blamePill("blocked_hw")} 物理算力、带宽、缓存或容量硬墙　${blamePill("software")} / ${blamePill("blocked_sw")} 框架、编译器或生态原因　${blamePill("mixed")} 硬件特性与软件调度共同造成　${blamePill("ok")} 实测达标。</div>`;
 
     $("bn-layer-tabs").addEventListener("click", ev => {
       const btn = ev.target.closest("button");
       if (!btn) return;
       [...ev.currentTarget.children].forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      layer = Number(btn.dataset.layer);
+      layerFilter = Number(btn.dataset.layer);
       draw();
     });
-    $("bn-dim-tabs").addEventListener("click", ev => {
+    $("bn-blame-tabs").addEventListener("click", ev => {
       const btn = ev.target.closest("button");
       if (!btn) return;
       [...ev.currentTarget.children].forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      focusDim = btn.dataset.dim;
+      blameFilter = btn.dataset.blame;
       draw();
     });
     $("bn-matrix-body").addEventListener("click", ev => {
@@ -124,15 +276,15 @@
     draw();
   }
 
-  function renderRoofline(data) {
-    const box = $("bn-roofline");
+  /* ================= PART 3: 4-TAB INTERACTIVE EVIDENCE LAB ================= */
+  function renderRoofline(box, data) {
     const rf = data.gpu_roofline;
     let calMode = "paired_copy";
 
     function roofSvg(mode) {
       const W = 500, H = 262;
-      const x = ai => 56 + (Math.log2(ai) + 1) * 43; // ai in [0.5 .. 256] -> log2 in [-1 .. 8] -> 56..443
-      const y = gf => 214 - 58 * Math.log10(gf / 20); // gf in [20 .. 30000]
+      const x = ai => 56 + (Math.log2(ai) + 1) * 43;
+      const y = gf => 214 - 58 * Math.log10(gf / 20);
       let out = "";
       for (const g of [50, 200, 1000, 5000, 20000]) {
         const yy = y(g);
@@ -144,13 +296,11 @@
         out += `<path d="M${xx.toFixed(1)} 22 V214" stroke="var(--hairline)" opacity=".45"/>`;
         out += `<text x="${xx.toFixed(1)}" y="230" text-anchor="middle">${a}</text>`;
       }
-      const order = [["a100", "A100"], ["agx", "AGX"], ["nx", "NX"]];
-      for (const [key, shortLbl] of order) {
+      for (const [key, shortLbl] of [["a100", "A100"], ["agx", "AGX"], ["nx", "NX"]]) {
         const dev = rf.devices[key];
         const bw = mode === "paired_copy" ? dev.calibration.paired_copy_GBs : dev.calibration.sweep_copy_GBs;
         const gf = dev.calibration.mm4096_gflops;
-        const ridge = gf / bw;
-        const rx = Math.min(454, x(ridge));
+        const rx = Math.min(454, x(gf / bw));
         const col = `var(--${key})`;
         const pts = dev.batches.map(p => `${x(p.ai).toFixed(1)},${y(p.gflops).toFixed(1)}`).join(" ");
         out += `<g stroke="${col}" fill="none">`;
@@ -159,7 +309,6 @@
         for (const p of dev.batches) {
           out += `<circle cx="${x(p.ai).toFixed(1)}" cy="${y(p.gflops).toFixed(1)}" r="3.2" fill="${col}" stroke="var(--paper)" stroke-width="1"><title>${shortLbl} 连扫 B=${p.b} · AI=${p.ai} · ${fi(p.gflops)} GFLOP/s (${p.us} μs)</title></circle>`;
         }
-        // Highlight paired short-block B=128 diamond (crucial counterexample on AGX!)
         const p128 = dev.paired.find(p => p.b === 128);
         if (p128) {
           const px = x(p128.ai), py = y(p128.gflops);
@@ -167,27 +316,21 @@
         }
         out += `</g>`;
       }
-      // Annotate AGX B=128 2.35x spread in clear left-side whitespace with subtle halo
       const agxSw128 = rf.devices.agx.batches.find(p => p.b === 128);
       const agxPr128 = rf.devices.agx.paired.find(p => p.b === 128);
       const ax = x(agxSw128.ai);
       const ayMid = (y(agxPr128.gflops) + y(agxSw128.gflops)) / 2 + 4;
       out += `<path d="M${ax.toFixed(1)} ${(y(agxPr128.gflops) + 6).toFixed(1)} V${(y(agxSw128.gflops) - 5).toFixed(1)}" stroke="var(--k3)" stroke-width="1.6" stroke-dasharray="2 2"/>`;
       out += `<text x="${(ax - 9).toFixed(1)}" y="${ayMid.toFixed(1)}" text-anchor="end" fill="var(--k3)" font-weight="650" font-size="11" style="paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;">AGX B=128 差 ${rf.agx_b128_ratio}×</text>`;
-
       return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A100、AGX Orin 与 Orin NX 三款 GPU 的 SONIC 4096×4096 FP32 经验 Roofline 双对数图">
-        <text x="10" y="14" font-size="11">GFLOP/s</text>
-        ${out}
-        <text x="255" y="252" text-anchor="middle" font-size="11.5">算术强度 AI · FLOP / 最小逻辑字节（双对数轴）</text>
-      </svg>`;
+        <text x="10" y="14" font-size="11">GFLOP/s</text>${out}
+        <text x="255" y="252" text-anchor="middle" font-size="11.5">算术强度 AI · FLOP / 最小逻辑字节（双对数轴）</text></svg>`;
     }
 
     function draw() {
       const tAgx = rf.transfer.a100_to_agx[calMode];
       const tNx = rf.transfer.a100_to_nx[calMode];
-      const agxAbove = calMode === "paired_copy"
-        ? rf.devices.agx.above_count.paired_copy_layers
-        : rf.devices.agx.above_count.sweep_copy_layers;
+      const agxAbove = calMode === "paired_copy" ? rf.devices.agx.above_count.paired_copy_layers : rf.devices.agx.above_count.sweep_copy_layers;
       const modeName = calMode === "paired_copy" ? "短块交错拷贝" : "连续扫描拷贝";
 
       const devRows = ["a100", "agx", "nx"].map(k => {
@@ -208,18 +351,17 @@
         const n = rf.devices.nx.layers[idx];
         return `<tr>
           <td class="mono">L${l.layer} · ${l.shape}</td>
-          <td>${f(l.us, 1)}</td>
-          <td>${f(g.us, 1)}</td>
-          <td>${f(n.us, 1)} <small>(${n.kernels}k)</small></td>
+          <td>${f(l.us, 1)}</td><td>${f(g.us, 1)}</td>
+          <td>${f(n.us, 1)} (${n.kernels}k)</td>
           <td>${f(calMode === "paired_copy" ? g.ratio_paired : g.ratio_sweep, 2)}×</td>
         </tr>`;
       }).join("");
 
-      box.innerHTML = `
+      box.innerHTML = `<div class="ov-grid">
         <article class="ov-card">
           <div class="bn-card-head">
             <div>
-              <div class="ov-kicker">算力 × 带宽 <span>/</span> 三 GPU 经验 Roofline（SONIC L1 4096² FP32）</div>
+              <div class="ov-kicker">L4 控制 · SONIC 4096² FP32 <span>/</span> 三 GPU 经验 Roofline</div>
               <h3>校准方式一换，AGX 越线层数从 0/9 变 7/9</h3>
             </div>
             <div class="ov-tabs" role="group" aria-label="切换带宽参考校准基准" id="bn-roof-mode">
@@ -242,12 +384,12 @@
             <div class="bn-kpi"><span>A100→AGX 9 层 MedAPE</span><b>${f(tAgx.mdape_pct, 2)}%</b><small>末层 512×29 仍错 ${f(tAgx.l8_ape_pct, 0)}%</small></div>
             <div class="bn-kpi"><span>A100→NX 9 层 MedAPE</span><b>${f(tNx.mdape_pct, 2)}%</b><small>NX 短块/连扫几乎一致</small></div>
           </div>
-          <p class="ov-note">FP32、TF32 关闭。算术强度按 F=2BKN 与最小逻辑读写字节计算；非物理 DRAM 字节计数器（Orin NX 上 ncu 因非 root 权限被拒）。</p>
+          <p class="ov-note">FP32、TF32 关闭。按最小逻辑读写字节计算；非物理 DRAM 字节计数器（Orin NX 上 ncu 因非 root 权限被拒）。</p>
         </article>
         <article class="ov-card">
-          <div class="ov-kicker">三 GPU 校准与算子分裂 <span>/</span> 为什么带宽倍率不能直接外推整网</div>
+          <div class="ov-kicker">三 GPU 校准与算子分裂 <span>/</span> 为什么不能只看单次 Roofline</div>
           <h3>同样 64 MiB 权重：NX 拆成 3 个内核，AGX B=128 漂移 2.35×</h3>
-          <p>按 <b>${modeName}</b> 校准，A100、AGX、NX 的经验带宽与 L1（4096×4096）实测对比如下。注意 NX 在 PyTorch 2.5 下把 L1 拆为 3 个内核（nsys 中位 <b>${f(rf.devices.nx.trace_summary.l1_us, 1)} μs</b>），而在 CUDA Graph 独立扫描中仅 <b>${f(rf.devices.nx.batches[0].us, 1)} μs</b>（83.6 GB/s）。</p>
+          <p>按 <b>${modeName}</b> 校准，A100、AGX、NX 实测如下。NX 在 PyTorch 2.5 下把 L1 拆为 3 个内核（nsys <b>${f(rf.devices.nx.trace_summary.l1_us, 1)} μs</b>），而在 CUDA Graph 独立扫描中仅 <b>${f(rf.devices.nx.batches[0].us, 1)} μs</b>（83.6 GB/s）。</p>
           <div class="ov-chart">
             <table class="ov-data">
               <thead><tr><th>GPU</th><th>拷贝参考</th><th>4096² 算力</th><th>拐点</th><th>L1 追踪耗时 (占比)</th></tr></thead>
@@ -255,7 +397,7 @@
             </table>
           </div>
           <div class="bn-warn-box">
-            <b>校准反例：</b>AGX 连续扫描 128 MiB 拷贝在 1.38–3.92 ms 间剧烈漂移（中位 69.3 GB/s），短块交错收窄至 1.385 ms（193.8 GB/s）；同层 B=128 在短块下达 <b>2.271 TFLOP/s</b>（超过方阵算力参考），连扫仅 <b>0.966 TFLOP/s</b>。不能据单次扫描判定“已达硬件饱和”。
+            <b>校准反例：</b>AGX 连续扫描 128 MiB 拷贝在 1.38–3.92 ms 间漂移（中位 69.3 GB/s），短块交错收窄至 1.385 ms（193.8 GB/s）；同层 B=128 短块达 <b>2.271 TFLOP/s</b>，连扫仅 <b>0.966 TFLOP/s</b>。
           </div>
           <details>
             <summary>展开 SONIC 解码器全部 9 层跨三 GPU 内核实测（μs）</summary>
@@ -264,8 +406,9 @@
               <tbody>${layerRows}</tbody>
             </table>
           </details>
-          <p class="ov-note">算力倍率预测 A100→AGX 的 MedAPE 为 ${f(rf.transfer.a100_to_agx.sweep_mm4096.mdape_pct, 2)}%，A100→NX 为 ${f(rf.transfer.a100_to_nx.sweep_mm4096.mdape_pct, 2)}%。逐层追踪（64 次）与 CUDA Graph 批量扫描为独立运行。</p>
-        </article>`;
+          <p class="ov-note">算力倍率预测 A100→AGX 的 MedAPE 为 ${f(rf.transfer.a100_to_agx.sweep_mm4096.mdape_pct, 2)}%，A100→NX 为 ${f(rf.transfer.a100_to_nx.sweep_mm4096.mdape_pct, 2)}%。</p>
+        </article>
+      </div>`;
 
       $("bn-roof-mode").addEventListener("click", ev => {
         const btn = ev.target.closest("button");
@@ -277,8 +420,7 @@
     draw();
   }
 
-  function renderTraces(data) {
-    const box = $("bn-traces");
+  function renderTraces(box, data) {
     const tr = data.nx_traces;
     const st = data.vision_stages;
     let activeKey = "ffs";
@@ -293,7 +435,7 @@
       const maxTop = Math.max(...m.top_kernels.map(k => k.ms));
 
       const tabs = tr.models.map(item =>
-        `<button data-key="${item.key}" aria-pressed="${item.key === activeKey}">${esc(item.key.toUpperCase())}</button>`
+        `<button data-key="${item.key}" aria-pressed="${item.key === activeKey}">${esc(item.algo_id)} ${esc(item.key.toUpperCase())}</button>`
       ).join("");
 
       const topBars = m.top_kernels.map(k => `
@@ -321,21 +463,21 @@
           }).join("")}
         </div>`;
 
-      box.innerHTML = `
+      box.innerHTML = `<div class="ov-grid">
         <article class="ov-card">
           <div class="bn-card-head">
             <div>
-              <div class="ov-kicker">Orin NX <span>/</span> Nsight Systems (nsys) 独立内核追踪</div>
+              <div class="ov-kicker">L1/L2 · Orin NX <span>/</span> Nsight Systems (nsys) 独立内核追踪</div>
               <h3>${esc(m.algo_id)} ${esc(m.name)}：${fi(m.kernel_count)} 个内核拆解</h3>
             </div>
             <div class="ov-tabs" role="group" aria-label="切换 Orin NX 追踪模型" id="bn-trace-tabs">${tabs}</div>
           </div>
           <p>${esc(m.config)} · 无追踪中位数 <b>${f(m.clean_median_ms, 1)} ms</b>，追踪窗口 <b>${f(m.nvtx_ms, 1)} ms</b>（追踪膨胀 ${m.trace_overhead_pct >= 0 ? "+" : ""}${f(m.trace_overhead_pct, 1)}%）；末次输出 SHA-256 ${m.output_equal ? "一致" : "不一致"}。</p>
           <div class="bn-stack-bar" role="img" aria-label="GPU 内核、拷贝与未覆盖时间占比">
-            <span class="bn-stack-seg bn-stack-k" style="width:${pK.toFixed(2)}%" title="GPU 内核并集 ${f(m.kernel_union_ms, 1)} ms"></span>
-            <span class="bn-stack-seg bn-stack-mc" style="width:${pD2D.toFixed(2)}%" title="设备内 D2D 拷贝 ${f(m.d2d_ms, 1)} ms"></span>
-            <span class="bn-stack-seg bn-stack-ms" style="width:${pOtherMc.toFixed(2)}%" title="H2D/D2H/Memset"></span>
-            <span class="bn-stack-seg bn-stack-unc" style="width:${pUnc.toFixed(2)}%" title="窗口未覆盖 ${f(m.uncovered_ms, 1)} ms"></span>
+            <span class="bn-stack-seg bn-stack-k" style="width:${pK.toFixed(2)}%"></span>
+            <span class="bn-stack-seg bn-stack-mc" style="width:${pD2D.toFixed(2)}%"></span>
+            <span class="bn-stack-seg bn-stack-ms" style="width:${pOtherMc.toFixed(2)}%"></span>
+            <span class="bn-stack-seg bn-stack-unc" style="width:${pUnc.toFixed(2)}%"></span>
           </div>
           <div class="bn-legend">
             <span><i class="bn-sw bn-stack-k"></i>GPU 内核 ${f(pK, 1)}% (${f(m.kernel_union_ms, 1)} ms)</span>
@@ -350,7 +492,7 @@
           </div>
         </article>
         <article class="ov-card">
-          <div class="ov-kicker">跨平台瓶颈转移 <span>/</span> 为什么不能只看 GPU 算力</div>
+          <div class="ov-kicker">L1/L2 跨平台瓶颈转移 <span>/</span> 为什么不能只看 GPU 算力</div>
           <h3>A100 已被前后处理 I/O 拖慢，边缘 GPU 才回到计算主导</h3>
           <p>在 HiRoom 全部 30 景（400 帧）上，A100 的计算时间已短于主机预处理或后处理导出；换到 AGX 与 Orin NX 后，GPU 前向重新占到 <b>78.6%–93.5%</b>。</p>
           <div class="ov-chart">
@@ -373,8 +515,9 @@
               </tr>`).join("")}</tbody>
             </table>
           </div>
-          <p class="ov-note">VGGT 与 DA3 统计 30 景等权均值；A100 合成纯 H2D+D2H 仅 0.4–1.1 ms，说明 A100 前后处理耗时来自 CPU 转换与落盘而非裸 PCIe 带宽。VLA 分段为 AGX 独立单输入专项，各阶段可重叠不能直接相加。</p>
-        </article>`;
+          <p class="ov-note">A100 合成纯 H2D+D2H 仅 0.4–1.1 ms，说明 A100 前后处理耗时来自 CPU 转换与落盘而非裸 PCIe 带宽。</p>
+        </article>
+      </div>`;
 
       $("bn-trace-tabs").addEventListener("click", ev => {
         const btn = ev.target.closest("button");
@@ -386,8 +529,7 @@
     draw();
   }
 
-  function renderCache(data) {
-    const box = $("bn-cache");
+  function renderCache(box, data) {
     const pc = data.pointer_chase;
     const ws = data.working_set;
     const topo = data.topology_proofs;
@@ -395,22 +537,20 @@
 
     function chaseSvg() {
       const W = 500, H = 256;
-      const x = kib => 54 + (Math.log2(kib) - 3) * 30.5; // 8 KiB (2^3) .. 65536 KiB (2^16) -> 13 steps * 30.5 = 396.5 -> 54..450.5
-      const y = ns => 210 - 72 * Math.log10(ns / 1.0); // 1 ns .. 400 ns -> log10 0..2.6 -> 210..22.8
+      const x = kib => 54 + (Math.log2(kib) - 3) * 30.5;
+      const y = ns => 210 - 72 * Math.log10(ns / 1.0);
       let g = "";
       for (const lv of [2, 10, 50, 200]) {
         const yy = y(lv);
         g += `<path d="M54 ${yy.toFixed(1)} H454" stroke="var(--hairline)" stroke-dasharray="3 4"/>`;
         g += `<text x="46" y="${(yy + 4).toFixed(1)}" text-anchor="end">${lv} ns</text>`;
       }
-      const xticks = [[8, "8K"], [64, "64K"], [512, "512K"], [4096, "4M"], [16384, "16M"], [65536, "64M"]];
-      for (const [kb, lb] of xticks) {
+      for (const [kb, lb] of [[8, "8K"], [64, "64K"], [512, "512K"], [4096, "4M"], [16384, "16M"], [65536, "64M"]]) {
         const xx = x(kb);
         g += `<path d="M${xx.toFixed(1)} 20 V210" stroke="var(--hairline)" opacity=".45"/>`;
         g += `<text x="${xx.toFixed(1)}" y="226" text-anchor="middle">${lb}</text>`;
       }
-      const series = [["epyc", "var(--a100)", "EPYC"], ["agx", "var(--agx)", "AGX"], ["nx", "var(--nx)", "NX"]];
-      for (const [k, col, name] of series) {
+      for (const [k, col, name] of [["epyc", "var(--a100)", "EPYC"], ["agx", "var(--agx)", "AGX"], ["nx", "var(--nx)", "NX"]]) {
         const pts = pc[k].points;
         const poly = pts.map(p => `${x(p.kib).toFixed(1)},${y(p.ns).toFixed(1)}`).join(" ");
         g += `<g stroke="${col}" fill="none"><polyline points="${poly}" stroke-width="2.1"/>`;
@@ -419,15 +559,13 @@
         }
         g += `</g>`;
       }
-      // Annotate non-monotonic 512K -> 1M dip & EPYC 32M L3 knee
       const x1m = x(1024), yAgx1m = y(pc.agx.points.find(p => p.kib === 1024).ns);
       g += `<text x="${(x1m + 4).toFixed(1)}" y="${(yAgx1m + 18).toFixed(1)}" fill="var(--k3)" font-size="10.5" font-weight="600">AGX/NX 512K→1M 非单调下探</text>`;
       const x32m = x(32768), yEpyc32m = y(pc.epyc.points.find(p => p.kib === 32768).ns);
       g += `<text x="${(x32m - 4).toFixed(1)}" y="${(yEpyc32m + 18).toFixed(1)}" text-anchor="end" fill="var(--a100)" font-size="10.5" font-weight="600">EPYC 跨 32 MiB L3 拐点</text>`;
-      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="EPYC、AGX Orin 与 Orin NX 的依赖式指针追逐延迟曲线（8 KiB 至 64 MiB）">
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="EPYC、AGX Orin 与 Orin NX 的依赖式指针追逐延迟曲线">
         <text x="10" y="14" font-size="11">ns / load</text>${g}
-        <text x="255" y="247" text-anchor="middle" font-size="11.5">随机指针追逐工作集大小（对数轴）</text>
-      </svg>`;
+        <text x="255" y="247" text-anchor="middle" font-size="11.5">随机指针追逐工作集大小（对数轴）</text></svg>`;
     }
 
     function draw() {
@@ -441,14 +579,12 @@
       const items = ws.workloads.map(w => {
         const h = w.hosts[cfg.host];
         const c = h.contrasts[cfg.kb];
-        return { id: w.id, label: w.label, base: h.base_16k_us, pmu: h.pmu_available, pmuWall: c.pmu_to_wall_wide, ...c };
+        return { id: w.id, label: w.label, pmu: h.pmu_available, pmuWall: c.pmu_to_wall_wide, ...c };
       });
       const maxDelta = Math.max(...items.map(it => Math.abs(it.delta_us)), 1);
 
       const wsRows = items.map(it => {
-        const refillTxt = it.pmu && it.l2_refill_delta != null
-          ? `L2 回填 +${fi(it.l2_refill_delta)}`
-          : "EPYC PMU=null (-13)";
+        const refillTxt = it.pmu && it.l2_refill_delta != null ? `L2 回填 +${fi(it.l2_refill_delta)}` : "EPYC PMU=null (-13)";
         const pmuWarn = (it.id === "oscbf" && it.pmuWall != null) ? ` · PMU 覆盖 ${f(it.pmuWall * 100, 1)}%` : "";
         return `<div class="bn-ws-row">
           <div class="bn-ws-lbl">${esc(it.label)}<small>${it.positive_rounds}/${it.rounds} 轮正向${pmuWarn}</small></div>
@@ -464,16 +600,14 @@
       </tr>`).join("");
 
       const n4Rows = topo.epyc_n4.map(r => `<tr>
-        <td>${esc(r.mode)}</td>
-        <td><b>${fi(r.late_first240)}</b> / 2,880</td>
-        <td>${fi(r.prep_pages)} 页</td>
+        <td>${esc(r.mode)}</td><td><b>${fi(r.late_first240)}</b> / 2,880</td><td>${fi(r.prep_pages)} 页</td>
       </tr>`).join("");
 
-      box.innerHTML = `
+      box.innerHTML = `<div class="ov-grid">
         <article class="ov-card">
-          <div class="ov-kicker">缓存层级校准 <span>/</span> 依赖式指针追逐（8 KiB → 64 MiB）</div>
-          <h3>Jetson 在 4–8 MiB 撞上内存墙，EPYC 直到 32 MiB 才陡升</h3>
-          <p>单核串行指针追逐显示：EPYC 的 32 MiB L3 让 8 MiB 工作集仍停留在 <b>17.0 ns</b>；而 AGX 与 NX 在 8 MiB 已跃升至 <b>130.3 / 167.4 ns</b>，因此同一 8 MiB 前序扫描对两类平台冲击相差两个量级。</p>
+          <div class="ov-kicker">L3/L4 缓存层级校准 <span>/</span> 指针追逐（8 KiB → 64 MiB）</div>
+          <h3>Jetson 在 4–8 MiB 撞墙，EPYC 直到 32 MiB 才陡升</h3>
+          <p>EPYC 的 32 MiB L3 让 8 MiB 仍停留在 <b>17.0 ns</b>；而 AGX 与 NX 在 8 MiB 已跃升至 <b>130.3 / 167.4 ns</b>。</p>
           <div class="ov-chart">
             ${chaseSvg()}
             <div class="bn-legend">
@@ -483,14 +617,13 @@
             </div>
           </div>
           <div class="bn-warn-box">
-            <b>非单调反例：</b>AGX 在 512 KiB 为 <b>14.28 ns</b>，到 1 MiB 反而降到 <b>9.25 ns</b>（NX 同样从 15.03 降至 9.73 ns）。依赖式追逐受硬件预取/页面着色影响，不能仅凭单一曲线硬划缓存容量边界。
+            <b>非单调反例：</b>AGX 在 512 KiB 为 <b>14.28 ns</b>，到 1 MiB 反而降至 <b>9.25 ns</b>（NX 15.03→9.73 ns），不能仅凭单曲线硬划缓存容量边界。
           </div>
-          <p class="ov-note">每档工作集独立运行并取中位数；指针追逐测串行加载延迟，不等价于流式带宽或应用工作集大小。</p>
         </article>
         <article class="ov-card">
           <div class="bn-card-head">
             <div>
-              <div class="ov-kicker">缓存驱逐干预 <span>/</span> 768 组配对差与 L2 回填反例</div>
+              <div class="ov-kicker">L3/L4 缓存驱逐干预 <span>/</span> 768 组配对差与 L2 回填反例</div>
               <h3>${esc(cfg.title)}：G1 慢最多，L2 回填却最少</h3>
             </div>
             <div class="ov-tabs" role="group" aria-label="切换工作集干预主机与范围" id="bn-ws-tabs">
@@ -500,39 +633,28 @@
               <button data-arm="epyc_65536" aria-pressed="${armMode === "epyc_65536"}">EPYC 64M</button>
             </div>
           </div>
-          <p>固定核心与输入，先按等时长扫描 16 KiB 或宽内存区再调用控制步。64 MiB 权重的 SONIC 本就超出片上缓存，相对增幅仅 <b>1.5–6.9%</b>；而百 KB 级小控制器增幅高达 <b>+48%–172%</b>。</p>
           <div class="ov-chart">${wsRows}</div>
           <div class="bn-warn-box">
-            <b>三条必须公开的反例：</b>① AGX 上 G1 变慢 <b>+528.8 μs</b> 但 L2 回填增量仅 <b>7,866</b>，少于 PolicyIK 首步（<b>14,664</b>，却只慢 <b>+170.6 μs</b>）——L2 计数不能线性换算延迟；② 空调用自身也慢 <b>+10.3 / +14.5 μs</b>（解释器受扰）；③ OSCBF 调用线程 PMU 仅覆盖 <b>11–17%</b> 墙钟（JAX 工作线程）。
+            <b>三条反例：</b>① AGX G1 慢 <b>+528.8 μs</b> 但 L2 回填增量仅 <b>7,866</b>，少于 PolicyIK 首步（<b>14,664</b>，仅慢 <b>+170.6 μs</b>）；② 空调用自身也慢 <b>+10.3 / +14.5 μs</b>；③ OSCBF 调用线程 PMU 仅覆 <b>11–17%</b> 墙钟。
           </div>
-          <p class="ov-note">${esc(ws.epyc_pmu_status)} 12 轮 × 64 拍配对，所有非零臂至少遍历目标范围 4.5 遍。</p>
-        </article>`;
-
-      $("bn-topo").innerHTML = `
+          <p class="ov-note">${esc(ws.epyc_pmu_status)}</p>
+        </article>
+      </div>
+      <div class="ov-grid" style="margin-top:16px;">
         <article class="ov-card">
-          <div class="ov-kicker">K3 共享 L2 簇拓扑 <span>/</span> 同簇争用 vs 跨簇隔离</div>
-          <h3>把 PolicyIK 移出同簇：迟到从 14,400 批骤降至 20–42 批</h3>
-          <p>K3 四线程 STREAM Triad 从同簇 CPU 0–3 移到跨簇 0,1,4,5 带宽提升 <b>+${f(topo.k3_stream.rv64gcv_x100.spread_gain_pct, 1)}%</b>（15.43 → 19.69 GB/s）。C2 实测 96 个进程中，后台 IK 跨簇后每批服务缩短 ~0.9 ms；C3 推后前景 8 ms 使同簇迟到按预期同步移动（<b>11,510 / 11,520</b> 周期匹配，Holm p=0.00195）。</p>
-          <div class="ov-chart">
-            <table class="ov-data">
-              <thead><tr><th>前景与后台负载</th><th>同簇 → 跨簇迟到批</th><th>平均服务时间</th></tr></thead>
-              <tbody>${c2Rows}</tbody>
-            </table>
-          </div>
-          <p class="ov-note">反例边界（R4）：把前景换成 SONIC 重载共跑，每批 5 次 IK 在全部 5 种配置下仍 14,400/14,400 迟到；跨核同时改变共享 L2、互连与调度，未单独剥离。</p>
+          <div class="ov-kicker">L3-2 K3 共享 L2 簇拓扑 <span>/</span> 同簇争用 vs 跨簇隔离</div>
+          <h3>把 PolicyIK 移出同簇：迟到从 14,400 骤降至 20–42</h3>
+          <p>K3 四线程跨簇 STREAM 提速 <b>+${f(topo.k3_stream.rv64gcv_x100.spread_gain_pct, 1)}%</b>（15.43→19.69 GB/s）；C3 移相 8 ms 有 <b>11,510/11,520</b> 周期精确匹配（p=0.00195）。</p>
+          <div class="ov-chart"><table class="ov-data"><thead><tr><th>前景与后台负载</th><th>同簇 → 跨簇迟到批</th><th>平均服务时间</th></tr></thead><tbody>${c2Rows}</tbody></table></div>
+          <p class="ov-note">反例（R4）：前景换 SONIC 重载共跑，每批 5 次 IK 在全部 5 种配置下仍 14,400/14,400 迟到。</p>
         </article>
         <article class="ov-card">
-          <div class="ov-kicker">双路 EPYC AutoNUMA <span>/</span> 跨节点延迟迁页</div>
+          <div class="ov-kicker">L4-1 双路 EPYC AutoNUMA <span>/</span> 跨节点延迟迁页</div>
           <h3>相同 32 次预热：换个时机，迁页差 142 倍、迟到 156 → 0</h3>
-          <p>双路 EPYC 跨 NUMA 节点初始化单线程 SONIC 后，N1 开启自动平衡使迟到从 <b>0 增至 89/4,320</b>；N4 在 3.2 s 准备期内执行完全相同的 32 次调用，仅因放在开头还是 2.4 s 处，是否触发内核迁页就决定首段 2,880 拍是否大量超时。</p>
-          <div class="ov-chart">
-            <table class="ov-data">
-              <thead><tr><th>EPYC N4 准备策略（12 进程）</th><th>首段迟到 / 2,880</th><th>准备期中位迁页数</th></tr></thead>
-              <tbody>${n4Rows}</tbody>
-            </table>
-          </div>
-          <p class="ov-note">N3 中直接在目标核初始化或持续预热均为 0 迟到；另三种小模型在 N3 全组均无迟到。每组 12 个进程，尚未隔离具体内核迁页路径。</p>
-        </article>`;
+          <p>N1 开启自动平衡使迟到从 0 增至 89/4,320；N4 同为 32 次调用，放在 2.4 s 处触发内核迁页后首段迟到归零。</p>
+          <div class="ov-chart"><table class="ov-data"><thead><tr><th>EPYC N4 准备策略（12 进程）</th><th>首段迟到 / 2,880</th><th>准备期中位迁页数</th></tr></thead><tbody>${n4Rows}</tbody></table></div>
+        </article>
+      </div>`;
 
       $("bn-ws-tabs").addEventListener("click", ev => {
         const btn = ev.target.closest("button");
@@ -544,20 +666,15 @@
     draw();
   }
 
-  function renderOperator(data) {
-    const box = $("bn-operator");
+  function renderOperator(box, data) {
     const bk = data.backend_swap;
     let batch = "1";
 
     function draw() {
       const hostOrder = [["agx", "agx"], ["nx", "nx"], ["epyc", "a100"]];
-      const maxUs = Math.max(
-        ...hostOrder.map(([k]) => bk.hosts[k].batches[batch].arms.eager.p50_us)
-      );
-
+      const maxUs = Math.max(...hostOrder.map(([k]) => bk.hosts[k].batches[batch].arms.eager.p50_us));
       const hostBlocks = hostOrder.map(([k, cls]) => {
-        const h = bk.hosts[k];
-        const b = h.batches[batch];
+        const h = bk.hosts[k], b = h.batches[batch];
         const e = b.arms.eager, o0 = b.arms.ort_off, o1 = b.arms.ort_on;
         const pmuLine = h.pmu_available
           ? `ARM PMU (B=${batch})：指令数 ${fi(e.instructions)} → ${fi(o1.instructions)}（省 ${f(e.instructions / o1.instructions, 1)}×），L2 回填 ${fi(e.l2d_cache_refill)} → ${fi(o1.l2d_cache_refill)}，IPC ${f(e.ipc, 2)} → ${f(o1.ipc, 2)}`
@@ -580,12 +697,12 @@
         <td>${esc(it.before)} → <b>${esc(it.after)}</b><small style="color:var(--agx);font-weight:600;">${esc(it.delta)}</small></td>
       </tr>`).join("");
 
-      box.innerHTML = `
+      box.innerHTML = `<div class="ov-grid">
         <article class="ov-card">
           <div class="bn-card-head">
             <div>
-              <div class="ov-kicker">算子与运行时干预 <span>/</span> 同权重单核换推理框架</div>
-              <h3>换掉 PyTorch eager：AGX 提速 12.3× 且与 NX 排名逆转</h3>
+              <div class="ov-kicker">L3-2 PolicyIK 同权重换框架 <span>/</span> 单核 24 组平衡区组</div>
+              <h3>换掉 PyTorch eager：AGX 提速 12.3× 且反超 NX</h3>
             </div>
             <div class="ov-tabs" role="group" aria-label="切换 PolicyIK 批量" id="bn-bk-batch">
               <button data-b="1" aria-pressed="${batch === "1"}">B = 1</button>
@@ -593,22 +710,22 @@
               <button data-b="64" aria-pressed="${batch === "64"}">B = 64</button>
             </div>
           </div>
-          <p>同一份 PolicyIK s1 权重（0.318 MiB）、同一 64 条实测观测、单核绑定，仅把 PyTorch eager 换成 ONNX Runtime CPU（数值误差 < 10⁻⁵）：AGX B=1 延迟从 <b>477.7</b> 暴降至 <b>38.9 μs</b>。更关键的是，原先因版本不同（torch 2.14.1 vs 2.5.0a0）显得“AGX 比 NX 慢 2.1×”，换同版 ORT 1.23.0 后反变为 <b>AGX 38.9 vs NX 42.7 μs</b>。</p>
+          <p>同一份 PolicyIK s1 权重（误差 < 10⁻⁵），AGX B=1 从 <b>477.7</b> 降至 <b>38.9 μs</b>，且原先因版本不同显得“AGX 比 NX 慢 2.1×”，换同版 ORT 1.23.0 后反变为 <b>AGX 38.9 vs NX 42.7 μs</b>。</p>
           <div class="ov-chart">${hostBlocks}</div>
-          <p class="ov-note">24 组 6 排列平衡区组，每组每臂 64 次调用，含 Python 调用分发。ORT 图优化开关差值仅 0.45–1.23 μs，主要收益来自运行时调度与算子实现替换。</p>
+          <p class="ov-note">ORT 图优化开关差值仅 0.45–1.23 μs，主要收益来自运行时调度与算子实现替换。</p>
         </article>
         <article class="ov-card">
-          <div class="ov-kicker">跨 12 项负载的软件栈实证 <span>/</span> 别把编译器和运行时当成芯片差距</div>
-          <h3>六项已验证的算子、编译器与线程等待干预对照</h3>
-          <p>以下六组对照保持芯片与权重不变（或显式控制分母），直接量化动态形状、求解器、线程自旋和 RISC-V 向量编译对延迟与任务结果的真实影响。</p>
+          <div class="ov-kicker">L1–L4 软件栈干预对照 <span>/</span> 别把编译器和运行时当芯片差距</div>
+          <h3>六项已验证的算子、编译器与线程等待干预</h3>
           <div class="ov-chart">
             <table class="ov-data bn-op-table">
-              <thead><tr><th>负载</th><th>对照干预与限制</th><th>实测前后变化</th></tr></thead>
+              <thead><tr><th>层级与负载</th><th>对照干预与限制</th><th>实测前后变化</th></tr></thead>
               <tbody>${opRows}</tbody>
             </table>
           </div>
-          <p class="ov-note">OpenLoong K3 交叉编译另在独立 Eigen 37×37 微基准复现 32.3× 退化（88.0→2,837.4 μs），且 L1D 缺失率反降（0.39%→0.07%），证伪“缓存问题”假说。</p>
-        </article>`;
+          <p class="ov-note">OpenLoong K3 交叉编译另在独立 Eigen 37×37 复现 32.3× 退化且 L1D 缺失率反降（0.39%→0.07%），证伪“缓存问题”。</p>
+        </article>
+      </div>`;
 
       $("bn-bk-batch").addEventListener("click", ev => {
         const btn = ev.target.closest("button");
@@ -620,12 +737,47 @@
     draw();
   }
 
+  function renderEvidenceLab(data) {
+    const tabsBox = $("bn-lab-tabs");
+    const stageBox = $("bn-lab-stage");
+    const LAB_TABS = [
+      ["roofline", "A. 算力 × 带宽（三 GPU Roofline）"],
+      ["traces", "B. 内核与阶段（Orin NX nsys + 阶段转移）"],
+      ["cache", "C. 缓存与拓扑（指针追逐 / L2 / K3 / NUMA）"],
+      ["operator", "D. 算子与软件栈（PolicyIK 12.3× / RVV 14.3×）"],
+    ];
+    let current = "operator";
+
+    function show(key, scrollIntoView) {
+      current = key;
+      tabsBox.innerHTML = LAB_TABS.map(([k, lbl]) =>
+        `<button data-lab="${k}" aria-pressed="${k === current}">${lbl}</button>`
+      ).join("");
+      if (current === "roofline") renderRoofline(stageBox, data);
+      else if (current === "traces") renderTraces(stageBox, data);
+      else if (current === "cache") renderCache(stageBox, data);
+      else renderOperator(stageBox, data);
+      if (scrollIntoView) {
+        const anchor = $("bn-lab-head");
+        if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    switchLabTab = show;
+    tabsBox.addEventListener("click", ev => {
+      const btn = ev.target.closest("[data-lab]");
+      if (!btn) return;
+      show(btn.dataset.lab, false);
+    });
+    show(current, false);
+  }
+
   function renderProvenance(data) {
     const entries = Object.entries(data.source_sha256);
     $("bn-prov").innerHTML = `
       <div class="ov-kicker">可下载复算包与来源哈希 <span>/</span> ${entries.length} 份已审计本地文件</div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <p style="font-size:13.5px;color:var(--fg-sec);">本章节所有图表均直接读取静态 JSON，未做前端二次估算。${esc(data.scope_note)}</p>
+        <p style="font-size:13.2px;color:var(--fg-sec);">${esc(data.scope_note)}</p>
         <div class="bn-downloads">
           <a class="ov-download" href="assets/bottlenecks-12algos-20261223.csv" download>下载 12 算法四维总表 CSV ↓</a>
           <a class="ov-download" href="assets/bottlenecks-20261223.json" download>下载完整复算 JSON (${entries.length} SHA-256) ↓</a>
@@ -642,18 +794,16 @@
   fetch("assets/bottlenecks-20261223.json")
     .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
     .then(data => {
+      renderChipDiagnostic(data);
       renderMatrix(data);
-      renderRoofline(data);
-      renderTraces(data);
-      renderCache(data);
-      renderOperator(data);
+      renderEvidenceLab(data);
       renderProvenance(data);
     })
     .catch(err => {
       console.error("Bottlenecks 4D dataset", err);
-      const target = $("bn-matrix");
+      const target = $("bn-chip-diag");
       if (target) {
-        target.innerHTML = '<div style="padding:18px;">四维瓶颈图表加载失败，请通过 HTTP 访问页面或直接<a href="assets/bottlenecks-20261223.json">查看原始 JSON</a>。</div>';
+        target.innerHTML = '<div class="ov-card">四维瓶颈诊断加载失败，请通过 HTTP 访问页面或直接<a href="assets/bottlenecks-20261223.json">查看原始 JSON</a>。</div>';
       }
     });
 })();

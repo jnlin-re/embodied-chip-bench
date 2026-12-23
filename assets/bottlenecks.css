@@ -1,4 +1,4 @@
-/* Four-dimension bottleneck breakdown (Compute / Bandwidth / Cache / Operator)
+/* Chip-First Layered 4D Bottleneck Diagnostic & 4-Tab Evidence Lab
    Inherits editorial warm-porcelain & muted mineral palette from index.html + overview.css */
 
 .story-path.story-path-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -21,48 +21,193 @@
 #sec-bottlenecks .bn-subhead h3 { font-size: clamp(18px, 1.9vw, 22px); letter-spacing: -.025em; }
 #sec-bottlenecks .bn-subhead p { font-size: 13px; color: var(--fg-sec); }
 
-/* Status pills (restrained editorial tones) */
+/* Blame & Dimension & Layer pills (restrained mineral tones) */
 .bn-pill {
-  display: inline-block; font: 600 10.5px/1.3 var(--mono); padding: 2px 6px;
+  display: inline-block; font: 620 10.6px/1.3 var(--mono); padding: 2px 7px;
   border-radius: 5px; border: 1px solid var(--hairline-strong); white-space: nowrap;
-  vertical-align: middle; margin-bottom: 3px;
+  vertical-align: middle;
+}
+.bn-blame-hardware, .bn-blame-blocked_hw {
+  color: var(--k3); background: var(--k3-soft); border-color: var(--k3-bdr);
+}
+.bn-blame-software, .bn-blame-blocked_sw {
+  color: var(--nx); background: var(--nx-soft); border-color: var(--nx-bdr);
+}
+.bn-blame-mixed {
+  color: var(--warn); background: var(--warn-soft); border-color: var(--warn-bdr);
+}
+.bn-blame-ok {
+  color: var(--agx); background: var(--agx-soft); border-color: var(--agx-bdr);
+}
+.bn-dim-pill {
+  color: var(--a100); background: var(--a100-soft); border-color: var(--a100-bdr);
+}
+.bn-algo-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 600 11px/1.3 var(--mono); padding: 2px 7px; border-radius: 5px;
+  background: var(--soft); border: 1px solid var(--hairline-strong); color: var(--fg);
+  white-space: nowrap;
+}
+.bn-algo-chip i {
+  font-style: normal; font-weight: 700; color: var(--ink);
 }
 .bn-st-measured { color: var(--a100); background: var(--a100-soft); border-color: var(--a100-bdr); }
 .bn-st-intervene { color: var(--agx); background: var(--agx-soft); border-color: var(--agx-bdr); }
 .bn-st-counter { color: var(--k3); background: var(--k3-soft); border-color: var(--k3-bdr); }
 .bn-st-limit { color: var(--quiet); background: var(--soft); border-color: var(--hairline-strong); }
 
-/* 12x4 Matrix Board */
+/* PART 1: Chip-First Weakness Diagnostic */
+.bn-chip-bar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  margin-bottom: 14px;
+}
+.bn-chip-btn {
+  display: flex; flex-direction: column; gap: 4px; padding: 13px 15px !important;
+  border-radius: 15px; background: var(--paper) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  text-align: left; min-width: 0;
+}
+.bn-chip-btn:hover { background: var(--soft) !important; }
+.bn-chip-btn[aria-pressed="true"] {
+  border-color: var(--chip) !important;
+  background: color-mix(in srgb, var(--chip) 8%, var(--paper)) !important;
+  box-shadow: 0 6px 20px -12px color-mix(in srgb, var(--chip) 55%, transparent), inset 0 0 0 1px var(--chip);
+}
+.bn-chip-btn strong { font-size: 14.5px; color: var(--fg); display: flex; align-items: center; gap: 6px; }
+.bn-chip-btn small { font-size: 11.6px; color: var(--quiet); line-height: 1.4; }
+.bn-chip-counts {
+  display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px;
+  font: 600 10.5px/1.2 var(--mono);
+}
+
+.bn-chip-panel { padding: 20px 22px; }
+.bn-chip-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+  gap: 10px 18px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline);
+}
+.bn-chip-head h3 { font-size: clamp(19px, 2vw, 23px); margin: 2px 0 6px; }
+.bn-chip-head p { font-size: 13.8px; color: var(--fg-sec); line-height: 1.65; max-width: 58em; }
+
+/* 4-Layer Strip (L1 / L2 / L3 / L4) inside Chip Panel */
+.bn-layer-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  margin: 14px 0 16px;
+}
+.bn-layer-cell {
+  background: var(--soft); border: 1px solid var(--hairline); border-radius: 12px;
+  padding: 10px 12px; min-width: 0;
+}
+.bn-layer-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px;
+}
+.bn-layer-top b { font: 700 12px/1.2 var(--mono); color: var(--fg); }
+.bn-layer-cell p { font-size: 12px; line-height: 1.5; color: var(--fg-sec); }
+
+/* Weakness Cards Grid inside Chip Panel */
+.bn-weak-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.bn-weak-card {
+  background: var(--soft); border: 1px solid var(--hairline);
+  border-left: 3px solid var(--chip, var(--a100));
+  border-radius: 13px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.bn-weak-card.bn-wc-hardware { border-left-color: var(--k3); }
+.bn-weak-card.bn-wc-software { border-left-color: var(--nx); }
+.bn-weak-card.bn-wc-mixed { border-left-color: var(--warn); }
+.bn-weak-tags { display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; }
+.bn-weak-symptom { font-size: 13.4px; font-weight: 660; line-height: 1.5; color: var(--fg); }
+.bn-weak-body { font-size: 12.6px; line-height: 1.62; color: var(--fg-sec); }
+.bn-weak-body b { color: var(--fg); font-weight: 640; }
+.bn-weak-foot {
+  margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--hairline-strong);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  font-size: 12px; color: var(--fg-sec); line-height: 1.5;
+}
+.bn-jump {
+  color: var(--ink) !important; font-size: 11.6px !important; font-weight: 650 !important;
+  white-space: nowrap; flex-shrink: 0;
+}
+.bn-jump:hover { text-decoration: underline; }
+
+/* PART 2: 12x4 Layered Chip-by-Algorithm Verdict Matrix */
 .bn-matrix-wrap { overflow: visible; }
 #sec-bottlenecks table,
 .ov .bn-matrix { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 0; }
 .ov .bn-matrix { table-layout: fixed; }
 .bn-matrix th, .bn-matrix td {
-  padding: 9px 11px; vertical-align: top; border-bottom: 1px solid var(--hairline);
+  padding: 9px 10px; vertical-align: top; border-bottom: 1px solid var(--hairline);
   font-size: 12.2px; line-height: 1.48; text-align: left; color: var(--fg);
   white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 .bn-matrix thead th {
   background: var(--soft); border-top: 1px solid var(--hairline);
-  font-size: 12px; font-weight: 650; color: var(--fg-sec);
+  font-size: 12px; font-weight: 650; color: var(--chip, var(--fg-sec));
   position: sticky; top: 72px; z-index: 2;
 }
-.bn-matrix thead th:first-child { width: 22%; }
-.bn-matrix thead th:nth-child(n+2) { width: 19.5%; }
+.bn-matrix thead th:first-child { width: 20%; color: var(--fg-sec); }
+.bn-matrix thead th:nth-child(n+2) { width: 20%; }
+.bn-layer-divider td {
+  background: color-mix(in srgb, var(--a100) 7%, var(--paper));
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+  padding: 6px 12px; font: 700 11.8px/1.3 var(--mono); color: var(--a100);
+  letter-spacing: .04em;
+}
 .bn-matrix .bn-mrow { cursor: pointer; transition: background .14s ease; }
 .bn-matrix .bn-mrow:hover, .bn-matrix .bn-mrow.bn-open, .bn-matrix .bn-mextra { background: var(--soft); }
-.bn-matrix .bn-mrow.bn-group:not(:first-child) > * { border-top: 1px solid var(--hairline-strong); }
 .bn-matrix .bn-mbtn {
   display: flex; align-items: flex-start; gap: 6px; width: 100%;
   font-weight: 650; font-size: 12.5px; line-height: 1.38; color: var(--fg);
   white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 .bn-matrix .bn-mbtn > span:nth-child(2) { flex: 1 1 0; min-width: 0; }
-.bn-matrix .bn-mbtn small { display: block; font-weight: 450; color: var(--quiet); font-size: 11px; margin-top: 2px; }
-.bn-matrix .bn-primary {
-  display: block; margin-top: 4px; font-size: 10.8px; font-weight: 600;
-  color: var(--ink); line-height: 1.38; white-space: normal;
+.bn-matrix .bn-mbtn small { display: block; font-weight: 450; color: var(--quiet); font-size: 10.8px; margin-top: 2px; }
+.bn-matrix .bn-mbtn .bn-plus {
+  margin-left: auto; color: var(--ink); font: 600 15px/1.1 var(--mono); flex-shrink: 0;
 }
+.bn-cell-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.bn-cell-txt { color: var(--fg-sec); display: block; font-size: 12px; line-height: 1.46; }
+.bn-cell-dim { opacity: 0.28; }
+.bn-cell-hi { background: color-mix(in srgb, var(--a100) 5%, transparent); }
+
+.bn-detail-box { padding: 8px 6px 10px; }
+.bn-detail-sec-lbl {
+  font: 680 11px/1.3 var(--mono); color: var(--quiet); letter-spacing: .06em;
+  margin: 2px 0 6px; text-transform: uppercase;
+}
+.bn-detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.bn-detail-col {
+  background: var(--paper); border: 1px solid var(--hairline); border-radius: 10px;
+  padding: 10px 12px; font-size: 12px; line-height: 1.56; color: var(--fg-sec);
+}
+.bn-detail-col h4 {
+  margin: 0 0 5px; font-size: 12px; font-weight: 680; color: var(--fg);
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.bn-detail-col b { display: block; color: var(--fg); font-size: 12px; margin-bottom: 3px; }
+.bn-limit-bar {
+  padding: 9px 12px; border-radius: 9px; background: var(--paper);
+  border-left: 3px solid var(--warn); font-size: 12px; color: var(--fg-sec); line-height: 1.58;
+}
+.bn-limit-bar strong { color: var(--warn); margin-right: 6px; }
+
+/* PART 3: 4-Tab Evidence Lab */
+.bn-lab-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; margin-bottom: 14px;
+  border-radius: 13px; background: var(--paper); border: 1px solid var(--hairline);
+}
+.bn-lab-tabs button {
+  padding: 8px 14px !important; border-radius: 9px; font-size: 13px; font-weight: 620;
+  color: var(--fg-sec); transition: background .15s ease, color .15s ease;
+}
+.bn-lab-tabs button:hover { background: var(--soft); color: var(--fg); }
+.bn-lab-tabs button[aria-pressed="true"] {
+  background: var(--a100) !important; color: var(--surface-solid) !important;
+}
+
+/* Shared table / chart / callout styles inside Evidence Lab */
 #sec-bottlenecks .ov-chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 #sec-bottlenecks .ov-data th,
 #sec-bottlenecks .ov-data td { white-space: normal; padding: 7px 5px; }
@@ -74,30 +219,7 @@
 #sec-bottlenecks .bn-op-table td { text-align: left; padding: 8px 6px; vertical-align: top; }
 #sec-bottlenecks .bn-op-table td:first-child { width: 22%; }
 #sec-bottlenecks .bn-op-table td:last-child { width: 38%; }
-.bn-matrix .bn-cell-txt { color: var(--fg-sec); display: block; }
-.bn-matrix .bn-cell-hi { background: color-mix(in srgb, var(--a100) 7%, transparent); }
-.bn-matrix .bn-cell-dim { opacity: 0.42; }
-.bn-matrix .bn-mbtn .bn-plus {
-  margin-left: auto; color: var(--ink); font: 600 15px/1.1 var(--mono); flex-shrink: 0;
-}
-.bn-detail-box { padding: 8px 6px 10px; }
-.bn-detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
-.bn-detail-col {
-  background: var(--paper); border: 1px solid var(--hairline); border-radius: 10px;
-  padding: 10px 12px; font-size: 12.2px; line-height: 1.58; color: var(--fg-sec);
-}
-.bn-detail-col h4 {
-  margin: 0 0 5px; font-size: 12px; font-weight: 680; color: var(--fg);
-  display: flex; justify-content: space-between; align-items: center; gap: 6px;
-}
-.bn-detail-col b { display: block; color: var(--fg); font-size: 12.2px; margin-bottom: 4px; }
-.bn-limit-bar {
-  padding: 9px 12px; border-radius: 9px; background: var(--paper);
-  border-left: 3px solid var(--warn); font-size: 12px; color: var(--fg-sec); line-height: 1.58;
-}
-.bn-limit-bar strong { color: var(--warn); margin-right: 6px; }
 
-/* Card controls & callouts */
 .bn-card-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
   gap: 10px; margin-bottom: 8px;
@@ -130,7 +252,6 @@
 }
 .bn-null-box b { color: var(--fg); }
 
-/* Stacked horizontal bars (nsys & stage shift) */
 .bn-stack-bar {
   display: flex; height: 22px; border-radius: 7px; overflow: hidden;
   background: var(--hairline); margin: 10px 0 8px;
@@ -171,7 +292,6 @@
 .bn-stage-lbl small { font-weight: 450; color: var(--quiet); }
 .bn-stage-row .bn-stack-bar { height: 14px; margin: 0; }
 
-/* Working-set bar rows */
 .bn-ws-row {
   display: grid; grid-template-columns: 128px minmax(0, 1fr) 128px;
   gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid var(--hairline);
@@ -184,7 +304,6 @@
 .bn-ws-val { text-align: right; font: 600 12px/1.35 var(--mono); color: var(--fg); }
 .bn-ws-val small { display: block; color: var(--quiet); font-size: 10.6px; font-weight: 450; }
 
-/* Backend swap grouped comparison */
 .bn-bk-host { padding: 9px 0; border-top: 1px solid var(--hairline); }
 .bn-bk-host:first-child { border-top: 0; padding-top: 2px; }
 .bn-bk-top {
@@ -199,7 +318,6 @@
 .bn-bk-bar .ov-track { margin: 0; height: 8px; }
 .bn-bk-bar b { font: 600 11.6px/1.3 var(--mono); text-align: right; color: var(--fg); white-space: nowrap; }
 
-/* Provenance footer */
 .bn-prov-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px;
   margin-top: 8px; font: 450 11px/1.45 var(--mono); color: var(--quiet);
@@ -207,15 +325,27 @@
 .bn-prov-item { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bn-prov-item b { color: var(--fg-sec); font-weight: 600; }
 
-/* Responsive mobile layout */
+/* Responsive breakpoints */
+@media (max-width: 1020px) {
+  .bn-chip-bar, .bn-layer-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bn-weak-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 900px) {
   .bn-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bn-prov-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
   #sec-bottlenecks { scroll-margin-top: 132px; }
+  .bn-chip-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .bn-chip-btn { padding: 10px 11px !important; }
+  .bn-chip-btn strong { font-size: 13px; }
+  .bn-chip-panel { padding: 15px 13px; }
+  .bn-layer-strip { grid-template-columns: 1fr; gap: 7px; }
+  .bn-lab-tabs button { font-size: 12px; padding: 7px 10px !important; flex: 1 1 46%; text-align: center; }
+
   #sec-bottlenecks .bn-matrix, #sec-bottlenecks .bn-matrix tbody,
-  #sec-bottlenecks .bn-matrix .bn-mextra, #sec-bottlenecks .bn-mextra > td {
+  #sec-bottlenecks .bn-matrix .bn-mextra, #sec-bottlenecks .bn-mextra > td,
+  #sec-bottlenecks .bn-matrix .bn-layer-divider, #sec-bottlenecks .bn-matrix .bn-layer-divider > td {
     display: block; width: 100%; min-width: 0;
   }
   #sec-bottlenecks .bn-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%); }
@@ -226,8 +356,8 @@
   #sec-bottlenecks .bn-matrix .bn-mrow > * { border: 0 !important; padding: 0; min-width: 0; }
   #sec-bottlenecks .bn-matrix .bn-mrow th { grid-column: 1 / -1; }
   #sec-bottlenecks .bn-matrix .bn-mrow td::before {
-    content: attr(data-dim); display: block; font-size: 10.5px; font-weight: 650;
-    color: var(--quiet); margin-bottom: 2px;
+    content: attr(data-chip); display: block; font-size: 10.5px; font-weight: 680;
+    color: var(--chip, var(--quiet)); margin-bottom: 3px;
   }
   .bn-detail-grid { grid-template-columns: 1fr; }
   .bn-kpi-row { grid-template-columns: 1fr; }

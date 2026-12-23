@@ -1240,7 +1240,7 @@
   }
 </style>
 <link rel="stylesheet" href="assets/overview.css?v=20261218c">
-<link rel="stylesheet" href="assets/bottlenecks.css?v=20261223c">
+<link rel="stylesheet" href="assets/bottlenecks.css?v=20261223d">
 </head>
 <body>
 
@@ -1375,41 +1375,30 @@
   <section id="sec-bottlenecks" class="ov" aria-labelledby="bn-heading">
     <div class="ov-head">
       <div>
-        <div class="ov-kicker">01B <span>/</span> 四维瓶颈拆解 · 2026.12.23</div>
-        <h2 id="bn-heading">把 12 项负载拆到算力、带宽、缓存与算子</h2>
+        <div class="ov-kicker">01B <span>/</span> 芯片缺点诊断与四维归因 · 2026.12.23</div>
+        <h2 id="bn-heading">每块芯片在哪些层掉链子？怪硬件架构还是软件栈？</h2>
       </div>
       <div class="bn-downloads">
         <a class="ov-download" href="assets/bottlenecks-12algos-20261223.csv" download>四维总表 CSV ↓</a>
         <a class="ov-download" href="assets/bottlenecks-20261223.json" download>复算包 JSON ↓</a>
       </div>
     </div>
-    <p class="story-lead">仅看端到端耗时，很容易把推理框架差异、动态形状退化或编译器行为误判成“芯片算力差距”。下面把 12 项基准拆到<b>算力、带宽、缓存与拓扑、算子与运行时</b>四个维度，并把能推翻朴素归因的反例与权限受限项一并标出。</p>
+    <p class="story-lead">先按芯片看结论：选定一块芯片，直接查看它在 <b>L1 感知 → L2 决策 → L3 逆解 → L4 控制</b> 暴露的缺点，卡在<b>算力、带宽、缓存、算子</b>哪一维，以及究竟是<b>芯片硬件架构硬伤</b>还是<b>软件栈/运行时背锅</b>。</p>
+
+    <div id="bn-chip-diag"></div>
+
+    <div class="bn-subhead">
+      <h3>全局速查 · 12 项分层算法 × 4 块芯片的缺点与软硬归属</h3>
+      <p>按 L1–L4 明确分组，可一键筛选「芯片硬件 / 软件栈 / 软硬叠加」，点击任意行查看四维实测与反例</p>
+    </div>
     <div id="bn-matrix" class="ov-board"></div>
 
-    <div class="bn-subhead">
-      <h3>A. 算力与带宽 · 三 GPU 经验 Roofline 与校准反例</h3>
-      <p>A100 · AGX Orin · Orin NX 同一 4096² 权重，切换校准参考立即改变越线结论</p>
+    <div class="bn-subhead" id="bn-lab-head">
+      <h3>证据实验室 · 按维度切换底层交互图表</h3>
+      <p>四组原始实测图表收进同一切换区（含 Roofline、Orin NX nsys、指针追逐与同权重换框架）</p>
     </div>
-    <div id="bn-roofline" class="ov-grid"></div>
-
-    <div class="bn-subhead">
-      <h3>B. 带宽与内核组成 · Orin NX 独立 nsys 追踪与阶段转移</h3>
-      <p>区分 GPU 内核、设备内拷贝与主机间隔，并对照 A100 与边缘 GPU 的阶段主导迁移</p>
-    </div>
-    <div id="bn-traces" class="ov-grid"></div>
-
-    <div class="bn-subhead">
-      <h3>C. 缓存与访存拓扑 · 指针追逐、工作集驱逐、K3 共享 L2 与 EPYC AutoNUMA</h3>
-      <p>768 组固定核心配对干预 + ARM L2 回填反例 + 多核簇隔离与跨节点迁页实测</p>
-    </div>
-    <div id="bn-cache" class="ov-grid"></div>
-    <div id="bn-topo" class="ov-grid" style="margin-top:16px;"></div>
-
-    <div class="bn-subhead">
-      <h3>D. 算子与运行时实现 · 同权重换框架提速 12.3× 与六项软件栈对照</h3>
-      <p>先排除框架、求解器、线程自旋和向量编译效应，再谈芯片底层瓶颈</p>
-    </div>
-    <div id="bn-operator" class="ov-grid"></div>
+    <div class="bn-lab-tabs" id="bn-lab-tabs" role="group" aria-label="切换四维底层实测图表"></div>
+    <div id="bn-lab-stage"></div>
 
     <div id="bn-prov" class="ov-card" style="margin-top:16px;"></div>
   </section>
@@ -5789,7 +5778,7 @@ renderMainTable();
 <script src="assets/overview.js?v=20261218c"></script>
 <script src="assets/navigation.js?v=20261218c"></script>
 <script src="assets/operators.js?v=20261218d"></script>
-<script src="assets/bottlenecks.js?v=20261223b"></script>
+<script src="assets/bottlenecks.js?v=20261223d"></script>
 <script src="assets/supermimic_sonic/panorama.js?v=14"></script>
 <script src="assets/supermimic_sonic/energy_thermal_suite.js?v=13"></script>
 <script src="assets/supermimic_sonic/g1_wbc_data.js?v=13"></script>
