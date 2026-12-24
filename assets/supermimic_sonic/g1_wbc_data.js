@@ -910,6 +910,7 @@
 
     grid.querySelectorAll("[data-promote-id]").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (typeof window.ecbRecordJump === "function") window.ecbRecordJump("动作画廊卡片", btn, document.getElementById("g1-cinema-anchor"));
         const id = btn.getAttribute("data-promote-id");
         loadIntoCinema(id, true);
         const anchor = document.getElementById("g1-cinema-anchor");
@@ -1043,6 +1044,7 @@
 
       grid.querySelectorAll("[data-k3-promote]").forEach(btn => {
         btn.addEventListener("click", () => {
+          if (typeof window.ecbRecordJump === "function") window.ecbRecordJump("K3 实测录屏", btn, document.getElementById("g1-cinema-anchor"));
           const id = btn.getAttribute("data-k3-promote");
           loadIntoCinema(id, true);
           const anchor = document.getElementById("g1-cinema-anchor");

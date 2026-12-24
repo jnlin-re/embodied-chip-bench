@@ -184,7 +184,11 @@
       cell.addEventListener("click", () => {
         tipEl.classList.remove("show");
         if (typeof window.focusMasterAlgoRow === "function") window.focusMasterAlgoRow(mid);
-        else { const el = document.getElementById("sec-evidence"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        else {
+          if (typeof window.ecbRecordJump === "function") window.ecbRecordJump("全景热力图", cell, document.getElementById("sec-evidence"));
+          const el = document.getElementById("sec-evidence");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
   }
